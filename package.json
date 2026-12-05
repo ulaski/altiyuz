@@ -11,7 +11,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "data:fetch": "python3 -I pipeline/scripts/fetch_wiki.py && bash pipeline/scripts/fetch_geo.sh",
-    "data:build": "python3 -I pipeline/scripts/build_bolgeler.py && node pipeline/scripts/build_harita.mjs"
+    "data:build": "python3 -I pipeline/scripts/build_bolgeler.py && node pipeline/scripts/build_harita.mjs",
+    "anket": "python3 -I pipeline/scripts/anket/anket.py --cek",
+    "test:pipeline": "python3 -I pipeline/tests/test_anket.py"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.1",

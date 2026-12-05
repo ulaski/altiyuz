@@ -1,0 +1,102 @@
+"""Wikipedia ve siyasetmarkt anketlerini birleştirir, elle düzeltmeleri uygular ve doğrular.
+
+- Çift kayıt: aynı şirket ve siyasetmarkt tarihi Wikipedia saha bitişinin −3 … +10 günü içinde.
+  Wikipedia değerleri öncelikli (saha tarihi ve kararsız bilgisi var); siyasetmarkt'tan yalnızca bağlantı alınır.
+- `data/anketler/elle.json`: dışlamalar, düzeltmeler ve elle eklenen anketler en son uygulanır.
+- Doğrulama hataları birleştirmeyi durdurur; uyarılar PR açıklamasına yazılır.
+"""
+import datetime as dt
+
+from sirketler import BILINEN, anahtar
+
+CIFT_GUN = 10
+
+
+def _gun(s: str) -> dt.date:
+    return dt.date.fromisoformat(s)
+
+
+def orta_tarih(a: dict) -> dt.date:
+    """Anketin temsil ettiği gün: saha ortası; yalnızca ay biliniyorsa 15'i; yalnızca yayın tarihi varsa −3 gün."""
+    e = _gun(a['bitis'])
+    if a['hassasiyet'] == 'day' and a.get('baslangic'):
+        s = _gun(a['baslangic'])
+        return s + (e - s) / 2
+    if a['hassasiyet'] == 'month':
+        return e.replace(day=15)
+    return e - dt.timedelta(days=3)
+
+
+def kimlik(a: dict) -> str:
+    return f"{a['sirket']}|{a['bitis']}"
+
+
+def birlestir(
+    wiki: list[dict], sm: list[dict], elle: dict, baslangic: dt.date
+) -> tuple[list[dict], list[str], list[str]]:
+    """baslangic: son yapısal kırılma; daha eski anketler ortalamaya girmediği için atılır."""
+    hatalar: list[str] = []
+    uyarilar: list[str] = []
+    for a in wiki + sm:
+        a['sirket'] = anahtar(a['sirketAd'])
+    anketler = [dict(a) for a in wiki]
+    for x in sm:
+        d = _gun(x['bitis'])
+        es = None
+        for a in anketler:
+            if a['kaynak'] != 'wikipedia' or a['sirket'] != x['sirket']:
+                continue
+            e = _gun(a['bitis'])
+            if -3 <= (d - e).days <= CIFT_GUN or (a['hassasiyet'] == 'month' and a['bitis'][:7] == x['bitis'][:7]):
+                es = a
+                break
+        if es:
+            ak, bk = es['oylar'].get('akp'), x['oylar'].get('akp')
+            if ak is not None and bk is not None and abs(ak - bk) > 0.25 and orta_tarih(es) >= baslangic:
+                uyarilar.append(f"{x['sirketAd']} ({x['bitis']}): Wikipedia ile siyasetmarkt AKP değeri farklı ({ak} / {bk})")
+            es['url'] = es.get('url') or x['url']
+            continue
+        anketler.append(dict(x))
+
+    # Elle düzeltmeler
+    dislama = {d['kimlik']: d.get('neden', '') for d in elle.get('dislamalar', [])}
+    duzeltme = {d['kimlik']: d for d in elle.get('duzeltmeler', [])}
+    sonuc = []
+    for a in anketler:
+        k = kimlik(a)
+        if k in dislama:
+            continue
+        if k in duzeltme:
+            a['oylar'].update(duzeltme[k].get('oylar', {}))
+            for alan in ('orneklem', 'url', 'baslangic', 'bitis'):
+                if alan in duzeltme[k]:
+                    a[alan] = duzeltme[k][alan]
+        sonuc.append(a)
+    for e in elle.get('eklemeler', []):
+        a = {'kaynak': 'elle', 'yakinlik': None, 'kararsizDagitildi': False, 'hassasiyet': 'day', **e}
+        a['sirket'] = anahtar(a['sirketAd'])
+        sonuc.append(a)
+
+    # Kırılmadan önceki anketler (ör. "Özel parti kurarsa" senaryo anketleri) kullanılmaz
+    sonuc = [a for a in sonuc if orta_tarih(a) >= baslangic]
+
+    # Doğrulama
+    bugun = dt.date.today()
+    for a in sonuc:
+        ad = f"{a['sirketAd']} ({a['bitis']})"
+        try:
+            if _gun(a['bitis']) > bugun + dt.timedelta(days=1):
+                hatalar.append(f'{ad}: tarih gelecekte')
+        except ValueError:
+            hatalar.append(f'{ad}: tarih okunamadı')
+            continue
+        for p, v in a['oylar'].items():
+            if not 0 <= v <= 60:
+                hatalar.append(f'{ad}: {p} değeri aralık dışında ({v})')
+        toplam = sum(a['oylar'].values())
+        if a['oylar'] and not 85 <= toplam <= 103:
+            uyarilar.append(f'{ad}: toplam {toplam:.1f}, 100\'e ölçeklenecek')
+        if a['sirket'] not in BILINEN:
+            uyarilar.append(f"{ad}: tanınmayan şirket adı \"{a['sirketAd']}\" (takma ad tablosuna eklenmeli mi?)")
+    sonuc.sort(key=lambda a: (a['bitis'], a['sirket']), reverse=True)
+    return sonuc, hatalar, sorted(set(uyarilar))

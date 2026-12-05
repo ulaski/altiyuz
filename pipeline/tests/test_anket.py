@@ -1,0 +1,156 @@
+"""Anket hattı testleri (standart kütüphane unittest).
+
+    python3 -I pipeline/tests/test_anket.py
+"""
+import datetime as dt
+import os
+import random
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scripts', 'anket'))
+
+import ayristir as A  # noqa: E402
+from birlestir import birlestir, orta_tarih  # noqa: E402
+from ortala import ortala  # noqa: E402
+from sirketler import anahtar  # noqa: E402
+
+BASLIK = """=== 2026 ===
+{| class="wikitable"
+|-
+! rowspan="2" |Tarih
+! rowspan="2" |Anket şirketi
+! rowspan="2" |Örneklem
+! |[[Adalet ve Kalkınma Partisi|AKP]]
+! |[[Cumhuriyet Halk Partisi|CHP]]
+! |[[Yeni Parti (2026)|YEP]]
+! rowspan="2" |Diğer
+! rowspan="2" |Fark
+|-
+! style="background: x" |
+! style="background: x" |
+! style="background: x" |
+"""
+SATIRLAR = """|-
+|8-14 Eyl
+|style="background:#FFF1C4" |[https://ornek.org/a Özdemir]
+|2.020
+|style="background:#FFF1C4" |'''35,4'''
+|5,8
+|24,0
+|34,8
+|11,4
+|-
+|EKİM
+|GENAR
+|
+|33,5
+|6,9
+|23,7
+|35,9
+|9,8
+|}
+"""
+
+
+def anket(sirket, bitis, oylar, kaynak='wikipedia', baslangic=None, hassasiyet='day', orneklem=1500):
+    return {'kaynak': kaynak, 'sirketAd': sirket, 'baslangic': baslangic or bitis, 'bitis': bitis,
+            'hassasiyet': hassasiyet, 'orneklem': orneklem, 'yakinlik': None,
+            'kararsizDagitildi': False, 'oylar': dict(oylar), 'url': None}
+
+
+class Ayristirma(unittest.TestCase):
+    def test_satirlar_ve_tarihler(self):
+        a = A.ayristir(BASLIK + SATIRLAR)
+        self.assertEqual(len(a), 2)
+        oz = a[0]
+        self.assertEqual(oz['sirketAd'], 'Özdemir')
+        self.assertEqual((oz['baslangic'], oz['bitis']), ('2026-09-08', '2026-09-14'))
+        self.assertEqual(oz['orneklem'], 2020)
+        self.assertEqual(oz['oylar'], {'akp': 35.4, 'chp': 5.8, 'yep': 24.0, 'diger': 34.8})
+        self.assertEqual(oz['yakinlik'], 'akp')
+        self.assertEqual(oz['url'], 'https://ornek.org/a')
+        self.assertEqual(a[1]['hassasiyet'], 'month')
+        self.assertIsNone(a[1]['orneklem'])
+
+    def test_taninmayan_baslik_hata_verir(self):
+        with self.assertRaises(A.BicimHatasi):
+            A.ayristir(BASLIK.replace('|YEP]]', '|DEVA]]') + SATIRLAR)
+
+    def test_bos_sayfa_hata_verir(self):
+        with self.assertRaises(A.BicimHatasi):
+            A.ayristir('== Başka bir şey ==')
+
+    def test_sirket_anahtari(self):
+        self.assertEqual(anahtar('Özdemir Araştırma'), anahtar('Özdemir'))
+        self.assertEqual(anahtar('İvem'), 'IVEM')
+        self.assertEqual(anahtar('ANK-AR'), 'ANKAR')
+
+
+class Birlestirme(unittest.TestCase):
+    def test_cift_kayit_tek_sayilir_ve_baglanti_alinir(self):
+        w = [anket('ASAL', '2026-11-15', {'akp': 30, 'yep': 24}, baslangic='2026-11-10')]
+        s = [anket('ASAL Araştırma', '2026-11-18', {'akp': 30, 'yep': 24}, kaynak='siyasetmarkt', hassasiyet='yayin'),
+             anket('ATLAS', '2026-11-20', {'akp': 31, 'yep': 22}, kaynak='siyasetmarkt', hassasiyet='yayin')]
+        s[0]['url'] = 'https://ornek.org/asal'
+        sonuc, hatalar, _ = birlestir(w, s, {}, dt.date(2026, 7, 25))
+        self.assertEqual(hatalar, [])
+        self.assertEqual(len(sonuc), 2)
+        asal = next(a for a in sonuc if a['sirket'] == 'ASAL')
+        self.assertEqual(asal['kaynak'], 'wikipedia')
+        self.assertEqual(asal['url'], 'https://ornek.org/asal')
+
+    def test_kirilmadan_onceki_anketler_atilir(self):
+        w = [anket('ASAL', '2026-06-15', {'akp': 30}), anket('ASAL', '2026-09-15', {'akp': 30})]
+        sonuc, _, _ = birlestir(w, [], {}, dt.date(2026, 7, 25))
+        self.assertEqual([a['bitis'] for a in sonuc], ['2026-09-15'])
+
+    def test_elle_dislama_ve_hata(self):
+        w = [anket('ASAL', '2026-09-15', {'akp': 30}), anket('TEAM', '2026-09-20', {'akp': 75})]
+        sonuc, hatalar, _ = birlestir(w, [], {'dislamalar': [{'kimlik': 'ASAL|2026-09-15'}]}, dt.date(2026, 7, 25))
+        self.assertEqual([a['sirket'] for a in sonuc], ['TEAM'])
+        self.assertTrue(any('aralık dışında' in h for h in hatalar))
+
+    def test_orta_tarih(self):
+        self.assertEqual(orta_tarih(anket('X', '2026-09-14', {}, baslangic='2026-09-08')), dt.date(2026, 9, 11))
+        self.assertEqual(orta_tarih(anket('X', '2026-10-31', {}, hassasiyet='month')), dt.date(2026, 10, 15))
+        self.assertEqual(orta_tarih(anket('X', '2026-10-20', {}, hassasiyet='yayin')), dt.date(2026, 10, 17))
+
+
+class Ortalama(unittest.TestCase):
+    def sentetik(self, sapma_firma='EGRI', sapma=3.0):
+        """Gerçek değer AKP 30, YEP 24 sabit; EGRI şirketi YEP'i sürekli +sapma ölçer."""
+        r = random.Random(7)
+        firmalar = ['ASAL', 'TEAM', 'GENAR', 'AREA', 'ALF', sapma_firma]
+        anketler = []
+        gun = dt.date(2026, 8, 1)
+        i = 0
+        while gun < dt.date(2026, 12, 1):
+            f = firmalar[i % len(firmalar)]
+            yep = 24 + r.gauss(0, 1.0) + (sapma if f == sapma_firma else 0)
+            akp = 30 + r.gauss(0, 1.0)
+            anketler.append(anket(f, gun.isoformat(), {'akp': akp, 'yep': yep, 'diger': 100 - akp - yep}))
+            gun += dt.timedelta(days=3)
+            i += 1
+        for a in anketler:
+            a['sirket'] = anahtar(a['sirketAd'])
+        return anketler
+
+    def test_ortalama_ve_ev_etkisi(self):
+        anketler = self.sentetik()
+        o = ortala(anketler, {}, ['akp', 'yep'], dt.date(2026, 12, 1), dt.date(2026, 7, 25))
+        self.assertAlmostEqual(o['partiler']['akp']['ort'], 30, delta=0.8)
+        self.assertAlmostEqual(o['partiler']['yep']['ort'], 24.5, delta=0.8)  # çapa: sektör ortalaması
+        h = o['ev']
+        self.assertGreater(h['EGRI']['yep'] - h['ASAL']['yep'], 1.8)
+        self.assertEqual(len(o['partiler']['akp']['seri']), (dt.date(2026, 12, 1) - dt.date(2026, 7, 25)).days + 1)
+
+    def test_belirsizlik_pozitif_ve_makul(self):
+        o = ortala(self.sentetik(sapma=0), {}, ['akp', 'yep'], dt.date(2026, 12, 1), dt.date(2026, 7, 25))
+        for p in ('akp', 'yep'):
+            self.assertGreater(o['partiler'][p]['sd'], 0.05)
+            self.assertLess(o['partiler'][p]['sd'], 1.5)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

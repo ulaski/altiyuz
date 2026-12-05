@@ -20,8 +20,8 @@ import { merkezSandalye, tipikSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
 import { partiHaritasi, partiler } from './partiler'
-import { GECICI_ANKET_ORTALAMASI } from './varsayilanSenaryo'
-import { bolgeVerisiYukle, haritaYukle, type BolgeVerisi } from './veri'
+import { ANKET_ORTALAMASI, ANKET_TARIHI } from './varsayilanSenaryo'
+import { anketlerYukle, bolgeVerisiYukle, haritaYukle, type AnketVerisi, type BolgeVerisi } from './veri'
 
 export type Mod = 'projeksiyon' | 'simulasyon'
 
@@ -44,7 +44,7 @@ export interface Ozet {
   kosullar: KosulluOzet[]
 }
 
-export const PROJEKSIYON_TARIHI = varsayimlar.surum
+export const PROJEKSIYON_TARIHI = ANKET_TARIHI
 const PROJEKSIYON_TUR = 5000
 const SIM_TUR = 3000
 
@@ -52,7 +52,7 @@ export { partiler, partiHaritasi }
 
 function varsayilanSim(): SimDurumu {
   return {
-    hedef: { ...GECICI_ANKET_ORTALAMASI },
+    hedef: { ...ANKET_ORTALAMASI },
     ittifaklar: varsayimlar.ittifaklar.map((i) => ({ ...i, partiler: [...i.partiler] })),
     baraj: varsayimlar.baraj,
     sapma: false,
@@ -146,6 +146,8 @@ class Durum {
   topo = $state.raw<unknown>(null)
   taban = $state.raw<Taban23 | null>(null)
   yuklemeHatasi = $state('')
+  /** Anket eğilimi ve listeleri; ana akışı beklettirmez, gelmezse ilgili bölümler gizlenir */
+  anketler = $state.raw<AnketVerisi | null>(null)
 
   mod = $state<Mod>('projeksiyon')
   secilenBolge = $state<number | null>(null)
@@ -233,6 +235,10 @@ class Durum {
     const s = simCoz(p)
     if (s) this.sim = s
     if (p.get('mod') === 'sim' || s) this.mod = 'simulasyon'
+
+    anketlerYukle()
+      .then((a) => (this.anketler = a))
+      .catch(() => {})
 
     try {
       const [veri, topo] = await Promise.all([bolgeVerisiYukle(), haritaYukle()])

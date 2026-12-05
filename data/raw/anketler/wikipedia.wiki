@@ -1,0 +1,7204 @@
+{{Row hover highlight}}
+{{Hakkında||Cumhurbaşkanlığı seçimi anketleri|Bir sonraki Türkiye cumhurbaşkanlığı seçimi için yapılan anketler|Yerel bazda seçim anketleri|İllere göre bir sonraki Türkiye genel seçimleri için yapılan anketler|Belirli seçmen kitlelerine odaklanan seçim anketleri|Seçmen kitlelerine göre bir sonraki Türkiye genel seçimleri için yapılan anketler}}
+En geç 7 Mayıs 2028<ref>{{Web kaynağı | url = https://www.yenisafak.com/foto-galeri/ozgun/tbmm-ve-cumhurbaskanligi-secimi-ne-zaman-bir-sonraki-2028-secimi-tarihi-belli-mi-cumhurbaskani-kac-yilda-bir-secilir-4686176 | başlık = TBMM ve Cumhurbaşkanlığı seçimi ne zaman? Bir sonraki 2028 seçimi tarihi belli mi? Cumhurbaşkanı kaç yılda bir seçilir? {{!}} Özgün Haberler | erişimtarihi = 11 Temmuz 2025 | dil = tr-TR | çalışma = Yeni Şafak | ad = Yeni | soyadı = Şafak | arşivurl = https://web.archive.org/web/20250322112009/https://www.yenisafak.com/foto-galeri/ozgun/tbmm-ve-cumhurbaskanligi-secimi-ne-zaman-bir-sonraki-2028-secimi-tarihi-belli-mi-cumhurbaskani-kac-yilda-bir-secilir-4686176 | arşivtarihi = 22 Mart 2025}}</ref> veya daha erken bir tarihte düzenlenmesi beklenen [[bir sonraki Türkiye genel seçimleri]] için yapılan anketler bu maddede listelenmektedir. Anketler yalnızca yurt içindeki seçmenleri kapsamaktadır ve yurt dışında oy kullanan Türk vatandaşlarını hesaba katmamaktadır.
+
+== Genel bilgiler ==
+Anketler listelenirken şu hususlara dikkat edilir:
+
+=== Anket ekleme koşulu ===
+* Anketi yapan kuruluşun açık kaynaklar üzerinden doğrulanabilir sosyal medya hesabı, e-posta adresi, internet sitesi, açık adres bilgisi, sahibi/kurucusu ve/veya direktörü bilgisi olması ve ulusal kanallarda bahsedilmiş ve görünür olmuş olması kriterlerinin '''tamamını''' karşılaması halinde sonuçları, taraflı veya tarafsızlığından bağımsız olarak listeye eklenir. Anket sonuçlarının ulaşıldığı kaynak anketi yapan kuruluşun olduğu kısma eklenir.
+
+=== Anketleri sıralama ===
+* Sonuçlar, anketin bitiş tarihi esas alınarak en yakın tarihli olan anket, tabloda en üstte olacak şekilde eklenir. Anketin bitiş tarihi aynıysa başlangıç tarihi bitiş tarihine yakın olan anket üstte olacak şekilde eklenir. Eğer hem başlangıç hem de bitiş tarihleri aynıysa alfabetik sırayla eklenir. Tarih verilmeyen ve sadece yapıldığı ay bilgisi olan anketler, yapıldığı ayın en altına eklenir ve alfabetik olarak sıralanır.
+
+=== Anket verilerini ekleme ===
+* Her anketteki en yüksek yüzde, kalın yazıyla ve hücrenin arka planı lider partinin renginde gösterilir. Eşitlik olması durumunda en çok oyu alan iki tarafın da hücresi renklendirilir, iki taraf da kalınlaştırılmaz.
+* En sağdaki fark sütunu, en yüksek yüzdeye sahip iki taraf arasındaki yüzde farkını gösterir ve farkın belirtildiği hücrenin arka planı yine lider partinin renginde beyaz ve kalın yazıyla gösterilir. 
+* Herhangi bir ankette kararsızların dağıtılmadığı ham veri verilmişse, kararsızlar tabloya eklenmeden önce elle oransal olarak dağıtılır. Bu durumda tabloda gösterilen sonucun kaynaktan farklı olarak elle dağıtıldığını belirtmek için anketin yapıldığı tarihin yanına (*) işareti konur. Eğer anketi yapan kuruluş kararsızları kendisinin dağıttığı oranları paylaştıysa, herhangi bir değişiklik yapmaksızın oranlar tabloya eklenir.
+* Ankette listedeki partilerden herhangi biri veya anketin örneklemi hakkında veri verilmemişse, hakkında veri verilmeyen parti "–" işareti konularak diğer kısmına dahil edildiği ima edilir.
+
+=== Parti ekleme ve çıkarma ===
+* Tabloya hangi partilerin ekleneceği veya çıkarılacağı kullanıcıların tartışma sayfasında alacağı kararla belirlenir.
+
+=== Partilerin en fazla ve en az aldığı oy oranları ve ortalamaları ===
+* Her yılın en üstünde, partilerin o yılda almış olduğu en düşük ve en yüksek oy oranlarıyla ortalamaları gösteren bir tablo bulunur.
+
+=== Not ===
+Bir partiye yakın olan araştırma kuruluşlarının isim kutucukları renklendirilerek belirtilmiştir.
+Renkler ve anlamları şu şekildedir:
+{| class="wikitable sortable hover-highlight" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+|style="background:#FFF1C4" |'''[[Adalet ve Kalkınma Partisi|AK Parti]]'ye yakın'''
+|style="background:#FFC2C2" |'''[[Cumhuriyet Halk Partisi|CHP]]'ye yakın'''
+|style="background:#D0EBFF" |'''[[İYİ Parti]]'ye yakın'''
+|style="background:#E2D3EE" |'''[[Halkların Eşitlik ve Demokrasi Partisi|DEM Parti]]'ye yakın'''
+|'''Bağımsız/Bilinmiyor'''
+|}
+
+== Ülke geneli parti anketleri ==
+
+=== Grafik gösterimi ===
+<u>29 Temmuz 2026</u> itibarıyla milletvekili seçimi anketlerine dair grafik aşağıda gösterilmektedir. Grafikte her partiye ait iki yatay çubuk bulunmaktadır. Altta bulunan açık renkli çubuk partinin son genel seçimde aldığı oy oranını, üstte bulunan koyu renkli çubuksa grafiğin güncellenmesinden önceki son 14 günlük anket ortalamasını. Grafikteki eğriler, [[Yerel regresyon|yerel regresyon (LOESS)]] yöntemi kullanılarak oluşturulmuştur.
+[[Dosya:Opinion Polling for the Next Turkish Parliamentary Election.png|orta|küçükresim|upright=4.55]]
+
+=== 2026 ===
+{| class="wikitable sortable mw-collapsible hover-highlight" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! style="width:4em;" |[[Yeni Parti (2026)|YEP]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeni Parti (2026)}}; width:40px;" |
+|-
+|EKİM
+|GENAR
+|
+|33,5
+|6,9
+|8,0
+|6,9
+|9,2
+|2,5
+|3,7
+|0,9
+|3,1
+|23,7
+|1,6
+|9,8
+|-
+|30 Eyl-8 Ekim
+|ANK-AR
+|2003
+|29,3
+|2,8
+|7,2
+|11,3
+|9,0
+|3,4
+|3,4
+|2,3
+|3,3
+|26,4
+|1,5
+|2,9
+|-
+|4-10 Eki
+|style="background:#FFF1C4" |[https://www.cumhuriyet.com.tr/turkiye/sonar-anketinde-carpici-sonuc-38-yildir-ilk-defa-boyle-bir-tablo-ile-karsilasiyorum-2553723 SONAR]
+|—
+|style="background:#FFF1C4" |'''29,7'''
+|3,0
+|4,9
+|10,9
+|9,0
+|2,2
+|3,1
+|1,3
+|3,1
+|28,2
+|4,6
+|style="background:#FFB366" |'''1,5'''
+|-
+|4-10 Eki
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2109515748913692729 Asal]
+|2.020
+|style="background:#FFF1C4" |'''31,6'''
+|5,1
+|8,0
+|7,1
+|8,8
+|2,9
+|3,4
+|–
+|3,2
+|25,2
+|4,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |6,4
+|-
+|5-9 Eki
+|style="background:#D0EBFF" |[https://x.com/areaarastirma/status/2109903358417113219 AREA]
+|2.050
+|style="background:#FFF1C4" |'''30,7'''
+|7,0
+|6,6
+|7,4
+|7,1
+|1,8
+|5,1
+|1,5
+|5,9
+|23,4
+|3,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |7,3
+|-
+|29 Eyl-4 Eki
+|[https://x.com/MDRaporlar/status/2108139992568537386 Kontak]
+|1.773
+|style="background:#FFF1C4" |'''28,5'''
+|12,2
+|3,8
+|6,8
+|8,5
+|3,1
+|7,7
+|1,6
+|–
+|23,8
+|4,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,7
+|-
+|25-30 Eyl
+|[http://x.com/imGlobal_arasti/status/2108225986286498052 İm Global]
+|2.105
+|style="background:#FFF1C4" |'''31,2'''
+|6,8
+|6,2
+|5,9
+|9,3
+|3,1
+|5,8
+|1,3
+|3,2
+|23,5
+|3,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |7,7
+|-
+|23-30 Eyl
+|[https://www.gundemar.com/arastirmalarimiz/milletvekili-secim-anketi-eylul-2026 Gündemar]
+|2.400
+|28,2
+|3,6
+|5,5
+|7,8
+|7,6
+|2,5
+|5,8
+|1,6
+|2,8
+| style="background:#FC9F9F" |'''30,6'''
+|3,9
+! style="background:{{Siyasi parti renk|Yeni Parti (2026)}}; color:white;" |2,4
+|-
+|17-26 Eyl
+|style="background:#FFC2C2" |[https://x.com/sarosarastirma/status/2107056420642492733 SAROS]
+|4.328
+|style="background:#FFF1C4" |'''34,9'''
+|8,8
+|9,1
+|8,5
+|8,9
+|3,4
+|3,2
+|1,5
+|2,7
+|16,2
+|2,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |18,7
+|-
+| colspan="3" |'''17 Eylül'''
+| colspan="12" |'''İktidar sahiplerinin ekseriyetinin fon yolsuzluğuna karıştığının ortaya çıkması'''<ref>{{Kaynak|url=https://tr.wikipedia.org/w/index.php?title=2026_T%C3%BCrkiye_fon_krizi&oldid=38628967|başlık=2026 Türkiye fon krizi|erişimtarihi=25 Kasım 2026|tarih=19 Kasım 2026|dil=Türkçe}}</ref>
+|-
+|12-18 Eyl
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2102619957930451303 Asal]
+|2.015
+|style="background:#FFF1C4" |'''33,8'''
+|6,3
+|8,6
+|6,5
+|9,6
+|2,8
+|2,5
+|1,0
+|3,2
+|23,6
+|2,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,2
+|-
+|8-14 Eyl
+|[https://x.com/ozdemirarastirm/status/2108909430104330739 Özdemir]
+|2.020
+|style="background:#FFF1C4" |'''35,4'''
+|5,8
+|6,5
+|6,6
+|9,2
+|2,5
+|4,2
+|1,0
+|3,1
+|24,0
+|1,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,4
+|-
+|26 Ağu-9 Eyl
+|style="background:#FFF1C4" |[https://x.com/hbasriakdemir/status/2108226925671932254 Optimar]
+|3.000
+|style="background:#FFF1C4" |'''32,4'''
+|7,4
+|7,5
+|6,8
+|10,9
+|1,5
+|3,0
+|1,8
+|2,2
+|22,0
+|4,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,4
+|-
+|Eylül
+|style="background:#FFF1C4" |[https://www.ahaber.com.tr/gundem/2026/09/22/son-secim-anketi-aciklandi-ak-parti-yeni-parti-mhp-ve-chpnin-oy-oranlari-belli-oldu GENAR]
+|–
+|style="background:#FFF1C4" |'''36,1'''
+|6,6
+|8,0
+|7,7
+|9,4
+|2,5
+|2,8
+|0,9
+|3,0
+|21,6
+|1,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |14,5
+|-
+|Eylül
+|[https://www.birgun.net/haber/panorama-tr-anketi-yeni-parti-de-yukselis-cumhur-ittifaki-oylari-kritik-esigin-altinda-738234 PanoramaTR]
+|–
+|style="background:#FFF1C4" |'''34,3'''
+|3,1
+|5,3
+|6,7
+|7,8
+|1,8
+|4,9
+|–
+|2,7
+|28,8
+|4,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,5
+|-
+|26-31 Ağu
+|[https://x.com/imGlobal_arasti/status/2100229301706670169 İm Global]
+|2.216
+|style="background:#FFF1C4" |'''32,9'''
+|6,1
+|5,6
+|4,7
+|8,2
+|3,4
+|5,5
+|1,1
+|3,2
+|25,0
+|4,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |7,9
+|-
+|26-31 Ağu
+|style="background:#FFF1C4" |[https://www.turkiyegazetesi.com.tr/gundem/son-secim-anketi-ak-parti-en-yakin-rakibini-ikiye-katladi-1814367?s=2 Areda Survey]
+|2.400
+|style="background:#FFF1C4" |'''35,0'''
+|11,1
+|8,9
+|6,4
+|9,8
+|2,3
+|3,2
+|–
+|3,4
+|17,0
+|2,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |18,0
+|-
+|27-30 Ağu
+|[https://x.com/gundemar_/status/2099379192223715720 Gündemar]
+|2.375
+|style="background:#FFF1C4" |'''28,4'''
+|5,0
+|5,7
+|8,2
+|8,1
+|3,8
+|4,7
+|2,1
+|3,6
+|27,0
+|3,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,4
+|-
+|24-29 Ağu
+|style="background:#FFC2C2" |[https://x.com/sarosarastirma/status/2098867092082532376 SAROS]
+|3.287
+|style="background:#FFF1C4" |'''35,0'''
+|10,2
+|9,5
+|7,5
+|10,0
+|2,7
+|3,0
+|1,3
+|1,6
+|17,5
+|1,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |17,5
+|-
+|26-28 Ağu
+|style="background:#FFF1C4" |[https://x.com/BetimarMerkez/status/2095813129326215566 BETİMAR]
+|2.000
+|style="background:#FFF1C4" |'''35,4'''
+|5,3
+|7,7
+|9,3
+|9,2
+|2,2
+|2,8
+|1,1
+|3,6
+|20,1
+|3,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |15,3
+|-
+|22-26 Ağu
+|[https://x.com/ozdemirarastirm/status/2097674797727498389 Özdemir]
+|2.012
+|style="background:#FFF1C4" |'''35,7'''
+|7,5
+|5,8
+|5,9
+|8,8
+|2,4
+|5,1
+|0,2
+|3,2
+|24,4
+|1,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,3
+|-
+|15-21 Ağu
+|style="background:#FFF1C4" |[https://x.com/Optimar_AS/status/2093041099346686403 Optimar]
+|2.500
+|style="background:#FFF1C4" |'''33,4'''
+|8,0
+|8,1
+|6,9
+|11,4
+|2,4
+|3,3
+|1,2
+|2,4
+|18,2
+|4,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |15,2
+|-
+|17-20 Ağu
+|style="background:#D0EBFF" |[https://x.com/areaarastirma/status/2092526650713903362 AREA]
+|2.027
+|style="background:#FFF1C4" |'''34,0'''
+|9,0
+|8,0
+|9,0
+|7,8
+|1,7
+|3,6
+|–
+|2,2
+|21,0
+|3,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |13,0
+|-
+! colspan="3" |10 Ağustos
+! colspan="12" |[[Çerçeve yasa|Çerçeve Yasa]] Meclisten geçti
+|-
+|5-10 Ağu
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2087773789463413225 Asal]
+|2.000
+|style="background:#FFF1C4" |'''33,4'''
+|9,2
+|8,5
+|4,6
+|9,5
+|2,5
+|3,3
+|1,5
+|2,7
+|21,2
+|3,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |12,2
+|-
+|Ağustos
+|[https://x.com/AdaArastirma/status/2091929344914395610 ADA]
+|2.500
+|style="background:#FFF1C4" |'''33,5'''
+|5,8
+|8,6
+|7,8
+|10,8
+|1,7
+|2,7
+|0,9
+|3,9
+|22,2
+|2,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,3
+|-
+|Ağustos
+|style="background:#FFF1C4" |[https://x.com/MDRaporlar/status/2093729805850104266 GENAR]
+|2.200
+|style="background:#FFF1C4" |'''34,9'''
+|7,0
+|8,5
+|8,3
+|10,1
+|2,1
+|3,3
+|–
+|2,8
+|19,9
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |15,0
+|-
+|Ağustos
+|[https://x.com/TurkiyeFikri/status/2086051578545311762 Türkiye'nin Fikri]
+|–
+|style="background:#FFF1C4" |'''33,2'''
+|14,3
+|7,9
+|5,6
+|9,1
+|1,4
+|2,8
+|2,0
+|2,0
+|13,8
+|7,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |18,9
+|-
+|29-31 Tem
+|style="background:#FFF1C4" |[https://www.haber7.com/siyaset/haber/3648287-yeni-parti-sonrasi-yeni-anket-chpnin-oylari-bolundu Areda Survey]
+|2.400
+|style="background:#FFF1C4" |'''35,3'''
+|12,2
+|8,7
+|5,6
+|9,7
+|2,4
+|3,6
+|–
+|3,7
+|16,6
+|2,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |18,7
+|-
+|28-31 Tem
+|[https://x.com/gundemar_/status/2087800879088832521 Gündemar]
+|2.300
+|27,4
+|2,9
+|5,2
+|4,6
+|7,6
+|3,1
+|5,5
+|0,6
+|2,2
+| style="background:#FC9F9F" |'''38,6''' 
+|2,3
+! style="background:{{Siyasi parti renk|Yeni Parti (2026)}}; color:white;" |11,2
+|-
+|22-26 Tem
+|[https://x.com/ozdemirarastirm/status/2083552098143056321 Özdemir]
+|2.007
+|style="background:#FFF1C4" |'''35,8'''
+|9,1
+|7,0
+|4,9
+|7,7
+|3,2
+|3,4
+|1,4
+|3,2
+|22,6
+|1,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |13,2
+|-
+|13-18 Tem
+|style="background:#FFF1C4" |[https://www.haberler.com/guncel/kilicdaroglu-mu-ozel-mi-iste-son-secim-anketinden-20139438-haberi/ GENAR]
+|3.000
+|style="background:#FFF1C4" |'''35,4'''
+|15,4
+|8,5
+|4,5
+|8,3
+|2,2
+|3,9
+|1,5
+|2,7
+|14,5
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |20,0
+|-
+|Temmuz
+|style="background:#FFF1C4" |[https://www.memurlar.net/haber/1174230/betimar-in-temmuz-anketi-aciklandi-yeni-parti-nin-oyu-ne-kadar.html BETİMAR]
+|2.000
+|style="background:#FFF1C4" |'''35,8'''
+|9,4
+|8,8
+|4,7
+|8,8
+|3,4
+|2,6
+|1,0
+|3,9
+|19,3
+|2,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |16,5
+|-
+! colspan="3" |24 Temmuz
+! colspan="12" |[[Özgür Özel]] tarafından [[Yeni Parti (2026)|Yeni Parti]] kuruldu.
+|-
+|24-27 Haz
+|[https://x.com/gundemar_/status/2076965674736333283 Gündemar]
+|2.350
+|style="background:#FFF1C4" |'''31,2'''
+|27,9
+|5,9
+|7,3
+|8,2
+|3,9
+|6,1
+|2,6
+|3,7
+| rowspan="8" {{N/A}}
+|3,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,3
+|-
+|21-25 Haz
+|style="background:#FFC2C2" |[https://x.com/MDRaporlar/status/2079970028732948590 SAROS]
+|4.872
+|style="background:#FFF1C4" |'''34,9'''
+|25,6
+|8,9
+|7,9
+|9,1
+|4,1
+|2,9
+|1,3
+|2,0
+|3,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,3
+|-
+|6-14 Haz
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2067821890459029777 Asal]
+|2.000
+|style="background:#FFF1C4" |'''33,1'''
+|30,9
+|8,3
+|5,8
+|9,2
+|2,9
+|2,9
+|1,3
+|3,2
+|2,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,2
+|-
+|5-9 Haz
+|style="background:#D0EBFF" |[https://x.com/areaarastirma/status/2066791314126000638 AREA]
+|2.008
+|style="background:#FFF1C4" |'''32,3'''
+|30,7
+|7,2
+|6,3
+|9,3
+|2,7
+|3,2
+|2,1
+|3,4
+|2,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,6
+|-
+|Haziran
+|style="background:#FFF1C4" |[https://www.yenisafak.com/yazarlar/ihsan-aktas/bugun-secim-olsa-mutlak-butlan-kararindan-sonra-chpde-son-durum-4834820 GENAR]
+|–
+|style="background:#FFF1C4" |'''36,2'''
+|28,3
+|8,1
+|7,1
+|9,2
+|3,9
+|2,1
+|1,3
+|2,5
+|1,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |7,9
+|-
+|24-27 May
+|[https://x.com/gundemar_/status/2061380250160808084 Gündemar]
+|2.275
+|28,1
+|style="background:#FFC2C2" |'''31,9'''
+|6,1
+|6,3
+|8,4
+|3,5
+|6,5
+|1,5
+|4,2
+|3,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,8
+|-
+|15-25 May
+|style="background:#FFF1C4" |[https://www.yenicaggazetesi.com/mutlak-butlan-sonrasi-ilk-anket-yayimlandi-olasi-bir-secimde-sasirtan-senaryo-1034046h.htm Optimar]
+|2.000
+|style="background:#FFF1C4" |'''35,2'''
+|26,0
+|9,6
+|8,8
+|10,0
+|2,6
+|3,2
+|–
+|0,6
+|4,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,2
+|-
+|22-24 May
+|style="background:#FFF1C4" |[https://www.yenisafak.com/video-galeri/gundem/bu-pazar-secim-olsa-ak-parti-ve-chpnin-oy-oranlari-kac-4834678 Areda Survey]
+|2.400
+|style="background:#FFF1C4" |'''34,7'''
+|28,6
+|9,2
+|5,7
+|9,7
+|2,2
+|3,1
+|–
+|4,0
+|2,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,9
+|-
+! colspan="3" |21 Mayıs
+! colspan="12" |[[Cumhuriyet Halk Partisi|CHP]] için [[2026 Cumhuriyet Halk Partisi mutlak butlan krizi|mutlak butlan kararı]] çıktı, CHP'nin genel başkanı tedbiren [[Kemal Kılıçdaroğlu]] oldu.<ref name=":0" />
+|-
+|Mayıs
+|[https://x.com/HaberMOD/status/2052103923410850177 MetroPOLL]
+|–
+|30,8
+| style="background:#FFC2C2" |'''31,3'''
+|9,5
+|8,4
+|7,9
+|3,1
+|2,9
+|–
+|1,7
+| rowspan="19" {{N/A}}
+|4,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,5
+|-
+|Mayıs
+|[https://x.com/TurkiyeFikri/status/2055962514563666094 Türkiye'nin Fikri]
+|–
+|style="background:#FFF1C4" |'''33,2'''
+|30,1
+|7,9
+|5,6
+|9,1
+|1,4
+|2,8
+|1,0
+|1,2
+|7,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,1
+|-
+|Mayıs
+|[https://ahbmedya.com/tr/ada-arastirma-anketinde-ak-parti-ilk-sirada ADA]
+|–
+|style="background:#FFF1C4" |'''35,3'''
+|31,4
+|8,9
+|4,0
+|8,9
+|2,8
+|3,0
+|1,1
+|2,6
+|2,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,9
+|-
+|Mayıs
+|style="background:#FFF1C4" |[https://x.com/ihsanaktas/status/2061740187412009216# GENAR]
+|2.200
+|style="background:#FFF1C4" |'''34,9'''
+|30,4
+|8,4
+|5,0
+|10,3
+|2,9
+|2,9
+|1,1
+|2,3
+|1,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,5
+|-
+|16-27 Nis
+|style="background:#FFC2C2" |[https://x.com/sarosarastirma/status/2051736003187015839 SAROS]
+|6.197
+|style="background:#FFF1C4" |'''31,9'''
+|28,9
+|8,2
+|7,1
+|8,6
+|4,3
+|3,4
+|1,8
+|2,1
+|3,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,0
+|-
+|23-26 Nis
+|[https://x.com/gundemar_/status/2052650405713104960 Gündemar]
+|2.250
+|28,6
+|style="background:#FFC2C2" |'''36,1'''
+|7,4
+|5,2
+|8,6
+|2,0
+|5,0
+|0,8
+|3,1
+|3,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |7,5
+|-
+|15-20 Nis
+|style="background:#FFF1C4" |[https://m.youtube.com/watch?v=lzsJXVUK4BU&t=9642s# BETİMAR]
+|2.000
+|style="background:#FFF1C4" |'''34,6'''
+|28,6
+|7,7
+|5,6
+|8,8
+|3,3
+|3,4
+|1,4
+|4,2
+|2,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |6,0
+|-
+|11-20 Nis
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2046866049958658200 Asal]
+|2.088
+|style="background:#FFF1C4" |'''34,1'''
+|32,5
+|8,1
+|4,4
+|9,2
+|2,2
+|2,9
+|1,2
+|2,4
+|3,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,6
+|-
+|Nisan
+|style="background:#FFF1C4" |[https://www.ensonhaber.com/sonar-ve-areda-surveyden-son-secim-anketi-ak-parti-onde-h1533834 Areda Survey]
+|–
+|style="background:#FFF1C4" |'''34,4'''
+|30,3
+|9,0
+|5,1
+|9,2
+|2,1
+|3,0
+|–
+|3,9
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,1
+|-
+|Nisan
+|style="background:#FFF1C4" |[https://m.youtube.com/watch?v=lzsJXVUK4BU&t=9642s# GENAR]
+|3.000
+|style="background:#FFF1C4" |'''35,3'''
+|30,5
+|8,7
+|6,0
+|9,5
+|2,1
+|2,9
+|1,1
+|2,2
+|1,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,8
+|-
+|Nisan
+|style="background:#FFF1C4" |[https://x.com/Optimar_AS/status/2049510505715323101 Optimar]
+|2.000
+|style="background:#FFF1C4" |'''34,1'''
+|29,2
+|8,5
+|8,0
+|9,6
+|1,6
+|3,1
+|–
+|1,4
+|4,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,9
+|-
+|23-28 Mar
+|[https://x.com/ozdemirarastirm/status/2042974253084029030 Özdemir]
+|2.012
+|style="background:#FFF1C4" |'''31,4'''
+|29,5
+|8,0
+|6,6
+|8,7
+|3,0
+|2,6
+|1,8
+|5,3
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,9
+|-
+|23-26 Mar
+|[https://x.com/gundemar_/status/2039246227108155849 Gündemar]
+|2.220
+|29,2
+|style="background:#FFC2C2" |'''33,4'''
+|6,3
+|5,5
+|7,9
+|3,4
+|5,5
+|1,3
+|4,7
+|2,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,2
+|-
+|9-16 Mar
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2037080527195242845 Asal]
+|2.000
+|style="background:#FFF1C4" |'''34,6'''
+|32,0
+|8,2
+|4,8
+|8,9
+|2,8
+|3,1
+|1,0
+|2,7
+|1,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,6
+|-
+|28 Şub-14 Mar
+|style="background:#FFF1C4" |[https://x.com/MDRaporlar/status/2034659207366975498 Optimar]
+|2.000
+|style="background:#FFF1C4" |'''33,6'''
+|28,9
+|8,3
+|8,9
+|10,8
+|2,2
+|2,2
+|–
+|1,0
+|4,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,7
+|-
+|10-13 Mar
+|style="background:#FFF1C4" |[https://m.youtube.com/watch?v=lzsJXVUK4BU&t=9642s# BETİMAR]
+|3.000
+|style="background:#FFF1C4" |'''33,1'''
+|28,9
+|7,9
+|5,7
+|8,7
+|3,1
+|3,9
+|1,5
+|4,8
+|2,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,2
+|-
+|Mart
+|style="background:#FFF1C4" |[https://t24.com.tr/politika/genar-arastirma-anketi-iste-bugun-secim-olsa-partilerin-oy-oranlari,1307196 GENAR]
+|–
+|style="background:#FFF1C4" |'''34,2'''
+|31,8
+|8,6
+|5,2
+|8,9
+|2,3
+|3,1
+|1,0
+|2,5
+|2,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,4
+|-
+|Mart
+|style="background:#FFF1C4" |[https://m.haber7.com/siyaset/haber/3618031-fark-aciliyor-son-secim-anketinde-carpici-degisim Areda Survey]
+|–
+|style="background:#FFF1C4" |'''34,0'''
+|29,2
+|8,1
+|5,6
+|8,7
+|2,1
+|3,9
+|–
+|4,6
+|3,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,8
+|-
+|Mart
+|[https://www.facebook.com/photo.php?fbid=922845020592967 Türkiye'nin Fikri]
+|2.572
+|style="background:#FFF1C4" |'''35,5'''
+|28,8
+|6,6
+|4,1
+|6,7
+|1,6
+|2,8
+|1,3
+|1,4
+|8,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |6,7
+|-
+! colspan="3" |28 Şubat
+! colspan="12" |[[2026 İran Savaşı]] başladı.
+|-
+|23-26 Şub
+|[https://x.com/gundemar_/status/2032419071010959818 Gündemar]
+|2.325
+|29,9
+| style="background:#FFC2C2" |'''32,7'''
+|5,3
+|4,5
+|8,8
+|4,1
+|5,5
+|1,0
+|5,4
+| rowspan="16" {{N/A}}
+|2,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,8
+|-
+|13-21 Şub
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2026897383015985501 Asal]
+|2.015
+|32,0
+|style="background:#FFC2C2" |'''33,2'''
+|8,0
+|5,7
+|8,8
+|2,8
+|3,6
+|1,1
+|3,4
+|1,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,2
+|-
+|9-12 Şub
+|style="background:#FFF1C4" |[https://m.youtube.com/watch?v=6Yz-azORbLk&t=438s BETİMAR]
+|3.000
+|style="background:#FFF1C4" |'''33,2'''
+|27,9
+|8,5
+|6,3
+|8,8
+|2,8
+|4,3
+|1,5
+|4,5
+|2,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,3
+|-
+|5-10 Şub
+|style="background:#FFF1C4" |[https://www.medyaradar.net/ak-parti-ile-chp-arasindaki-fark-ortaya-cikti-son-anketten-carpici-sonuclar-fotogaleri-2231211 GENAR]
+|2.200
+|style="background:#FFF1C4" |'''34,8'''
+|31,5
+|8,8
+|4,7
+|9,3
+|2,4
+|3,9
+|–
+|3,2
+|2,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,3
+|-
+|28 Oca-1 Şub
+|[https://x.com/KontakRma/status/2018637920018850173 Kontak]
+|2.006
+|34,1
+|style="background:#FFC2C2" |'''35,3'''
+|6,7
+|5,6
+|7,2
+|2,0
+|3,4
+|1,5
+|2,2
+|2,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,2
+|-
+|Şubat
+|style="background:#FFF1C4" |[https://www.ajans04.net/mobil/habergoster.php?id=12450&baslik=areda-surveyin-genel-se%C3%A7im-anketinde-son-3-y%C4%B1ldaki-de%C4%9Fi%C5%9Fim Areda Survey]
+|–
+|style="background:#FFF1C4" |'''33,3'''
+|29,7
+|8,6
+|6,4
+|9,2
+|2,8
+|3,3
+|– 
+|4,1 
+|2,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,6
+|-
+|Şubat
+|[https://x.com/TurkiyeFikri/status/2030594816669630816 Türkiye'nin Fikri]
+|2.512
+|style="background:#FFF1C4" |'''33,2'''
+|31,7
+|6,5
+|4,4
+|7,2
+|2,3
+|3,6
+|1,4
+|1,6
+|8,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,5
+|-
+|Şubat
+|style="background:#D0EBFF" |[https://m.youtube.com/watch?v=n26huKLWLxc&t=153s AREA]
+|–
+|31,4
+|style="background:#FFC2C2" |'''34,3'''
+|5,7
+|5,3
+|9,0
+|2,0
+|5,0
+|1,7
+|4,1
+|1,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,9
+|-
+|27-30 Oca
+|style="background:#FFF1C4" |[https://www.haber7.com/siyaset/haber/3603774-yeni-yilda-3-anket-ak-parti-ile-chp-arasindaki-son-durum-makas-aciliyor Areda Survey]
+|2.845
+|style="background:#FFF1C4" |'''32,5'''
+|30,9
+|8,0
+|6,3
+|9,0
+|2,7
+|3,9
+|– 
+|4,0 
+|2,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,6
+|-
+|22-30 Oca
+|style="background:#FFF1C4" |[https://x.com/Optimar_AS/status/2024123810367107319 Optimar]
+|2.000
+|style="background:#FFF1C4" |'''35,2'''
+|27,3
+|9,6
+|7,6
+|12,8
+|3,0
+|2,6
+|–
+|–
+|2,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |7,9
+|-
+|14-26 Oca
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2015659468667732069 Asal]
+|2.000
+|32,1
+|style="background:#FFC2C2" |'''34,8'''
+|7,0
+|4,9
+|8,4
+|3,0
+|3,3
+|1,2
+|2,7
+|2,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,7
+|-
+|24-25 Oca
+|style="background:#FFF1C4" |[https://m.youtube.com/watch?v=GvPfVB5evLM&t=13s Gezici]
+|2.400
+|style="background:#FFF1C4" |'''33,6'''
+|31,5
+|8,8
+|7,2
+|8,6
+|–
+|–
+|–
+|5,0
+|5,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,1
+|-
+|21-24 Oca
+|[https://x.com/gundemar_/status/2021134739659214889 Gündemar]
+|2.255
+|28,6
+|style="background:#FFC2C2" |'''33,3'''
+|5,4
+|4,5
+|9,4
+|3,8
+|6,0
+|1,1
+|5,8
+|2,1
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,7
+|-
+|15-22 Oca
+|style="background:#FFC2C2" |[https://x.com/sarosarastirma/status/2022586075357597734 SAROS]
+|7.912
+|style="background:#FFF1C4" |'''30,9'''
+|30,5
+|8,8
+|7,4
+|8,8
+|3,6
+|3,3
+|1,4
+|1,7
+|3,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,4
+|-
+|Ocak
+|[https://x.com/TurkiyeFikri/status/2017518750694564281 Türkiye'nin Fikri]
+|–
+|29,6
+|style="background:#FFC2C2" |'''33,9'''
+|5,7
+|3,9
+|7,7
+|2,9
+|4,4
+|1,7
+|1,7
+|8,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,3
+|-
+|Ocak
+|style="background:#FFF1C4" |[https://x.com/ihsanaktas/status/2019079686576373885 GENAR]
+| -
+|style="background:#FFF1C4" |'''33,5'''
+|31,2
+|8,2
+|5,0
+|9,7
+|2,6
+|2,5
+|1,2
+|4,2
+|1,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,3
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!–
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|}
+
+=== 2025 ===
+{| class="wikitable hover-highlight" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Parti
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+!En Yüksek
+|35,80
+|style="background:#FFC2C2" |'''41,10'''
+|10,20
+|8,40
+|11,90
+|5,70
+|7,60
+|2,50
+|6,90
+|-
+!En Düşük
+|style="background:#FFF1C4" |'''28,50'''
+|27,60
+|4,40
+|2,10
+|6,70
+|1,60
+|2,50
+|0,30
+|1,00
+|-
+!Ortalama
+|32,15
+|style="background:#FFC2C2" |'''34,35'''
+|7,45
+|5,25
+|9,30
+|3,65
+|5,05
+|1,40
+|3,95
+|}
+{| class="wikitable hover-highlight mw-collapsible mw-collapsed" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+|20-26 Ara
+|[https://x.com/gundemar_/status/2008149721878090210 Gündemar]
+|2.365
+|29,7
+|style="background:#FFC2C2" |'''34,3'''
+|4,4
+|5,1
+|9,2
+|4,0
+|5,4
+|1,1
+|4,8
+|2,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,6
+|-
+|18-23 Ara
+|style="background:#D0EBFF" |[https://x.com/areaarastirma/status/2004096693604962343 AREA]
+|2.000
+|style="background:#FFF1C4" |31,1
+|style="background:#FFC2C2" |31,1
+|6,5
+|8,2
+|9,0
+|2,1
+|4,6
+|– 
+|4,2
+|3,2
+!0,0
+|-
+|9-16 Ara
+|[https://x.com/ozdemirarastirm/status/2004569645882192036 Özdemir]
+|2.026
+|style="background:#FFF1C4" |'''30,7'''
+|30,3
+|7,1
+|5,5
+|9,3
+|2,3
+|4,2
+|1,6
+|5,7
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,4
+|-
+|5-14 Ara
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2001154674049565051 Asal]
+|1.895
+|31,3
+|style="background:#FFC2C2" |'''33,8'''
+|7,2
+|4,8
+|9,1
+|3,2
+|4,0
+|1,4
+|2,0
+|3,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,5
+|-
+|10-13 Ara
+|[https://x.com/TurkiyeFikri/status/2004174147799470185 Türkiye'nin Fikri]
+|2.324
+|31,5
+|style="background:#FFC2C2" |'''34,5'''
+|5,1
+|4,8
+|7,0
+|3,1
+|3,9
+|1,5
+|1,4
+|7,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,0
+|-
+|Aralık
+|[https://www.youtube.com/watch?v=BXt4dcooxVA Yöneylem]
+|–
+|28,6
+|style="background:#FFC2C2" |'''31,1'''
+|7,4
+|6,0
+|9,6
+|2,7
+|3,3
+|1,4
+|6,9
+|3,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,5
+|-
+|Aralık
+|style="background:#FFF1C4" |[https://www.haber7.com/siyaset/haber/3592224-yilin-son-anketinde-ak-parti-zirvede-son-12-ayda-en-dikkat-ceken-veri GENAR]
+|–
+|style="background:#FFF1C4" |'''33,7'''
+|32,1
+|7,8
+|5,0
+|9,6
+|2,9
+|3,0
+|1,7
+|3,5
+|0,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,6
+|-
+|Aralık
+|[https://x.com/AdaArastirma/status/2004116411132662213 ADA]
+|2.500
+|style="background:#FFF1C4" |'''32,8'''
+|31,3
+|8,2
+|4,7
+|9,4
+|3,0
+|2,7
+|1,4
+|5,1
+|1,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,5
+|-
+|Aralık
+|style="background:#FFF1C4" |[https://x.com/Optimar_AS/status/2034005749014147367 Optimar]
+|–
+|style="background:#FFF1C4" |'''34,7'''
+|30,3
+|8,2
+|7,8
+|9,9
+|3,1
+|2,6
+|–
+|–
+|3,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,4
+|-
+|Aralık
+|style="background:#FFC2C2" |[https://web.archive.org/web/20251230205340/https://t24.com.tr/haber/ozgur-ozel-in-masasindaki-anket-kasimda-yuzde-2-lik-dusus-yasayan-chp-birinci-parti-konumunu-korudu-erdogan-kazanir-diyenlerin-orani-yuzde-53-e-yukseldi,1282225 CHP]{{Refn|grup=a|name=chp2}}
+|2.975
+|33,0
+|style="background:#FFC2C2" |'''39,4'''
+|6,1
+|–
+|7,0
+|–
+|–
+|–
+|–
+|17,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |6,4
+|-
+|25-27 Kas
+|style="background:#FFF1C4" |[https://www.haber7.com/guncel/haber/3586604-son-ankette-iki-parti-basabas-terorsuz-turkiyede-son-rakamlar Areda Survey]
+|1.859
+|style="background:#FFF1C4" |'''32,6'''
+|32,3
+|6,6
+|6,2
+|9,1
+|2,1
+|4,5
+|– 
+|4,4 
+|2,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,3
+|-
+|20-26 Kas
+|[https://x.com/gundemar_/status/1995415600580235325 Gündemar]
+|2.230
+|28,5
+|style="background:#FFC2C2" |'''35,9'''
+|5,0
+|5,0
+|8,2
+|3,7
+|5,7
+|1,2
+|4,5
+|2,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |7,4
+|-
+|22-24 Kas
+|style="background:#D0EBFF" |[https://archive.today/20251130115010/https://x.com/areaarastirma/status/1993576784684867783 AREA]
+|2.000
+|30,7
+|style="background:#FFC2C2" |'''32,3'''
+|6,1
+|7,1
+|8,1
+|3,3
+|5,1
+|1,5 
+|4,1
+|1,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,6
+|-
+|12-19 Kas
+|[https://archive.today/20251130115040/https://x.com/ozdemirarastirm/status/1994432618595537189 Özdemir]
+|2.015
+|style="background:#FFF1C4" |'''31,4'''
+|30,1
+|7,3
+|6,3
+|10,1
+|2,8
+|3,2
+|1,3
+|5,2
+|2,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,3
+|-
+|9-12 Kas
+|[https://x.com/TurkiyeFikri/status/1993298427745292785 Türkiye'nin Fikri]
+|2.394
+|33,3
+|style="background:#FFC2C2" |'''34,1'''
+|5,3
+|5,1
+|6,7
+|2,6
+|3,3
+|1,4
+|– 
+|8,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,8
+|-
+|1-9 Kas
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/1988117303183991177 Asal]
+|2.015
+|31,2
+|style="background:#FFC2C2" |'''32,8'''
+|8,3
+|5,5
+|8,9
+|2,9
+|4,2
+|1,3 
+|1,9
+|3,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,6
+|-
+|1-3 Kas
+|style="background:#FFF1C4" |[https://x.com/BetimarMerkez/status/1988142779663614395 BETİMAR]
+|2.000
+|style="background:#FFF1C4" |'''34,7'''
+|27,6
+|9,2
+|6,4
+|7,8
+|2,7
+|4,2
+|1,4 
+|3,8
+|2,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |7,1
+|-
+|31 Eki-3 Kas
+|style="background:#FFF1C4" |[https://www.corumhakimiyet.net/bu-da-areda-surveyin-son-secim-anketi Areda Survey]
+|2.455
+|style="background:#FFF1C4" |'''33,3'''
+|29,3
+|7,6
+|5,7
+|9,3
+|2,0
+|4,4
+|– 
+|5,1
+|3,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,0
+|-
+|Kasım
+|[https://web.archive.org/web/20251208133415/https://www.gazetepencere.com/gundem/iste-anket-chpnin-imrali-kararina-secmen-ne-diyor-682254h PanoramaTR]
+|– 
+|34,8
+|style="background:#FFC2C2" |'''36,2'''
+|– 
+|– 
+|– 
+|– 
+|– 
+|– 
+|– 
+|29,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,4
+|-
+|Kasım
+|style="background:#FFF1C4" |[https://t24.com.tr/haber/genar-arastirma-anketi-akp-tekrar-birinci-parti-ama-chp-ile-makasi-acamadi,1282490 GENAR]
+|–
+|style="background:#FFF1C4" |'''34,0'''
+|32,1
+|8,1
+|4,3
+|10,7
+|–
+|3,6
+|–
+|2,5
+|4,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,9
+|-
+|Kasım
+|style="background:#FFF1C4" |[https://m.youtube.com/watch?v=l0AHVdfBD7I Optimar]
+|2.000
+|style="background:#FFF1C4" |'''35,5'''
+|31,3
+|8,2
+|7,7
+|9,5
+|2,6
+|2,0
+|–
+|–
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,2
+|-
+|24-29 Eki
+|style="background:#FFC2C2" |[https://x.com/MDRaporlar/status/2000582918716965195 SAROS]
+|6.894
+|30,8
+|style="background:#FFC2C2" |'''31,2'''
+|8,7
+|7,8
+|8,8
+|3,5
+|3,0
+|1,2
+|1,5
+|2,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,4
+|-
+|20-26 Eki
+|[https://web.archive.org/web/20251107104215/https://www.gazetepencere.com/siyaset/hem-chpden-akpye-hem-de-imamoglundan-erdogana-buyuk-fark-679765h Gündemar]
+|2.250
+|29,1
+|style="background:#FFC2C2" |'''35,3'''
+|7,1
+|4,7
+|8,7
+|3,5
+|5,2
+|1,0
+|3,1
+|2,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |6,2
+|-
+|13-24 Eki
+|[https://web.archive.org/web/20251107104848/https://t24.com.tr/haber/ertugrul-ozkok-ekim-anketi-trump-gorusmesi-ve-gazze-mesaisi-erdogan-in-ve-akp-nin-oyunu-ne-kadar-etkiledi,1273370 PanoramaTR]
+|–
+|34,4
+|style="background:#FFC2C2" |'''35,8'''
+|–
+|–
+|–
+|–
+|–
+|– 
+|–
+|29,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,4
+|-
+|9-14 Eki
+|[https://archive.today/20251027140215/https://x.com/ozdemirarastirm/status/1982477961824813180 Özdemir]
+|2.006
+|style="background:#FFF1C4" |'''31,3'''
+|31,1
+|7,5
+|5,9
+|10,2
+|2,6
+|4,4
+|1,0
+|3,9 
+|2,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,2
+|-
+|3-7 Eki (*)
+|[https://x.com/TurkiyeFikri/status/1979235691939692564 Türkiye'nin Fikri]
+|2.670
+|style="background:#FFF1C4" |'''34,2'''
+|33,2
+|5,9
+|4,7
+|6,7
+|3,0
+|3,8
+|1,4
+|– 
+|7,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,0
+|-
+|30 Eyl-2 Eki
+|style="background:#FFF1C4" |[https://www.haber7.com/guncel/haber/3574107-son-ankette-dikkat-ceken-sonuclar-ak-parti-birinci-parti Areda Survey]
+|2.570
+|style="background:#FFF1C4" |'''33,9'''
+|31,7
+|8,7
+|4,7
+|8,8
+|2,1
+|4,3
+|–
+|–
+|5,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,2
+|-
+|Ekim
+|style="background:#FFF1C4" |[https://www.yenisafak.com/yazarlar/ihsan-aktas/genar-turkiye-raporu-verileri-siyasi-partilere-ne-soyluyor-4764551 GENAR]
+|2.200
+|style="background:#FFF1C4" |'''33,7'''
+|31,8
+|8,4
+|4,5
+|9,4
+|2,8
+|3,7
+|1,3
+|2,1
+|2,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,9
+|-
+|Ekim
+|[https://archive.today/20251021202324/https://x.com/AdaArastirma/status/1979606342810685564 ADA]
+|3.000
+|style="background:#FFF1C4" |'''33,0'''
+|31,8
+|7,8
+|4,0
+|9,0
+|3,0
+|3,6
+|1,5
+|4,3
+|1,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,2
+|-
+|24-30 Eyl
+|style="background:#D0EBFF" |[https://archive.today/20251021201028/https://x.com/areaarastirma/status/1972943951499018595 AREA]
+|2.000
+|30,8
+|style="background:#FFC2C2" |'''32,3'''
+|9,0
+|7,0
+|9,4
+|1,6
+|4,6
+|1,6
+|2,3
+|1,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,5
+|-
+|25-29 Eyl
+|style="background:#D0EBFF" |[https://web.archive.org/web/20251031170241/https://www.toplum.org.tr/wp-content/uploads/2025/10/Turkiyenin-Milliyetcilik-Haritasi-08-Ekim-2025.pdf Toplum Çlş. Ens.]
+|2.017
+| style="background:#FFF1C4" |'''32,7'''
+|29,2
+|9,0
+|5,0
+|9,5
+|3,0
+|4,5
+|1,3
+|3,0
+|2,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,5
+|-
+|20-26 Eyl
+|[https://archive.today/20251021204702/https://x.com/gundemar_/status/1975130201744118202 Gündemar]
+|2.235
+|31,0
+|style="background:#FFC2C2" |'''35,8'''
+|6,4
+|4,9
+|8,3
+|2,8
+|6,3
+|1,0
+|1,5
+|2,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,8
+|-
+! colspan="3" |19 Eylül
+! colspan="11"|[[Ekrem İmamoğlu]] siyasi yasak cezası aldı.{{Refn|İstanbul Bölge Adliye Mahkemesi, istinaf başvurusunu Yargıtay’da temyiz yolu açık olmak üzere esastan reddetti. Dosyanın Yargıtay aşamasına taşınmasıyla birlikte davadaki son kararı yüksek mahkeme verecek. <ref name="TGRT Haber">{{Web kaynağı | url = https://www.tgrthaber.com/aktuel/ekrem-imamoglu-siyasi-yasak-mi-aldi-istinaf-karari-uygun-buldu-3250086 | başlık = Ekrem İmamoğlu siyasi yasak mı aldı? İstinaf kararı uygun buldu | erişimtarihi = 19 Eylül 2025 | arşivurl = https://web.archive.org/web/20250919175444/https://www.tgrthaber.com/aktuel/ekrem-imamoglu-siyasi-yasak-mi-aldi-istinaf-karari-uygun-buldu-3250086 | arşivtarihi = 19 Eylül 2025}}</ref>|name=siyasiyasak|grup=a}}
+|-
+|12-18 Eyl
+|style="background:#FFF1C4" |[https://archive.today/20251021202737/https://x.com/AsalArastirma/status/1969990513580241040 Asal]
+|2.000
+|31,5
+|style="background:#FFC2C2" |'''32,6'''
+|7,9
+|5,3
+|9,2
+|2,9
+|4,5
+|1,4
+|1,8
+|2,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,1
+|-
+|8-14 Eyl
+|[https://web.archive.org/web/20251029090843/https://www.uspum.org.tr/wp-content/uploads/2025/09/Gundem_17_-_21_Eylul_2025.pdf Özdemir/USPUM]
+|2.020
+|29,1
+|style="background:#FFC2C2" |'''31,7'''
+|7,3
+|6,5
+|11,1
+|2,8
+|5,2
+|1,1
+|4,2
+|1,1
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,6
+|-
+|4-11 Eyl
+|style="background:#FFC2C2" |[https://web.archive.org/web/20250926205605/https://www.tele1.com.tr/iste-ozgur-ozelin-masasindaki-anket-silivrideki-imamoglu-erdogana-fark-atti CHP]{{Refn|Bazı kaynaklar ve kişiler, CHP'nin bu anketleri TEAM Araştırma'ya yaptırdığını iddia etmiştir. <ref>{{Web kaynağı |url=https://www.cumhuriyet.com.tr/siyaset/chp-eylul-ayinda-da-onde-4-anketten-3-u-chp-ye-isaret-etti-2441250 |başlık=Arşivlenmiş kopya |erişimtarihi=8 Ekim 2025 |arşivurl=https://web.archive.org/web/20251006130904/https://www.cumhuriyet.com.tr/siyaset/chp-eylul-ayinda-da-onde-4-anketten-3-u-chp-ye-isaret-etti-2441250 |arşivtarihi=6 Ekim 2025 |ölüurl=hayır }}</ref><ref>{{Web kaynağı |url=https://x.com/iiaydinn55/status/1970188326415298719 |başlık=Arşivlenmiş kopya |erişimtarihi=8 Ekim 2025 |arşivurl=https://web.archive.org/web/20251212084554/https://x.com/iiaydinn55/status/1970188326415298719 |arşivtarihi=12 Aralık 2025 |ölüurl=hayır }}</ref><ref>{{Web kaynağı |url=https://x.com/MDRaporlar/status/1948697874054746255 |başlık=Arşivlenmiş kopya |erişimtarihi=8 Ekim 2025 |arşivurl=https://web.archive.org/web/20251212061403/https://x.com/MDRaporlar/status/1948697874054746255 |arşivtarihi=12 Aralık 2025 |ölüurl=hayır }}</ref> |grup=a|name=chp2}}
+|2.208<ref>{{Web kaynağı |url=https://www.youtube.com/watch?v=iibuYVjNne0 |başlık=Arşivlenmiş kopya |erişimtarihi=24 Ekim 2025 |arşivurl=https://web.archive.org/web/20251212170828/https://www.youtube.com/watch?v=iibuYVjNne0 |arşivtarihi=12 Aralık 2025 |ölüurl=hayır }}</ref>
+|32,3
+|style="background:#FFC2C2" |'''41,1'''
+|5,4
+|2,9
+|7,2
+|2,7
+|3,6
+|0,7
+|1,9
+|2,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |8,8
+|-
+|1-8 Eyl{{Refn|grup=a|name=TRraporu}}
+|[https://web.archive.org/web/20250916164049/https://yetkinreport.com/2025/09/13/chp-yargiya-sikisirken-guvenlik-dalgasi-mhpyi-yukseltiyor/ Türkiye Raporu]
+|2.000
+|–
+|30,1
+|9,8
+|–
+|–
+|–
+|–
+|–
+|–
+|60,1
+|{{N/A}}
+|-
+|7 Ağu-7 Eyl
+|style="background:#FFF1C4" |[https://www.bhaber.com.tr/optimar-in-son-anketi-bomba-bugun-secim-olsa-hangi-parti-birinci-olur/7023/ Optimar]
+|2.000
+|style="background:#FFF1C4" |'''35,0'''
+|29,6
+|8,7
+|6,0
+|9,3
+|2,4
+|2,5
+|–
+|1,5
+|5,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,4
+|-
+|3-4 Eyl
+|[https://youtu.be/mlpHbO_rxb8?t=373s Gündemar]
+|1.170
+|30,4
+|style="background:#FFC2C2" |'''36,0'''
+|6,5
+|4,3
+|8,3
+|2,2
+|6,1
+|1,3
+|1,7
+|3,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5,6
+|-
+|Eylül
+|[https://t24.com.tr/haber/ertugrul-ozkok-eylul-raporu-chp-yuzde-40-a-gidiyor-akp-secmeninde-hosnutsuzluk-basladi,1264680 PanoramaTR]
+|–
+|34,3
+|style="background:#FFC2C2" |'''36,6'''
+|5,1
+|2,3
+|8,2
+|2,7
+|4,3
+|–
+|2,7
+|3,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,3
+|-
+|Eylül
+|style="background:#FFF1C4" |[https://archive.today/20251026165309/https://x.com/ihsanaktas/status/1967976562562609387 GENAR]
+|2.200
+|style="background:#FFF1C4" |'''33,9'''
+|32,2
+|8,5
+|5,2
+|9,9
+|2,2
+|3,6
+|1,3
+|0,9
+|2,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,7
+|-
+|Eylül
+|[https://x.com/vaziyetcomtr/status/1974508698710974702 MetroPOLL]
+|–
+|style="background:#FFF1C4" |'''29,5'''
+|28,5
+|8,6
+|8,1
+|8,1
+|5,7
+|3,7
+|2,1
+|3,3
+|2,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,0
+|-
+|20-26 Ağu
+|[https://www.gundemar.com/arastirmalarimiz/turkiye-gundemi-arastirmasi-agustos-2025 Gündemar]
+|2.225
+|30,2
+|style="background:#FFC2C2" |'''35,4'''
+|6,3
+|4,1
+|8,3
+|3,3
+|6,6
+|1,5
+|1,6
+|2,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5,2
+|-
+|22-24 Ağu
+|style="background:#D0EBFF" |[https://archive.today/20251101121632/https://x.com/areaarastirma/status/1960989161155879323 AREA]
+|2.000
+|30,0
+|style="background:#FFC2C2" |'''30,9'''
+|8,5
+|7,0
+|10,0
+|2,0
+|4,8
+|1,7
+|3,1
+|2,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,9
+|-
+|17-24 Ağu (*)
+|style="background:#FFC2C2" |[https://x.com/MDRaporlar/status/1965791738137579714 SAROS]
+|7.487
+|29,5
+|style="background:#FFC2C2" |'''30,6'''
+|8,7
+|8,4
+|9,2
+|3,3
+|3,4
+|1,6
+|1,7
+|3,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,1
+|-
+|7-11 Ağu
+|[https://archive.today/20251027140210/https://x.com/ozdemirarastirm/status/1964111992014123103 Özdemir]
+|2.000
+|29,2
+|style="background:#FFC2C2" |'''30,8'''
+|7,2
+|6,7
+|11,0
+|2,8
+|5,3
+|0,9
+|4,3
+|1,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,6
+|-
+|28 Tem-1 Ağu
+|style="background:#FFF1C4" |[https://x.com/BetimarMerkez/status/1951537264745500757 BETİMAR]
+|3.000
+|style="background:#FFF1C4" |'''33,2'''
+|29,8
+|9,0
+|5,3
+|8,6
+|2,8
+|4,4
+|1,5
+|2,9
+|2,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,4
+|-
+|Ağustos (*)
+|[https://x.com/vaziyetcomtr/status/1974508698710974702 MetroPOLL]
+|–
+|32,7
+|style="background:#FFC2C2" |'''34,7'''
+|4,7
+|4,3
+|7,8
+|4,0
+|4,5
+|0,3
+|2,9
+|4,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,0
+|-
+|Ağustos{{Refn|Kaynakta sadece CHP ve MHP'nin oy oranları gösterildiğinden, herhangi bir partiye ait yüzdeliğin arka planı renklendirilmemiş ve fark kısmı da boş bırakılmıştır.|grup=a|name=TRraporu}}
+|[https://web.archive.org/web/20250916164049/https://yetkinreport.com/2025/09/13/chp-yargiya-sikisirken-guvenlik-dalgasi-mhpyi-yukseltiyor/ Türkiye Raporu]
+|–
+|–
+|33,0
+|7,5
+|–
+|–
+|–
+|–
+|–
+|–
+|59,5
+|{{N/A}}
+|-
+|Ağustos
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250910043757/https://www.hurriyet.com.tr/yazarlar/abdulkadir-selvi/iki-ankete-gore-ak-parti-ve-chp-42943195 Areda Survey]
+|–
+|style="background:#FFF1C4" |'''33,5'''
+|31,8
+|8,4
+|4,1
+|9,7
+|3,1
+|3,8
+|–
+|–
+|5,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,7
+|-
+|Ağustos
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250910043757/https://www.hurriyet.com.tr/yazarlar/abdulkadir-selvi/iki-ankete-gore-ak-parti-ve-chp-42943195 GENAR]
+|2.200
+|style="background:#FFF1C4" |'''33,6'''
+|30,3
+|8,1
+|5,5
+|9,8
+|2,5
+|4,8
+|–
+|2,0
+|3,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,3
+|-
+|20-26 Tem
+|[https://web.archive.org/web/20251102181952/https://www.gundemar.com/arastirmalarimiz/terorsuz-turkiye-arastirmasi-temmuz-2025 Gündemar] 
+|2.256
+|28,9
+|style="background:#FFC2C2" |'''37,2'''
+|5,2
+|3,7
+|9,5
+|3,2
+|6,4
+|1,3
+|1,5
+|3,1
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |8,3
+|-
+|17-22 Tem
+|[https://x.com/metropoll/status/1957373714766385337 MetroPOLL]
+|1.140
+|31,3
+|style="background:#FFC2C2" |'''32,2'''
+|5,1
+|6,7
+|7,6
+|2,7
+|6,7
+|–
+|2,9
+|4,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,9
+|-
+|17-21 Tem
+|style="background:#D0EBFF" |[https://archive.today/20251024113740/https://x.com/areaarastirma/status/1948277232658415624 AREA]
+|2.000
+|30,1
+|style="background:#FFC2C2" |'''30,8'''
+|8,0
+|7,6
+|10,9
+|1,6
+|4,1
+|2,5
+|2,7
+|1,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,7
+|-
+|14-19 Tem (*)
+|[https://web.archive.org/web/20250814093959/https://halktv.com.tr/makale/vatandaslik-vurgunu-sebekesini-muhasebeci-tarik-cokertti-962428#kutu2 PanoramaTR]
+|2.055
+|35,0
+|style="background:#FFC2C2" |'''36,9'''
+|5,1
+|2,3
+|7,2
+|2,5
+|4,1
+|–
+|2,4
+|4,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,9
+|-
+|7-13 Tem
+|style="background:#FFF1C4" |[https://archive.today/20250717120320/https://x.com/AsalArastirma/status/1945338652122378664 Asal]
+|1.985
+| style="background:#FFF1C4" |'''33,8'''
+|32,3
+|8,8
+|4,3
+|10,0
+|2,5
+|3,8
+|1,0
+|1,2
+|2,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,5
+|-
+! colspan="3" |12 Temmuz
+! colspan="11"| [[Adalet ve Kalkınma Partisi|AKP]], [[Milliyetçi Hareket Partisi|MHP]], [[Halkların Eşitlik ve Demokrasi Partisi|DEM Parti]] süreç ittifakı duyuruldu.<ref>{{Web kaynağı |url=https://tr.euronews.com/2025/07/12/pervin-buldandan-ittifak-sorusuna-cevap-adina-surec-birlikteligi-diyelim |başlık=Arşivlenmiş kopya |erişimtarihi=12 Eylül 2025 |arşivurl=https://web.archive.org/web/20250719231049/https://tr.euronews.com/2025/07/12/pervin-buldandan-ittifak-sorusuna-cevap-adina-surec-birlikteligi-diyelim |arşivtarihi=19 Temmuz 2025 |ölüurl=hayır }}</ref><ref>{{Web kaynağı |url=https://www.diken.com.tr/buldan-surec-ittifakidir-baska-ittifak-olarak-algilanmamali/ |başlık=Arşivlenmiş kopya |erişimtarihi=12 Eylül 2025 |arşivurl=https://web.archive.org/web/20251122183546/https://www.diken.com.tr/buldan-surec-ittifakidir-baska-ittifak-olarak-algilanmamali/ |arşivtarihi=22 Kasım 2025 |ölüurl=hayır }}</ref>
+|-
+|7-11 Tem
+|[https://x.com/MDRaporlar/status/1945537149186474440 Özdemir]
+|2.000
+|31,1
+|style="background:#FFC2C2" |'''32,9'''
+|9,6
+|5,3
+|10,0
+|2,8
+|3,5
+|0,4
+|3,3
+|1,1
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,8
+|-
+|25 Haz-7 Tem
+|style="background:#FFF1C4" |[https://x.com/Optimar_AS/status/1946851572362944616 Optimar]
+|2.000
+|style="background:#FFF1C4" |'''34,4'''
+|30,3
+|8,8
+|6,3
+|11,9
+|1,9
+|3,1
+|–
+|–
+|3,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,1
+|-
+|1-5 Tem
+|[https://web.archive.org/web/20250806085850/https://www.gazetepencere.com/gundem/turkiye-raporu-temmuz-anketi-mansur-yavastan-supriz-665883h Türkiye Raporu]
+|2.000
+|32,9
+|style="background:#FFC2C2" |'''33,3'''
+|7,2
+|3,8
+|10,2
+|1,9
+|4,1
+|–
+|2,4
+|4,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,4
+|-
+|26 Haz-4 Tem
+|style="background:#FFC2C2" |[https://www.youtube.com/watch?v=vo2RahoRnZA Artıbir]
+|1.500
+|33,1
+|style="background:#FFC2C2" |'''36,6'''
+|8,2
+|3,4
+|9,0
+|3,9
+|4,6
+|–
+|–
+|1,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,5
+|-
+|Temmuz
+|[https://x.com/AdaArastirma/status/1948769509873254607 ADA]
+|–
+| style="background:#FFF1C4" |'''34,2'''
+|30,9
+|8,3
+|3,7
+|8,9
+|3,2
+|4,7
+|1,8
+|2,4
+|1,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,3
+|-
+|Temmuz
+|[https://youtu.be/_bSZGFZKj2Y?si=UivdBPj8XjnZi-2A&t=60 Yöneylem]
+|–
+|30,8
+|style="background:#FFC2C2" |'''36,2'''
+|7,6
+|3,0
+|9,2
+|2,0
+|4,6
+|1,2
+|–
+|5,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5,4
+|-
+|Temmuz
+|style="background:#FFF1C4" |[https://archive.today/20250708114121/https://x.com/ihsanaktas/status/1942516447944511580 GENAR]
+|2.200
+| style="background:#FFF1C4" |'''35,2'''
+|32,0
+|9,0
+|3,9
+|9,8
+|3,1
+|3,2
+|1,3
+|1,3
+|1,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,2
+|-
+|Temmuz
+|style="background:#FFF1C4" |[https://www.haber7.com/guncel/haber/3586604-son-ankette-iki-parti-basabas-terorsuz-turkiyede-son-rakamlar Areda Survey]
+|– 
+|style="background:#FFF1C4" |'''33,9'''
+|31,4
+|8,5
+|4,7
+|8,5
+|2,8
+|4,6
+|– 
+|–  
+|5,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,5
+|-
+|Temmuz
+|style="background:#FFC2C2" |[https://archive.today/20251026170110/https://x.com/caliskanerh/status/1942925034047029674 Artıbir]
+|–
+|31,2
+|style="background:#FFC2C2" |'''35,3'''
+|7,4
+|3,9
+|7,8
+|3,6
+|4,2
+|–
+|–
+|6,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,1
+|-
+|Temmuz
+|style="background:#FFC2C2" |[https://www.sozcu.com.tr/son-anket-miting-meydaninda-aciklandi-fark-temmuz-da-da-acilmaya-devam-ediyor-p196628 CHP]{{Refn|grup=a|name=chp2}}
+|15.000
+|34,2
+| style="background:#FFC2C2" |'''40,6'''
+|5,7
+|2,5
+|6,7
+|2,3
+|3,5
+|0,6
+|2,0
+|1,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |6,4
+|-
+|23-26 Haz
+|[https://x.com/gundemar_/status/1939302402848383042 Gündemar]
+|1.433
+|30,8
+|style="background:#FFC2C2" |'''34,1'''
+|8,9
+|5,1
+|8,2
+|2,4
+|4,8
+|1,3
+|2,0
+|2,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,3
+|-
+|18-23 Haz (*)
+|[https://archive.today/20251026180144/https://x.com/ozdemirarastirm/status/1938945086357635223 Özdemir]
+|2.025
+|30,6
+|style="background:#FFC2C2" |'''31,8'''
+|8,3
+|5,9
+|10,1
+|3,4
+|4,2
+|0,5
+|3,3
+|1,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,2
+|-
+|12-21 Haz
+|style="background:#FFF1C4" |[https://archive.today/20251026180150/https://x.com/AsalArastirma/status/1937008601454793189 Asal]
+|2.012
+| style="background:#FFF1C4" |'''31,7'''
+|30,6
+|10,2
+|4,4
+|9,5
+|3,4
+|3,9
+|1,5
+|1,3
+|3,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,1
+|-
+! colspan="3" |17 Haziran
+! colspan="11" |[[Zafer Partisi]] genel başkanı [[Ümit Özdağ]] tahliye edildi. 
+|-
+|11-12 Haz
+|style="background:#D0EBFF" |[https://web.archive.org/web/20250619160630/https://www.toplum.org.tr/wp-content/uploads/2025/06/Turkiye-Secmen-Egilimleri-Arastirmasi-19-Haziran-2025.pdf Toplum Çlş. Ens.]
+|1.532
+| style="background:#FFF1C4" |'''32,3'''
+|30,5
+|9,5
+|4,1
+|8,3
+|3,4
+|3,8
+|1,5
+|2,8
+|3,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,8
+|-
+|2-7 Haz
+|style="background:#FFF1C4" |[https://x.com/mrtgezici/status/1933270185353380269 Gezici]
+|2.484
+| style="background:#FFF1C4" |'''35,0'''
+|31,1
+|9,5
+|3,3
+|8,2
+|3,2
+|3,1
+|–
+|2,3
+|4,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,9
+|-
+|25 May-3 Haz
+|style="background:#FFF1C4" |[https://x.com/Optimar_AS/status/1932764757930487840 Optimar]
+|2.000
+|style="background:#FFF1C4" |'''34,9'''
+|31,6
+|6,1
+|6,2
+|11,7
+|2,1
+|1,5
+|–
+|0,7
+|5,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,3
+|-
+|Haziran
+|[https://x.com/metropoll/status/1957373714766385337 MetroPOLL]
+|–
+| style="background:#FFF1C4" |'''35,3'''
+|31,7
+|5,8
+|3,6
+|8,6
+|3,8
+|4,6
+|–
+|2,5
+|4,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,6
+|-
+|Haziran
+|style="background:#FFC2C2" |[https://x.com/MDRaporlar/status/1942985011000389818 SAROS]
+|–
+|29,2
+|style="background:#FFC2C2" |'''32,3'''
+|9,2
+|7,4
+|8,7
+|3,5
+|3,3
+|1,2
+|1,3
+|4,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,1
+|-
+|Haziran
+|[https://t24.com.tr/haber/anket-chp-kil-payi-birinci-parti-basari-siralamasinda-hangi-siyasetci-one-cikiyor,1250679 Türkiye Raporu]
+|–
+| style="background:#FFF1C4" |'''33,3'''
+|31,5
+|7,6
+|4,4
+|10,6
+|2,1
+|4,3
+|–
+|1,9
+|4,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,8
+|-
+|Haziran
+|style="background:#FFF1C4" |[https://www.haber7.com/guncel/haber/3586604-son-ankette-iki-parti-basabas-terorsuz-turkiyede-son-rakamlar Areda Survey]
+|– 
+|style="background:#FFF1C4" |'''33,0'''
+|31,8
+|9,4
+|4,2
+|8,9
+|2,6
+|4,2
+|– 
+|–  
+|6,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,2
+|-
+|Haziran
+|style="background:#FFF1C4" |[https://x.com/ihsanaktas/status/1938304063742894568 GENAR]
+|2.200
+| style="background:#FFF1C4" |'''34,3'''
+|32,6
+|8,9
+|3,8
+|10,1
+|2,9
+|3,3
+|1,3
+|2,1
+|0,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,7
+|-
+|Haziran
+|style="background:#FFC2C2" |[https://www.sozcu.com.tr/ozgur-ozel-secim-anket-sonucu-chp-akp-dem-mhp-iyi-parti-zafer-partisi-25-haziran-2025-p187789 CHP]{{Refn|grup=a|name=chp2}}
+|–
+|34,6
+|style="background:#FFC2C2" |'''40,4'''
+|5,9
+|2,1
+|6,8
+|2,3
+|2,9
+|0,9
+|2,0
+|2,1
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5,8
+|-
+|29-30 May
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250624090228/https://www.haber7.com/guncel/haber/3541081-sirketler-pes-pese-yayinladi-son-anketlerde-dikkat-ceken-sonuclar Areda Survey]
+|3.275
+|32,6
+|style="background:#FFC2C2" |'''32,8'''
+|9,8
+|4,4
+|9,4
+|2,3
+|2,9
+|–
+|–
+|5,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,2
+|-
+|20-24 May
+|style="background:#D0EBFF" |[https://archive.today/20251101121449/https://x.com/areaarastirma/status/1926997702111285402 AREA]
+|2.000
+|30,1
+|style="background:#FFC2C2" |'''34,1'''
+|7,3
+|7,2
+|8,1
+|2,6
+|4,3
+|–
+|2,8
+|3,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,0
+|-
+|19-22 May
+|[https://x.com/MDRaporlar/status/1928135124626940173 Özdemir]
+|2.012
+|30,7
+|style="background:#FFC2C2" |'''32,9'''
+|7,5
+|6,7
+|10,7
+|2,9
+|4,1
+|1,2
+|1,7
+|1,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,2
+|-
+|19-22 May
+|[https://x.com/YoneylemSosyal/status/1928345508793270400 Yöneylem]
+|2.004
+|31,0
+|style="background:#FFC2C2" |'''36,5'''
+|8,0
+|3,9
+|9,0
+|3,2
+|3,6
+|1,3
+|–
+|3,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5,5
+|-
+|10-14 May
+|style="background:#FFF1C4" |[https://archive.today/20251026165938/https://x.com/AsalArastirma/status/1922872830007333365 Asal]
+|2.000
+| style="background:#FFF1C4" |'''33,5'''
+|32,4
+|8,6
+|4,2
+|9,1
+|3,1
+|3,8
+|1,4
+|1,0
+|2,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,1
+|-
+|3-13 May
+|style="background:#E2D3EE" |[https://web.archive.org/web/20250715130320/https://rawest.com.tr/wp-content/uploads/2025/06/indirmek-icin-tiklayiniz.pdf Rawest]
+|2.010
+|33,8
+|style="background:#FFC2C2" |'''34,5'''
+|8,4
+|3,2
+|8,9
+|2,8
+|3,0
+|–
+|–
+|5,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,7
+|-
+|Mayıs
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250624090228/https://www.haber7.com/guncel/haber/3541081-sirketler-pes-pese-yayinladi-son-anketlerde-dikkat-ceken-sonuclar Areda Survey]
+|–
+|31,7
+|style="background:#FFC2C2" |'''32,5'''
+|9,6
+|3,5
+|9,0
+|3,4
+|3,6
+|–
+|–
+|6,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,8
+|-
+|Mayıs
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250624090228/https://www.haber7.com/guncel/haber/3541081-sirketler-pes-pese-yayinladi-son-anketlerde-dikkat-ceken-sonuclar GENAR]
+|2.200
+| style="background:#FFF1C4" |'''33,2'''
+|32,7
+|9,8
+|4,1
+|10,0
+|2,9
+|2,8
+|1,1
+|1,3
+|2,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,5
+|-
+|Mayıs (*)
+|[https://x.com/MDRaporlar/status/1924147977503068307 Türkiye Raporu]
+|–
+|style="background:#FFF1C4" |33,3
+|style="background:#FFC2C2" |33,3
+|7,4
+|4,5
+|9,8
+|1,9
+|3,6
+|1,6
+|1,2
+|3,4
+!0,0
+|-
+|15-20 Nis
+|style="background:#FFF1C4" |[https://www.instagram.com/p/DJXGDFpIrRp/ Optimar]
+|2.000
+|style="background:#FFF1C4" |'''35,5'''
+|31,0
+|7,8
+|5,3
+|8,1
+|2,8
+|3,2
+|–
+|0,2
+|6,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,5
+|-
+|9-15 Nis
+|style="background:#D0EBFF" |[https://web.archive.org/web/20250923052358/http://areaarastirma.com/content/upload/images/webpage/r4u4fbw4jkx.pdf AREA]
+|2.000
+|30,6
+|style="background:#FFC2C2" |'''35,0'''
+|7,6
+|6,6
+|8,6
+|2,2
+|4,2
+|2,0
+|1,5
+|1,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,4
+|-
+|9-13 Nis
+|style="background:#FFF1C4" |[https://archive.today/20251021205437/https://x.com/BetimarMerkez/status/1912202951990354015 BETİMAR]
+|–
+|30,6
+|style="background:#FFC2C2" | '''32,5'''
+|10,1
+|3,6
+|9,4
+|3,0
+|4,3
+|2,0
+|1,1
+|3,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,9
+|-
+|8-13 Nis
+|[https://x.com/MDRaporlar/status/1916502048536748267 Özdemir]
+|2.014
+|29,9
+|style="background:#FFC2C2" |'''31,6'''
+|9,1
+|5,3
+|10,9
+|4,1
+|4,0
+|1,6
+|1,7
+|1,8
+!style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,7
+|-
+|9-12 Nis
+|style="background:#FFF1C4" |[https://x.com/ihsanaktas/status/1912116671734481053 GENAR]
+|2.200
+| style="background:#FFF1C4" |'''35,8'''
+|35,6
+|8,8
+|2,3
+|9,0
+|2,4
+|2,5
+|1,0
+|1,2
+|1,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,2
+|-
+|9-12 Nis
+|[https://youtu.be/ZR9SlMI9osw?t=804 Yöneylem]
+|2.400
+|32,5
+|style="background:#FFC2C2" | '''36,1'''
+|7,9
+|4,2
+|8,7
+|2,8
+|3,8
+|1,2
+|1,1
+|1,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,6
+|-
+|2-4 Nis
+|style="background:#FFC2C2" |[https://www.youtube.com/watch?v=zjNkdnFqvDg TEAM]
+|900
+|34,5
+|style="background:#FFC2C2" |'''38,4'''
+|6,1
+|3,1
+|7,5
+|2,1
+|3,5
+|1,0
+|1,7
+|2,1
+!style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |3,9
+|-
+|Nisan
+|style="background:#FFF1C4" |[https://www.hurriyet.com.tr/yazarlar/abdulkadir-selvi/uc-anket-uc-carpici-sonuc-42765496 Areda Survey]
+| –
+|32,6
+|style="background:#FFC2C2" |'''34,9'''
+|8,1
+|4,5
+|8,5
+|2,6
+|3,4
+| –
+| –
+|5,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,3
+|-
+|Nisan
+|style="background:#FFF1C4" |[https://www.habervakti.com/bugun-secim-olsa-kim-kazanir Optimar]
+|2.000
+| style="background:#FFF1C4" |'''35,5'''
+|31,0
+|7,8
+|5,3
+|8,1
+|2,8
+|3,2
+|–
+|0,2
+|3,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,5
+|-
+|26-28 Mar (*)
+|style="background:#FFC2C2" |[https://www.youtube.com/live/ad6zBGgb1Cc TEAM]
+|800
+|29,0
+|style="background:#FFC2C2" |'''40,0'''
+|7,0
+|4,0
+|8,0
+|3,0
+|4,0
+|–
+|–
+|5,0
+!style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |11,0
+|-
+|21-28 Mar
+|style="background:#FFF1C4" |[https://archive.today/20251026132309/https://x.com/AsalArastirma/status/1907378023671681449 Asal]
+|2.000
+|30,2
+|style="background:#FFC2C2" |'''33,1'''
+|7,8
+|5,3
+|9,2
+|4,0
+|4,3
+|1,7
+|1,2
+|3,2
+!style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |2,9
+|-
+! colspan="3" rowspan="2" |23 Mart
+! colspan="11" |[[Ekrem İmamoğlu'nun tutuklanması|Ekrem İmamoğlu tutuklandı.]]<ref>{{Web kaynağı|url=https://tr.euronews.com/2025/03/23/ibb-baskani-ekrem-imamoglu-tutuklandi|başlık=İBB Başkanı Ekrem İmamoğlu tutuklandı|erişimtarihi=24 Mart 2025|tarih=23 Mart 2025|çalışma=Euronews|arşivurl=https://web.archive.org/web/20250323075748/https://tr.euronews.com/2025/03/23/ibb-baskani-ekrem-imamoglu-tutuklandi|arşivtarihi=23 Mart 2025|ölüurl=hayır}}</ref>
+|-
+! colspan="11" |[[Cumhuriyet Halk Partisi|CHP]]'nin [[2025 Cumhuriyet Halk Partisi cumhurbaşkanlığı ön seçimi|cumhurbaşkanı adayı]] Ekrem İmamoğlu oldu.<ref>{{Web kaynağı|url = https://www.faz.net/aktuell/politik/ausland/imamoglu-offiziell-zum-praesidentschaftskandidaten-gewaehlt-110374142.html|başlık = İmamoğlu offiziell zum Präsidentschaftskandidaten gewählt|erişimtarihi = 29 Mart 2025|tarih = 23 Mart 2025|dil =Almanca|website = [[Frankfurter Allgemeine Zeitung]]|çeviribaşlık = Imamoğlu officially elected as presidential candidate|arşivurl = https://web.archive.org/web/20250331080135/https://www.faz.net/aktuell/politik/ausland/imamoglu-offiziell-zum-praesidentschaftskandidaten-gewaehlt-110374142.html|arşivtarihi = 31 Mart 2025}}</ref>
+|-
+! colspan="3" |19 Mart
+! colspan="11" |[[Ekrem İmamoğlu]]'nun gözaltına alınmasıyla [[2025 Türkiye protestoları|Ülke genelinde hükûmet karşıtı protestolar]] başladı.<ref>{{Web kaynağı|url=https://www.bbc.com/news/articles/c0egjvj8vdro|başlık=Fierce protests after Turkish President Erdogan's main rival Imamoglu jailed|erişimtarihi=25 Mart 2025|tarih=24 Mart 2025|dil=en-GB|website=www.bbc.com|arşivurl=https://web.archive.org/web/20250325021050/https://www.bbc.com/news/articles/c0egjvj8vdro|arşivtarihi=25 Mart 2025|ölüurl=hayır}}</ref>
+|-
+! colspan="3" |18 Mart
+! colspan="11" |[[İstanbul Büyükşehir Belediyesi|İBB]] başkanı [[Ekrem İmamoğlu]]'nun üniversite diploması iptal edildi.<ref name=":4">{{Web kaynağı|url=https://www.cnn.com/2025/03/19/europe/turkey-imamoglu-detained-erdogan-analysis-intl/index.html|başlık=Turkey moves closer to endless Erdogan rule as biggest rival detained|erişimtarihi=20 Mart 2025|arşivtarihi=21 Mart 2025|arşivurl=https://web.archive.org/web/20250321181352/https://www.cnn.com/2025/03/19/europe/turkey-imamoglu-detained-erdogan-analysis-intl/index.html|tarih=19 Mart 2025|dil=İngilizce|website=CNN|ad=Nadeen|soyadı=Ebrahim|ölüurl=hayır}}</ref>
+|-
+|11-18 Mar
+|style="background:#FFC2C2" |[https://web.archive.org/web/20250505001313/https://sarosarastirma.com.tr/Assets/img/31411T%C3%9CRK%C4%B0YE%20G%C3%9CNDEM%C4%B0%20ARA%C5%9ETIRMASI%20Mart_2025.pdf SAROS]
+|7.223
+|29,2
+|style="background:#FFC2C2" | '''30,6'''
+|9,8
+|6,2
+|8,6
+|4,1
+|3,8
+|1,7
+|1,1
+|5,1
+!style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |1,4
+|-
+|10-17 Mar
+|[https://web.archive.org/web/20250329081433/https://www.gercekgundem.com/siyaset/mart-anketinde-carpici-sonuc-iki-parti-basa-bas-527182 Özdemir]
+|2.026
+|29,9
+|style="background:#FFC2C2" | '''30,2'''
+|8,1
+|5,7
+|10,4
+|3,8
+|3,1
+|1,3
+|2,8
+|4,8
+!style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |0,3
+|-
+|Mart
+|style="background:#D0EBFF" |[https://x.com/areaarastirma/status/2004096693604962343 AREA]
+|–
+|style="background:#FFF1C4" | 29,7
+|style="background:#FFC2C2" | 29,7
+|9,3
+|6,9
+|8,5
+|3,0
+|7,1
+|– 
+|2,3
+|3,5
+!0,0
+|-
+|Mart
+|style="background:#FFF1C4" |[https://www.haber7.com/siyaset/haber/3551894-genar-son-anket-verilerini-paylasti-ak-parti-arayi-aciyor-7-ayda-carpici-yukselis GENAR]
+| –
+| style="background:#FFF1C4" |'''32,7'''
+|31,5
+|8,4
+|5,0
+|9,5
+|3,1
+|4,6
+| –
+| –
+|5,2
+!style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white; |1,2
+|-
+|Mart
+|[https://archive.today/20251029092346/https://x.com/AdaArastirma/status/1905309191415496766 ADA]
+|–
+|style="background:#FFF1C4" | '''34,3'''
+|33,4
+|8,5
+|4,0
+|8,9
+|3,2
+|2,8
+|1,2
+|2,3
+|1,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white; |0,9
+|-
+|15-22 Şub
+|style="background:#FFF1C4" |[https://archive.today/20251024191121/https://x.com/AsalArastirma/status/1893958114711392597 Asal]
+|2.000
+|30,9
+|style="background:#FFC2C2" | '''31,6''' 
+|9,0
+|4,3
+|9,3
+|3,7
+|3,9
+|1,4
+|1,6
+|4,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |0,7
+|-
+|20 Şub (*)
+|style="background:#FFC2C2" |[https://www.youtube.com/live/ad6zBGgb1Cc TEAM]
+|–
+|30,0
+|style="background:#FFC2C2" |'''38,0'''
+|8,0
+|4,0
+|8,0
+|3,0
+|5,0
+|–
+|–
+|5,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |8,0
+|-
+|5-19 Şub
+|style="background:#FFC2C2" |[https://archive.today/20251029092012/https://x.com/BurhanEptemli/status/1896231576868212951 SAROS]
+|9.782
+|30,3
+|style="background:#FFC2C2" | '''31,3''' 
+|8,2
+|6,8
+|8,8
+|4,7
+|3,9
+|1,4
+|1,5
+|3,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |1,0
+|-
+|10-18 Şubat (*)
+|[https://web.archive.org/web/20250306091014/https://www.sozcu.com.tr/son-ankette-akp-buyuk-dususte-mhp-ye-baraj-soku-p147895 PanoramaTR]
+|–
+|style="background:#FFF1C4" | '''33,2'''
+|33,0
+|7,1
+|3,6
+|9,7
+|2,8
+|5,0
+|–
+|–
+|5,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white; |0,2
+|-
+|7-11 Şubat
+|[https://archive.today/20251031230218/https://x.com/MDRaporlar/status/1895147858548121986 Özdemir] 
+|2.021
+| style="background:#FFF1C4" | '''31,4''' 
+|30,7
+|7,6
+|5,2
+|10,9
+|3,8
+|4,4
+|1,5
+|2,3
+|2,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white; |0,7
+|-
+|29 Oca-3 Şub
+|style="background:#D0EBFF" |[https://archive.today/20251026133144/https://x.com/areaarastirma/status/1887756752361238788 AREA] 
+|3.045
+|30,0
+|style="background:#FFC2C2" |'''30,4''' 
+|9,1
+|6,7
+|9,0
+|2,8
+|6,7
+|–
+|2,3
+|3,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |0,4 
+|-
+|Şubat
+|style="background:#FFF1C4" |[https://www.haber7.com/siyaset/haber/3551894-genar-son-anket-verilerini-paylasti-ak-parti-arayi-aciyor-7-ayda-carpici-yukselis GENAR]
+| –
+| style="background:#FFF1C4" |'''33,4'''
+|32,6
+|8,4
+|3,8
+|10,1
+|3,1
+|4,9
+| –
+| –
+|3,7
+!style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white; |0,8
+|-
+|30 Oca
+|style="background:#FFF1C4" |[https://web.archive.org/web/20251024135744/https://www.tele1.com.tr/foto-galeri/betimardan-ocak-ayi-anketi-chp-birinci-cikti-iste-cumhurbaskanligi-anketi BETİMAR] 
+|1.500
+|31,2
+|style="background:#FFC2C2" |'''31,6''' 
+|9,1
+|5,1
+|8,8
+|3,7
+|4,6
+|1,3
+|1,6
+|3,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |0,4
+|-
+|22-24 Oca
+|style="background:#D0EBFF" |[https://archive.today/20251024140431/https://x.com/areaarastirma/status/1883776133013131637 AREA]
+|2.022
+| style="background:#FFF1C4" |'''29,3''' 
+|29,1
+|9,5
+|7,0
+|8,1
+|3,2
+|7,6
+|–
+|2,4
+|3,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white; |0,2
+|-
+! colspan="3" |21 Ocak
+! colspan="11" |[[Ümit Özdağ'ın tutuklanması|Zafer Partisi genel başkanı Ümit Özdağ tutuklandı.]]<ref>{{Web kaynağı|url = https://www.aa.com.tr/tr/gundem/zafer-partisi-genel-baskani-umit-ozdag-tutuklandi/3457111|başlık = Zafer Partisi Genel Başkanı Ümit Özdağ tutuklandı|erişimtarihi = 11 Nisan 2025|çalışma = Anadolu Ajansı.com.tr|arşivengelli = evet|arşivurl = https://web.archive.org/web/20250324174449/https://www.aa.com.tr/tr/gundem/zafer-partisi-genel-baskani-umit-ozdag-tutuklandi/3457111|arşivtarihi = 24 Mart 2025|ölüurl = hayır}}</ref>
+|-
+|16-20 Oca
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250209105732/https://www.yenisafak.com/gundem/2025in-ilk-secim-anketi-bu-pazar-milletvekilligi-genel-secimi-olsa-hangi-partiye-oy-verirsiniz-4673583 Areda Survey]
+|3.166
+| style="background:#FFF1C4" |'''34,4'''
+|29,3
+|9,2
+|5,5
+|9,3
+|3,4
+|3,1
+|–
+|–
+|5,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}} ; color:white; |5,1
+|-
+|15 Oca (*)
+|style="background:#FFC2C2" |[https://www.youtube.com/live/ad6zBGgb1Cc TEAM]
+|–
+|31,0
+|style="background:#FFC2C2" |'''34,0'''
+|9,0
+|5,0
+|9,0
+|2,0
+|5,0
+|–
+|–
+|5,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |3,0
+|-
+|10-14 Oca
+|style="background:#FFF1C4" |[https://archive.today/20251026122613/https://x.com/asalarastirma/status/1879764656606064908 Asal]
+|1.800
+|29,6
+|style="background:#FFC2C2" |'''31,9'''
+|8,9
+|4,4
+|9,6
+|3,9
+|3,6
+|1,6
+|1,4
+|5,1
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |2,3
+|-
+|7-11 Oca
+|[https://archive.today/20251026172237/https://x.com/ozdemirarastirm/status/1883217115408105510 Özdemir]
+|2.021
+| style="background:#FFF1C4" |'''32,5'''
+|29,6
+|7,9
+|5,4
+|10,3
+|3,1
+|4,0
+|1,5
+|2,6
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,9
+|-
+! colspan="3" |10 Ocak
+! colspan="11" |[[Yeni Yol]] ittifakı kuruldu.
+|-
+|3-7 Oca
+|[https://archive.today/20251026172113/https://x.com/YoneylemSosyal/status/1879062564992155882 Yöneylem]
+|2.100
+| style="background:#FFF1C4" |'''31,4'''
+|30,9
+|8,4
+|3,6
+|9,5
+|3,2
+|4,5
+|2,5
+|1,9
+|4,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,5
+|-
+|Ocak
+|style="background:#FFF1C4" |[https://youtu.be/_jav5JTWfho?si=Z3Ib6-bC5RkDobUe&t=97 Optimar]
+|–
+| style="background:#FFF1C4" |'''32,3'''
+|27,3
+|9,5
+|7,7
+|10,7
+|2,6
+|3,1
+|–
+|1,0
+|5,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,0
+|-
+|Ocak (*)
+|[https://web.archive.org/web/20250121184214/https://www.birgun.net/haber/turkiye-raporundan-basarili-siyasetci-anketi-yavas-5-6-puan-ile-zirvede-592185 Türkiye Raporu]
+|–
+| style="background:#FFF1C4" |'''30,3'''
+|29,9
+|7,7
+|5,1
+|11,9
+|–
+|–
+|–
+|–
+|15,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white; |0,4
+|-
+|Ocak
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250405212322/https://www.sabah.com.tr/gundem/2025/03/07/son-anket-sonuclari-nasil-chpde-8-puanlik-kayip-ekrem-imamoglu-ve-ozgur-ozel GENAR]
+|2.200
+| style="background:#FFF1C4" |'''32,1'''
+|29,5
+|–
+|–
+|–
+|–
+|–
+|–
+|–
+|38,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,6
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|-
+|}
+
+=== 2024 ===
+{| class="wikitable hover-highlight" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Parti
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+!En Yüksek
+|style="background:#FFF1C4" |36,0
+|style="background:#FFC2C2" |36,0
+|12,30
+|10,10
+|12,40
+|6,60
+|8,40
+|3,00
+|3,10
+|-
+!En Düşük
+|style="background:#FFF1C4" |'''26,10'''
+|23,20{{Refn|Bu oranı gösteren anket, [[2024 Türkiye yerel seçimleri|yerel seçimlerinden]] önce yapılmıştır.|grup=a}}
+|5,60
+|1,70
+|6,10
+|1,30
+|1,90
+|0,50
+|1,40
+|}
+{| class="wikitable hover-highlight mw-collapsible mw-collapsed" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+|27-28 Ara
+|style="background:#D0EBFF" |[https://web.archive.org/web/20250102130447/https://www.toplum.org.tr/wp-content/uploads/2025/01/Turkiye-Siyasi-Gundem-Arastirmasi-2-Ocak-2025.pdf Toplum Çlş. Ens.]
+|1.500
+|30,8
+| style="background:#FFC2C2" |'''31,3'''
+|10,9
+|4,0
+|8,4
+|3,4
+|4,0
+|1,4
+|2,3
+|3,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,5
+|-
+|25-27 Ara
+|style="background:#D0EBFF" |[https://web.archive.org/web/20250119204709/http://www.areaarastirma.com/content/upload/images/webpage/dh4bj51zdjl.pdf AREA]
+|2.024
+| style="background:#FFF1C4" |'''30,0'''
+|27,1
+|10,1
+|7,1
+|8,6
+|3,8
+|4,5
+|2,1
+|2,1
+|4,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,9
+|-
+|24-25 Ara
+|style="background:#FFF1C4" |[https://web.archive.org/web/20250115084746/https://www.yenisafak.com/hayat/iste-2024un-son-secim-anketi-bu-pazar-secim-olsa-kime-oy-verirsiniz-4665597 Areda Survey]
+|2.896
+| style="background:#FFF1C4" |'''33,6'''
+|30,1
+|9,4
+|5,1
+|9,3
+|4,5
+|2,3
+|–
+|–
+|5,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,5
+|-
+|25 Aralık (*)
+|style="background:#FFC2C2" |[https://www.youtube.com/live/ad6zBGgb1Cc TEAM]
+|–
+|32,0
+|style="background:#FFC2C2" |'''35,0'''
+|9,0
+|5,0
+|9,0
+|2,0
+|4,0
+|–
+|–
+|5,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |3,0
+|-
+|12-23 Ara
+|style="background:#FFF1C4" |[https://www.aydinlik.com.tr/haber/dasdemir-son-anketinin-sonuclarini-anlatti-chpde-bir-kopuk-vardi-o-sonuyor-optimarin-son-anketinde-sonuclar-nasil-son-anket-sonuclari-501293 Optimar]
+|2.000
+|style="background:#FFF1C4" |'''33,5'''
+|27,0
+|9,0
+|8,3
+|8,5
+|2,2
+|3,5
+|1,8
+|–
+|6,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |6,5
+|-
+|14-21 Ara
+|[https://youtu.be/g4GI-j4iD2s?si=NHhVC2Nue91nNePn&t=819 MetroPOLL]<ref>{{Web kaynağı |url=https://www.birgun.net/haber/metropoll-anketi-akp-chp-yi-gecti-587450 |başlık=Arşivlenmiş kopya |erişimtarihi=18 Ekim 2025 |arşivurl=https://web.archive.org/web/20251017051014/https://www.birgun.net/haber/metropoll-anketi-akp-chp-yi-gecti-587450 |arşivtarihi=17 Ekim 2025 |ölüurl=hayır }}</ref>
+|1.202
+| style="background:#FFF1C4" |'''32,8'''
+|29,4
+|7,6
+|5,7
+|10,7
+|3,8
+|3,3
+|1,1
+|1,6
+|4,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,4
+|-
+|15 Aralık (*)
+|style="background:#FFC2C2" |[https://www.youtube.com/live/ad6zBGgb1Cc TEAM]
+|–
+| style="background:#FFF1C4" |'''34,0'''
+|33,0
+|9,0
+|4,0
+|9,0
+|2,0
+|4,0
+|–
+|–
+|5,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,0
+|-
+|11-12 Ara
+|style="background:#FFF1C4" |[https://web.archive.org/web/20241219134657/https://www.odatv.com/guncel/esad-anketleri-cokusu-kime-yaradi-kimlere-yaramadi-120077121 BETİMAR]
+|1.750
+| style="background:#FFF1C4" |'''33,6'''
+|27,3
+|9,3
+|4,9
+|9,8
+|4,2
+|5,3
+|2,3
+|1,8
+|1,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |6,3
+|-
+|9-12 Ara
+|style="background:#FFF1C4" |[https://archive.today/20251109175515/https://x.com/AsalArastirma/status/1867440789800071193 Asal]
+|1.860
+| style="background:#FFF1C4" |'''32,5'''
+|30,7
+|9,6
+|5,2
+|9,1
+|3,2
+|3,4
+|1,4
+|1,9
+|3,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,8
+|-
+! colspan="3" |8 Aralık
+! colspan="11" |[[Esad rejiminin çöküşü|Suriye'de Esad rejimi çöktü.]]<ref name=":11">{{web kaynağı|url=https://www.reuters.com/world/middle-east/syria-rebels-celebrate-captured-homs-set-sights-damascus-2024-12-07/|başlık=Assad gets asylum in Russia, rebels sweep through Syria|erişimtarihi=14 Aralık 2024|arşivtarihi=8 Aralık 2024|arşivurl=https://web.archive.org/web/20241208011209/https://www.reuters.com/world/middle-east/syria-rebels-celebrate-captured-homs-set-sights-damascus-2024-12-07/|tarih=8 Aralık 2024|ölüurl=hayır|website=[[Reuters]]|ad2=Timour|soyadı2=Azhari|ad1=Maya|soyadı1=Gebeily}}</ref>
+|-
+|2-7 Ara
+|[https://archive.today/20251026172237/https://x.com/ozdemirarastirm/status/1883217115408105510 Özdemir]
+|2.062
+| style="background:#FFF1C4" |'''30,3'''
+|29,5
+|10,0
+|6,0
+|9,6
+|4,0
+|4,8
+|1,7
+|2,2
+|1,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,8
+|-
+|2-7 Ara
+|[https://archive.today/20251109175520/https://x.com/KontakRma/status/1867202150209880536 Kontak]
+|2.325
+|30,9
+| style="background:#FFC2C2" |'''35,6'''
+|8,4
+|6,4
+|6,1
+|1,3
+|4,7
+|1,1
+|1,5
+|4,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,7
+|-
+|29 Kas-4 Ara
+|[https://www.youtube.com/watch?v=g08XC1j21Z0 Türkiye Raporu]
+|2.000
+|30,4
+| style="background:#FFC2C2" |'''33,1'''
+|9,4
+|2,9
+|11,4
+|2,7
+|6,0
+|–
+|1,5
+|3,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,7
+|-
+|Aralık
+|style="background:#FFF1C4" |[https://archive.today/20251102112908/https://x.com/ihsanaktas/status/1871871164739633369 GENAR]
+|2.200
+| style="background:#FFF1C4" |'''33,3'''
+|28,0
+|8,6
+|6,4
+|10,5
+|4,2
+|3,6
+|1,6
+| –
+|3,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,3
+|-
+|25-27 Kas
+|style="background:#D0EBFF" |[https://archive.today/20251101143808/https://x.com/areaarastirma/status/1862823511829475626 AREA]
+|2.000
+|29,5
+| style="background:#FFC2C2" |'''30,0'''
+|8,1
+|7,0
+|10,1
+|4,1
+|5,4
+| –
+|3,1
+|2,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,5
+|-
+|17-20 Kas
+|[https://www.cumhuriyet.com.tr/siyaset/metropollden-kasim-anketi-chp-ve-akp-arasindaki-fark-bicak-sirti-2274927 MetroPOLL]
+|1.189
+|30,0
+| style="background:#FFC2C2" |'''30,3'''
+|7,6
+|6,0
+|9,8
+|3,5
+|4,2
+|0,9
+|1,7
+|4,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,3
+|-
+|9-17 Kas
+|style="background:#FFF1C4" |[https://archive.today/20251109175612/https://x.com/AsalArastirma/status/1861653783350030828 Asal]
+|2.015
+|31,1
+| style="background:#FFC2C2" |'''32,8'''
+|8,1
+|4,9
+|8,7
+|3,5
+|5,2
+|1,3
+|1,4
+|3,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,7
+|-
+|15 Kas (*)
+|style="background:#FFC2C2" |[https://www.youtube.com/live/ad6zBGgb1Cc TEAM]
+|–
+|29,0
+|style="background:#FFC2C2" |'''34,0'''
+|7,0
+|5,0
+|10,0
+|3,0
+|5,0
+|–
+|–
+|7,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white; |5,0
+|-
+|2-4 Kas
+|style="background:#FFF1C4" |[https://www.gercekgundem.com/guncel/muhalefetin-cumhurbaskani-adayi-kim-olmali-betimar-anketinden-cok-konusulacak-sonuc-herkes-ayni-ismi-soyledi-sadece-o-partinin-secmeni-farkli-kisiyi-secti-498614 BETİMAR]
+|1.515
+| style="background:#FFF1C4" |'''31,9'''
+|29,6
+|7,7
+|5,7
+|8,4
+|3,5
+|6,4
+|1,4
+|3,4
+|2,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |2,3
+|-
+|30 Eki-3 Kas
+|[https://archive.today/20251109175600/https://x.com/ozdemirarastirm/status/1854590198358655427 Özdemir]
+|2.007
+|27,4
+| style="background:#FFC2C2" |'''30,7'''
+|9,4
+|5,2
+|11,0
+|5,8
+|4,3
+|1,3
+|2,4
+|2,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,3
+|-
+|Kasım
+|style="background:#FFF1C4" |[https://archive.today/20251031230636/https://x.com/ihsanaktas/status/1861201591040102638 GENAR]
+|2.200
+|32,9
+| style="background:#FFC2C2" |'''33,4'''
+|9,0
+|6,6
+|9,8
+|3,7
+|2,7
+|–
+|–
+|1,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,5
+|-
+|Kasım
+|style="background:#FFF1C4" |[https://artigercek.com/politika/akpye-yakin-arastirma-sirketinden-kurt-sorunu-ve-surec-anketi-323038h Optimar]
+|2.000
+|style="background:#FFF1C4" |'''32,6'''
+|31,9
+|8,4
+|6,3
+|8,2
+|–
+|–
+|–
+|–
+|–
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,7
+|-
+|Kasım
+|style="background:#FFF1C4" |[https://www.haber7.com/guncel/haber/3586604-son-ankette-iki-parti-basabas-terorsuz-turkiyede-son-rakamlar Areda Survey]
+|– 
+|31,4
+| style="background:#FFC2C2" |'''32,2'''
+|9,2
+|5,6
+|9,1
+|4,5
+|3,0
+|– 
+|–  
+|5,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,8
+|-
+! colspan="3" |28 Ekim
+! colspan="11" |[[Yavuz Ağıralioğlu]] tarafından [[Anahtar Parti]] kuruldu.<ref name="bbc.com">{{Web kaynağı|url=https://www.bbc.com/turkce/articles/c62j43ln766o|başlık=Öcalan: Bahçeli’nin çağrısı sonrası Ankara kulislerinde neler konuşuluyor?|erişimtarihi=11 Nisan 2025|tarih=23 Ekim 2024|dil=Türkçe|çalışma=BBC News Türkçe|arşivurl=https://web.archive.org/web/20250227224254/https://www.bbc.com/turkce/articles/c62j43ln766o|arşivtarihi=27 Şubat 2025|ölüurl=hayır}}</ref>
+|-
+|20-27 Eki
+|style="background:#D0EBFF" |[https://archive.today/20251101143604/https://x.com/areaarastirma/status/1851546821555876032 AREA]
+|3.700
+|30,0
+| style="background:#FFC2C2" |'''30,1'''
+|7,7
+|8,3
+|9,5
+|4,2
+|6,6
+|1,5
+| rowspan="3" {{N/A}}
+|2,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,1
+|-
+|24 Eki
+|style="background:#D0EBFF" |[https://web.archive.org/web/20241122114201/https://www.toplum.org.tr/wp-content/uploads/2024/10/Teror-ve-Acilim-Arastirmasi-Toplum-Calismalari-Enstitusu-25102024.pdf Toplum Çlş. Ens.]
+|1.502
+| style="background:#FFF1C4" |'''32,1'''
+|26,9
+|7,5
+|6,2
+|8,7
+|3,4
+|8,4
+|2,3
+|4,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,2
+|-
+|20-24 Eki
+|style="background:#FFF1C4" |[https://archive.today/20251109192525/https://x.com/AsalArastirma/status/1850794692591432083 Asal]
+|2.000
+| style="background:#FFF1C4" |'''32,5'''
+|31,7
+|9,0
+|4,7
+|8,6
+|3,5
+|4,3
+|1,3
+|4,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,8
+|-
+! colspan="3" |22 Ekim
+! colspan="11" |[[Milliyetçi Hareket Partisi|MHP]] genel başkanı [[Devlet Bahçeli]], [[PKK]] kurucusu [[Abdullah Öcalan|Öcalan]]'ı meclise davet etti.<ref name="bbc.com"/>
+|-
+|9-15 Eki
+|[https://youtu.be/g4GI-j4iD2s?si=NHhVC2Nue91nNePn&t=819 MetroPOLL]<ref name="Independent Türkçe">{{Web kaynağı | url = https://www.indyturk.com/node/747648/haber/metropoll%C3%BCn-son-ara%C5%9Ft%C4%B1rmas%C4%B1-yar%C4%B1n-se%C3%A7im-olsa-ak-parti-iktidar%C4%B1-kaybediyor | başlık = Metropoll'ün son araştırması: Yarın seçim olsa AK Parti iktidarı kaybediyor | erişimtarihi = 3 Ekim 2025 | arşivurl = https://web.archive.org/web/20241031180743/https://www.indyturk.com/node/747648/haber/metropoll%C3%BCn-son-ara%C5%9Ft%C4%B1rmas%C4%B1-yar%C4%B1n-se%C3%A7im-olsa-ak-parti-iktidar%C4%B1-kaybediyor | arşivtarihi = 31 Ekim 2024}}</ref>
+|1.483
+|30,9
+| style="background:#FFC2C2" |'''32,1'''
+|6,3
+|5,6
+|10,7
+|3,6
+|3,8
+|1,7
+| rowspan="41" {{N/A}}
+|5,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,2
+|-
+|7-14 Eki (*)
+|style="background:#FFC2C2" |[https://www.sozcu.com.tr/iste-ozgur-ozel-in-masasindaki-anket-p98582 CHP]
+|2.012
+|33,7
+| style="background:#FFC2C2" |'''36,0'''
+|6,5
+|2,2
+|7,9
+|5,4
+|3,7
+|–
+|4,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,3
+|-
+|5-13 Eki
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|6.137
+| style="background:#FFF1C4" |'''34,7'''
+|27,7
+|11,8
+|7,4
+|11,1
+|–
+|–
+|–
+|7,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |7,0
+|-
+|1-5 Eki
+|style="background:#FFC2C2" |[https://web.archive.org/web/20250427200615/https://politpro.eu/en/turkey/institute/saros SAROS]
+|3.217
+|30,4
+| style="background:#FFC2C2" |'''34,1'''
+|9,8
+|4,3
+|9,4
+|4,5
+|2,4
+|1,2
+|4,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,7
+|-
+|Ekim
+|style="background:#FFF1C4" |[https://www.haber7.com/guncel/haber/3586604-son-ankette-iki-parti-basabas-terorsuz-turkiyede-son-rakamlar Areda Survey]
+|– 
+|31,6
+| style="background:#FFC2C2" |'''32,3'''
+|9,3
+|5,5
+|9,4
+|4,6
+|2,9
+|– 
+|4,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,7
+|-
+|Ekim
+|style="background:#FFF1C4" |[https://archive.today/20251107184222/https://x.com/BetimarMerkez/status/1854877386745032720 BETİMAR]
+|–
+| style="background:#FFF1C4" |'''31,4'''
+|30,1
+|10,4
+|4,4
+|10,0
+|3,5
+|3,9
+|1,4
+|4,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,3
+|-
+|Ekim
+|[https://archive.today/20251026135217/https://x.com/AdaArastirma/status/1848798648660091009 ADA]
+| –
+|29,3
+| style="background:#FFC2C2" |'''32,2'''
+|11,7
+|3,1
+|10,0
+|5,9
+|4,0
+|1,4
+|2,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,9
+|-
+|Ekim
+|[https://web.archive.org/web/20251228111416/https://www.yeniarayis.com/yazi/istanbul-ekonomi-arastirma-turkiye-raporunun-verilerini-chp-ak-partinin-4-puan-onunde-8171 Türkiye Raporu]
+|–
+|29,3
+| style="background:#FFC2C2" |'''33,5'''
+|10,0
+|4,5
+|11,1
+|2,2
+|5,3
+|–
+|4,1
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,2
+|-
+|22-29 Eyl
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/1844074303614017734 Asal]
+|2.520
+|30,7
+| style="background:#FFC2C2" |'''33,1'''
+|9,6
+|3,9
+|9,3
+|4,4
+|3,5
+|1,5
+|4,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,4
+|-
+|22-27 Eyl
+|[https://archive.today/20251026111708/https://x.com/ozdemirarastirm/status/1843750633020764201 Özdemir]
+|2.000
+|26,3
+| style="background:#FFC2C2" |'''30,4'''
+|9,9
+|5,8
+|12,2
+|6,6
+|3,2
+|1,3
+|4,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,1
+|-
+|19-22 Eyl
+|style="background:#D0EBFF" |[https://web.archive.org/web/20250403072543/https://www.toplum.org.tr/wp-content/uploads/2024/10/Toplum-2024-Toplum-Calismalari-Enstitusu.pdf Toplum Çlş. Ens.]
+|1.514
+|28,9
+| style="background:#FFC2C2" |'''32,7'''
+|11,7
+|3,6
+|8,3
+|3,7
+|4,7
+|2,0
+|4,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,8
+|-
+|12-19 Eyl
+|[https://web.archive.org/web/20250322152017/https://www.sozcu.com.tr/metropoll-un-eylul-anketi-chp-ve-akp-kafa-kafaya-p90991 MetroPOLL]
+|1.576
+| style="background:#FFF1C4" |'''31,9'''
+|31,4
+|9,3
+|4,9
+|9,6
+|3,9
+|3,7
+|1,7
+|3,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,5
+|-
+|16-18 Eyl
+|style="background:#D0EBFF" |[https://web.archive.org/web/20251101071102/https://kisadalga.net/haber/politika/anket-bugun-secim-olsa-hangi-partiye-oy-verirsiniz-111179 AREA]
+|2.044
+|28,0
+| style="background:#FFC2C2" |'''34,5'''
+|10,2
+|5,3
+|9,8
+|4,0
+|4,3
+|2,8
+|1,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |6,5
+|-
+|13-16 Eyl
+|[https://archive.today/20251107185355/https://x.com/YoneylemSosyal/status/1836672127946105117 Yöneylem]
+|2.100
+|30,2
+| style="background:#FFC2C2" |'''34,7'''
+|9,4
+|4,0
+|9,6
+|3,7
+|3,9
+|1,2
+|3,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,5
+|-
+|4-11 Eyl
+|style="background:#FFC2C2" |[https://archive.today/20251108082336/https://x.com/BurhanEptemli/status/1836091517049380895 SAROS]
+|3.126
+|30,3
+| style="background:#FFC2C2" |'''34,1'''
+|8,7
+|3,8
+|9,4
+|4,9
+|2,6
+|2,4
+|3,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,8
+|-
+|Eylül
+|[https://medyascope.tv/2024/10/10/akp-kilpayi-onde-ama-anketlere-gore-asil-iktidar-kararsiz-secmen/ PanoramaTR]
+|–
+| style="background:#FFF1C4" |'''36,0'''
+|34,8
+|7,0
+|3,2
+|9,9
+|2,3
+|2,7
+|–
+|4,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,2
+|-
+|Eylül
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''33,5'''
+|30,3
+|10,4
+|5,4
+|11,1
+|–
+|–
+|–
+|9,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |3,2
+|-
+|Eylül
+|style="background:#FFF1C4" |[https://www.haber7.com/guncel/haber/3586604-son-ankette-iki-parti-basabas-terorsuz-turkiyede-son-rakamlar Areda Survey]
+|– 
+| style="background:#FFF1C4" |'''33,2'''
+|32,3
+|10,3
+|4,3
+|8,7
+|4,4
+|2,7
+|– 
+|4,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,9
+|-
+|Eylül
+|style="background:#FFF1C4" |[https://archive.today/20251107184222/https://x.com/BetimarMerkez/status/1854877386745032720 BETİMAR]
+|–
+|29,2
+| style="background:#FFC2C2" |'''31,8'''
+|10,8
+|3,8
+|9,1
+|3,6
+|4,2
+|1,9
+|5,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,6
+|-
+|Eylül
+|style="background:#FFC2C2" |[https://x.com/AksoyArastirma/status/1843252831135867333 Aksoy]
+|1.537
+|30,5
+| style="background:#FFC2C2" |'''32,6'''
+|9,9
+|4,7
+|8,3
+|4,3
+|3,5
+|1,6
+|4,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,1
+|-
+|17-27 Ağu
+|style="background:#FFF1C4" |[https://archive.today/20251101143117/https://x.com/AsalArastirma/status/1832858116582514867 Asal]
+|2.000
+|29,8
+| style="background:#FFC2C2" |'''34,5'''
+|10,1
+|4,4
+|9,3
+|4,6
+|3,8
+|1,1
+|2,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,7
+|-
+|10-17 Ağu
+|[https://web.archive.org/web/20240908123258/https://serbestiyet.com/haberler/metropol-agustos-anketi-ak-parti-yeniden-birinci-parti-180679/ MetroPOLL]
+|1.500
+| style="background:#FFF1C4" |'''33,0'''
+|28,2
+|7,0
+|5,3
+|10,1
+|5,1
+|4,0
+|3,0
+|4,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,8
+|-
+|Ağustos
+|style="background:#FFF1C4" |[https://www.sozcu.com.tr/chp-yuzde-34-7-akp-yuzde-29-3-p81806 BETİMAR]
+|1.500
+|29,4
+| style="background:#FFC2C2" |'''34,7'''
+|9,9
+|3,2
+|8,0
+|6,5
+|3,9
+|1,0
+|3,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5,3
+|-
+|Ağustos
+|style="background:#FFF1C4" |[https://www.youtube.com/watch?v=BhtsqajCKnQ GENAR]
+|2.200
+| style="background:#FFF1C4" |'''34,2'''
+|33,1
+|9,0
+|3,6
+|9,2
+|4,4
+|3,3
+|–
+|3,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,1
+|-
+|Ağustos
+|style="background:#FFF1C4" |[https://www.youtube.com/watch?v=PJOHsTutMm4 Optimar]
+|–
+|28,2
+| style="background:#FFC2C2" |'''32,5'''
+|8,7
+|6,2
+|–
+|–
+|–
+|–
+|24,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,3
+|-
+|10-17 Tem
+|style="background:#FFF1C4" |[https://artigercek.com/politika/son-secim-anketi-akp-ana-muhalefete-yerlesti-311574h Asal]
+|2.000
+|31,5
+| style="background:#FFC2C2" |'''33,2'''
+|9,5
+|4,7
+|9,1
+|4,3
+|3,5
+|1,0
+|3,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,7
+|-
+|12-16 Tem
+|[https://medyascope.tv/2024/07/30/metropoll-anketi-chp-ve-akp-arasindaki-fark-5-puani-gecti/ MetroPOLL]
+|1.699
+|26,1
+| style="background:#FFC2C2" |'''33,8'''
+|7,6
+|5,8
+|10,3
+|4,7
+|5,7
+|1,4
+|4,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |7,7
+|-
+|4-7 Tem
+|style="background:#D0EBFF" |[https://archive.today/20251101143423/https://x.com/areaarastirma/status/1810928619213992174 AREA]
+|2.056
+|29,0
+| style="background:#FFC2C2" |'''32,1'''
+|10,4
+|6,1
+|9,6
+|4,3
+|5,0
+|–
+|3,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,1
+|-
+|Temmuz
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''29,0'''
+|28,5
+|11,0
+|5,0
+|11,3
+|–
+|–
+|–
+|15,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,5
+|-
+|Temmuz
+|[https://t24.com.tr/haber/ertugrul-ozkok-son-anket-haniye-icin-bayragi-yariya-indirmek-sokak-hayvanlarini-oldurmek-akp-ye-yaramadi,1178241 PanoramaTR]
+|–
+|31,8
+| style="background:#FFC2C2" |'''35,4'''
+|6,7
+|1,7
+|10,3
+|3,5
+|5,3
+|1,8
+|3,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,6
+|-
+|26-30 Haz
+|[https://archive.today/20251108083522/https://x.com/YoneylemSosyal/status/1810205192513626616 Yöneylem]
+|2.400
+|31,0
+| style="background:#FFC2C2" |'''34,5'''
+|9,1
+|4,4
+|9,1
+|3,8
+|4,0
+|1,1
+|3,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,5
+|-
+|23-26 Haz
+|[https://web.archive.org/web/20251101111546/https://ideapolitik.com/wp-content/uploads/2024/07/IdeaPolitik-Enstitu-Oy-Oranlari-ve-Yasam-Memnuniyeti-Raporu-Temmuz-2024.pdf İdeapolitik]
+|1.824
+|34,3
+| style="background:#FFC2C2" |'''35,2'''
+|5,6
+|3,6
+|12,4
+|4,2
+|3,2
+|0,5
+|2,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,9
+|-
+|7-14 Haz
+|[https://web.archive.org/web/20240711124819/https://halktv.com.tr/siyaset/erdoganin-cani-uc-ay-ust-uste-ayni-seye-sikildi-851201h PanoramaTR]
+|2.160
+|32,1
+| style="background:#FFC2C2" |'''35,0'''
+|7,1
+|2,7
+|9,0
+|6,0
+|3,6
+|1,4
+|3,2
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,9
+|-
+|5-11 Haz
+|[https://archive.today/20251107185027/https://x.com/ozersencar1/status/1811282545121902904 MetroPOLL]
+|1.500
+|32,4
+| style="background:#FFC2C2" |'''32,8'''
+|7,0
+|5,8
+|10,5
+|4,5
+|–
+|–
+|7,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,4
+|-
+|31 May-3 Haz
+|[https://archive.today/20251109192628/https://x.com/YoneylemSosyal/status/1798610117203726815 Yöneylem]
+|2.036
+|31,4
+| style="background:#FFC2C2" |'''33,9'''
+|8,3
+|4,7
+|9,7
+|4,4
+|3,7
+|1,2
+|2,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,5
+|-
+|Haziran
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''32,3'''
+|27,7
+|11,5
+|6,3
+|9,9
+|–
+|–
+|–
+|12,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,6
+|-
+|28-31 May
+|style="background:#FFF1C4" |[https://web.archive.org/web/20240624090056/https://www.hurriyet.com.tr/yazarlar/abdulkadir-selvi/anketler-yeni-sinyaller-veriyor-42480292 Areda Survey]
+|2.503
+|32,0
+| style="background:#FFC2C2" |'''34,0'''
+|7,5
+|4,9
+|9,0
+|4,8
+|–
+|–
+|7,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,0
+|-
+|24-28 May
+|style="background:#FFF1C4" |[https://archive.today/20251107184220/https://x.com/AsalArastirma/status/1796033673990439299 Asal]
+|2.000
+|30,6
+| style="background:#FFC2C2" |'''31,5'''
+|10,1
+|3,9
+|9,6
+|5,7
+|3,2
+|1,6
+|3,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,9
+|-
+|17-23 May
+|style="background:#FFC2C2" |[https://twitter.com/BurhanEptemli/status/1797212092023370084 SAROS]
+|3.114
+|31,7
+| style="background:#FFC2C2" |'''33,6'''
+|8,2
+|2,5
+|9,7
+|5,1
+|3,1
+|2,6
+|3,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,9
+|-
+|11-18 May
+|[https://web.archive.org/web/20240527110851/https://twitter.com/ozersencar1/status/1795049521719750730 MetroPOLL]
+|1.700
+|29,1
+| style="background:#FFC2C2" |'''33,2'''
+|10,3
+|3,7
+|9,2
+|6,5
+|3,6
+|1,5
+|2,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,1
+|-
+|Mayıs
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''33,6'''
+|27,8
+|9,9
+|6,1
+|10,9
+|–
+|–
+|–
+|11,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,8
+|-
+! colspan="3" |1 Mayıs
+! colspan="11" |[[İYİ Parti]]'nin genel başkanı [[Müsavat Dervişoğlu]] oldu.<ref>{{Web kaynağı|url=https://yetkinreport.com/2024/04/27/iyi-partide-kurultay-gunu-yeni-liderini-sececek/|başlık=Akşener veda etti: İYİ Parti'nin yeni lideri Müsavat Dervişoğlu|erişimtarihi=3 Eylül 2024|arşivtarihi=30 Nisan 2024|arşivurl=https://web.archive.org/web/20240430023004/https://yetkinreport.com/2024/04/27/iyi-partide-kurultay-gunu-yeni-liderini-sececek/|tarih=27 Nisan 2024|ölüurl=hayır|dil=tr-TR|çalışma=YetkinReport|soyadı=}}</ref>
+|-
+|26-29 Nis
+|[https://archive.today/20251107184243/https://x.com/YoneylemSosyal/status/1785561653641146372 Yöneylem]
+|2.222
+|30,9
+| style="background:#FFC2C2" |'''34,1'''
+|8,3
+|3,9
+|9,4
+|6,0
+|3,5
+|1,2
+|rowspan="21" {{N/A}}
+|2,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,2
+|-
+|17-24 Nis
+|[https://archive.today/20251108083048/https://x.com/ozersencar1/status/1793639984403980653 MetroPOLL]
+|2.235
+|31,1
+| style="background:#FFC2C2" |'''35,9'''
+|7,9
+|2,4
+|8,4
+|6,1
+|4,2
+|0,7
+|3,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,8
+|-
+|20-22 Nis
+|style="background:#D0EBFF" |[https://web.archive.org/web/20250317133005/https://kisadalga.net/haber/detay/area-arastirma-hangi-parti-birinci-sirada-chp-mi-akp-mi_98516 AREA]
+|3.062
+|32,5
+| style="background:#FFC2C2" |'''34,4'''
+|9,1
+|3,0
+|9,9
+|5,6
+|4,0
+| –
+|1,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,9
+|-
+|20-21 Nis
+|style="background:#FFF1C4" |[https://archive.today/20251108083545/https://x.com/AsalArastirma/status/1782879556707270727 Asal]
+|2.000
+| style="background:#FFF1C4" |'''32,2'''
+|26,5
+|9,8
+|5,6
+|9,1
+|4,5
+|4,2
+|2,6
+|5,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5,7
+|-
+|5-7 Nis
+|[https://bizimtv.com.tr/guncel/ertugrul-ozkok-31-mart-gecesi-ozel-raporu-o-gece-en-cok-kimler-sevindi-kimler-ofk-101057h KONDA]
+|2.920
+|27,3
+| style="background:#FFC2C2" |'''29,9'''
+|10,2
+|4,0
+|9,8
+|–
+|–
+|–
+|18,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,6
+|-
+|Nisan
+|[https://bianet.org/haber/turkiye-raporu-chp-yukselmeye-akp-dusmeye-devam-ediyor-294292 Türkiye Raporu]
+|2.000
+|29,8
+| style="background:#FFC2C2" |'''35,2'''
+|7,7
+|4,0
+|10,5
+|5,7
+|3,4
+|0,9
+|2,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5,4
+|-
+!31 Mart
+![[2024 Türkiye yerel seçimleri|Yerel seçimler]]
+!46.046.499
+!32,42
+| style="background:#FFC2C2" |'''34,47'''
+!6,58
+!4,59
+!5,61
+!6,98
+!2,56
+!0,61
+!6,18
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,05
+|-
+|20-21 Şubat
+|[https://archive.today/20251109192700/https://x.com/metropoll/status/1765284077278474430 MetroPOLL]
+|1.770
+| style="background:#FFF1C4" |'''33,2'''
+|25,2
+|8,4
+|9,2
+|11,5
+|5,8
+|1,9
+|1,7
+|3,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,0
+|-
+|Şubat
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''32,5'''
+|23,7
+|9,5
+|7,4
+|10,4
+|–
+|–
+|–
+|16,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,8
+|-
+|21-29 Oca
+|style="background:#FFF1C4" |[https://archive.today/20251107184315/https://x.com/AsalArastirma/status/1758553675348201655 Asal]
+|2.000
+| style="background:#FFF1C4" |'''34,8'''
+|23,2
+|9,7
+|8,5
+|9,4
+|4,8
+|3,7
+|2,1
+|3,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,6
+|-
+|12-15 Oca
+|[https://archive.today/20251109192713/https://x.com/metropoll/status/1756951589242216741 MetroPOLL]
+|1.565
+| style="background:#FFF1C4" |'''34,6'''
+|25,1
+|9,0
+|10,1
+|10,3
+|1,9
+|3,2
+|1,3
+|4,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,5
+|-
+|8-14 Oca
+|[https://pbs.twimg.com/media/GIINClsW0AAMPcd?format=jpg&name=large PanoramaTR]
+|2.490
+| style="background:#FFF1C4" |'''31,7'''
+|23,5
+|10,2
+|5,7
+|8,4
+|5,4
+|6,3
+|3,0
+|5,8
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,2
+|-
+|Ocak
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''32,7'''
+|23,2
+|12,3
+|7,9
+|11,3
+|–
+|–
+|–
+|12,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,5
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|}
+
+=== 2023 ===
+{| class="wikitable hover-highlight" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Parti
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+|-
+!En Yüksek
+|style="background:#FFF1C4" |'''38,80'''
+|28,10
+|12,10
+|11,50
+|12,10
+|5,00
+|6,00
+|4,10
+|-
+!En Düşük
+|style="background:#FFF1C4" |'''31,20'''
+|20,20
+|7,00
+|4,90
+|8,40
+|1,80
+|1,80
+|1,30
+|}
+{| class="wikitable hover-highlight mw-collapsible mw-collapsed" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:100px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+|-
+|28-29 Ara
+|[https://web.archive.org/web/20240109091233/https://www.gazeteduvar.com.tr/kararsizlar-ucuncu-parti-yeniden-refahta-dikkat-ceken-yukselis-galeri-1660370 Yöneylem]
+|2.400
+| style="background:#FFF1C4" |'''33,3'''
+|25,2
+|10,3
+|5,5
+|9,4
+|5,0
+|4,0
+|2,2
+|5,1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,1
+|-
+|8-15 Ara
+|[https://archive.today/20251101122755/https://x.com/ambargo_tv/status/1740051491904168205/ PanoramaTR]
+|2.236
+| style="background:#FFF1C4" |'''32,6'''
+|22,0
+|10,9
+|4,9
+|8,7
+|4,6
+|6,0
+|4,1
+|6,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,6
+|-
+|9-13 Ara (*)
+|[https://web.archive.org/web/20250220202547/https://www.gazetegercek.com.tr/bu-pazar-secim-olsa-anketinden-sasirtan-oranlar/127972/ MetroPOLL]
+|2.870
+| style="background:#FFF1C4" |'''38,3'''
+|28,1
+|7,0
+|8,2
+|10,8
+|2,0
+|1,8
+|1,6
+|2,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,2
+|-
+|1-2 Ara
+|[https://web.archive.org/web/20231215124046/https://www.gercekgundem.com/siyaset/yoneylemden-bu-pazar-milletvekili-secimi-olsa-oyunuzu-kime-verirsiniz-anketi-akpnin-oyu-14-mayisin-da-gerisine-dustu-444222 Yöneylem]
+|2.402
+| style="background:#FFF1C4" |'''32,8'''
+|26,0
+|10,6
+|5,5
+|9,5
+|4,3
+|4,5
+|2,5
+|4,3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |6,8
+|-
+|30 Kas-2 Ara
+|style="background:#D0EBFF" |[https://archive.today/20251021211558/https://x.com/areaarastirma/status/1731578108904390967 AREA]
+|3.012
+| style="background:#FFF1C4" |'''34,2'''
+|26,1
+|10,2
+|7,2
+|9,5
+|2,7
+|4,6
+|3,1
+|2,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,1
+|-
+|Aralık
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''35,4'''
+|23,6
+|10,2
+|7,2
+|11,1
+|–
+|–
+|–
+|12,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,8
+|-
+|15-19 Kas
+|[https://archive.today/20251101122554/https://x.com/ozersencar1/status/1733065104936014070 MetroPOLL]
+|1.800
+| style="background:#FFF1C4" |'''38,8'''
+|23,4
+|9,9
+|9,0
+|11,3
+|1,8
+|1,8
+|1,3
+|2,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |15,4
+|-
+! colspan="3" |8 Kasım
+! colspan="10" |[[Cumhuriyet Halk Partisi|CHP]]'nin genel başkanı [[Özgür Özel]] [[Cumhuriyet Halk Partisi 38. Olağan Kurultayı|oldu]].<ref>{{Web kaynağı|url=https://www.bbc.com/turkce/articles/c0v283jjp7vo|başlık=Özgür Özel: CHP'de 13 yıllık Kemal Kılıçdaroğlu dönemine son veren değişimci yeni genel başkan|erişimtarihi=5 Kasım 2023|arşivtarihi=5 Kasım 2023|arşivurl=https://web.archive.org/web/20231105014222/https://www.bbc.com/turkce/articles/c0v283jjp7vo|tarih=5 Kasım 2023|ölüurl=hayır|dil=Türkçe|çalışma=BBC News Türkçe}}</ref>
+|-
+|6-8 Kas
+|[https://www.t24.com.tr/foto-haber/son-secim-anketi-hangi-parti-yuzde-kac-oy-aliyor-secmen-hangi-mesaji-veriyor,27081 Yöneylem]
+|2.400
+| style="background:#FFF1C4" |'''32,9'''
+|24,3
+|10,0
+|7,4
+|9,3
+|4,1
+|3,0
+|4,0
+|5,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,6
+|-
+|Kasım
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''32,7'''
+|23,0
+|9,2
+|11,5
+|10,7
+|–
+|–
+|–
+|13,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,7
+|-
+|10-16 Eki (*)
+|[https://archive.today/20251101185747/https://x.com/ozersencar1/status/1720395003900399684 MetroPOLL]
+|1.691
+| style="background:#FFF1C4" |'''38,2'''
+|25,0
+|7,7
+|9,4
+|9,7
+|2,1
+|2,3
+|–
+|5,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |13,2
+|-
+|5-10 Eki
+|style="background:#FFF1C4" |[https://archive.today/20251101185716/https://x.com/AsalArastirma/status/1713646066942247383 Asal]
+|2.600
+| style="background:#FFF1C4" |'''34,5'''
+|20,2
+|12,1
+|8,0
+|9,8
+|2,0
+|2,7
+|3,0
+|7,7
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |14,3
+|-
+|Ekim
+|[https://web.archive.org/web/20250105003120/https://kontent.konda.com.tr/rapor#section2:~:text=biri%20yeterli%20buluyor.-,1.%20Bug%C3%BCn%20Se%C3%A7im%20Olsa,-5%2D6%20ve KONDA]
+|–
+| style="background:#FFF1C4" |'''31,9'''
+|21,6
+|10,5
+|10,9
+|12,1
+|–
+|–
+|–
+|13,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,3
+|-
+|26-29 Eyl
+|[https://web.archive.org/web/20240514024140/https://www.rudaw.net/turkish/middleeast/turkey/221020238 Yöneylem]
+|2.398
+| style="background:#FFF1C4;" |'''31,2'''
+|21,5
+|11,5
+|8,1
+|11,0
+|4,1
+|5,3
+|2,7
+|4,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,7
+|-
+|14-25 Tem
+|style="background:#FFF1C4" |[https://archive.today/20251101185545/https://x.com/AsalArastirma/status/1689558179418419200 Asal]
+|2.500
+| style="background:#FFF1C4;" |'''33,5'''
+|23,7
+|10,2
+|9,1
+|8,4
+|3,5
+|2,0
+|2,2
+|7,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,8
+|-
+|8-10 Haz
+|[https://archive.today/20251101185356/https://x.com/ozersencar1/status/1676863014375419905 MetroPOLL]
+|2.113
+| style="background:#FFF1C4;" |'''38,8'''
+|25,5
+|8,3
+|7,0
+|9,5
+|2,9
+|3,0
+|2,6
+|2,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |13,3
+|-
+! colspan="3" |28 Mayıs
+! colspan="10" |[[Millet İttifakı]] dağıldı.
+|-
+!14 Mayıs
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|}
+
+== Anketlerin ortalamaları ve ortancaları ==
+Bu başlıkta, ülke genelinde yapılan anketlerdeki partilerin oy oranlarının ortalaması ve ortanca ([[medyan]]) değerleri gösterilmektedir. Kararsızlar dağıtıldıktan sonraki sonuçlar baz alınmıştır. Partiler son genel seçim sonuçlarına göre sıralanmıştır. Parantez içindeki sayılar ise o ay içinde yapılan anket sayısını göstermektedir. Yalnızca tek bir anketin yapıldığı ayların verisi listeye dahil edilmemiştir, ayrıca eğer bir ay içerisinde partilerden herhangi birinin oranı hiçbir ankette belirtilmemiş veya sadece bir ankette belirtilmiş ise söz konusu partinin o ay içerisindeki ortalaması veya ortanca değeri hesaplanmamıştır. Bazı aylarda yapılan anket sayısında normale göre bir düşüş ya da artış olursa verilerde sapmalar olabilir.
+
+"Diğer" olarak belirtilen partiler anketten ankete çok değişkenlik gösterdiğinden burada ayrı bir kategoride belirtilmemiştir. Örneğin; 5-7 Nisan 2024 tarihlerinde yapılmış KONDA Araştırma'nın anketinde ilk 5 parti dışında kalan tüm partilerin oranı"diğer" adı altında verilmişken, listede onun üstünde bulunan 20-21 Nisan 2024 tarihlerinde yapılmış Asal Araştırma'nın anketinde 8 partinin oyu ayrı ayrı verilmiş, geri kalanı"diğer" olarak belirtilmiştir.
+
+=== Ortalamalar ===
+{| class="wikitable hover-highlight" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! style="width:3em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:3em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:3em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:3em;" |[[İYİ Parti|İYİ]]
+! style="width:3em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:3em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:3em;" |[[Zafer Partisi|ZP]]
+! style="width:3em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:3em;" |[[Anahtar Parti|A]]
+! style="width:3em;" |[[Yeni Parti (2026)|YEP]]
+! rowspan="2" style="width:3em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeni Parti (2026)}}; width:40px;" |
+|-
+|Ağustos 2026 (8)
+|style="background:#FFF1C4" |'''34,10'''
+|8,71
+|8,28
+|7,24
+|9,71
+|2,04
+|3,13
+|1,34
+|2,88
+|19,18
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |14,92
+|-
+|Temmuz 2026 (4)
+|style="background:#FFF1C4" |'''35,58'''
+|11,53
+|8,25
+|4,93
+|8,63
+|2,80
+|3,38
+|1,30
+|3,38
+|18,25
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |17,33
+|-
+|Haziran 2026 (4)
+| style="background:#FFF1C4" |'''33,20'''
+|29,45
+|7,38
+|6,63
+|8,98
+|3,35
+|3,58
+|1,83
+|3,20
+|rowspan="27" {{NA}}
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |3,75
+|-
+|Mayıs 2026 (6)
+| style="background:#FFF1C4" |'''32,92'''
+|30,18
+|8,40
+|6,35
+|9,10
+|2,72
+|3,55
+|1,18
+|2,10
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |2,74
+|-
+|Nisan 2026 (7)
+| style="background:#FFF1C4" |'''33,29'''
+|30,87
+|8,23
+|5,91
+|9,07
+|2,51
+|3,39
+|1,26
+|2,76
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |2,42
+|-
+|Mart 2026 (8)
+| style="background:#FFF1C4" |'''33,20'''
+|30,31
+|7,75
+|5,80
+|8,66
+|2,56
+|3,39
+|1,32
+|3,38
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |2,89
+|-
+|Şubat 2026 (8)
+| style="background:#FFF1C4" |'''33,01'''
+|31,36
+|7,59
+|5,81
+|8,76
+|2,68
+|3,73
+|1,30
+|3,18
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |1,65
+|-
+|Ocak 2026 (6)
+|31,87
+|style="background:#FFC2C2" |'''32,03'''
+|7,70
+|5,88
+|8,98
+|3,14
+|3,80
+|1,23
+|3,90
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |0,16
+|-
+|Aralık 2025 (7)
+|31,41
+|style="background:#FFC2C2" |'''33,18'''
+|6,74
+|5,72
+|8,66
+|2,72
+|3,83
+|1,52
+|3,95
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |1,77
+|-
+|Kasım 2025 (10)
+| style="background:#FFF1C4" |'''32,45''' 
+|32,27
+|7,05
+|5,73
+|8,77
+|2,76
+|4,24
+|1,35
+|3,93
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |0,18
+|-
+|Ekim 2025 (7)
+|32,48
+|style="background:#FFC2C2" |'''32,87'''
+|7,17
+|5,38
+|8,77
+|2,92
+|4,07
+|1,18
+|2,65
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |0,39
+|-
+|Eylül 2025 (12)
+|31,65
+|style="background:#FFC2C2" |'''33,56'''
+|7,45
+|5,15
+|8,89
+|2,84
+|4,62
+|1,31
+|2,31
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |1,91
+|-
+|Ağustos 2025 (9)
+|31,49
+|style="background:#FFC2C2" |'''31,92'''
+|7,60
+|5,67
+|9,30
+|2,97
+|4,70
+|1,25
+|2,64
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |0,43
+|-
+|Temmuz 2025 (13)
+|32,42
+|style="background:#FFC2C2" |'''34,43'''
+|7,34
+|4,24
+|8,95
+|2,68
+|4,41
+|1,86
+|2,19
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |2,01
+|-
+|Haziran 2025 (11)
+|32,74
+|style="background:#FFC2C2" |'''35,58'''
+|8,47
+|4,39
+|8,90
+|3,00
+|3,85
+|1,17
+|2,15
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |2,84
+|-
+|Mayıs 2025 (9)
+|32,21
+|style="background:#FFC2C2" |'''33,52'''
+|8,49
+|4,63
+|9,33
+|2,79
+|3,52
+|1,32
+|1,60
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |1,31
+|-
+|Nisan 2025 (7)
+|32,36
+|style="background:#FFC2C2" |'''34,87'''
+|8,24
+|4,23
+|8,94
+|2,74
+|3,67
+|1,47
+|1,38
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |2,51
+|-
+|Mart 2025 (6)
+|30,11
+|style="background:#FFC2C2" |'''32,52'''
+|8,40
+|5,52
+|9,03
+|3,50
+|4,48
+|1,57
+|1,85
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,41
+|-
+|Şubat 2025 (7)
+|31,31
+| style="background:#FFC2C2" |'''32,51'''
+|8,20
+|4,91
+|9,40
+|3,41
+|4,83
+|1,43
+|1,92
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,20
+|-
+|Ocak 2025 (9)
+| style="background:#FFF1C4" |'''31,31'''
+|30,64
+|8,71
+|5,14
+|9,56
+|3,21
+|4,63
+|1,72
+|1,98
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,67
+|-
+|Aralık 2024 (12)
+|style="background:#FFF1C4" |'''32,02'''
+|30,84
+|9,27
+|5,22
+|9,29
+|3,26
+|4,16
+|1,59
+|1,86
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,18
+|-
+|Kasım 2024 (8)
+|30,40
+|style="background:#FFC2C2" |'''31,62'''
+|8,26
+|5,75
+|9,61
+|3,95
+|4,52
+|1,22
+|2,40
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,22
+|-
+|Ekim 2024 (10)
+|style="background:#FFF1C4" |'''31,66'''
+|31,45
+|8,83
+|5,31
+|9,64
+|3,88
+|4,59
+|1,57
+| rowspan="7" {{N/A}}
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,21
+|-
+|Eylül 2024 (12)
+|30,72
+| style="background:#FFC2C2" |'''32,72'''
+|9,77
+|4,39
+|9,61
+|4,16
+|3,54
+|1,82
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,00
+|-
+|Ağustos 2024 (4)
+|31,60
+|style="background:#FFC2C2" |'''32,62'''
+|9,00
+|4,12
+|9,15
+|5,15
+|3,75
+|1,70
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,02
+|-
+|Temmuz 2024 (5)
+|29,48
+|style="background:#FFC2C2" |'''32,60'''
+|9,04
+|4,66
+|10,12
+|4,20
+|4,87
+|1,40
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,12
+|-
+|Haziran 2024 (6)
+|32,25
+|style="background:#FFC2C2" |'''33,18'''
+|8,10
+|4,58
+|10,10
+|4,58
+|3,62
+|1,05
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,93
+|-
+|Mayıs 2024 (5)
+|31,40
+|style="background:#FFC2C2" |'''32,02'''
+|9,20
+|4,22
+|9,68
+|5,52
+|3,30
+|1,90
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,62
+|-
+|Nisan 2024 (6)
+|30,63
+|style="background:#FFC2C2" |'''32,67'''
+|8,83
+|3,82
+|9,52
+|5,58
+|3,86
+|1,35
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,04
+|-
+![[2024 Türkiye yerel seçimleri|31 Mart 2024]]
+!32,42
+| style="background:#FFC2C2" |'''34,47'''
+!6,58
+!4,59
+!5,61
+!6,98
+!2,56
+!0,61
+!–
+!–
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,05
+|-
+|Şubat 2024 (2)
+| style="background:#FFF1C4;" |'''32,85'''
+|24,45
+|8,95
+|8,30
+|10,95
+|–
+|–
+|–
+| rowspan="5" {{N/A}}
+| rowspan="5" {{NA}}
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,40
+|-
+|Ocak 2024 (4)
+| style="background:#FFF1C4;" |'''33,45'''
+|23,75
+|10,30
+|8,05
+|9,85
+|4,03
+|4,40
+|2,13
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,70
+|-
+|Aralık 2023 (6)
+| style="background:#FFF1C4;" |'''34,43'''
+|25,17
+|9,87
+|4,42
+|9,84
+|3,72
+|4,18
+|2,70
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,26
+|-
+|Kasım 2023 (3)
+| style="background:#FFF1C4;" |'''34,80'''
+|23,57
+|9,70
+|9,30
+|10,43
+|2,95
+|2,40
+|2,65
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,23
+|-
+|Ekim 2023 (3)
+| style="background:#FFF1C4" |'''34,87'''
+|22,27
+|10,10
+|9,43
+|10,53
+|2,05
+|2,50
+|–
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |12,60
+|-
+![[2023 Türkiye genel seçimleri|14 Mayıs 2023]]
+! style="background:#FFF1C4" |35,62
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!–
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|}
+
+=== Ortancalar ===
+Bu alt başlıkta, anket ortalamalarının aksine, anketlerin ortanca değerleri sunulmuştur. Anket sonuçları; metodolojik farklılıklar, örneklem büyüklüğü, veri toplama zamanlaması ve anket şirketlerinin bilinçli veya bilinçsiz önyargıları gibi faktörlerden dolayı değişiklik gösterebilir. Bu tür durumlarda ortalama değerler, aşırı uç değerlerden etkilenebileceğinden yanıltıcı sonuçlar verebilmektedir. Bu nedenle, aylık yapılan anketlerin merkezi eğilimini daha farklı bir açıdan görmek için ortanca değerler hesaplanmış ve aşağıdaki tabloda yer almıştır.
+{| class="wikitable hover-highlight" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! style="width:3em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:3em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:3em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:3em;" |[[İYİ Parti|İYİ]]
+! style="width:3em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:3em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:3em;" |[[Zafer Partisi|ZP]]
+! style="width:3em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:3em;" |[[Anahtar Parti|A]]
+! style="width:3em;" |[[Yeni Parti (2026)|YEP]]
+! rowspan="2" style="width:3em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeni Parti (2026)}}; width:40px;" |
+|-
+|Ağustos 2026 (8)
+|style="background:#FFF1C4" |'''33,75'''
+|8,50
+|8,30
+|7,35
+|9,65
+|2,15
+|3,25
+|1,20
+|2,75
+|20,00
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |13,75
+|-
+|Temmuz 2026 (4)
+|style="background:#FFF1C4" |'''35,60'''
+|10,80
+|8,60
+|4,80
+|8,55
+|2,80
+|3,50
+|1,40
+|3,45
+|17,95
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |17,65
+|-
+|Haziran 2026 (4)
+| style="background:#FFF1C4" |'''32,70'''
+|29,50
+|7,65
+|6,70
+|9,20
+|3,40
+|3,05
+|1,70
+|3,30
+|rowspan="27" {{NA}}
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |3,20
+|-
+|Mayıs 2026 (6)
+| style="background:#FFF1C4" |'''34,05'''
+|30,85
+|8,65
+|5,95
+|9,00
+|2,85
+|2,95
+|1,10
+|2,00
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |3,20
+|-
+|Nisan 2026 (7)
+| style="background:#FFF1C4" |'''34,10'''
+|30,30
+|8,20
+|5,60
+|9,20
+|2,10
+|3,10
+|1,20
+|2,40
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |3,80
+|-
+|Mart 2026 (8)
+| style="background:#FFF1C4" |'''33,80'''
+|29,35
+|8,05
+|5,55
+|8,70
+|2,55
+|3,10
+|1,30
+|3,65
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |4,45
+|-
+|Şubat 2026 (8)
+| style="background:#FFF1C4" |'''33,25'''
+|31,60
+|8,15
+|5,65
+|8,80
+|2,60
+|3,60
+|1,40
+|3,30
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |1,65
+|-
+|Ocak 2026 (6)
+| style="background:#FFF1C4" |'''32,30'''
+|31,35
+|8,10
+|5,65
+|8,90
+|3,00
+|3,30
+|1,20
+|4,10
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"  |0,95
+|-
+|Aralık 2025 (7)
+|31,30
+|style="background:#FFC2C2" |'''32,10'''
+|7,10
+|5,25
+|9,10
+|2,80
+|3,95
+|1,50
+|3,85
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |0,80
+|-
+|Kasım 2025 (10)
+| style="background:#FFF1C4" |'''32,95'''
+|32,30
+|7,30
+|5,70
+|8,90
+|2,75
+|4,20
+|1,35
+|4,25
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,65
+|-
+|Ekim 2025 (7)
+|style="background:#FFF1C4" |'''33,70'''
+|31,80
+|7,95
+|4,70
+|8,80
+|2,90
+|4,05
+|1,20
+|2,60
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,90
+|-
+|Eylül 2025 (12)
+|31,50
+|style="background:#FFC2C2" |'''32,45'''
+|7,60
+|5,20
+|8,60
+|2,70
+|4,50
+|1,30
+|2,10
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |0,95
+|-
+|Ağustos 2025 (9)
+|style="background:#FFF1C4" |'''31,45'''
+|30,90
+|8,10
+|5,40
+|9,45
+|2,95
+|4,65
+|1,50
+|2,90
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |0,55
+|-
+|Temmuz 2025 (13)
+|32,90
+|style="background:#FFC2C2" |'''33,30'''
+|7,60
+|3,90
+|9,20
+|2,70
+|4,10
+|1,20
+|2,40
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |0,40
+|-
+|Haziran 2025 (11)
+|style="background:#FFF1C4" |'''33,00'''
+|31,80
+|8,90
+|4,20
+|8,70
+|3,20
+|3,90
+|1,30
+|2,05
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,20
+|-
+|Mayıs 2025 (9)
+|32,60
+|style="background:#FFC2C2" |'''32,90'''
+|8,40
+|4,20
+|9,10
+|2,90
+|3,60
+|1,30
+|1,30
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |0,30
+|-
+|Nisan 2025 (7)
+|32,50
+|style="background:#FFC2C2" |'''35,00'''
+|8,10
+|4,20
+|8,70
+|2,60
+|3,80
+|1,40
+|1,35
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |2,50
+|-
+|Mart 2025 (6)
+|29,80
+|style="background:#FFC2C2" |'''31,05'''
+|8,25
+|5,50
+|8,90
+|3,45
+|4,15
+|1,70
+|1,75
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;"  |1,25
+|-
+|Şubat 2025 (7)
+|30,90
+|style="background:#FFC2C2" |'''31,60'''
+|8,20
+|4,30
+|9,30
+|3,10
+|4,90
+|1,40
+|1,95
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,70
+|-
+|Ocak 2025 (9)
+| style="background:#FFF1C4" |'''31,20'''
+|29,90
+|8,95
+|5,10
+|9,40
+|3,20
+|4,50
+|1,55
+|1,90
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,30
+|-
+|Aralık 2024 (12)
+| style="background:#FFF1C4" |'''32,25'''
+|30,40
+|9,35
+|5,15
+|9,20
+|3,60
+|4,00
+|1,50
+|1,85
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,85
+|-
+|Kasım 2024 (8)
+|30,55
+| style="background:#FFC2C2" |'''31,45'''
+|8,10
+|5,65
+|9,80
+|3,60
+|4,65
+|1,30
+|2,40
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,90
+|-
+|Ekim 2024 (10)
+|31,50
+| style="background:#FFC2C2" |'''31,90'''
+|9,15
+|5,10
+|9,45
+|3,60
+|3,90
+|1,45
+| rowspan="7" {{N/A}}
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |0,40
+|-
+|Eylül 2024 (12)
+|30,40
+| style="background:#FFC2C2" |'''32,65'''
+|9,90
+|4,15
+|9,50
+|4,00
+|3,50
+|1,70
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,25
+|-
+|Ağustos 2024 (4)
+|31,40
+|style="background:#FFC2C2" |'''33,80'''
+|9,45
+|4,00
+|9,25
+|4,85
+|3,85
+|1,10
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,40
+|-
+|Temmuz 2024 (5)
+|29,00
+|style="background:#FFC2C2" |'''33,20'''
+|9,50
+|5,00
+|10,30
+|4,30
+|5,15
+|1,40
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,20
+|-
+|Haziran 2024 (6)
+|32,20
+| style="background:#FFC2C2" |'''34,20'''
+|7,75
+|4,55
+|9,80
+|4,40
+|3,65
+|1,15
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,00
+|-
+|Mayıs 2024 (5)
+|31,70
+| style="background:#FFC2C2" |'''33,20'''
+|9,90
+|3,90
+|9,60
+|5,40
+|3,20
+|1,60
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |1,50
+|-
+|Nisan 2024 (6)
+|31,00
+| style="background:#FFC2C2" |'''34,25'''
+|8,70
+|3,95
+|9,60
+|5,70
+|4,00
+|1,05
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,25
+|-
+![[2024 Türkiye yerel seçimleri|31 Mart 2024]]
+!32,42
+! style="background:#FFC2C2" |34,47
+!6,58
+!4,59
+!5,61
+!6,98
+!2,56
+!0,61
+!–
+!–
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,05
+|-
+|Şubat 2024 (2)
+| style="background:#FFF1C4" |'''32,85'''
+|24,45
+|8,95
+|8,30
+|10,95
+|–
+|–
+|–
+| rowspan="5" {{N/A}}
+| rowspan="5" {{N/A}}
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,40
+|-
+|Ocak 2024 (4)
+| style="background:#FFF1C4" |'''33,65'''
+|23,35
+|9,95
+|8,20
+|9,85
+|4,80
+|3,70
+|2,10
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,30
+|-
+|Aralık 2023 (6)
+| style="background:#FFF1C4" |'''33,75'''
+|25,60
+|10,25
+|6,35
+|9,50
+|4,30
+|4,50
+|2,50
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |8,15
+|-
+|Kasım 2023 (3)
+| style="background:#FFF1C4" |'''32,90'''
+|23,40
+|9,90
+|9,00
+|10,70
+|2,95
+|2,40
+|2,65
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,50
+|-
+|Ekim 2023 (3)
+| style="background:#FFF1C4" |'''34,50'''
+|21,60
+|10,50
+|9,40
+|9,80
+|2,05
+|2,50
+|–
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |12,90
+|-
+![[2023 Türkiye genel seçimleri|14 Mayıs 2023]]
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!–
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|}
+
+== Milletvekili dağılımı projeksiyonları ==
+Bazı anket firmaları, yapmış oldukları anket sonuçlarına dayanarak seçimden sonraki milletvekili dağılımı için projeksiyonlar yapmışlardır. Yapılan hesaplamalar aşağıda listelenmiştir. İlgili projeksiyonlar yalnızca anketin yapıldığı zaman dilimi içinde olası bir seçim sonucu için fikir verme amacı taşımaktadır. Milletvekili dağılımının hesaplanma yöntemi anket firmaları arasında değişiklik gösterebilir. Seçim kanununa göre ülke genelinde aldıkları oy oranı %7 barajının altında kalan partiler milletvekili çıkaramamaktadır.
+
+{| class="wikitable hover-highlight mw-collapsible" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:100px;" |Anket şirketi
+! rowspan="2" |Analist
+! rowspan="2" |Örneklem
+! style="width:3em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:3em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:3em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:3em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:3em;" |[[İYİ Parti|İYİ]]
+! style="width:3em;" |[[Yeni Parti (2026)|YEP]]
+! rowspan="2" style="width:3em;" |Diğer
+! rowspan="2" style="width:3em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeni Parti (2026)}}; width:40px;" |
+|-
+|5-9 Eki
+|style="background:#D0EBFF" |AREA
+|[https://x.com/pgmanaliz/status/2110050053091979483 PGM]
+|2.050
+| style="background:#FFF1C4" |'''259'''
+|27
+|53
+|23
+|34
+|166
+|38
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |93
+|-
+|29 Eyl-4 Eki
+|Kontak
+|[https://x.com/pgmanaliz/status/2108201745440452609 PGM]
+|1.773
+| style="background:#FFF1C4" |'''244'''
+|74
+|63
+|0
+|0
+|179
+|33
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |65
+|-
+|25-30 Eyl
+|İm Global
+|[https://x.com/pgmanaliz/status/2108572590541312322 PGM]
+|2.105
+| style="background:#FFF1C4" |'''296'''
+|0
+|72
+|0
+|0
+|201
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |95
+|-
+|12-18 Eyl
+|style="background:#FFF1C4" |Asal
+|[https://x.com/pgmanaliz/status/2102777534169391198 PGM]
+|2.015
+| style="background:#FFF1C4" |'''269'''
+|19
+|65
+|42
+|18
+|167
+|10
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |102
+|-
+|26 Ağu-9 Eyl
+|style="background:#FFF1C4" |Optimar
+|[https://x.com/pgmanaliz/status/2108255852469559430 PGM]
+|3.000
+| style="background:#FFF1C4" |'''281'''
+|33
+|79
+|33
+|0
+|168
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |113
+|-
+|Eylül
+|style="background:#FFF1C4" |GENAR
+|[https://x.com/pgmanaliz/status/2102758631758266382 PGM]
+|–
+| style="background:#FFF1C4" |'''303'''
+|0
+|66
+|35
+|35
+|161
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |142
+|-
+| rowspan="2" |26-31 Ağu
+| rowspan="2" |İm Global
+|[https://x.com/pgmanaliz/status/2100334930982998022 PGM]
+| rowspan="2" |2.216
+| style="background:#FFF1C4" |'''308'''
+|0
+|60
+|21
+|0
+|208
+|3
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |100
+|-
+|[https://politpro.eu/en/turkey/opinion-polls/im-global-2026-08-31/parliamentary-election PolitPro]
+| style="background:#FFF1C4" |'''299'''
+|0
+|74
+|0
+|0
+|227
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |72
+|-
+|26-31 Ağu
+|style="background:#FFF1C4" |Areda Survey
+|[https://politpro.eu/en/turkey/opinion-polls/areda-2026-08-31/parliamentary-election PolitPro]
+|2.400
+| style="background:#FFF1C4" |'''257'''
+|82
+|71
+|65
+|0
+|125
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |132
+|-
+| rowspan="2" |27-30 Ağu
+| rowspan="2" |Gündemar
+|[https://x.com/pgmanaliz/status/2099456274513399853 PGM]
+| rowspan="2" |2.375
+| style="background:#FFF1C4" |'''232'''
+|12
+|55
+|20
+|40
+|204
+|37
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |28
+|-
+|[https://politpro.eu/en/turkey/opinion-polls/gundemar-2026-08-30/parliamentary-election PolitPro]
+| style="background:#FFF1C4" |'''238'''
+|0
+|69
+|0
+|67
+|226
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |28
+|-
+| rowspan="2" |24-29 Ağu
+| rowspan="2" style="background:#FFC2C2" |SAROS
+|[https://x.com/pgmanaliz/status/2098888077980688715 PGM]
+| rowspan="2" |3.287
+| style="background:#FFF1C4" |'''275'''
+|48
+|70
+|55
+|33
+|109
+|10
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |166
+|-
+|[https://politpro.eu/en/turkey/opinion-polls/saros-2026-08-29/parliamentary-election PolitPro]
+| style="background:#FFF1C4" |'''235'''
+|68
+|66
+|63
+|50
+|118
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |117
+|-
+| rowspan="2" |26-28 Ağu
+| rowspan="2" style="background:#FFF1C4" |BETİMAR
+|[https://x.com/pgmanaliz/status/2095864330344374510 PGM]
+| rowspan="2" |2.000
+| style="background:#FFF1C4" |'''301'''
+|0
+|67
+|38
+|50
+|143
+|1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |158
+|-
+|[https://politpro.eu/en/turkey/opinion-polls/betimar-2026-08-28/parliamentary-election PolitPro]
+| style="background:#FFF1C4" |'''260'''
+|0
+|67
+|56
+|69
+|148
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |158
+|-
+| rowspan="2" |22-26 Ağu
+| rowspan="2" |Özdemir
+|[https://x.com/pgmanaliz/status/2096232869647536296 PGM]
+| rowspan="2" |2.012
+| style="background:#FFF1C4" |'''288'''
+|26
+|56
+|19
+|22
+|167
+|22
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |121
+|-
+|[https://politpro.eu/en/turkey/opinion-polls/ozdemir-2026-08-26/parliamentary-election PolitPro]
+| style="background:#FFF1C4" |'''281'''
+|58
+|69
+|0
+|0
+|192
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |89
+|-
+|15-21 Ağu
+|style="background:#FFF1C4" |Optimar
+|[https://politpro.eu/en/turkey/opinion-polls/optimar-2026-08-21/parliamentary-election PolitPro]
+|2.500
+| style="background:#FFF1C4" |'''254'''
+|60
+|86
+|61
+|0
+|139
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |115
+|-
+|17-20 Ağu
+|style="background:#D0EBFF" |AREA
+|[https://politpro.eu/en/turkey/opinion-polls/area-2026-08-20/parliamentary-election PolitPro]
+|2.027
+| style="background:#FFF1C4" |'''230'''
+|61
+|52
+|54
+|61
+|142
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |88
+|-
+|5-10 Ağu
+|style="background:#FFF1C4" |Asal
+|[https://politpro.eu/en/turkey/opinion-polls/asal-2026-08-10/parliamentary-election PolitPro]
+|2.000
+| style="background:#FFF1C4" |'''245'''
+|67
+|70
+|62
+|0
+|156
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |89
+|-
+|Ağustos
+|style="background:#FFF1C4" |GENAR
+|[https://x.com/pgmanaliz/status/2094516842194755960 PGM]
+|2.200
+| style="background:#FFF1C4" |'''282'''
+|29
+|74
+|46
+|35
+|134
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |148
+|-
+|28-31 Tem
+| colspan="2" |[https://x.com/gundemar_/status/2089255647816679914 Gündemar]
+|2.300
+|225
+|0
+|55
+|12
+|0
+| style="background:#FC9F9F" |'''308''' 
+|0
+! style="background:{{Siyasi parti renk|Yeni Parti (2026)}}; color:white;" |83
+|-
+|22-26 Tem
+|Özdemir
+|[https://politpro.eu/en/turkey/opinion-polls/ozdemir-2026-07-27/parliamentary-election PolitPro]
+|2.007
+| style="background:#FFF1C4" |'''262'''
+|66
+|56
+|51
+|0
+|165
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |97
+|-
+|Temmuz
+|style="background:#FFF1C4" |BETİMAR
+|[https://politpro.eu/en/turkey/opinion-polls/betimar-2026-07-31/parliamentary-election PolitPro]
+|2.000
+| style="background:#FFF1C4" |'''262'''
+|68
+|64
+|64
+|0
+|142
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |120
+|-
+|21-25 Haz
+|style="background:#FFC2C2" |SAROS
+|[https://politpro.eu/en/turkey/opinion-polls/saros-2026-06-27/parliamentary-election PolitPro]
+|4.872
+| style="background:#FFF1C4" |'''251'''
+|225
+|66
+|0
+|58
+|rowspan="10" {{NA}}
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |26
+|-
+|6-14 Haz
+|style="background:#FFF1C4" |Asal
+|[https://politpro.eu/en/turkey/opinion-polls/asal-2026-06-14/parliamentary-election PolitPro]
+|2.000
+| style="background:#FFF1C4" |'''244'''
+|228
+|67
+|61
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |16
+|-
+|5-9 Haz
+|style="background:#D0EBFF" |AREA
+|[https://politpro.eu/en/turkey/opinion-polls/area-2026-06-09/parliamentary-election PolitPro]
+|2.008
+| style="background:#FFF1C4" |'''244'''
+|232
+|70
+|54
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |12
+|-
+|24-27 May
+|Gündemar
+|[https://politpro.eu/en/turkey/opinion-polls/gundemar-2026-05-27/parliamentary-election PolitPro]
+|2.275
+|247
+|style="background:#FFC2C2" |'''280'''
+|73
+|0
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |33
+|-
+|15-25 May
+|style="background:#FFF1C4" |Optimar
+|[https://politpro.eu/en/turkey/opinion-polls/optimar-2026-05-25/parliamentary-election PolitPro]
+|2.000
+| style="background:#FFF1C4" |'''236'''
+|175
+|67
+|64
+|58
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |61
+|-
+|Mayıs
+|ADA
+|[https://politpro.eu/en/turkey/opinion-polls/ada-2026-05-18/parliamentary-election PolitPro]
+|–
+| style="background:#FFF1C4" |'''251'''
+|223
+|63
+|63
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |28
+|-
+|Mayıs
+|style="background:#FFF1C4" |GENAR
+|[https://politpro.eu/en/turkey/opinion-polls/genar-2026-02-01/parliamentary-election PolitPro]
+|2.200
+| style="background:#FFF1C4" |'''244'''
+|227
+|70
+|59
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |17
+|-
+|Mart
+|style="background:#FFF1C4" |GENAR
+|[https://x.com/pgmanaliz/status/2039754011880870361 PGM]
+|–
+| style="background:#FFF1C4" |'''255'''
+|213
+|60
+|37
+|34
+|1
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |42
+|-
+|27-30 Oca
+|style="background:#FFF1C4" |Areda Survey
+|[https://politpro.eu/en/turkey/opinion-polls/areda-survey-2026-01-30/parliamentary-election PolitPro]
+|2.845
+| style="background:#FFF1C4" |'''243'''
+|231
+|67
+|59
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |12
+|-
+|24-25 Oca
+|style="background:#FFC2C2" |Gezici
+|[https://politpro.eu/en/turkey/opinion-polls/gezici-2026-01-25/parliamentary-election PolitPro]
+|2.400
+| style="background:#FFF1C4" |'''225'''
+|211
+|57
+|59
+|48
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |14
+|-
+! colspan="12" |2026
+|-
+|10-13 Ara
+|Türkiye'nin Fikri
+|[https://politpro.eu/en/turkey/opinion-polls/turkiyenin-fikri-2025-12-13/parliamentary-election PolitPro]
+|2.324
+|259
+|style="background:#FFC2C2" |'''284'''
+|57
+|0
+|0
+| rowspan="15" {{NA}}
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |25
+|-
+|1-9 Kas
+|style="background:#FFF1C4" |Asal
+|[https://politpro.eu/en/turkey/institute/asal-arastirma PolitPro]
+|2.015
+|230
+|style="background:#FFC2C2" |'''243'''
+|66
+|61
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |13
+|-
+|Ekim
+| colspan="2" |[https://x.com/AdaArastirma/status/1979606342810685564 ADA]
+|3.000
+| style="background:#FFF1C4" |'''267'''
+|230
+|67
+|36
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |37
+|-
+|11-12 Haz
+|style="background:#D0EBFF" |Toplum Çlş. Ens.
+|[https://web.archive.org/web/20251107113132/https://politpro.eu/en/turkey/institute/toplum-calismalari-enstitusu PolitPro]
+|1.532
+| style="background:#FFF1C4" |'''241'''
+|228
+|63
+|68
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |13
+|-
+|2-7 Haz
+|style="background:#FFC2C2" |Gezici
+|[https://web.archive.org/web/20251101121344/https://politpro.eu/en/turkey/institute/gezici PolitPro]
+|2.484
+| style="background:#FFF1C4" |'''251'''
+|223
+|58
+|68
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |28
+|-
+|3-13 May
+|style="background:#E2D3EE" |Rawest
+|[https://web.archive.org/web/20251031144041/https://politpro.eu/en/turkey/institute/rawest PolitPro]
+|2.010
+|238
+|style="background:#FFC2C2" |'''242'''
+|62
+|58
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4
+|-
+|9-15 Nis
+|style="background:#D0EBFF" |AREA
+|[https://web.archive.org/web/20250517211138/https://politpro.eu/en/turkey/institute/area PolitPro]
+|2.000
+|225
+|style="background:#FFC2C2" |'''257'''
+|63
+|55
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |32
+|-
+|9-13 Nis
+|style="background:#FFF1C4" |BETİMAR
+|[https://web.archive.org/web/20250616105943/https://politpro.eu/en/turkey/institute/betimar PolitPro]
+|–
+|222
+|style="background:#FFC2C2" |'''237'''
+|68
+|73
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |15
+|-
+|9-12 Nis
+|Yöneylem
+|[https://web.archive.org/web/20250515152308/https://politpro.eu/en/turkey/institute/yoneylem PolitPro]
+|2.400
+|229
+|style="background:#FFC2C2" |'''255'''
+|61
+|55
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |26
+|-
+|Nisan
+|style="background:#FFF1C4" |Areda Survey
+|[https://web.archive.org/web/20251101083339/https://politpro.eu/en/turkey/institute/areda PolitPro]
+|–
+|233
+|style="background:#FFC2C2" |'''250'''
+|60
+|57
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |17
+|-
+|11-18 Mar
+|style="background:#FFC2C2" |SAROS
+|[https://web.archive.org/web/20251101082810/https://politpro.eu/en/turkey/institute/saros PolitPro]
+|7.223
+|224
+|style="background:#FFC2C2" |'''235'''
+|66
+|75
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |11
+|-
+|Mart
+| colspan="2" |[https://x.com/AdaArastirma/status/1905309191415496766 ADA]
+|–
+|style="background:#FFF1C4" |'''269'''
+|231
+|63
+|37
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |38
+|-
+|10-18 Şub
+|PanoramaTR
+|[https://web.archive.org/web/20251109174149/https://politpro.eu/en/turkey/institute/panoramatr PolitPro]
+|–
+|style="background:#FFF1C4" |'''240'''
+|239
+|70
+|51
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1
+|-
+|10-14 Oca
+|style="background:#FFF1C4" |Asal
+|[https://web.archive.org/web/20250211124053/https://politpro.eu/en/turkey/institute/asal PolitPro]
+|1.800
+|222
+|style="background:#FFC2C2" |'''240'''
+|72
+|66
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |18
+|-
+|3-7 Oca
+|Yöneylem
+|[https://web.archive.org/web/20250211012816/https://politpro.eu/en/turkey/institute/yoneylem PolitPro]
+|2.100
+|style="background:#FFF1C4" |'''236'''
+|231
+|70
+|63
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |5
+|-
+! colspan="12" |2025
+|-
+|27-28 Ara
+|style="background:#D0EBFF" |Toplum Çlş. Ens.
+|[https://web.archive.org/web/20250119000224/https://politpro.eu/en/turkey/institute/toplum-calismalari-enstitusu PolitPro]
+|1.500
+|227
+|style="background:#FFC2C2" |'''232'''
+|61
+|80
+|0
+| rowspan="14" {{NA}}
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |5
+|-
+|11-12 Ara
+|style="background:#FFF1C4" |BETİMAR
+|[https://web.archive.org/web/20250211131941/https://politpro.eu/en/turkey/institute/betimar PolitPro]
+|1.750
+|style="background:#FFF1C4" |'''253'''
+|205
+|73
+|69
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |48
+|-
+|2-7 Ara
+|Kontak
+|[https://web.archive.org/web/20251031140453/https://politpro.eu/en/turkey/institute/kontak PolitPro]
+|2.325
+|247
+|style="background:#FFC2C2" |'''286'''
+|0
+|67
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |39
+|-
+|25-27 Kas
+|style="background:#D0EBFF" |AREA
+|[https://web.archive.org/web/20250218221320/https://politpro.eu/en/turkey/institute/area PolitPro]
+|2.000
+|209
+|style="background:#FFC2C2" |'''213'''
+|72
+|57
+|49
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4
+|-
+|17-20 Kas
+|MetroPOLL
+|[https://web.archive.org/web/20250211124942/https://politpro.eu/en/turkey/institute/metropoll PolitPro]
+|1.189
+|232
+|style="background:#FFC2C2" |'''235'''
+|75
+|58
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3
+|-
+|2-4 Kas
+|style="background:#FFF1C4" |BETİMAR
+|[https://web.archive.org/web/20241205104822/https://politpro.eu/en/turkey/polls/61305/betimar/2024-11-04 PolitPro]
+|1.515
+|style="background:#FFF1C4" |'''247'''
+|229
+|65
+|59
+|0
+|0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |18
+|-
+|1-5 Eki
+|style="background:#FFC2C2" |SAROS
+|[https://web.archive.org/web/20250427200615/https://politpro.eu/en/turkey/institute/saros PolitPro]
+|3.217
+|218
+|style="background:#FFC2C2" |'''245'''
+|67
+|70
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |27
+|-
+|Ekim
+| colspan="2" |[https://x.com/AdaArastirma/status/1848798648660091009 ADA]
+|–
+|212
+|style="background:#FFC2C2" |'''232'''
+|72
+|84
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |20
+|-
+|22-29 Eyl
+|style="background:#FFF1C4" |Asal
+|[https://web.archive.org/web/20241105042511/https://politpro.eu/en/turkey/polls/60707/asal/2024-09-29 PolitPro]
+|2.520
+|223
+|style="background:#FFC2C2" |'''241'''
+|67
+|69
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |18
+|-
+|Eylül
+|style="background:#FFC2C2" |Aksoy
+|[https://web.archive.org/web/20250516110456/https://politpro.eu/en/turkey/institute/aksoy PolitPro]
+|1.537
+|225
+|style="background:#FFC2C2" |'''241'''
+|61
+|73
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |16
+|-
+|Ağustos
+|style="background:#FFF1C4" |BETİMAR
+|[https://web.archive.org/web/20241004180259/https://politpro.eu/en/turkey/polls/60083/betimar/2024-08-31 PolitPro]
+|1.500
+|216
+|style="background:#FFC2C2" |'''254'''
+|58
+|72
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |38
+|-
+|10-17 Tem
+|style="background:#FFF1C4" |Asal
+|[https://web.archive.org/web/20240916120842/https://politpro.eu/en/turkey/polls/59429/asal/2024-07-17 PolitPro]
+|2.000
+|222
+|style="background:#FFC2C2" |'''240'''
+|65
+|68
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |18
+|-
+|12-16 Tem
+|MetroPOLL
+|[https://web.archive.org/web/20240912200629/https://politpro.eu/en/turkey/polls/59400/metropoll/2024-07-16 PolitPro]
+|1.699
+|202
+|style="background:#FFC2C2" |'''261'''
+|79
+|58
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |59
+|-
+|Temmuz
+|PanoramaTR
+|[https://web.archive.org/web/20241004182210/https://politpro.eu/en/turkey/polls/59739/panoramatr/2024-07-31 PolitPro]
+|–
+|246
+|style="background:#FFC2C2" |'''275'''
+|79
+|0
+|0
+|0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |29
+|-
+! colspan="12" |2024
+|-
+!14 Mayıs 2023
+! colspan="2" |[[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+! style="background:#FFF1C4" |268
+!169
+!61
+!50
+!43
+!'''–'''
+!9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |99
+|}
+
+== Hipotetik senaryo anketleri ==
+Kamuoyunda yer alan siyasi tartışmalar ve olası senaryolar üzerinden yapılan genel seçim anketleri mevcuttur. Bu anketlerin amacı, olası bir senaryonun gerçekleşmesi halinde oy oranlarının nasıl etkileneceğini daha iyi anlayabilmek içindir. Belirli bir senaryo üzerinden yapılan anketler burada listelenmiştir.
+
+=== AK Parti, MHP ve DEM Parti ittifakla seçime giderse ===
+{| class="wikitable hover-highlight mw-collapsible" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+|20-26 Tem
+|[https://web.archive.org/web/20251102181952/https://www.gundemar.com/arastirmalarimiz/terorsuz-turkiye-arastirmasi-temmuz-2025 Gündemar]
+|2.256
+|28,6
+|style="background:#FFC2C2" |'''38,0'''
+|4,7
+|3,6
+|8,3
+|3,3
+|6,3
+|0,8
+|1,9
+|4,4
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |9,4
+|-
+! colspan="14" |2025
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|-
+|}
+
+=== CHP'nin genel başkanı Kılıçdaroğlu olursa ===
+'''''Yeni parti''''', [[Özgür Özel]] ve ekibi tarafından [[Kemal Kılıçdaroğlu]]'nun genel başkan olmasından sonra kurulacağı varsayılan partidir. 
+{| class="wikitable hover-highlight mw-collapsible" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |''Yeni parti''
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: #FFADAD; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+! colspan="3" |24 Temmuz
+! colspan="12" |[[Özgür Özel]] tarafından [[Yeni Parti (2026)|Yeni Parti]] kuruldu.
+|-
+|18-23 Tem
+|[https://x.com/metropoll/status/2087823178466832513 MetroPOLL]
+|1.236
+|28,9
+| style="background:#FFE6E6" |'''39,1'''
+|3,7
+|4,7
+|5,0
+|7,0
+|2,2
+|3,4
+|1,6
+|1,7
+|2,7
+! style="background:#FFADAD; color:white;" |10,2
+|-
+|12-20 Tem
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2080165169619931472 Asal]
+|2.016
+|style="background:#FFF1C4" |'''32,5'''
+|22,6
+|10,2
+|8,0
+|4,5
+|9,5
+|2,5
+|3,2
+|1,2
+|2,8
+|3,0
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |9,9
+|-
+|11-15 Tem
+|style="background:#D0EBFF" | [https://www.haberler.com/haber/son-secim-anketi-2026-yeni-parti-oy-orani-kac-20087605-haberi/ AREA]
+|2.030
+|style="background:#FFF1C4" |'''34,2'''
+|19,4
+|11,8
+|8,1
+|6,0
+|8,7
+|2,1
+|3,5
+|2,3
+|2,6
+|1,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |14,8
+|-
+|10-14 Tem
+|[https://x.com/KontakRma/status/2081885399899648430 Kontak]
+|–
+|28,0
+|style="background:#FFE6E6" |'''34,5'''
+|3,5
+|8,0
+|5,5
+|7,0
+|3,0
+|3,5
+|–
+|4,5
+|2,5
+! style="background:#FFADAD; color:white;" |6,5
+|-
+|26 Haz-6 Tem
+|style="background:#FFF1C4" |[https://m.haber7.com/siyaset/haber/3642111-anket-sonuclari-geldi-chpde-tarihi-kayip-var-fark-rekor-seviyelerde Areda Survey]
+|2.400
+|style="background:#FFF1C4" |'''35,1'''
+|5,9
+|22,2
+|8,1
+|5,5
+|9,0
+|2,1
+|3,8
+|–
+|3,6
+|4,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |12,9
+|-
+|24-27 Haz
+|[https://x.com/gundemar_/status/2076971497789214934 Gündemar]
+|2.350
+|30,5
+| style="background:#FFE6E6" |'''34,9'''
+|4,3
+|4,8
+|4,6
+|7,0
+|3,1
+|5,0
+|0,8
+|2,6
+|2,3
+! style="background:#FFADAD; color:white;" |4,4
+|-
+|22-26 Haz
+|[https://x.com/ozdemirarastirm/status/2072752899256426933 Özdemir]
+|2.012
+|style="background:#FFF1C4" |'''33,7'''
+|19,2
+|14,8
+|8,5
+|6,1
+|8,7
+|2,2
+|2,7
+|1,1
+|2,3
+|0,6
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |14,5
+|-
+|21-25 Haz
+|style="background:#FFC2C2" |[https://x.com/MDRaporlar/status/2080695066494992855 SAROS]
+|4.872
+|style="background:#FFF1C4" |'''33,8'''
+|5,9
+|22,9
+|8,5
+|6,5
+|8,6
+|4,1
+|2,9
+|1,6
+|2,0
+|3,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,9
+|-
+|17-22 Haz
+|style="background:#FFF1C4" |[https://www.izgazete.net/betimar-arastirma-acikladi-ozgur-ozelin-oy-orani-belli-oldu BETİMAR]
+|2.400
+|style="background:#FFF1C4" |'''33,6'''
+|5,3
+|22,4
+|8,2
+|5,1
+|9,4
+|2,8
+|4,3
+|1,5
+|3,9
+|3,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,2
+|-
+|5-9 Haz
+|style="background:#D0EBFF" |[https://x.com/areaarastirma/status/2066791316848050254 AREA]
+|2.008
+|style="background:#FFF1C4" |'''30,8'''
+|19,8
+|13,4
+|7,3
+|5,1
+|9,4
+|2,7
+|3,2
+|2,1
+|3,3
+|2,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |11,0
+|-
+|Haziran
+|[https://x.com/MDRaporlar/status/2074184151339532629 ADA]
+|2.500
+|style="background:#FFF1C4" |'''35,3'''
+|15,9
+|10,0
+|8,0
+|6,8
+|9,5
+|3,7
+|4,0
+|1,9
+|3,5
+|1,4
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |19,4
+|-
+|Haziran
+|style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2072687954720362916 Asal]
+|2.000
+|style="background:#FFF1C4" |'''31,8'''
+|21,4
+|10,9
+|8,2
+|5,0
+|9,1
+|2,8
+|3,0
+|1,5
+|3,1
+|3,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,4
+|-
+|Haziran
+|[https://x.com/MDRaporlar/status/2074537740713026029 MetroPOLL]
+|–
+|27,0
+| style="background:#FFE6E6" |'''33,8'''
+|5,0
+|6,6
+|4,5
+|11,0
+|2,3
+|3,5
+|–
+|2,3
+|4,0
+! style="background:#FFADAD; color:white;" |6,8
+|-
+|24-27 May
+|[https://x.com/gundemar_/status/2061390882868285548 Gündemar]
+|2.275
+|28,8
+| style="background:#FFE6E6" |'''35,7'''
+|5,6
+|5,2
+|4,4
+|7,3
+|2,4
+|4,7
+|0,7
+|3,1
+|2,2
+! style="background:#FFADAD; color:white;" |6,9
+|-
+! colspan="3" |21 Mayıs
+! colspan="12" |CHP'nin genel başkanı [[Kemal Kılıçdaroğlu]] oldu.<ref name=":0">{{Web kaynağı|url=https://www.bbc.com/turkce/articles/c759xp3rd9eo|başlık=CHP için mutlak butlan, Kemal Kılıçdaroğlu için dönüş kararı|erişimtarihi=21 Mayıs 2026|tarih=21 Mayıs 2026|dil=Türkçe|çalışma=BBC News Türkçe|arşivurl=https://web.archive.org/web/20260526094207/https://www.bbc.com/turkce/articles/c759xp3rd9eo|arşivtarihi=26 Mayıs 2026|ölüurl=hayır}}</ref>
+|-
+|17-26 Nis
+|style="background:#FFC2C2" |[https://x.com/sarosarastirma/status/2051735131916828673 SAROS]
+|6.197
+| style="background:#FFF1C4" |'''32,5'''
+|–
+|28,0
+|8,4
+|7,2
+|8,9
+|4,4
+|3,4
+|1,7
+|2,0
+|3,5
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,5
+|-
+! colspan="15" |2026
+|-
+|4-11 Eyl
+|style="background:#FFC2C2" |[https://www.youtube.com/live/Lu6XvAHRlcc?t=12097s CHP]{{Refn|grup=a|name=chp2}}
+|–
+|31,1
+| style="background:#FFE6E6" |'''32,4'''
+|10,8
+|4,8
+|3,2
+|6,3
+|2,5
+|4,4
+|0,6
+|2,0
+|1,9
+! style="background:#FFADAD; color:white;" |1,3
+|-
+|3-4 Eyl
+|[https://web.archive.org/web/20251022122559/https://www.gundemar.com/arastirmalarimiz/kayyim-karari-anlik-gundem-arastirmasi-2025 Gündemar]
+|1.170
+| style="background:#FFF1C4" |'''37,4'''
+|–
+|21,3
+|5,7
+|5,4
+|9,6
+|3,4
+|8,9
+|3,4
+|2,0
+|2,9
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |16,1
+|-
+! colspan="15" |2025
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+! colspan="2" |25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|-
+|}
+
+=== Cumhur İttifakı dağılırsa ===
+{| class="wikitable hover-highlight mw-collapsible" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+|24-30 Eyl
+|style="background:#D0EBFF" |[https://archive.today/20251024215832/https://x.com/areaarastirma/status/1972943957593321602 AREA]
+|2.000
+| style="background:#FFF1C4" |'''31,2'''
+|29,7
+|14,8
+|5,1
+|8,6
+|2,1
+|4,2
+|1,4
+|1,9
+|1,2
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |1,5
+|-
+! colspan="14" |2025
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|-
+|}
+
+=== Erdoğan siyaseti bırakırsa ===
+{| class="wikitable hover-highlight mw-collapsible" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Demokrasi ve Atılım Partisi|DEVA]]
+! style="width:4em;" |[[Saadet Partisi|SP]]
+! style="width:4em;" |[[Gelecek Partisi|GP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Demokrasi ve Atılım Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Saadet Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Gelecek Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+|17-24 Ağu
+|style="background:#FFC2C2" |[https://archive.today/20251029092347/https://x.com/MDRaporlar/status/1965479033002447294 SAROS]
+|7.487
+|8,9
+|style="background:#FFC2C2" |'''24,9'''
+|14,2
+|10,9
+|11,9
+|8,4
+|5,8
+|2,0
+|2,3
+|4,8
+|–
+|3,8
+|2,0
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |10,7
+|-
+|Haziran
+|style="background:#FFC2C2" |[https://archive.today/20251025113609/https://x.com/BurhanEptemli/status/1943725768472690694 SAROS]
+|–
+|13,8
+|style="background:#FFC2C2" |'''30,8'''
+|11,1
+|9,1
+|10,5
+|6,4
+|3,9
+|1,8
+|5,7
+|2,8
+|–
+|1,3
+|2,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |17,0
+|-
+|11-18 Mar
+|style="background:#FFC2C2" |[https://web.archive.org/web/20250505001313/https://sarosarastirma.com.tr/Assets/img/31411T%C3%9CRK%C4%B0YE%20G%C3%9CNDEM%C4%B0%20ARA%C5%9ETIRMASI%20Mart_2025.pdf SAROS]
+|7.223
+|13,2
+|style="background:#FFC2C2" |'''29,8'''
+|13,0
+|7,6
+|10,7
+|5,7
+|4,7
+|1,6
+|5,5
+|2,0
+|2,3
+|2,7
+|1,3
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |16,6
+|-
+! colspan="17" |2025
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+| style="background:#FFF1C4" |'''35,62'''
+!25,35
+!10,07
+!9,69
+!8,82
+!2,80
+!2,23
+!1,76
+!–
+!–
+!–
+!–
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|}
+
+=== Milliyetçi partiler tarafından bir ittifak kurulursa ===
+'''''İttifak''''', [[İYİ Parti]], [[Zafer Partisi]] ve [[Anahtar Parti]]'nin birlikte kuracağı varsayılan milliyetçi bir ittifaktır.
+{| class="wikitable hover-highlight mw-collapsible" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |''İttifak''
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! rowspan="2" style="width:4em;" |Diğer
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+|-
+|21-24 Oca
+|[https://x.com/gundemar_/status/2026989196385112424 Gündemar]
+|2.255
+|25,8
+|style="background:#FFC2C2" |'''30,7'''
+|20,7
+|6,9
+|9,4
+|3,0
+|0,8
+|2,6
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,9
+|-
+! colspan="12" |2026
+|-
+!14 Mayıs 2023
+![[2023 Türkiye genel seçimleri|Genel seçimler]]
+!54.442.588
+! style="background:#FFF1C4" |35,62
+!25,35
+!11,92
+!10,07
+!8,82
+!2,80
+!1,76
+!3,66
+! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,27
+|-
+|}
+
+== Oy potansiyeli anketleri ==
+Bazı araştırma kuruluşları, anket katılımcılarının farklı partiler için herhangi bir genel seçimde oy verme ihtimallerini hesaplamak amacıyla seçmenlerin olası oy verme yatkınlıklarını ölçen parti bazlı oy potansiyeli anketleri düzenlemektedir. Söz konusu anketler bu tabloda gösterilmektedir. Bu anketlerin doğasından ötürü oy oranlarının toplamının %100'e eşit olma şartı yoktur.
+
+{| class="wikitable hover-highlight mw-collapsible" style="text-align:center; font-size:85%; line-height:14px;"
+|-
+! rowspan="2" style="width:115px;" |Tarih
+! rowspan="2" style="width:115px;" |Anket şirketi
+! rowspan="2" |Örneklem
+! style="width:4em;" |[[Adalet ve Kalkınma Partisi|AKP]]
+! style="width:4em;" |[[Cumhuriyet Halk Partisi|CHP]]
+! style="width:4em;" |[[Milliyetçi Hareket Partisi|MHP]]
+! style="width:4em;" |[[İYİ Parti|İYİ]]
+! style="width:4em;" |[[Halkların Eşitlik ve Demokrasi Partisi|DEM]]
+! style="width:4em;" |[[Yeniden Refah Partisi|YRP]]
+! style="width:4em;" |[[Zafer Partisi|ZP]]
+! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
+! style="width:4em;" |[[Anahtar Parti|A]]
+! rowspan="2" style="width:4em;" |Fark
+|-
+! style="background: {{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Cumhuriyet Halk Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Milliyetçi Hareket Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|İYİ Parti}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Halkların Demokratik Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Yeniden Refah Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Zafer Partisi}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
+! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
+|-
+|Aralık
+|[https://www.youtube.com/watch?v=BXt4dcooxVA Yöneylem]
+|– 
+|43,7
+|style="background:#FFC2C2" |'''50,7'''
+|30,4
+|31,6
+|16,9
+|– 
+|– 
+|– 
+|– 
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |7,0
+|-
+|12-19 Kas
+|[https://x.com/ozdemirarastirm/status/1996624323965342076 Özdemir]
+|2.015
+|40,9
+|style="background:#FFC2C2" |'''43,7'''
+|26,6
+|21,6
+|17,3
+|18,3
+|16,9
+|– 
+|17,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |2,8
+|-
+|9-14 Eki
+|[https://x.com/MDRaporlar/status/1982688372918481237 Özdemir]
+|2.006
+|41,2
+|style="background:#FFC2C2" |'''45,0'''
+|27,9
+|21,5
+|20,5
+|16,9
+|18,5
+|– 
+|15,5
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,8
+|-
+|8-14 Eyl
+|[https://web.archive.org/web/20251029090843/https://www.uspum.org.tr/wp-content/uploads/2025/09/Gundem_17_-_21_Eylul_2025.pdf Özdemir/USPUM]
+|2.020
+|41,4
+|style="background:#FFC2C2" |'''46,3'''
+|27,2
+|23,4
+|18,7
+|16,7
+|18,5
+|– 
+|15,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,9
+|-
+|26-30 Ağu
+|[https://x.com/YoneylemSosyal/status/1963594580537876910 Yöneylem]
+|2.141
+|48,1
+|style="background:#FFC2C2" |'''52,8'''
+|37,7
+|– 
+|21,0
+|– 
+|– 
+|– 
+|– 
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |4,7
+|-
+|7-11 Ağu
+|[https://x.com/ozdemirarastirm/status/1962821250079764599 Özdemir]
+|2.000
+|39,7
+|style="background:#FFC2C2" |'''48,2'''
+|29,8
+|22,8
+|17,3
+|18,7
+|19,7
+|– 
+|17,9
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |8,5
+|-
+|7-11 Tem
+|[https://x.com/ozdemirarastirm/status/1946957616359325710 Özdemir]
+|2.000
+|41,5
+|style="background:#FFC2C2" |'''48,7'''
+|31,6
+|20,1
+|15,8
+|19,0
+|18,0
+|– 
+|13,7
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |7,2
+|-
+|18-23 Haz
+|[https://x.com/ozdemirarastirm/status/1939410824080281681 Özdemir (1)]<br>[https://x.com/ozdemirarastirm/status/1939596190686794126 Özdemir (2)]
+|2.012
+|42,7
+|style="background:#FFC2C2" |'''45,8'''
+|– 
+|– 
+|– 
+|– 
+|– 
+|– 
+|– 
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,1
+|-
+|8-13 Nis
+|[https://x.com/ozdemirarastirm/status/1917280398771433915 Özdemir]
+|2.025
+|42,6
+|style="background:#FFC2C2" |'''46,0'''
+|29,1
+|21,5
+|16,2
+|19,0
+|18,0
+|– 
+|13,8
+! style="background:{{Siyasi parti renk|Cumhuriyet Halk Partisi}}; color:white;" |3,4
+|-
+! colspan="13" |2025
+|}
+
+== Notlar ==
+{{kaynakça|grup=a}}
+
+== Kaynakça ==
+{{Kaynakça}}
+
+{{2028 Türkiye cumhurbaşkanlığı ve genel seçimleri}}
+
+[[Kategori:Türkiye'de seçim anketleri|Genel 2028 ulusal]]

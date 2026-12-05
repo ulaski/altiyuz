@@ -1,0 +1,83 @@
+# Anket ortalamasını günde iki kez (06:00 ve 18:00 TSİ) yeniden hesaplar.
+# Yeni ya da değişen anket varsa `anket-guncelleme` dalına yazar ve bir PR açar (açıksa günceller).
+# Birleştirme elle yapılır: PR açıklamasındaki "Gözden geçir" bölümüne bakın.
+#
+# Gerekli depo ayarı: Settings → Actions → General → Workflow permissions →
+# "Allow GitHub Actions to create and approve pull requests" açık olmalı.
+name: Anket güncellemesi
+
+on:
+  schedule:
+    - cron: '0 3,15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: anket-guncelleme
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DAL: anket-guncelleme
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Hat testleri
+        run: python3 -I pipeline/tests/test_anket.py
+
+      - name: Anketleri çek ve ortala
+        run: python3 -I pipeline/scripts/anket/anket.py --cek --yalniz-degisirse --ozet "$RUNNER_TEMP/ozet.md"
+
+      - name: Değişiklik var mı?
+        id: fark
+        run: |
+          if git diff --quiet -- public/data/anketler.json data/anketler/ozet.json; then
+            echo "var=0" >> "$GITHUB_OUTPUT"
+            echo "Yeni anket yok."
+          else
+            echo "var=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.fark.outputs.var == '1'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Uygulama testleri ve tip denetimi
+        if: steps.fark.outputs.var == '1'
+        run: |
+          npm ci
+          npm run check
+          npm test
+
+      - name: PR aç ya da güncelle
+        if: steps.fark.outputs.var == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tarih=$(python3 -I -c "import json;print(json.load(open('data/anketler/ozet.json'))['tarih'])")
+          baslik="Anket ortalaması: $tarih"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$DAL"
+          git add public/data/anketler.json data/anketler/ozet.json data/raw/anketler
+          git commit -m "$baslik"
+          # Dal yalnızca bu iş akışına ait; her çalıştırma main üzerinden yeniden kurulur
+          git push --force origin "$DAL"
+          if [ "$(gh pr view "$DAL" --json state -q .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$DAL" --title "$baslik" --body-file "$RUNNER_TEMP/ozet.md"
+          else
+            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$DAL" \
+              --title "$baslik" --body-file "$RUNNER_TEMP/ozet.md"
+          fi

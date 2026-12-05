@@ -2,6 +2,12 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-05 — Projeksiyon gerçek anket ortalamasına bağlandı
+- Elle girilen geçici oy oranlarının yerine `pipeline/scripts/anket/` hattının ürettiği ortalama kullanılıyor (`data/anketler/ozet.json`). 25 Temmuz 2026 sonrası 31 şirketin 72 anketi.
+- Kırılma tarihi `olaylar` içindeki YENİ Parti kuruluşundan (2026-07-24) okunur; ortalama ertesi günden başlar.
+- Değişen değerler: BBP %1,0 → %1,8, Diğer %3,0 → %2,2. Öteki partiler önceki elle girilmiş değerlerle aynı.
+- Ortalama günde iki kez otomatik yeniden hesaplanır ve PR olarak gelir; bu günlüğe yalnızca yöntem ya da parametre değişiklikleri yazılır.
+
 ## 2026-12-05 — Parti adları ve renkleri siyasi konuma göre yeniden düzenlendi
 - **Adlar.** Geniş alanlarda tam resmî ad, dar alanlarda kısaltma kullanılıyor. Kısaltmalar resmî kullanıma göre seçildi:
   - AK Parti tüzükte resmî; "AKP" resmî değil.

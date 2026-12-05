@@ -18,6 +18,9 @@
   import SimKontrolleri from '../components/SimKontrolleri.svelte'
   import Dagilim from '../components/Dagilim.svelte'
   import Yontem from '../components/Yontem.svelte'
+  import AnketEgilimi from '../components/AnketEgilimi.svelte'
+  import SonAnketler from '../components/SonAnketler.svelte'
+  import EvEtkileri from '../components/EvEtkileri.svelte'
 
   /** Geniş ekran (≥1024): sabit kabuk. Harita solda yerinde durur, yalnızca sağ panel kayar. */
   let genis = $state(false)
@@ -61,6 +64,11 @@
     <div class="kutu"><PartiTablosu sikisik /></div>
     <div class="kutu"><KosulluSonuc /></div>
     <div class="kutu"><Dagilim /></div>
+    {#if durum.anketler}
+      <div class="kutu"><AnketEgilimi /></div>
+      <div class="kutu"><SonAnketler /></div>
+      <div class="kutu"><EvEtkileri /></div>
+    {/if}
     <div class="kutu"><Yontem /></div>
     {#if durum.mod === 'simulasyon'}
       <!-- Telefonda sürgüleri oynarken sonuç görünür kalsın -->

@@ -56,3 +56,36 @@ export async function haritaYukle(): Promise<unknown> {
   if (!r.ok) throw new Error(`harita.topo.json yüklenemedi: ${r.status}`)
   return r.json()
 }
+
+/** public/data/anketler.json: anket ortalaması, günlük eğilim, son anketler, şirket ev etkileri. */
+export interface AnketVerisi {
+  /** Ortalamanın tarihi (YYYY-AA-GG) */
+  tarih: string
+  /** Yapısal kırılma: ortalama bu günden başlar */
+  kirilma: string
+  anketSayisi: number
+  sirketSayisi: number
+  /** Oy oranları yüzde puan cinsinden (29,9 = %29,9) */
+  partiler: Record<string, { ort: number; sd?: number; otuzGunOnce?: number }>
+  /** Günlük ortalama (o) ve standart sapma (s), `baslangic` gününden itibaren */
+  seri: { baslangic: string; partiler: Record<string, { o: number[]; s: number[] }> }
+  /** Yeniden eskiye */
+  anketler: {
+    sirket: string
+    tarih: string
+    bitis: string
+    orneklem: number | null
+    url: string | null
+    oylar: Record<string, number>
+  }[]
+  sirketler: Record<
+    string,
+    { ad: string; anket: number; puan: number; puanli: boolean; ev: Record<string, number> }
+  >
+}
+
+export async function anketlerYukle(): Promise<AnketVerisi> {
+  const r = await fetch(`${taban}data/anketler.json`)
+  if (!r.ok) throw new Error(`anketler.json yüklenemedi: ${r.status}`)
+  return r.json()
+}

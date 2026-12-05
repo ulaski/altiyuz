@@ -112,8 +112,27 @@ const tr = {
   'sim.senin': 'Senin senaryon',
 
   'yontem.baslik': 'Yöntem ve varsayımlar',
-  'yontem.metin': 'Ulusal oy oranları 2023 seçim bölgesi sonuçlarından geçiş modeliyle 87 bölgeye indirilir, D\'Hondt ve %7 baraj kuralıyla sandalyeye çevrilir. Anket hatası ve bölgesel sapmalar 5.000 Monte Carlo turuyla simüle edilir. İttifaklar ve yeni partilere dair varsayımlar geçicidir ve gelişmelere göre güncellenir.',
+  'yontem.metin': 'Ulusal oy oranları anket ortalamasından gelir: her anket şirketin 2023 isabeti ve örneklem büyüklüğüyle ağırlıklandırılır, şirketlerin sistematik sapması düzeltilir. Bu oranlar 2023 seçim bölgesi sonuçlarından geçiş modeliyle 87 bölgeye indirilir, D\'Hondt ve %7 baraj kuralıyla sandalyeye çevrilir. Anket hatası ve bölgesel sapmalar 5.000 Monte Carlo turuyla simüle edilir. İttifaklar ve yeni partilere dair varsayımlar geçicidir ve gelişmelere göre güncellenir.',
   'yontem.ayrinti': 'Yöntemin ayrıntısı',
+
+  'anket.baslik': 'Anket eğilimi',
+  'anket.aciklama': '{sirket} şirketin {anket} anketinin ağırlıklı ortalaması, {kirilma} sonrası. Bir partiyi seçince anketleri ve belirsizlik bandı görünür.',
+  'anket.odakla': 'Grafikte öne çıkarılacak parti',
+  'anket.baraj': '%7 baraj',
+  'anket.ozet': '{tarih} anket ortalaması: {degerler}',
+  'anket.not': 'Ağırlık: şirketin 2023 isabeti, örneklem büyüklüğü ve aynı şirketin anket sayısı. Bant: ±1 standart sapma.',
+  'son.baslik': 'Son anketler',
+  'son.aciklama': 'Ortalamaya giren anketler, yeniden eskiye. Şirket adı yayına bağlanır.',
+  'son.sirket': 'Şirket',
+  'son.orneklem': '{n} kişi',
+  'son.tumu': 'Tümünü göster ({n})',
+  'son.daha': 'Daha az göster',
+  'ev.baslik': 'Şirket ev etkileri',
+  'ev.ozet': '{n} şirket',
+  'ev.aciklama': 'Her şirketin bir partiyi, tüm şirketlerin ağırlıklı ortalamasına göre sistematik olarak kaç puan yüksek (+) ya da düşük (−) ölçtüğü. Ortalama hesaplanırken anketler bu farka göre düzeltilir; az anketi olan şirketin etkisi sıfıra doğru çekilir.',
+  'ev.anket': 'Anket',
+  'ev.agirlik': 'Ağırlık',
+  'ev.puansiz': '2023 isabeti ölçülemedi; ortalamanın altında varsayılan ağırlık.',
 
 
 } as const
@@ -228,8 +247,27 @@ const en: Record<Anahtar, string> = {
   'sim.senin': 'Your scenario',
 
   'yontem.baslik': 'Method and assumptions',
-  'yontem.metin': 'National vote shares are distributed to the 87 districts with a transition model built on 2023 district results, then converted to seats with D\'Hondt and the 7% threshold. Polling error and regional swings are simulated over 5,000 Monte Carlo runs. Assumptions about alliances and new parties are provisional and will be updated.',
+  'yontem.metin': 'National vote shares come from the poll average: each poll is weighted by the pollster\'s 2023 accuracy and sample size, and systematic pollster bias is corrected. These shares are distributed to the 87 districts with a transition model built on 2023 district results, then converted to seats with D\'Hondt and the 7% threshold. Polling error and regional swings are simulated over 5,000 Monte Carlo runs. Assumptions about alliances and new parties are provisional and will be updated.',
   'yontem.ayrinti': 'Method details',
+
+  'anket.baslik': 'Polling trend',
+  'anket.aciklama': 'Weighted average of {anket} polls from {sirket} pollsters since {kirilma}. Select a party to see its polls and uncertainty band.',
+  'anket.odakla': 'Party to highlight in the chart',
+  'anket.baraj': '7% threshold',
+  'anket.ozet': 'Poll average on {tarih}: {degerler}',
+  'anket.not': 'Weights: pollster accuracy in 2023, sample size and number of polls from the same pollster. Band: ±1 standard deviation.',
+  'son.baslik': 'Latest polls',
+  'son.aciklama': 'Polls in the average, newest first. Pollster names link to the publication.',
+  'son.sirket': 'Pollster',
+  'son.orneklem': 'n = {n}',
+  'son.tumu': 'Show all ({n})',
+  'son.daha': 'Show fewer',
+  'ev.baslik': 'House effects',
+  'ev.ozet': '{n} pollsters',
+  'ev.aciklama': 'How many points each pollster systematically measures a party above (+) or below (−) the weighted average of all pollsters. Polls are corrected by this amount in the average; pollsters with few polls are pulled toward zero.',
+  'ev.anket': 'Polls',
+  'ev.agirlik': 'Weight',
+  'ev.puansiz': 'No 2023 accuracy record; a below-average default weight applies.',
 
 
 }

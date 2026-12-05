@@ -332,6 +332,12 @@ Koltuklar tipik turun gerçek bölge dağılımını taşır (`koltukBolgeleri`)
 ### Tablolar (`PartiTablosu`, `CogunlukTablosu`)
 Başlıklar `--t-12` ikincil gri ve sağa yaslı, alt çizgisi güçlü; satırlar ince çizgiyle ayrılır. Ana sayı Numeral stilinde. %90 aralık, 1 px rayın üzerinde partinin renginde %35 opak bant ve 4 × 10 px ortanca işaretiyle çizilir; 520 px altında ya da sıkışık modda metne düşer. Barajın altındaki parti soluk griyle yazılır. Artı fark mürekkep, diğer farklar ikincil gri; yeşil/kırmızı yön rengi kullanılmaz.
 
+### Anket bölümleri (`AnketEgilimi`, `SonAnketler`, `EvEtkileri`)
+Sağ panelde Dağılım'ın altında; `anketler.json` gelmezse hiç görünmezler (projeksiyonu bekletmez).
+- **Eğilim:** Yapısal kırılmadan bugüne günlük ortalama. Parti başına 2 px çizgi, sağ uçta çakışmayı önleyen kısa ad + değer etiketi, gerekirse kılavuz çizgi. %7 baraj ikincil gri kesikli. Üstte parti çipleri hem lejant hem odak düğmesi (`aria-pressed`): seçilen partinin ±1 SD bandı (%16 opak) ve ham anketleri görünür, diğerleri %18 opaklığa iner. İmleç dikey mürekkep çizgi ve o günün tüm değerlerini büyükten küçüğe sıralayan yüzey ipucu açar. Yazılar Dağılım'daki gibi `--olcek` ile ekranda sabit boyutta kalır.
+- **Son anketler:** İlk 8 anket, "Tümünü göster" ile hepsi. Şirket adı yayına bağlanır (yalnızca http/https; derleyici sitelere bağlantı verilmez), altında tarih ve örneklem. Sütunlar ortalamada en yüksek altı parti; satırın önde gideni kalın mürekkep, diğerleri ikincil gri.
+- **Ev etkileri:** Kapalı `details`. İşaretli değerler gerçek eksi (−) ile; |x| ≥ 2 kalın, |x| < 0,5 ikincil gri. Yön rengi yok. 2023 puanı olmayan şirketin ağırlığı gri ve yıldızlı. Dar ekranda tablo yatay kayar, şirket sütunu yapışkan.
+
 ### Bekleme durumu
 Hesap sürerken (`aria-busy`) sonuç bileşenleri %55–60 opaklığa iner (250 ms); manşetin yanında 8 px mürekkep nokta 900 ms'de nabız atar. İskelet ya da dönen çark kullanılmaz.
 

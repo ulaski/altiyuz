@@ -21,6 +21,7 @@ Ayrıntılar: `docs/arastirma/`.
 | `src/ui/` | Svelte arayüzü |
 | `pipeline/` | Veri hazırlama (Python): ham veriden `public/data/*.json` üretir |
 | `data/raw/` | Ham veri kaynakları |
+| `data/anketler/` | Anket ortalaması girdileri: şirket puanları, elle düzeltmeler, güncel özet |
 | `data/varsayimlar/` | Partiler, ittifaklar, olaylar. Siyasi gelişmelerde güncellenen dosya |
 | `public/data/` | Uygulamanın okuduğu üretilmiş veri |
 | `docs/arastirma/` | Model ve anket araştırma raporları |
@@ -31,4 +32,7 @@ npm install
 npm run dev     # yerel sunucu
 npm test        # testler
 npm run build   # üretim derlemesi
+npm run anket   # anket ortalamasını yeniden hesapla (bkz. pipeline/README.md)
 ```
+
+Anket ortalaması GitHub Actions ile günde iki kez güncellenir ve PR olarak gelir.

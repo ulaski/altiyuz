@@ -1,0 +1,4812 @@
+{
+ "source": "https://siyasetmarkt.com",
+ "license": "Reference with attribution to SiyasetMarkt",
+ "attribution": "Kaynak: SiyasetMarkt",
+ "generatedAt": "2026-12-05T13:51:02.802Z",
+ "count": 99,
+ "data": [
+  {
+   "id": "b7bb1940-3cf9-484c-a8a4-5d24262a2c44",
+   "pollDate": "2026-11-28",
+   "source": "Özdemir Araştırma",
+   "sampleSize": 2012,
+   "sourceUrl": "https://x.com/ozdemirarastirm/status/2129176590747574460?a=-9HUNWhGaOHwqkRqRtk&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 29
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22.7
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1
+    }
+   ]
+  },
+  {
+   "id": "82ba1587-d191-4d0c-8f3b-c17a74834ef6",
+   "pollDate": "2026-11-27",
+   "source": "SiyasetMarkt Araştırma",
+   "sampleSize": 2500,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 28.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.8
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.7
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.5
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1.4
+    }
+   ]
+  },
+  {
+   "id": "184b7e2b-c1c1-4138-8abb-07165b40f6bd",
+   "pollDate": "2026-11-21",
+   "source": "BETİMAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://abcgazetesi.com.tr/gundem/son-secim-sonuclarini-bilen-sirketin-yeni-anketi-aciklandi-anahtar-parti-surprizi-878496",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.1
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 20.9
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 4.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.8
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.2
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1
+    }
+   ]
+  },
+  {
+   "id": "5dbca845-a640-412a-b89b-bf9a6dc7acd9",
+   "pollDate": "2026-11-20",
+   "source": "AREA Araştırma",
+   "sampleSize": 2025,
+   "sourceUrl": "https://t24.com.tr/foto-haber/area-anket-akp-birinci-yeni-parti-ikinci-sirada-iste-bugun-secim-olsa-partilerin-alacaklari-oy-oranlari,42997",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 5.4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.8
+    }
+   ]
+  },
+  {
+   "id": "eb3239d8-6ae5-4c0e-879c-5f126eb01876",
+   "pollDate": "2026-11-15",
+   "source": "ASAL Araştırma",
+   "sampleSize": 2005,
+   "sourceUrl": "https://www.haberler.com/guncel/28-ilde-yapilan-son-secim-anketinden-surpriz-20435129-haberi/",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 29.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 25.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.4
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.9
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 0.8
+    }
+   ]
+  },
+  {
+   "id": "4ff6a90a-7241-4a95-9c37-5ffbd6bf43fb",
+   "pollDate": "2026-11-12",
+   "source": "MAK Danışmanlık",
+   "sampleSize": 3200,
+   "sourceUrl": "https://x.com/malikulat/status/2120860527937069493?a=ERFzhmwFAGI-F-Nn2Xc&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 27.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 21
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.2
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.2
+    },
+    {
+     "partyId": "deva-parti-si",
+     "percentage": 1.1
+    },
+    {
+     "partyId": "btp",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "b051556e-2480-4019-9555-8a81cd45ff89",
+   "pollDate": "2026-11-07",
+   "source": "ATLAS ARAŞTIRMA",
+   "sampleSize": 3600,
+   "sourceUrl": "https://x.com/atlasanket/status/2122726034046845010?a=tot4RvsBMX7MGAbzyqE&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.4
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 10.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.5
+    }
+   ]
+  },
+  {
+   "id": "7d8f086b-8f2f-4267-861a-4e234aad1808",
+   "pollDate": "2026-11-06",
+   "source": "ALF Araştırma",
+   "sampleSize": 1900,
+   "sourceUrl": "https://x.com/alfarastirma/status/2120162060420124756?a=IMeRnPfrg61Oc6-JSO4&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22.3
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 10.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.3
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2
+    }
+   ]
+  },
+  {
+   "id": "7d04b234-c236-45cc-9b7d-18d236a3dd40",
+   "pollDate": "2026-11-05",
+   "source": "HBS Araştırma",
+   "sampleSize": 3000,
+   "sourceUrl": "https://x.com/hbs_arastirma/status/2118734042199691577?a=88JsiyOD7YaeeuoZUNQ&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 27.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 25.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 9.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.7
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3
+    }
+   ]
+  },
+  {
+   "id": "3ac59390-c7e1-4b14-8e21-98752cdd63fa",
+   "pollDate": "2026-11-01",
+   "source": "MetroPOLL Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/huseyinedemir3/status/2117295909079744856?a=ZEgsUCldsbNiheqNMsY&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.9
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 25
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "tip",
+     "percentage": 2
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.4
+    }
+   ]
+  },
+  {
+   "id": "eb28f570-a8d6-4c5a-98d2-fdcf8d813040",
+   "pollDate": "2026-10-31",
+   "source": "Ank-Ar",
+   "sampleSize": 2095,
+   "sourceUrl": "https://x.com/ankarstirma/status/2121257758469378383?a=NF68My7DQldDxunGzZ4&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 28.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.7
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.6
+    }
+   ]
+  },
+  {
+   "id": "2d10f889-66cb-4271-af73-acd2936b2e26",
+   "pollDate": "2026-10-31",
+   "source": "Gündemar Araştırma",
+   "sampleSize": 2370,
+   "sourceUrl": "https://x.com/gundemar_/status/2123688105450545155?a=Ig5vPuJ8vm9hKfupNmY&s=46",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 30.3
+    },
+    {
+     "partyId": "akp",
+     "percentage": 28.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 1.9
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.6
+    }
+   ]
+  },
+  {
+   "id": "a063902f-1669-4a22-9a2d-b86e3767bb84",
+   "pollDate": "2026-10-30",
+   "source": "Verimetre Anket Araştırma",
+   "sampleSize": 1780,
+   "sourceUrl": "https://x.com/verimetreanket/status/2118575205878534538?a=As2bZ7IiNgvMf9Z7ezc&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 28.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 26.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 9.1
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.2
+    }
+   ]
+  },
+  {
+   "id": "effe34e6-0041-4dea-991d-4c9c520d73f7",
+   "pollDate": "2026-10-29",
+   "source": "SAROS Araştırma",
+   "sampleSize": 4147,
+   "sourceUrl": "https://x.com/sarosarastirma/status/2119031322647925075?a=_68vM9AmvPDBlAyAuHg&s=46",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 15.7
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 10.4
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 10.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.5
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.4
+    }
+   ]
+  },
+  {
+   "id": "f82b1702-ff0e-401e-9c60-125a3c503a45",
+   "pollDate": "2026-10-23",
+   "source": "SER-AR",
+   "sampleSize": 2000,
+   "sourceUrl": "https://x.com/serarastirma/status/2114649124293181536?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.8
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 25.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 6.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.8
+    }
+   ]
+  },
+  {
+   "id": "4761c47f-f567-47c1-a4c3-bb532d59c956",
+   "pollDate": "2026-10-23",
+   "source": "ROTA ARAŞTIRMA",
+   "sampleSize": 6200,
+   "sourceUrl": "https://x.com/huseyinedemir3/status/2113999749418303579?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 34.2
+    },
+    {
+     "partyId": "akp",
+     "percentage": 26.9
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.3
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.8
+    },
+    {
+     "partyId": "sp",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 1.9
+    }
+   ]
+  },
+  {
+   "id": "ba16413b-e687-4e7f-a216-9e13ff073ce8",
+   "pollDate": "2026-10-19",
+   "source": "ORC Araştırma",
+   "sampleSize": 3900,
+   "sourceUrl": "https://x.com/orc_arastirma/status/2113335522517221575?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.9
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 18.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.4
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.5
+    }
+   ]
+  },
+  {
+   "id": "6b414b09-5a3c-4cde-871c-94862bb46867",
+   "pollDate": "2026-10-18",
+   "source": "SiyasetMarkt Araştırma",
+   "sampleSize": 1997,
+   "sourceUrl": "https://siyasetmarkt.com/",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.1
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.1
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.9
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.7
+    }
+   ]
+  },
+  {
+   "id": "55516425-a6ed-4e56-a4a0-3afa519ed7b8",
+   "pollDate": "2026-10-18",
+   "source": "GENAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/ihsanaktas/status/2111736500870078810?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.4
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.8
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 0.6
+    }
+   ]
+  },
+  {
+   "id": "120a9024-8142-4a7a-b7ff-23d9e21fb105",
+   "pollDate": "2026-10-15",
+   "source": "ADA Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/adaarastirma/status/2111776041286934794?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.9
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 24.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.8
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f2387089-fe4a-44cd-921f-82531270081d",
+   "pollDate": "2026-10-11",
+   "source": "Eksen Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/eksen_analiz/status/2109057932092375496?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 27.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 27.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 13.7
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 6.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 4.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "fde5f479-907f-466b-a353-b58033670977",
+   "pollDate": "2026-10-10",
+   "source": "ASAL Araştırma",
+   "sampleSize": 2020,
+   "sourceUrl": "https://x.com/asalarastirma/status/2113974219533111648?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.6
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 25.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.9
+    }
+   ]
+  },
+  {
+   "id": "e6a32e2e-1579-45d8-8e95-0c091ad684d7",
+   "pollDate": "2026-10-09",
+   "source": "AREA Araştırma",
+   "sampleSize": 2050,
+   "sourceUrl": "https://x.com/areaarastirma/status/2109903358417113219?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.4
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 5.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.8
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.5
+    }
+   ]
+  },
+  {
+   "id": "17cdfd9a-b046-48d9-81d7-2e209f82b330",
+   "pollDate": "2026-10-09",
+   "source": "İvem Araştırma",
+   "sampleSize": 2140,
+   "sourceUrl": "https://x.com/ivem_arastirma/status/2108488556406816831?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 28.7
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "dbc61f07-4923-4cf8-baf7-669c218e8991",
+   "pollDate": "2026-10-08",
+   "source": "HBS Araştırma",
+   "sampleSize": 3000,
+   "sourceUrl": "https://x.com/hbs_arastirma/status/2108233276091465803?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.3
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.1
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.1
+    },
+    {
+     "partyId": "deva-parti-si",
+     "percentage": 0.8
+    }
+   ]
+  },
+  {
+   "id": "0fe69476-3468-47e3-8a33-a2b1f18f5b61",
+   "pollDate": "2026-10-08",
+   "source": "ALF Araştırma",
+   "sampleSize": 1977,
+   "sourceUrl": "https://x.com/alfarastirma/status/2108567310206148894?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 20.8
+    },
+    {
+     "partyId": "chp",
+     "percentage": 11.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 10.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 1.9
+    }
+   ]
+  },
+  {
+   "id": "49687ec1-a9ac-45de-bc27-796a49a7b4d8",
+   "pollDate": "2026-10-04",
+   "source": "Kontak Araştırma",
+   "sampleSize": 1773,
+   "sourceUrl": "https://x.com/kontakrma/status/2108102443804348743?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 28.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.8
+    },
+    {
+     "partyId": "chp",
+     "percentage": 12.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 3.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.6
+    }
+   ]
+  },
+  {
+   "id": "d042b633-cbb2-49e2-be6e-46f57396d0c5",
+   "pollDate": "2026-09-30",
+   "source": "İm Global Araştırma",
+   "sampleSize": 2105,
+   "sourceUrl": "https://x.com/imglobal_arasti/status/2108225986286498052?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1.4
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.8
+    }
+   ]
+  },
+  {
+   "id": "ab8a59c8-6abf-4805-89cc-f217c438b89b",
+   "pollDate": "2026-09-30",
+   "source": "Ank-Ar",
+   "sampleSize": 2003,
+   "sourceUrl": "https://x.com/ankarstirma/status/2112416505069699502?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 29.3
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 26.4
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 11.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "tip",
+     "percentage": 2.3
+    }
+   ]
+  },
+  {
+   "id": "99f6eff7-e895-4d9f-876e-e3b89f7a0d3f",
+   "pollDate": "2026-09-30",
+   "source": "Optimar Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/hbasriakdemir/status/2108226925671932254?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.5
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1
+    }
+   ]
+  },
+  {
+   "id": "50493e76-af5d-488c-a601-ed60d87a22b1",
+   "pollDate": "2026-09-30",
+   "source": "Gündemar Araştırma",
+   "sampleSize": 2400,
+   "sourceUrl": "https://x.com/gundemar_/status/2113544144278708495?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 30.6
+    },
+    {
+     "partyId": "akp",
+     "percentage": 28.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.6
+    }
+   ]
+  },
+  {
+   "id": "5ee68ea2-474c-4c8c-a8a8-b778970440d6",
+   "pollDate": "2026-09-28",
+   "source": "Verimetre Anket Araştırma",
+   "sampleSize": 3440,
+   "sourceUrl": "https://x.com/verimetreanket/status/2106275725867147355?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 28.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 7.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.4
+    }
+   ]
+  },
+  {
+   "id": "1be74a78-71ee-47d2-88e1-7cc9bb77d6a4",
+   "pollDate": "2026-09-24",
+   "source": "SiyasetMarkt Araştırma",
+   "sampleSize": 1071,
+   "sourceUrl": "https://siyasetmarkt.com/",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 27.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 24.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.8
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.4
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.4
+    }
+   ]
+  },
+  {
+   "id": "ae2af532-c351-4190-b8b9-b87fd5423bb3",
+   "pollDate": "2026-09-22",
+   "source": "GENAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/ihsanaktas/status/2102339296304795725?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 36.1
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 21.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 0.9
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.5
+    }
+   ]
+  },
+  {
+   "id": "a96e0f84-4104-4c1d-a7f3-0cfced17124f",
+   "pollDate": "2026-09-18",
+   "source": "ASAL Araştırma",
+   "sampleSize": 2015,
+   "sourceUrl": "https://x.com/asalarastirma/status/2102619957930451303?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.8
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1
+    }
+   ]
+  },
+  {
+   "id": "1a4784ad-3aa3-4043-8f74-2e336f4e0b1c",
+   "pollDate": "2026-09-14",
+   "source": "Özdemir Araştırma",
+   "sampleSize": 2020,
+   "sourceUrl": "https://x.com/ozdemirarastirm/status/2108909430104330739?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 24
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1
+    }
+   ]
+  },
+  {
+   "id": "739a658e-134b-4cee-b3a9-709e114c0217",
+   "pollDate": "2026-09-11",
+   "source": "OCR Araştırma",
+   "sampleSize": 2450,
+   "sourceUrl": "https://x.com/orc_arastirma/status/2098872633584669088?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.5
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "sp",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "5fe81570-3030-42f3-a334-34996060cad4",
+   "pollDate": "2026-09-11",
+   "source": "İlsa Araştırma",
+   "sampleSize": 2250,
+   "sourceUrl": "https://x.com/ilsaarastirma/status/2098197386933739844?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 27.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 13.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 4.4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "tip",
+     "percentage": 2.2
+    }
+   ]
+  },
+  {
+   "id": "d3eb9c0f-5bf2-4389-a21f-cb351d169dec",
+   "pollDate": "2026-08-31",
+   "source": "GENAR Araştırma",
+   "sampleSize": 2200,
+   "sourceUrl": "https://x.com/ihsanaktas/status/2095175657139450201?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.9
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.9
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.1
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "bd6b1b79-697a-4282-86e7-bbe599b0dc5f",
+   "pollDate": "2026-08-31",
+   "source": "İm Global Araştırma",
+   "sampleSize": 2216,
+   "sourceUrl": "https://x.com/imGlobal_arasti/status/2100229301706670169",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.9
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 25
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.1
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.9
+    }
+   ]
+  },
+  {
+   "id": "62352f69-e0af-473b-91f0-9d02adb1d0ca",
+   "pollDate": "2026-08-31",
+   "source": "Areda Survey",
+   "sampleSize": 24000,
+   "sourceUrl": "https://www.turkiyegazetesi.com.tr/gundem/son-secim-anketi-ak-parti-en-yakin-rakibini-ikiye-katladi-1814367?s=1",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 17
+    },
+    {
+     "partyId": "chp",
+     "percentage": 11.1
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.3
+    }
+   ]
+  },
+  {
+   "id": "92388bde-f051-4f41-b0e3-c9177e14e22d",
+   "pollDate": "2026-08-30",
+   "source": "Gündemar Araştırma",
+   "sampleSize": 2375,
+   "sourceUrl": "https://x.com/gundemar_/status/2099379192223715720?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 28.38
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 26.95
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.21
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.09
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.74
+    },
+    {
+     "partyId": "chp",
+     "percentage": 4.99
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.69
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.81
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.61
+    },
+    {
+     "partyId": "tip",
+     "percentage": 2.05
+    }
+   ]
+  },
+  {
+   "id": "ac29e94f-9790-4524-aebf-30da271ec84e",
+   "pollDate": "2026-08-29",
+   "source": "SAROS Araştırma",
+   "sampleSize": 3287,
+   "sourceUrl": "https://x.com/sarosarastirma/status/2098867092082532376?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 17.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.9
+    }
+   ]
+  },
+  {
+   "id": "cf834aec-af5c-442d-b1b4-dd0bb24aaaf5",
+   "pollDate": "2026-08-28",
+   "source": "BETİMAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/betimarmerkez/status/2095813129326215566?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 20.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 9.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "58b99779-12c5-4496-abd9-52ea5ca8b673",
+   "pollDate": "2026-08-27",
+   "source": "Verimetre Anket Araştırma",
+   "sampleSize": 2790,
+   "sourceUrl": "https://x.com/verimetreanket/status/2096524498883297670?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 28.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "zp",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 4.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.2
+    }
+   ]
+  },
+  {
+   "id": "cc69db4f-c16c-4ee6-bf11-fc19ec354090",
+   "pollDate": "2026-08-26",
+   "source": "Özdemir Araştırma",
+   "sampleSize": 2012,
+   "sourceUrl": "https://x.com/ozdemirarastirm/status/2097674797727498389?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 24.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.4
+    },
+    {
+     "partyId": "tip",
+     "percentage": 0.2
+    }
+   ]
+  },
+  {
+   "id": "5e7e4004-3759-464f-a051-eeed26d4f1c6",
+   "pollDate": "2026-08-26",
+   "source": "HBS Araştırma",
+   "sampleSize": 2000,
+   "sourceUrl": "https://x.com/hbs_arastirma/status/2094829217255244172?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8
+    },
+    {
+     "partyId": "chp",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "80f7167d-1629-43e8-991b-8b4b1539ceff",
+   "pollDate": "2026-08-25",
+   "source": "ALF Araştırma",
+   "sampleSize": 2007,
+   "sourceUrl": "https://x.com/alfarastirma/status/2091881606340395164?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.9
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.7
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2
+    }
+   ]
+  },
+  {
+   "id": "1b09befd-6977-4025-bc60-f631fdf81575",
+   "pollDate": "2026-08-25",
+   "source": "SER-AR",
+   "sampleSize": 1250,
+   "sourceUrl": "https://x.com/serarastirma/status/2092573465588957424?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 3.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "f33694af-3c39-4b83-a5c2-42ad70462d84",
+   "pollDate": "2026-08-23",
+   "source": "OCR Araştırma",
+   "sampleSize": 2200,
+   "sourceUrl": "https://x.com/orc_arastirma/status/2091989556371275972?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.1
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 17.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "sp",
+     "percentage": 2.4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.7
+    }
+   ]
+  },
+  {
+   "id": "22e9d1f6-79d2-4372-99a3-c8d16e9a6733",
+   "pollDate": "2026-08-21",
+   "source": "Optimar Araştırma",
+   "sampleSize": 2500,
+   "sourceUrl": "https://x.com/dasdemirhilmi/status/2093018334425956571?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 18.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 11.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.4
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.2
+    }
+   ]
+  },
+  {
+   "id": "573d499b-a22f-4c88-8a81-2e1c6b63cea4",
+   "pollDate": "2026-08-20",
+   "source": "AREA Araştırma",
+   "sampleSize": 2027,
+   "sourceUrl": "https://x.com/areaarastirma/status/2092526650713903362?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 21
+    },
+    {
+     "partyId": "chp",
+     "percentage": 9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.7
+    }
+   ]
+  },
+  {
+   "id": "96ee1705-ab33-4089-867a-b7995629dea6",
+   "pollDate": "2026-08-17",
+   "source": "MAK Danışmanlık",
+   "sampleSize": 3200,
+   "sourceUrl": "https://x.com/malikulat/status/2087917105303761112?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.1
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 18.9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.7
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.1
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.1
+    },
+    {
+     "partyId": "deva-parti-si",
+     "percentage": 1.1
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.1
+    },
+    {
+     "partyId": "btp",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "7f0dc3f7-3c8a-4770-9aee-d2dfb18015e9",
+   "pollDate": "2026-08-17",
+   "source": "SiyasetMarkt Araştırma",
+   "sampleSize": 1750,
+   "sourceUrl": "https://siyasetmarkt.com/",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 29.8
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 17.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    }
+   ]
+  },
+  {
+   "id": "ee9f8e6a-d6cb-4de8-8dcb-31623a85446b",
+   "pollDate": "2026-08-14",
+   "source": "Kontak Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/kontakrma/status/2077460248361619885?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 34.5
+    },
+    {
+     "partyId": "akp",
+     "percentage": 28
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3
+    }
+   ]
+  },
+  {
+   "id": "e6551ef9-90aa-4d82-83c6-e7793a8f1539",
+   "pollDate": "2026-08-12",
+   "source": "Ank-Ar",
+   "sampleSize": 2004,
+   "sourceUrl": "https://x.com/mertuznsoy/status/2087095430060331381?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 34.8
+    },
+    {
+     "partyId": "akp",
+     "percentage": 29.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    }
+   ]
+  },
+  {
+   "id": "dd22657f-8710-4f5b-ba15-1a58c55e39c5",
+   "pollDate": "2026-08-10",
+   "source": "Yön Araştırma",
+   "sampleSize": 1912,
+   "sourceUrl": "https://x.com/yonarastirma/status/2084913872364884064?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 28.3
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 25.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.1
+    },
+    {
+     "partyId": "sp",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.9
+    }
+   ]
+  },
+  {
+   "id": "b73ecb83-af88-4926-830f-da3e797f27d3",
+   "pollDate": "2026-08-10",
+   "source": "ASAL Araştırma",
+   "sampleSize": 2000,
+   "sourceUrl": "https://x.com/asalarastirma/status/2087773789463413225?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 21.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.5
+    }
+   ]
+  },
+  {
+   "id": "2cd1bb86-bf4a-4a66-a4df-10689f9f7d8d",
+   "pollDate": "2026-08-05",
+   "source": "HBS Araştırma",
+   "sampleSize": 2000,
+   "sourceUrl": "https://x.com/hbs_arastirma/status/2085413870806409709?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 28.6
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 21.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.6
+    }
+   ]
+  },
+  {
+   "id": "114add3a-2b3d-43cd-9ab1-148c9225efd9",
+   "pollDate": "2026-08-03",
+   "source": "İvem Araştırma",
+   "sampleSize": 2059,
+   "sourceUrl": "https://x.com/ivem_arastirma/status/2084658232329490816?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 33.74
+    },
+    {
+     "partyId": "akp",
+     "percentage": 31.08
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.74
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.74
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.46
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.05
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.53
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.39
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.32
+    }
+   ]
+  },
+  {
+   "id": "6c95d470-3094-4805-b3c9-05264994d714",
+   "pollDate": "2026-08-01",
+   "source": "BETİMAR Araştırma",
+   "sampleSize": 2000,
+   "sourceUrl": "https://t24.com.tr/politika/iki-anketten-dikkat-ceken-sonuc-iste-bu-pazar-secim-olsa-partilerin-alacagi-oy-oranlari,1339987?_t=1786359429691#google_vignette",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.8
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 9.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1
+    }
+   ]
+  },
+  {
+   "id": "e9104c98-bd69-4626-8bf9-58506ddf3cfc",
+   "pollDate": "2026-07-31",
+   "source": "Areda Survey",
+   "sampleSize": 2400,
+   "sourceUrl": "https://x.com/yenisafak/status/2084160585923453416?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.3
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 16.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 12.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.4
+    }
+   ]
+  },
+  {
+   "id": "dba4d598-e83e-4bc5-88d3-bfb1bfc1dbc9",
+   "pollDate": "2026-07-31",
+   "source": "Özdemir Araştırma",
+   "sampleSize": 2003,
+   "sourceUrl": "https://x.com/ozdemirarastirm/status/2083552098143056321?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.8
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 9.1
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.4
+    }
+   ]
+  },
+  {
+   "id": "6e4517b1-9b69-4341-9ae6-17514b7a4c81",
+   "pollDate": "2026-07-31",
+   "source": "Gündemar Araştırma",
+   "sampleSize": 2300,
+   "sourceUrl": "https://x.com/gundemar_/status/2087800879088832521?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 38.58
+    },
+    {
+     "partyId": "akp",
+     "percentage": 27.43
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.57
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.49
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.18
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.56
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.94
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.21
+    },
+    {
+     "partyId": "tip",
+     "percentage": 0.62
+    }
+   ]
+  },
+  {
+   "id": "4db6daf7-310a-4fc3-af8b-823a932471f4",
+   "pollDate": "2026-07-31",
+   "source": "SONAR",
+   "sampleSize": 2005,
+   "sourceUrl": "https://t24.com.tr/politika/sonar-anket-yeni-parti-birinci-akp-ikinci-sirada-iste-bu-pazar-secim-olsa-partilerin-alacagi-oy-oranlari,1340559?_t=1786358957706",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 34.3
+    },
+    {
+     "partyId": "akp",
+     "percentage": 30.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.6
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1.3
+    }
+   ]
+  },
+  {
+   "id": "0720da3e-ea23-4716-af3c-dcef820257ad",
+   "pollDate": "2026-07-29",
+   "source": "OCR Araştırma",
+   "sampleSize": 1920,
+   "sourceUrl": "https://x.com/orc_arastirma/status/2084180649787727917?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 11.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.8
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "sp",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2
+    }
+   ]
+  },
+  {
+   "id": "653219ab-c445-48ea-b913-d126ecfb215f",
+   "pollDate": "2026-07-28",
+   "source": "ALF Araştırma",
+   "sampleSize": 1885,
+   "sourceUrl": "https://x.com/alfarastirma/status/2084174218183295403?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 12
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.2
+    }
+   ]
+  },
+  {
+   "id": "cbe9d5fc-bf11-4e13-a130-11b9705e97e4",
+   "pollDate": "2026-07-25",
+   "source": "Veri Saptama Merkezi",
+   "sampleSize": 1825,
+   "sourceUrl": "https://x.com/verisaptama/status/2078524137966809151?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 26.9
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 6.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "b7dbec07-31f1-417c-bbc3-7af78b2b953f",
+   "pollDate": "2026-07-25",
+   "source": "SiyasetMarkt Araştırma",
+   "sampleSize": 750,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 17.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 6.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.8
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 0.1
+    }
+   ]
+  },
+  {
+   "id": "a8c54189-95f6-41e7-bbdb-e9674eb00881",
+   "pollDate": "2026-07-19",
+   "source": "OCR Araştırma",
+   "sampleSize": 2900,
+   "sourceUrl": "https://x.com/orc_arastirma/status/2079214469431918864?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.7
+    },
+    {
+     "partyId": "chp",
+     "percentage": 29.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.7
+    },
+    {
+     "partyId": "ymp",
+     "percentage": 1.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "1aaf269c-aae1-4c99-9de1-1a5a21a843db",
+   "pollDate": "2026-07-18",
+   "source": "GENAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://x.com/ihsanaktas/status/2087533471925174476?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 15.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 14.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.9
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.5
+    }
+   ]
+  },
+  {
+   "id": "40f18d61-8780-4d9a-b466-9da1391a04da",
+   "pollDate": "2026-07-15",
+   "source": "AREA Araştırma",
+   "sampleSize": 2030,
+   "sourceUrl": "https://sanayigazetesi.com.tr/son-secim-anketi-2026-sonuclari-yeni-parti-oy-orani-kac-ak-parti-chp-ve-ozgur-ozelin-partisinin-oy-orani/",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 11.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "21797844-bb05-49be-8478-c716e606ad16",
+   "pollDate": "2026-07-15",
+   "source": "ASAL Araştırma",
+   "sampleSize": 2016,
+   "sourceUrl": "https://x.com/AsalArastirma/status/2080165169619931472?s=20",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 22.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.2
+    }
+   ]
+  },
+  {
+   "id": "5e6f1d6d-41a2-421d-814b-837f0f459279",
+   "pollDate": "2026-06-30",
+   "source": "Özdemir Araştırma",
+   "sampleSize": 2012,
+   "sourceUrl": "https://x.com/ozdemirarastirm/status/2072752899256426933?s=20",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.7
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 19.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 14.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "e9e297e8-a7a1-40a9-ba0a-d5a47d486dd4",
+   "pollDate": "2026-06-27",
+   "source": "Gündemar Araştırma",
+   "sampleSize": 2350,
+   "sourceUrl": "https://x.com/gundemar_/status/2076965674736333283?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 27.89
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.23
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.26
+    },
+    {
+     "partyId": "zp",
+     "percentage": 6.12
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.87
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.89
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.73
+    },
+    {
+     "partyId": "tip",
+     "percentage": 2.61
+    }
+   ]
+  },
+  {
+   "id": "af11e0c0-e8c6-425e-92d6-a91c12ef826b",
+   "pollDate": "2026-06-27",
+   "source": "HBS Araştırma",
+   "sampleSize": 2000,
+   "sourceUrl": "https://x.com/hbs_arastirma/status/2070915942817689754?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 29.5
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 18.8
+    },
+    {
+     "partyId": "chp",
+     "percentage": 12.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "0573afc1-dca1-4339-9806-a75b820d566d",
+   "pollDate": "2026-06-27",
+   "source": "Gündemar Araştırma",
+   "sampleSize": 2350,
+   "sourceUrl": "https://x.com/gundemar_/status/2076971497789214934?s=20",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 34.92
+    },
+    {
+     "partyId": "akp",
+     "percentage": 30.46
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.05
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.98
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 4.76
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.62
+    },
+    {
+     "partyId": "chp",
+     "percentage": 4.32
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.13
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.63
+    },
+    {
+     "partyId": "tip",
+     "percentage": 0.83
+    }
+   ]
+  },
+  {
+   "id": "1f825186-596d-4473-a0e3-108dc2dadf03",
+   "pollDate": "2026-06-25",
+   "source": "SAROS Araştırma",
+   "sampleSize": 4872,
+   "sourceUrl": "https://x.com/sarosarastirma/status/2078564224964432292?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 25.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.1
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    }
+   ]
+  },
+  {
+   "id": "d77249c1-8e3d-499e-a7de-62f036b4eb59",
+   "pollDate": "2026-06-20",
+   "source": "ADA Araştırma",
+   "sampleSize": 2500,
+   "sourceUrl": "https://x.com/AdaArastirma/status/2070606898282311893?s=20",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.3
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 15.9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 10
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.9
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 0.4
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.2
+    }
+   ]
+  },
+  {
+   "id": "cbe748f7-c8d2-4f3d-8887-890b877f6a86",
+   "pollDate": "2026-06-18",
+   "source": "SER-AR",
+   "sampleSize": 2200,
+   "sourceUrl": "https://x.com/serarastirma/status/2067903842092548170?s=46&t=wBoFAaFHtPtmfjaR2OmqFw",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 24.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.8
+    }
+   ]
+  },
+  {
+   "id": "c39a6a60-f7be-4cc0-9650-52d88401fa2d",
+   "pollDate": "2026-06-17",
+   "source": "BETİMAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 33.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 22.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 5.3
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.5
+    }
+   ]
+  },
+  {
+   "id": "a5a70d61-485a-4b08-926f-6ce4f1999520",
+   "pollDate": "2026-06-07",
+   "source": "SiyasetMarkt Araştırma",
+   "sampleSize": 340,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 30.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 29.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 11.1
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 5.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.7
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 1.2
+    },
+    {
+     "partyId": "sp",
+     "percentage": 1.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.2
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 1.1
+    },
+    {
+     "partyId": "huda-par",
+     "percentage": 0.5
+    }
+   ]
+  },
+  {
+   "id": "e1901c72-8995-4d89-808f-78d1d45ea22a",
+   "pollDate": "2026-06-06",
+   "source": "Veri Saptama Merkezi",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 19.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 11.1
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.5
+    },
+    {
+     "partyId": "tip",
+     "percentage": 4.6
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "37c1f325-adee-481d-9d00-f53a09341c70",
+   "pollDate": "2026-05-31",
+   "source": "MetroPOLL Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "chp",
+     "percentage": 31.3
+    },
+    {
+     "partyId": "akp",
+     "percentage": 30.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8.4
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.7
+    }
+   ]
+  },
+  {
+   "id": "2c111be6-c263-411a-a81e-f180c04823de",
+   "pollDate": "2026-05-31",
+   "source": "ADA Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 31.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "00cb2d38-693d-46a0-9b9f-dcbf92111699",
+   "pollDate": "2026-05-27",
+   "source": "Gündemar Araştırma",
+   "sampleSize": 2275,
+   "sourceUrl": "https://www.gundemar.com/arastirmalarimiz/mutlak-butlan-sonrasi-ilk-secim-anketi-gundemar",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 35.65
+    },
+    {
+     "partyId": "akp",
+     "percentage": 28.89
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.32
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.61
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.15
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.66
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.42
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.11
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.44
+    },
+    {
+     "partyId": "tip",
+     "percentage": 0.65
+    }
+   ]
+  },
+  {
+   "id": "cd5c95ad-9034-4fe1-b3f4-b024a83b2cab",
+   "pollDate": "2026-04-30",
+   "source": "Optimar Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 29.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.5
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.4
+    }
+   ]
+  },
+  {
+   "id": "b563110e-fd71-4a94-8923-4e48c4069826",
+   "pollDate": "2026-04-30",
+   "source": "Areda Survey",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 30.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "10468171-ceca-4ea1-a0f3-b29a4cf3429c",
+   "pollDate": "2026-04-30",
+   "source": "GENAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.3
+    },
+    {
+     "partyId": "chp",
+     "percentage": 30.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.5
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "9ee9e325-cc63-47db-9c74-1073463f09d5",
+   "pollDate": "2026-04-27",
+   "source": "SAROS Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 28.9
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 7.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.1
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.8
+    }
+   ]
+  },
+  {
+   "id": "a88468b5-b654-4a7e-a2ed-8bfe627198c4",
+   "pollDate": "2026-04-26",
+   "source": "Gündemar Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "chp",
+     "percentage": 36.1
+    },
+    {
+     "partyId": "akp",
+     "percentage": 28.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.4
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 0.8
+    }
+   ]
+  },
+  {
+   "id": "f1ab38e0-6d7c-47a4-9272-72659deb6333",
+   "pollDate": "2026-04-20",
+   "source": "ASAL Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.1
+    },
+    {
+     "partyId": "chp",
+     "percentage": 32.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9.2
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.4
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.9
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.2
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.2
+    }
+   ]
+  },
+  {
+   "id": "4fa7d9f4-c3bb-4184-a394-ea0107678db7",
+   "pollDate": "2026-04-20",
+   "source": "BETİMAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 28.6
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.8
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.4
+    }
+   ]
+  },
+  {
+   "id": "b2a8415e-88a5-4a32-b313-9e719585fb88",
+   "pollDate": "2026-03-31",
+   "source": "GENAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 31.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.2
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.5
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1
+    }
+   ]
+  },
+  {
+   "id": "9d0c4075-362c-4ed7-8a6b-8a667b647c66",
+   "pollDate": "2026-03-31",
+   "source": "Areda Survey",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34
+    },
+    {
+     "partyId": "chp",
+     "percentage": 29.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.1
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.9
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.1
+    }
+   ]
+  },
+  {
+   "id": "3915370f-0923-4a08-853e-1da5cce9850b",
+   "pollDate": "2026-03-31",
+   "source": "Türkiye'nin Fikri Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 35.5
+    },
+    {
+     "partyId": "chp",
+     "percentage": 28.8
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 6.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.1
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 1.4
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    }
+   ]
+  },
+  {
+   "id": "80bc25be-32b9-4890-8fd6-0c480cb216f6",
+   "pollDate": "2026-03-28",
+   "source": "Özdemir Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.4
+    },
+    {
+     "partyId": "chp",
+     "percentage": 29.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.7
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.6
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 5.3
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3
+    },
+    {
+     "partyId": "zp",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.8
+    }
+   ]
+  },
+  {
+   "id": "c5e2d288-0fe7-456c-a713-35aa4ce57a98",
+   "pollDate": "2026-03-26",
+   "source": "Gündemar Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "chp",
+     "percentage": 33.4
+    },
+    {
+     "partyId": "akp",
+     "percentage": 29.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 6.3
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.4
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.3
+    }
+   ]
+  },
+  {
+   "id": "f6b54352-0123-4585-9e9f-a437baf8b2ae",
+   "pollDate": "2026-03-16",
+   "source": "ASAL Araştırma",
+   "sampleSize": null,
+   "sourceUrl": null,
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 34.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 32
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.9
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 8.2
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 4.8
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 2.7
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1
+    }
+   ]
+  }
+ ]
+}

@@ -16,6 +16,11 @@ Bilinen sorunlar (bkz. `docs/arastirma/oy-modeli-raporu.md`):
 - `tr_2023_genel_secim.wiki`: "2023 Türkiye genel seçimleri". Bölge bazlı YSK kesin sonuçları ("İllere göre sonuçlar") ve parti bazlı yurt içi/yurt dışı toplamlar ("Tüm sonuçlar").
 - `tr_2023_yurt_disi.wiki`, `tr_2023_gumruk.wiki`: Yurt dışı ve gümrük sonuçları, ülke kırılımıyla. Şu an kullanılmıyor.
 
+## Anketler (`anketler/`)
+`pipeline/scripts/anket/cek.py` ile indirilen anlık görüntüler; zamanlanmış iş akışı günde iki kez yeniler.
+- `wikipedia.wiki`, `wikipedia.json`: Türkçe Vikipedi "Bir sonraki Türkiye genel seçimleri için yapılan anketler" sayfası ve kullanılan revizyon. Vandalizme karşı en az 24 saat önceki revizyon alınır. İçerik CC BY-SA 4.0; yalnızca sayısal veriler kullanılır.
+- `siyasetmarkt.json`: siyasetmarkt.com herkese açık `/api/polls` ucu. Vikipedi'de olmayan anketleri tamamlar; aynı anket iki kaynakta varsa Vikipedi kaydı kullanılır. Arayüzde atıf ve bağlantı verilmez.
+
 ## Harita (`geo/`, git'e eklenmez)
 `pipeline/scripts/fetch_geo.sh` ile indirilir.
 - `tur_adm2.geojson`: geoBoundaries TUR ADM2 (ilçe), 2021. Kaynağı OpenStreetMap, lisansı **ODbL 1.0**.
