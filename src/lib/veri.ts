@@ -23,6 +23,11 @@ export interface Bolge {
   mv2023: number[]
   /** Resmî 2023'te YRP + TİP'in aldığı toplam sandalye */
   digerMv2023: number
+  /**
+   * Yalnızca CHP adaylarının İYİ listesinden girdiği 7 bölgede: İYİ listesinin
+   * oyunun CHP'ye ait sayılacak kısmı (2018 CHP / (CHP + İYİ) oranı).
+   */
+  ortakListeChpOrani?: number
 }
 
 export interface BolgeVerisi {

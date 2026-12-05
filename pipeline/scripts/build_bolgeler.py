@@ -183,6 +183,24 @@ def csv_kucuk_partiler(bolgeler: dict) -> dict:
     return agg
 
 
+def chp_iyi_orani_2018() -> dict:
+    """İl bazında 2018 CHP oyunun CHP + İYİ toplamına oranı (ilçe CSV'sinden)."""
+    chp, iyi = {}, {}
+    with CSV.open(encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            try:
+                v = float(r['gecerli_oy_sayisi_2018'])
+                c, i = float(r['chp_2018'] or 0), float(r['iyip_2018'] or 0)
+            except ValueError:
+                continue
+            if not math.isfinite(v) or v <= 0 or v > 5e6:   # bozuk satır (Samsun 19 Mayıs)
+                continue
+            il = norm(r['sehir'])
+            chp[il] = chp.get(il, 0) + v * c
+            iyi[il] = iyi.get(il, 0) + v * i
+    return {il: chp[il] / (chp[il] + iyi[il]) for il in chp if chp[il] + iyi[il] > 0}
+
+
 def ipf(seed: dict, satir: dict, sutun: dict, tur: int = 200) -> dict:
     """Satır (bölge) ve sütun (parti) toplamlarına uyan matris."""
     m = {b: {p: max(seed[b][p], 1e-6) for p in sutun} for b in seed}
@@ -291,6 +309,19 @@ def main() -> None:
     dogrula(kayitlar, ic, dis, carpan)
     for k in kayitlar:
         del k['_toplam']
+
+    # CHP adaylarının İYİ listesinden girdiği iller: İYİ listesinin oyunu ayırmak için
+    # 2018'deki CHP / (CHP + İYİ) oranı. Motor bunu taban temizliğinde kullanır.
+    oran18 = chp_iyi_orani_2018()
+    i_chp, i_iyi = PARTILER.index('chp'), PARTILER.index('iyi')
+    ortak = []
+    for k in kayitlar:
+        toplam_oy = sum(k['oy'])
+        if k['oy'][i_chp] / toplam_oy < 0.03:
+            k['ortakListeChpOrani'] = round(oran18[k['il']], 4)
+            ortak.append(f"{k['ad']} ({k['ortakListeChpOrani']:.2f})")
+    print('CHP-İYİ ortak liste bölgeleri:', ', '.join(ortak))
+    assert len(ortak) == 7, ortak
 
     data = {
         'aciklama': '2023 milletvekili genel seçimi tabanı. bolgeler[].oy yurt içi oylardır; '

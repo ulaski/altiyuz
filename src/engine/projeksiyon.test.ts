@@ -1,0 +1,149 @@
+import { describe, expect, it } from 'vitest'
+import { hesapla } from './projeksiyon'
+import { tabanHazirla } from './taban'
+import { anket20261205, ittifaklar2023, partiler2023, veri } from './yardimci.test-util'
+import type { Senaryo } from './tipler'
+import { dogrula, varsayimlar } from './varsayimlar'
+
+const toplam = (a: ArrayLike<number>) => Array.from(a).reduce((s, v) => s + v, 0)
+
+describe('2023 yeniden üretimi (motor üzerinden)', () => {
+  const taban = tabanHazirla(veri, { ortakListeDuzelt: false })
+  const hedef = Object.fromEntries(veri.partiler.map((p, k) => [p, taban.B23[k]]))
+  const senaryo: Senaryo = { partiler: partiler2023, ittifaklar: ittifaklar2023, baraj: 7, hedef }
+  const s = hesapla(senaryo, taban)
+
+  it('ulusal sandalyeler resmî sonuçla aynı', () => {
+    expect(Array.from(s.sandalye)).toEqual(veri.ulusal2023.sandalye)
+  })
+
+  it('87 bölgenin hepsinde sandalyeler resmî sonuçla aynı', () => {
+    const K = s.partiler.length
+    const yrp = s.partiler.indexOf('yrp')
+    const tip = s.partiler.indexOf('tip')
+    veri.bolgeler.forEach((b, i) => {
+      const mv = Array.from(s.bolgeSandalye.slice(i * K, (i + 1) * K))
+      expect(mv.slice(0, 5), b.id).toEqual(b.mv2023)
+      expect(mv[yrp] + mv[tip], b.id).toBe(b.digerMv2023)
+    })
+  })
+
+  it('toplam paylar (yurt dışı dahil) resmî yüzdelerle aynı', () => {
+    const genel = veri.partiler.map((_, k) => veri.ulusal2023.yurtici[k] + veri.yurtdisi.oy[k])
+    const G = toplam(genel)
+    s.toplamPay.forEach((v, k) => expect(v).toBeCloseTo(genel[k] / G, 6))
+  })
+})
+
+describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () => {
+  const taban = tabanHazirla(veri)
+  const senaryo: Senaryo = {
+    partiler: varsayimlar.partiler,
+    ittifaklar: varsayimlar.ittifaklar,
+    baraj: varsayimlar.baraj,
+    hedef: anket20261205,
+  }
+  const s = hesapla(senaryo, taban)
+  const K = s.partiler.length
+  const k = (id: string) => s.partiler.indexOf(id)
+
+  it('varsayımlar dosyası geçerli', () => {
+    expect(dogrula(varsayimlar.partiler, varsayimlar.ittifaklar)).toEqual([])
+  })
+
+  it('600 sandalyenin tamamı dağıtılır', () => {
+    expect(toplam(s.sandalye)).toBe(600)
+  })
+
+  it('bölge payları yurt içi hedefi tam tutturur', () => {
+    for (let j = 0; j < K; j++) {
+      let n = 0
+      for (let i = 0; i < taban.I; i++) n += (taban.w[i] * s.bolgePay[i * K + j]) / taban.W
+      expect(n).toBeCloseTo(s.yurticiPay[j], 10)
+    }
+  })
+
+  it('İYİ ittifak sayesinde barajı geçer, tek başına kalan CHP (%6,4) geçemez', () => {
+    expect(s.gecti[k('iyi')]).toBe(1)
+    expect(s.gecti[k('chp')]).toBe(0)
+    expect(s.sandalye[k('chp')]).toBe(0)
+    expect(s.sandalye[k('iyi')]).toBeGreaterThan(0)
+    expect(s.gecti[k('diger')]).toBe(0)
+  })
+
+  it('ittifak sandalyeleri parti sandalyelerinin toplamıdır', () => {
+    for (const itt of senaryo.ittifaklar) {
+      expect(s.ittifakSandalye[itt.id]).toBe(itt.partiler.reduce((a, id) => a + s.sandalye[k(id)], 0))
+    }
+  })
+
+  it('YEP, CHP-İYİ ortak listesi olan illerde de anlamlı oy alır (taban temizliği)', () => {
+    for (const id of ['aksaray', 'yozgat', 'mus']) {
+      const i = veri.bolgeler.findIndex((b) => b.id === id)
+      expect(s.bolgePay[i * K + k('yep')], id).toBeGreaterThan(0.05)
+    }
+  })
+
+  it('YEP ve CHP her bölgede aynı oranda bölünür (eğim yok)', () => {
+    const oran = s.yurticiPay[k('yep')] / (s.yurticiPay[k('yep')] + s.yurticiPay[k('chp')])
+    // Akış adımı sonrası ikisi de kazanan/kaybeden olabileceği için oran tam sabit değil; makul aralıkta kalmalı
+    for (let i = 0; i < taban.I; i++) {
+      const y = s.bolgePay[i * K + k('yep')]
+      const c = s.bolgePay[i * K + k('chp')]
+      if (y + c > 0.05) expect(y / (y + c)).toBeGreaterThan(oran - 0.1)
+    }
+  })
+
+  it('yurt dışında güçlü AKP\'nin toplam payı yurt içinden yüksektir', () => {
+    expect(s.toplamPay[k('akp')]).toBeGreaterThan(s.yurticiPay[k('akp')])
+  })
+})
+
+describe('ittifak barajı', () => {
+  const taban = tabanHazirla(veri)
+  const temel: Senaryo = {
+    partiler: varsayimlar.partiler,
+    ittifaklar: varsayimlar.ittifaklar,
+    baraj: 7,
+    hedef: anket20261205,
+  }
+
+  it('İYİ ittifaktan çıkarsa %7,6 ile yine geçer ama sandalyesi değişir', () => {
+    const ittifaklar = temel.ittifaklar.map((i) =>
+      i.id === 'millet' ? { ...i, partiler: i.partiler.filter((p) => p !== 'iyi') } : i,
+    )
+    const s = hesapla({ ...temel, ittifaklar }, taban)
+    const iyi = s.partiler.indexOf('iyi')
+    expect(s.toplamPay[iyi]).toBeGreaterThan(0.07)
+    expect(s.gecti[iyi]).toBe(1)
+  })
+
+  it('CHP ittifaka girerse barajı geçer ve sandalye alır', () => {
+    const ittifaklar = temel.ittifaklar.map((i) =>
+      i.id === 'millet' ? { ...i, partiler: [...i.partiler, 'chp'] } : i,
+    )
+    const s = hesapla({ ...temel, ittifaklar }, taban)
+    expect(s.sandalye[s.partiler.indexOf('chp')]).toBeGreaterThan(0)
+    expect(toplam(s.sandalye)).toBe(600)
+  })
+
+  it('baraj %3e inerse Zafer ve Anahtar tek başına sandalye alabilir', () => {
+    const s = hesapla({ ...temel, baraj: 3 }, taban)
+    expect(s.gecti[s.partiler.indexOf('zafer')]).toBe(1)
+    expect(s.sandalye[s.partiler.indexOf('zafer')]).toBeGreaterThan(0)
+  })
+})
+
+describe('doğrulama', () => {
+  it('hatalı tanımları yakalar', () => {
+    const h = dogrula(
+      [
+        { id: 'a', ad: 'A', kisa: 'A', renk: '', taban: { tur: 'mevcut', kolon: 'akp' } },
+        { id: 'b', ad: 'B', kisa: 'B', renk: '', taban: { tur: 'mevcut', kolon: 'akp' } },
+        { id: 'c', ad: 'C', kisa: 'C', renk: '', taban: { tur: 'bolunme', kaynak: 'akp' } },
+      ],
+      [{ id: 'x', ad: 'X', partiler: ['a', 'zzz'] }],
+    )
+    expect(h.length).toBeGreaterThanOrEqual(3)
+  })
+})

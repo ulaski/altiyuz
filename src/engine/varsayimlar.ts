@@ -1,0 +1,64 @@
+import ham from '../../data/varsayimlar/varsayimlar.json'
+import type { TabanParti } from '../lib/veri'
+import type { IttifakTanimi, PartiTanimi, Varsayimlar } from './tipler'
+
+export const TABAN_PARTILERI: readonly TabanParti[] = [
+  'akp', 'chp', 'mhp', 'iyi', 'ysp', 'yrp', 'zafer', 'tip', 'bbp', 'memleket', 'diger',
+]
+
+/**
+ * Parti ve ittifak tanımlarındaki hataları bulur. Boş dizi = geçerli.
+ * Hem varsayımlar dosyası hem kullanıcının simülatörde kurduğu senaryolar için kullanılır.
+ */
+export function dogrula(partiler: PartiTanimi[], ittifaklar: IttifakTanimi[]): string[] {
+  const hatalar: string[] = []
+  const ids = new Set<string>()
+  const mevcutKolon = new Map<string, string>()
+  const bolunmeKaynak = new Set<string>()
+  const tabanMi = (k: string) => (TABAN_PARTILERI as readonly string[]).includes(k)
+
+  for (const p of partiler) {
+    if (ids.has(p.id)) hatalar.push(`Tekrarlanan parti kimliği: ${p.id}`)
+    ids.add(p.id)
+    const t = p.taban
+    if (t.tur === 'mevcut') {
+      if (!tabanMi(t.kolon)) hatalar.push(`${p.id}: bilinmeyen 2023 kolonu ${t.kolon}`)
+      const onceki = mevcutKolon.get(t.kolon)
+      if (onceki) hatalar.push(`${p.id} ve ${onceki} aynı 2023 kolonunu (${t.kolon}) kullanıyor; bölünme tanımlayın`)
+      mevcutKolon.set(t.kolon, p.id)
+    } else if (t.tur === 'bolunme') {
+      if (!tabanMi(t.kaynak)) hatalar.push(`${p.id}: bilinmeyen bölünme kaynağı ${t.kaynak}`)
+      bolunmeKaynak.add(t.kaynak)
+    } else if (t.tur === 'yeni') {
+      const toplam = t.duz + Object.values(t.donorler).reduce((a, b) => a + (b ?? 0), 0)
+      if (!(toplam > 0)) hatalar.push(`${p.id}: yeni parti ağırlıklarının toplamı sıfır`)
+      if (t.duz < 0 || Object.values(t.donorler).some((v) => (v ?? 0) < 0)) hatalar.push(`${p.id}: negatif ağırlık`)
+      for (const d of Object.keys(t.donorler)) if (!tabanMi(d)) hatalar.push(`${p.id}: bilinmeyen donör ${d}`)
+    }
+  }
+  for (const k of bolunmeKaynak) {
+    if (mevcutKolon.has(k)) hatalar.push(`${k} hem 'mevcut' hem 'bolunme' kaynağı olarak kullanılıyor`)
+  }
+  if (partiler.filter((p) => p.taban.tur === 'kalan').length > 1) hatalar.push(`Birden fazla 'kalan' parti var`)
+
+  const ittifakta = new Map<string, string>()
+  for (const itt of ittifaklar) {
+    for (const pid of itt.partiler) {
+      if (!ids.has(pid)) hatalar.push(`${itt.ad}: bilinmeyen parti ${pid}`)
+      const onceki = ittifakta.get(pid)
+      if (onceki) hatalar.push(`${pid} hem ${onceki} hem ${itt.id} ittifakında`)
+      ittifakta.set(pid, itt.id)
+    }
+  }
+  return hatalar
+}
+
+function yukle(): Varsayimlar {
+  const v = ham as unknown as Varsayimlar
+  const hatalar = dogrula(v.partiler, v.ittifaklar)
+  if (hatalar.length) throw new Error(`varsayimlar.json geçersiz:\n${hatalar.join('\n')}`)
+  return v
+}
+
+/** data/varsayimlar/varsayimlar.json (derleme anında pakete gömülür). */
+export const varsayimlar: Varsayimlar = yukle()
