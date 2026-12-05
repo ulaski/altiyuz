@@ -1,26 +1,21 @@
-"""2023 tabanından 87 seçim bölgesi verisini üretir → public/data/bolgeler.json
+"""87 seçim bölgesinin 2023 tabanını ve bir sonraki seçimin parametrelerini üretir → public/data/bolgeler.json
 
-Kaynaklar:
-- data/raw/wiki/tr_2023_genel_secim.wiki
-  - "İllere göre sonuçlar": 87 bölgenin geçerli oyu; AKP, CHP, MHP, İYİ ve YSP
-    oy sayıları; "Diğer" toplamı ve kazanılan sandalyeler (YSK kesin sonuçları).
-  - "Tüm sonuçlar": parti bazında yurt içi ve yurt dışı (gümrük dahil) oylar.
-- data/raw/secim_sonuclari_2023_2018.csv: ilçe bazlı yüzdeler. Yalnızca "Diğer"
-  içindeki küçük partilerin (YRP, Zafer, TİP, BBP, Memleket) bölgelere
-  dağılımını belirlemek için kullanılır.
+Kaynaklar (bkz. data/raw/KAYNAKLAR.md, docs/arastirma/secmen-verisi-raporu.md):
+- data/raw/ysk2023/cevre.csv, cevre_parti.csv: YSK 2023/1255 kesin sonuç kararı (RG 30.05.2023).
+  Bölge başına kayıtlı seçmen, oy kullanan, geçerli oy ve 25 partinin yurt içi ve yurt dışı oyu.
+- data/raw/wiki/tr_2023_genel_secim.wiki: bölge adları ve kazanılan sandalyeler (çapraz kontrol).
+- data/raw/secmen/sandalye_il.csv: il milletvekili sayıları, 2023 ve YSK 2026/109 (ADNKS 31.12.2025).
+- data/raw/secmen/secmen_tahmin_2028.csv: 7 Mayıs 2028 için bölge bazında kayıtlı seçmen tahmini.
+- data/raw/secim_sonuclari_2023_2018.csv: yalnızca CHP–İYİ ortak liste illerinde 2018 CHP/İYİ oranı.
 
-Küçük partiler, bölge "Diğer" toplamları ve ulusal toplamlarla aynı anda tutarlı
-olacak şekilde IPF (iterative proportional fitting) ile kalibre edilir.
-
-Yurt dışı oyları: YSK, her partinin yurt dışı ve gümrük oylarını o partinin yurt
-içi bölge oylarıyla orantılı olarak seçim bölgelerine ekler; sandalyeler bu
-toplam üzerinden dağıtılır. Vikipedi'nin bölge tablosu bu eklenmiş toplamları
-verir (bölge toplamı = genel toplam). Bu betik bölge başına YURT İÇİ oyu
-(toplam / (1 + yurtdışı_p / yurtiçi_p)) ve yurt dışı oylarını ayrı saklar.
+Yurt dışı oyları (298 sayılı Kanun md. 94/B): her bölgenin geçerli oyu aynı oranda
+(yurt dışı geçerli / yurt içi geçerli) artırılır, bu ek oy partilere yurt dışı oydaki
+payları oranında bölünür: yd[p, c] = YD[p] × geçerli[c] / Σ geçerli.
 
 Kullanım: python3 -I pipeline/scripts/build_bolgeler.py
 """
 import csv
+import datetime as dt
 import json
 import math
 import pathlib
@@ -30,21 +25,27 @@ import unicodedata
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WIKI = ROOT / 'data' / 'raw' / 'wiki' / 'tr_2023_genel_secim.wiki'
 CSV = ROOT / 'data' / 'raw' / 'secim_sonuclari_2023_2018.csv'
+YSK = ROOT / 'data' / 'raw' / 'ysk2023'
+SECMEN = ROOT / 'data' / 'raw' / 'secmen'
 OUT = ROOT / 'public' / 'data' / 'bolgeler.json'
 
-# 2023 taban partileri (sıra JSON'daki dizilerin sırasıdır)
+# 2023 taban partileri (sıra JSON'daki dizilerin sırasıdır); geri kalan partiler ve bağımsızlar "diger"
 PARTILER = ['akp', 'chp', 'mhp', 'iyi', 'ysp', 'yrp', 'zafer', 'tip', 'bbp', 'memleket', 'diger']
-BUYUK = ['akp', 'chp', 'mhp', 'iyi', 'ysp']           # bölge oyu Vikipedi'den kesin
-KUCUK = ['yrp', 'zafer', 'tip', 'bbp', 'memleket', 'diger']  # "Diğer" içinden kalibre edilir
-CSV_KOLON = {'yrp': 'yrefah', 'zafer': 'zafer', 'tip': 'tip', 'bbp': 'bbp', 'memleket': 'memleket'}
+BUYUK = ['akp', 'chp', 'mhp', 'iyi', 'ysp']
 
-ULUSAL_AD = {
-    'Adalet ve Kalkınma Partisi': 'akp', 'Cumhuriyet Halk Partisi': 'chp',
-    'Milliyetçi Hareket Partisi': 'mhp', 'İYİ Parti': 'iyi',
-    'Halkların Eşitlik ve Demokrasi Partisi': 'ysp', 'Yeniden Refah Partisi': 'yrp',
-    'Zafer Partisi': 'zafer', 'Türkiye İşçi Partisi (2017)': 'tip',
-    'Büyük Birlik Partisi': 'bbp', 'Memleket Partisi': 'memleket',
-}
+# Yurt dışı ve gümrük, 2023 (YSK 2023/1255; kayıtlı: kesinleşmiş yurt dışı kütüğü)
+YD_2023 = {'kayitli': 3_423_759, 'kullanan': 1_841_846, 'gecerli': 1_814_406}
+YD_2018 = 3_044_837
+
+# Bir sonraki seçim: olağan takvimde en geç 7 Mayıs 2028 (2839 md. 6)
+SECIM_TARIHI = dt.date(2028, 5, 7)
+# YSK 2026/109: büyükşehir bölgelerinin milletvekili sayıları (il toplamı sandalye_il.csv'de)
+BOLGE_2026 = {'istanbul': [35, 25, 36], 'ankara': [13, 11, 13], 'izmir': [14, 14], 'bursa': [11, 10]}
+
+
+def yil(d: dt.date) -> float:
+    return d.year + (d.timetuple().tm_yday - 1) / 365.25
+
 
 # Seçim bölgesi tanımları: büyükşehir ilçe eşlemesi ve NUTS-1 (ortak dosya)
 _TANIM = json.loads((ROOT / 'pipeline' / 'secim_bolgeleri.json').read_text(encoding='utf-8'))
@@ -120,69 +121,6 @@ def parse_bolge_tablosu(text: str) -> dict:
     return out
 
 
-def parse_ulusal(text: str) -> tuple[dict, dict, dict]:
-    """'Tüm sonuçlar' → (yurt içi oy, yurt dışı oy, sandalye) parti bazında; tanınmayanlar 'diger'."""
-    ic, dis, mv = {p: 0 for p in PARTILER}, {p: 0 for p in PARTILER}, {p: 0 for p in PARTILER}
-    toplam_ic = toplam_dis = None
-    for l in bolum(text, 'Tüm sonuçlar'):
-        if l.startswith('==') and 'Tüm sonuçlar' not in l:
-            break
-        hucre = [c.strip() for c in l.split('||')]
-        if l.startswith('|Geçerli oy'):
-            toplam_ic, toplam_dis = sayi(hucre[1]), sayi(hucre[2])
-            continue
-        if len(hucre) < 11 or '[[' not in hucre[1] and not re.search(r'Parti', hucre[1]):
-            continue
-        link = re.search(r'\[\[([^|\]]+)', hucre[1])
-        ad = link.group(1) if link else hucre[1]
-        try:
-            v_ic, v_dis = sayi(hucre[3]), sayi(hucre[5])
-        except ValueError:
-            continue
-        p = ULUSAL_AD.get(ad, 'diger')
-        ic[p] += v_ic
-        dis[p] += v_dis
-        m = re.match(r'\s*(\d+)', hucre[10])
-        if m:
-            mv[p] += int(m.group(1))
-    assert toplam_ic and toplam_dis, 'geçerli oy satırı bulunamadı'
-    # Tabloda listelenmeyen çok küçük partiler: geçerli oy toplamından tamamla
-    ic['diger'] += toplam_ic - sum(ic.values())
-    dis['diger'] += toplam_dis - sum(dis.values())
-    return ic, dis, mv
-
-
-def csv_kucuk_partiler(bolgeler: dict) -> dict:
-    """İlçe CSV'sinden bölge bazında küçük parti oy tahminleri (ham, kalibrasyon öncesi)."""
-    eslesme = {}
-    for il, d in BOLUNMUS.items():
-        for no, adlar in d.items():
-            for a in adlar.split():
-                eslesme[(il, norm(a))] = f'{il}{no}'
-    agg = {b: {p: 0.0 for p in KUCUK} for b in bolgeler}
-    with CSV.open(encoding='utf-8') as f:
-        for r in csv.DictReader(f):
-            il = norm(r['sehir'])
-            try:
-                v = float(r['gecerli_oy_sayisi_2023'])
-                pay = {p: float(r[c] or 0) for p, c in CSV_KOLON.items()}
-                buyuk = sum(float(r[c] or 0) for c in ['akp', 'mhp', 'chp', 'iyip', 'ysp'])
-            except ValueError:
-                continue
-            if not math.isfinite(v) or v <= 0:
-                continue
-            if il in BOLUNMUS:
-                bid = eslesme.get((il, norm(r['ilce'])))
-                if bid is None:
-                    raise SystemExit(f'eşlenmeyen ilçe: {il}/{r["ilce"]}')
-            else:
-                bid = il
-            pay['diger'] = max(0.0, 100 - buyuk - sum(pay.values()))
-            for p in KUCUK:
-                agg[bid][p] += v * pay[p] / 100
-    return agg
-
-
 def chp_iyi_orani_2018() -> dict:
     """İl bazında 2018 CHP oyunun CHP + İYİ toplamına oranı (ilçe CSV'sinden)."""
     chp, iyi = {}, {}
@@ -201,34 +139,6 @@ def chp_iyi_orani_2018() -> dict:
     return {il: chp[il] / (chp[il] + iyi[il]) for il in chp if chp[il] + iyi[il] > 0}
 
 
-def ipf(seed: dict, satir: dict, sutun: dict, tur: int = 200) -> dict:
-    """Satır (bölge) ve sütun (parti) toplamlarına uyan matris."""
-    m = {b: {p: max(seed[b][p], 1e-6) for p in sutun} for b in seed}
-    for _ in range(tur):
-        for b in m:
-            s = sum(m[b].values())
-            f = satir[b] / s if s else 0
-            for p in m[b]:
-                m[b][p] *= f
-        for p in sutun:
-            s = sum(m[b][p] for b in m)
-            f = sutun[p] / s if s else 0
-            for b in m:
-                m[b][p] *= f
-    return m
-
-
-def yuvarla(m: dict, satir: dict) -> dict:
-    """En büyük kalan yöntemiyle satır toplamını koruyarak tamsayıya yuvarlar."""
-    out = {}
-    for b, row in m.items():
-        taban = {p: math.floor(v) for p, v in row.items()}
-        eksik = satir[b] - sum(taban.values())
-        for p in sorted(row, key=lambda p: row[p] - taban[p], reverse=True)[:eksik]:
-            taban[p] += 1
-        out[b] = taban
-    return out
-
 
 ITTIFAK_2023 = [['akp', 'mhp', 'yrp', 'bbp'], ['chp', 'iyi'], ['ysp', 'tip'], ['zafer']]
 
@@ -241,32 +151,48 @@ def dhondt(oy: list[float], n: int) -> list[int]:
     return s
 
 
-def dogrula(kayitlar: list, ic: dict, dis: dict, carpan: dict) -> None:
-    """Saklanan yurt içi oy + yurt dışı dağıtımıyla 2023 sandalyelerini yeniden üretir."""
-    yurtici_toplam = {p: sum(k['oy'][i] for k in kayitlar) for i, p in enumerate(PARTILER)}
-    genel = {p: ic[p] + dis[p] for p in PARTILER}
-    G = sum(genel.values())
+def dagit_yurtdisi(ic: dict, dis: dict, gecerli: dict) -> dict:
+    """298 md. 94/B: bölge × parti yurt dışı oyu (yuvarlamasız)."""
+    G = sum(gecerli.values())
+    return {b: {p: dis[p] * gecerli[b] / G for p in PARTILER} for b in ic}
+
+
+def secilen(ic: dict, yd: dict, baraj_toplam: dict) -> list[str]:
+    G = sum(baraj_toplam.values())
     gecen = set()
     for itt in ITTIFAK_2023:
-        if sum(genel[p] for p in itt) / G >= 0.07:
+        if sum(baraj_toplam[p] for p in itt) / G >= 0.07:
             gecen |= set(itt)
-    gecen |= {p for p in PARTILER if p != 'diger' and genel[p] / G >= 0.07}
-    adaylar = [p for p in PARTILER if p in gecen]
+    gecen |= {p for p in PARTILER if p != 'diger' and baraj_toplam[p] / G >= 0.07}
+    return [p for p in PARTILER if p in gecen]
 
-    hata, ulusal = [], {p: 0 for p in adaylar}
-    for k in kayitlar:
-        oy = [k['oy'][PARTILER.index(p)] * (1 + dis[p] / yurtici_toplam[p]) for p in adaylar]
-        mv = dict(zip(adaylar, dhondt(oy, k['sandalye'])))
-        for p in adaylar:
-            ulusal[p] += mv[p]
-        resmi = dict(zip(BUYUK, k['mv2023']))
-        sim_diger = mv.get('yrp', 0) + mv.get('tip', 0)
-        if any(mv.get(p, 0) != resmi[p] for p in BUYUK) or sim_diger != k['digerMv2023']:
-            hata.append((k['id'], {p: mv.get(p, 0) for p in BUYUK + ['yrp', 'tip']}, resmi, k['digerMv2023']))
-    print(f'Barajı geçen: {", ".join(adaylar)}')
-    print(f'Doğrulama: {87 - len(hata)}/87 bölge resmî sonuçla birebir aynı. Ulusal: {ulusal}')
-    for h in hata:
-        print('  FARK', h)
+
+def dogrula(kayitlar: list, bolgeler: dict, ic: dict, yd: dict, ulusal: dict) -> None:
+    """Kesin oylar + 94/B yurt dışı kuralıyla 2023 sandalyelerini yeniden üretir; 2026 dağılımıyla da sayar."""
+    adaylar = secilen(ic, yd, ulusal)
+    for anahtar, etiket in (('sandalye2023', '2023'), ('sandalye', 'YSK 2026/109')):
+        hata, top = [], {p: 0 for p in adaylar}
+        for k in kayitlar:
+            b = k['id']
+            oy = [ic[b][p] + yd[b][p] for p in adaylar]
+            mv = dict(zip(adaylar, dhondt(oy, k[anahtar])))
+            for p in adaylar:
+                top[p] += mv[p]
+            if anahtar == 'sandalye2023':
+                resmi = dict(zip(BUYUK, k['mv2023']))
+                if any(mv.get(p, 0) != resmi[p] for p in BUYUK) or mv.get('yrp', 0) + mv.get('tip', 0) != k['digerMv2023']:
+                    hata.append((b, mv, resmi))
+        print(f'{etiket} sandalyeleri, 2023 oylarıyla: {top}')
+        if anahtar == 'sandalye2023':
+            print(f'  Doğrulama: {87 - len(hata)}/87 bölge resmî sonuçla birebir aynı.')
+            for h in hata:
+                print('  FARK', h)
+            assert not hata
+
+
+def oku_csv(yol: pathlib.Path) -> list[dict]:
+    with yol.open(encoding='utf-8') as f:
+        return list(csv.DictReader(f))
 
 
 def main() -> None:
@@ -274,74 +200,114 @@ def main() -> None:
     bolgeler = parse_bolge_tablosu(text)
     assert len(bolgeler) == 87, len(bolgeler)
     assert sum(b['sandalye'] for b in bolgeler.values()) == 600
-    ic, dis, mv_ulusal = parse_ulusal(text)
 
-    # Kontroller: bölge toplamları (yurt dışı eklenmiş) = ulusal genel toplam
-    for p in BUYUK:
-        s = sum(b['oy'][p] for b in bolgeler.values())
-        assert abs(s - ic[p] - dis[p]) <= 87, (p, s, ic[p] + dis[p])
-    assert sum(b['gecerli'] for b in bolgeler.values()) == sum(ic.values()) + sum(dis.values())
-    for b in bolgeler.values():
-        assert sum(b['oy'][p] for p in BUYUK) + b['oy']['diger_toplam'] == b['gecerli'], b['id']
+    cevre = {r['id']: r for r in oku_csv(YSK / 'cevre.csv')}
+    assert set(cevre) == set(bolgeler), set(cevre) ^ set(bolgeler)
+    ic = {b: {p: 0 for p in PARTILER} for b in cevre}
+    dis = {p: 0 for p in PARTILER}
+    for r in oku_csv(YSK / 'cevre_parti.csv'):
+        p = r['parti'] if r['parti'] in PARTILER else 'diger'
+        ic[r['id']][p] += int(r['cevre_oyu'])
+        dis[p] += int(r['yurtdisi_oyu'])
+    gecerli = {b: int(r['gecerli']) for b, r in cevre.items()}
+    for b in cevre:
+        assert sum(ic[b].values()) == gecerli[b], (b, sum(ic[b].values()), gecerli[b])
+        # Vikipedi'nin bölge geçerli oyu yurt dışı eklenmiş toplamdır
+        assert int(cevre[b]['toplam_gecerli']) == bolgeler[b]['gecerli'], b
+    assert sum(gecerli.values()) == 52_628_182
+    assert abs(sum(dis.values()) - YD_2023['gecerli']) <= 87, sum(dis.values())
+    dis['diger'] += YD_2023['gecerli'] - sum(dis.values())   # bölge yuvarlamalarından kalan
 
-    # Küçük partiler: bölge "Diğer" toplamı (yurt dışı dahil) × ulusal genel toplam
-    seed = csv_kucuk_partiler(bolgeler)
-    satir = {bid: b['oy']['diger_toplam'] for bid, b in bolgeler.items()}
-    sutun = {p: ic[p] + dis[p] for p in KUCUK}
-    assert sum(satir.values()) == sum(sutun.values())
-    kucuk = yuvarla(ipf(seed, satir, sutun), satir)
+    yd = dagit_yurtdisi(ic, dis, gecerli)
+    ulusal = {p: sum(ic[b][p] for b in ic) + dis[p] for p in PARTILER}
 
-    carpan = {p: 1 + dis[p] / ic[p] for p in PARTILER}
+    # Sandalyeler: 2023 (Vikipedi/YSK) ve YSK 2026/109
+    il_mv = {r['il']: (int(r['mv_2023']), int(r['mv_ysk_2026_109'])) for r in oku_csv(SECMEN / 'sandalye_il.csv')}
+    assert sum(v[1] for v in il_mv.values()) == 600
+    for il, (m23, _) in il_mv.items():
+        assert sum(b['sandalye'] for b in bolgeler.values() if b['il'] == il) == m23, il
+    def sandalye_2026(b: dict) -> int:
+        if b['il'] in BOLGE_2026:
+            liste = BOLGE_2026[b['il']]
+            assert sum(liste) == il_mv[b['il']][1], b['il']
+            return liste[b['no'] - 1]
+        return il_mv[b['il']][1]
+
+    tahmin = {r['id']: int(r['tahmin_2028_05_07']) for r in oku_csv(SECMEN / 'secmen_tahmin_2028.csv')}
+    assert set(tahmin) == set(cevre)
+    yd_egim = (YD_2023['kayitli'] - YD_2018) / (yil(dt.date(2023, 5, 14)) - yil(dt.date(2018, 6, 24)))
+    yd_tahmin = round(YD_2023['kayitli'] + yd_egim * (yil(SECIM_TARIHI) - yil(dt.date(2023, 5, 14))))
+
     kayitlar = []
     for bid in sorted(bolgeler, key=lambda k: (bolgeler[k]['il'], bolgeler[k]['no'] or 0)):
-        b = bolgeler[bid]
-        toplam = {**{p: b['oy'][p] for p in BUYUK}, **kucuk[bid]}
-        yurtici = {p: round(toplam[p] / carpan[p]) for p in PARTILER}
+        b, c = bolgeler[bid], cevre[bid]
         kayitlar.append({
             'id': bid, 'ad': b['ad'], 'il': b['il'], 'ilAd': b['ilAd'],
-            'nuts1': IL_NUTS[b['il']], 'sandalye': b['sandalye'],
-            'oy': [yurtici[p] for p in PARTILER],
+            'nuts1': IL_NUTS[b['il']],
+            'sandalye': sandalye_2026(b), 'sandalye2023': b['sandalye'],
+            'oy': [ic[bid][p] for p in PARTILER],
+            'secmen2023': int(c['kayitli']), 'kullanan2023': int(c['oy_kullanan']),
+            'secmen': tahmin[bid],
             # Resmî 2023 sandalyeleri: büyük 5 parti kesin; digerMv2023 = YRP+TİP toplamı
             'mv2023': [b['mv'][p] for p in BUYUK], 'digerMv2023': b['mv']['diger_toplam'],
-            '_toplam': toplam,
         })
+    assert sum(k['sandalye'] for k in kayitlar) == 600
 
-    dogrula(kayitlar, ic, dis, carpan)
-    for k in kayitlar:
-        del k['_toplam']
+    dogrula(kayitlar, bolgeler, ic, yd, ulusal)
 
     # CHP adaylarının İYİ listesinden girdiği iller: İYİ listesinin oyunu ayırmak için
     # 2018'deki CHP / (CHP + İYİ) oranı. Motor bunu taban temizliğinde kullanır.
     oran18 = chp_iyi_orani_2018()
-    i_chp, i_iyi = PARTILER.index('chp'), PARTILER.index('iyi')
+    i_chp = PARTILER.index('chp')
     ortak = []
     for k in kayitlar:
-        toplam_oy = sum(k['oy'])
-        if k['oy'][i_chp] / toplam_oy < 0.03:
+        if k['oy'][i_chp] / sum(k['oy']) < 0.03:
             k['ortakListeChpOrani'] = round(oran18[k['il']], 4)
             ortak.append(f"{k['ad']} ({k['ortakListeChpOrani']:.2f})")
     print('CHP-İYİ ortak liste bölgeleri:', ', '.join(ortak))
     assert len(ortak) == 7, ortak
 
+    degisen = [f"{k['ad']} {k['sandalye2023']}→{k['sandalye']}" for k in kayitlar if k['sandalye'] != k['sandalye2023']]
+    print('Sandalyesi değişen bölgeler:', ', '.join(degisen))
+
     data = {
-        'aciklama': '2023 milletvekili genel seçimi tabanı. bolgeler[].oy yurt içi oylardır; '
-                    'yurt dışı oyları partinin yurt içi bölge oylarıyla orantılı olarak bölgelere eklenir.',
+        'aciklama': '2023 milletvekili genel seçimi tabanı (YSK 2023/1255) ve bir sonraki seçimin parametreleri. '
+                    'bolgeler[].oy yurt içi geçerli oylardır. Yurt dışı oyları 298 md. 94/B uyarınca her bölgeye '
+                    'geçerli oyuyla orantılı eklenir ve partilere yurt dışı paylarıyla bölünür. sandalye: YSK 2026/109; '
+                    'sandalye2023: 2023 seçimi. secmen: seçim tarihi için kayıtlı seçmen tahmini.',
+        'secim': {
+            'tarih': SECIM_TARIHI.isoformat(),
+            'sandalyeKaynagi': 'YSK 2026/109 (ADNKS 31.12.2025)',
+        },
         'partiler': PARTILER,
         'nuts1': {k: ad for k, (ad, _) in NUTS1.items()},
         'bolgeler': kayitlar,
-        'yurtdisi': {'oy': [dis[p] for p in PARTILER]},
+        'yurtdisi': {
+            'oy': [dis[p] for p in PARTILER],
+            'secmen2023': YD_2023['kayitli'], 'kullanan2023': YD_2023['kullanan'],
+            'secmen': yd_tahmin,
+        },
         'ulusal2023': {
-            'yurtici': [ic[p] for p in PARTILER],
-            'sandalye': [mv_ulusal[p] for p in PARTILER],
+            'yurtici': [sum(ic[b][p] for b in ic) for p in PARTILER],
+            'sandalye': [sum(k['mv2023'][BUYUK.index(p)] for k in kayitlar) if p in BUYUK else 0 for p in PARTILER],
         },
     }
+    # Küçük partilerin 2023 sandalyeleri (YRP 5, TİP 4): digerMv2023 bölge bölge D'Hondt ile ayrıştırılır
+    adaylar = secilen(ic, yd, ulusal)
+    for k in kayitlar:
+        mv = dict(zip(adaylar, dhondt([ic[k['id']][p] + yd[k['id']][p] for p in adaylar], k['sandalye2023'])))
+        for p in ('yrp', 'tip'):
+            data['ulusal2023']['sandalye'][PARTILER.index(p)] += mv.get(p, 0)
+    assert sum(data['ulusal2023']['sandalye']) == 600
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    toplam = sum(ic.values()) + sum(dis.values())
-    data['ulusal2023']['oy'] = [ic[p] + dis[p] for p in PARTILER]
-    print(f'{len(kayitlar)} bölge, yurt içi {sum(ic.values()):,}, yurt dışı {sum(dis.values()):,}, toplam {toplam:,}')
-    for p, v, s in zip(PARTILER, data['ulusal2023']['oy'], data['ulusal2023']['sandalye']):
-        print(f'  {p:9} {100 * v / toplam:6.2f}%  {s:3} MV')
+    toplam = sum(ulusal.values())
+    print(f"{len(kayitlar)} bölge; yurt içi geçerli {sum(gecerli.values()):,}, yurt dışı {sum(dis.values()):,}, toplam {toplam:,}")
+    print(f"Kayıtlı seçmen: 2023 yurt içi {sum(k['secmen2023'] for k in kayitlar):,}; "
+          f"{SECIM_TARIHI} tahmini yurt içi {sum(k['secmen'] for k in kayitlar):,}, yurt dışı {yd_tahmin:,}")
+    for p, v, s_ in zip(PARTILER, ulusal.values(), data['ulusal2023']['sandalye']):
+        print(f'  {p:9} {100 * v / toplam:6.2f}%  {s_:3} MV')
     print(f'→ {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1024:.1f} KB)')
 
 

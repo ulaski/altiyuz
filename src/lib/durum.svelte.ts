@@ -12,6 +12,7 @@ import {
   type KosulluOzet,
   type PartiOzeti,
 } from '../engine/ozet'
+import { varsayilanKatilim } from '../engine/katilim'
 import { hesapla, type ProjeksiyonSonucu } from '../engine/projeksiyon'
 import { tabanHazirla, type Taban23 } from '../engine/taban'
 import type { IttifakTanimi, Senaryo } from '../engine/tipler'
@@ -32,6 +33,8 @@ export interface SimDurumu {
   ittifaklar: IttifakTanimi[]
   baraj: number
   sapma: boolean
+  /** Yurt içi ulusal katılım, yüzde; null: her bölgenin 2023 katılımı */
+  katilim: number | null
 }
 
 /** Bir senaryonun Monte Carlo'dan türetilmiş, bileşenlere hazır özeti. */
@@ -59,6 +62,7 @@ function varsayilanSim(): SimDurumu {
     ittifaklar: varsayimlar.ittifaklar.map((i) => ({ ...i, partiler: [...i.partiler] })),
     baraj: varsayimlar.baraj,
     sapma: false,
+    katilim: null,
   }
 }
 
@@ -75,6 +79,7 @@ function senaryoOlustur(s: SimDurumu): Senaryo {
     ittifaklar: s.ittifaklar.filter((i) => i.partiler.length > 0),
     baraj: s.baraj,
     hedef: s.hedef,
+    ...(s.katilim === null ? {} : { katilim: s.katilim }),
   }
 }
 
@@ -117,6 +122,7 @@ function simKodla(s: SimDurumu): URLSearchParams {
   p.set('i', s.ittifaklar.filter((i) => i.partiler.length).map((i) => `${i.id}_${i.partiler.join('.')}`).join('-'))
   p.set('b', String(s.baraj))
   if (s.sapma) p.set('s', '1')
+  if (s.katilim !== null) p.set('k', String(s.katilim))
   return p
 }
 
@@ -152,6 +158,8 @@ function simCoz(p: URLSearchParams): SimDurumu | null {
   const b = Number(p.get('b'))
   if (Number.isFinite(b) && b >= 0 && b <= 15) s.baraj = b
   s.sapma = p.get('s') === '1'
+  const k = Number(p.get('k'))
+  if (p.has('k') && Number.isFinite(k) && k >= 50 && k <= 99) s.katilim = k
   return s
 }
 
@@ -228,6 +236,28 @@ class Durum {
     const m = proj ? this.projeksiyonMerkez : this.simMerkez
     return m ? { partiler: m.partiler, v: m.bolgeSandalye } : null
   })
+  /**
+   * Meclis grafiğindeki simülasyonun oyları: bölge oyları (yurt dışı payı eklenmiş, D'Hondt'a giren), barajı
+   * geçenler, ülke geneli oy ve katılım. aktifBolgeSandalye ile aynı kaynaktan, D'Hondt tablosu bununla kurulur.
+   */
+  aktifOylar = $derived.by<{
+    partiler: string[]
+    bolgeOy: Float64Array
+    gecti: Uint8Array
+    toplamOy: Float64Array
+    katilim: number
+  } | null>(() => {
+    const proj = this.mod === 'projeksiyon'
+    const oz = proj ? this.projeksiyon : this.simulasyon && !this.simHesaplaniyor ? this.simulasyon : null
+    if (oz) {
+      const m = oz.mc
+      return { partiler: m.partiler, bolgeOy: m.tipikBolgeOy, gecti: m.tipikGecti, toplamOy: m.tipikToplamOy, katilim: m.tipikKatilim }
+    }
+    const m = proj ? this.projeksiyonMerkez : this.simMerkez
+    return m ? { partiler: m.partiler, bolgeOy: m.bolgeOy, gecti: m.gecti, toplamOy: m.toplamOy, katilim: m.ulusalKatilim } : null
+  })
+  /** 2023 bölge katılımlarının bir sonraki seçimin seçmeniyle ulusal karşılığı (yüzde) */
+  varsayilanKatilim = $derived(this.taban ? varsayilanKatilim(this.taban) * 100 : 88.8)
   /** Meclis grafiğinde üstüne gelinen sandalyenin bölgesi (haritada vurgulanır) */
   vurguBolge = $state<number | null>(null)
   /** Gösterilen olasılıklar eski mi (ilk yükleme ya da simülasyon yeniden hesaplanıyor) */

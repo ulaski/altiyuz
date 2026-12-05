@@ -317,6 +317,14 @@ Taş yüzey rayında 3 px iç boşluk, iki eşit parça ("Altıyüz Projeksiyonu
 ### Bölge Kartı (`BolgeKarti`)
 Başlık (`--t-17`, 750), altında ikincil gri bilgi satırı, sağ üstte 44 px kapat düğmesi. Bölgenin sandalyeleri 14 px parti renkli noktalar olarak 320 ms'de ölçeklenerek belirir; altında iki sütunlu parti listesi (10 px kare, ad, sayı). Noktalar ve sayılar meclis grafiğiyle aynı temsilî simülasyonun o bölgedeki sandalyeleridir; bölge tablosu bunu "Sandalye" sütununda yazar, simülasyon ortalamasını altında "ort." olarak ikincil gösterir.
 
+### Bölge ayrıntısı (`BolgeDetay`, `DhondtTablosu`)
+- **Tablo:** Oy (yüzde, altında `--t-12` ikincil oy sayısı), Sandalye (altında "ort."), Birincilik ihtimali. Oy ve sandalye temsilî simülasyondan, D'Hondt tablosuyla aynı sayılar; "ort." ve birincilik tüm simülasyonlardan. Tek simülasyonda bazı bölgelerin merkez tahminden birkaç puan sapması doğaldır; bölge sayılarının kendi içinde tutarlılığı önceliklidir.
+- **Seçmen satırı:** `--t-12` ikincil: kayıtlı seçmen tahmini, beklenen katılım, oyların kaynağı.
+- **D'Hondt hesabı:** Kapalı `details`; özet satırında bölgenin kıl payı her zaman görünür. Açılınca bölen tablosu: sütunlar ÷1…÷(en çok sandalye + 1), sandalye kazanan bölümler kalın mürekkep, kazanamayanlar ikincil gri. Son kazanan bölüm düz, kazanamayan en büyük bölüm kesikli alt çizgiyle işaretlenir (renk yok). Barajı geçemeyen partiler altta soluk, bölümsüz. Son sütun "Bir sandalye daha için" ek oy. Tablo panel içinde yatay kayar, parti sütunu yapışkan.
+
+### Kıl payı bölgeler (`KilPayi`)
+Dağılım'ın altında. Temsilî simülasyonda son sandalyenin en az ek oyla el değiştireceği bölgeler, ek oya göre artan. Satır: bölge adı, altında "X kazanır, Y kaybeder" (iki parti karesi; kaybedenin karesi %55 opak), sağda ek oy ve bölge geçerli oyuna oranı. Satıra basınca bölge seçilir. İlk 8, "Tümünü göster" ile hepsi.
+
 ### Sonuç Şeridi (`SonucSeridi`)
 12 px yüksek, 4 px köşeli, partiler arasında 1 px boşluklu 600 sandalyelik yatay çubuk; 301'de 2 px mürekkep eşik çizgisi. Altında blok toplamları; çoğunluğu alan blok 2 px alt çizgiyle işaretlenir (renkle değil).
 
@@ -331,13 +339,16 @@ Koltuklar temsilî turun gerçek bölge dağılımını taşır (`koltukBolgeler
 - Bölge haritada 2,6 px mürekkep çizgiyle vurgulanır; varsa İstanbul ekinde de.
 
 ### Tablolar (`PartiTablosu`, `CogunlukTablosu`)
-Başlıklar `--t-12` ikincil gri ve sağa yaslı, alt çizgisi güçlü; satırlar ince çizgiyle ayrılır. Ana sayı Numeral stilinde. %90 aralık, 1 px rayın üzerinde partinin renginde %35 opak bant ve 4 × 10 px ortanca işaretiyle çizilir; 520 px altında ya da sıkışık modda metne düşer. Barajın altındaki parti soluk griyle yazılır. Artı fark mürekkep, diğer farklar ikincil gri; yeşil/kırmızı yön rengi kullanılmaz.
+Parti tablosunun Oy sütununda yüzdenin altında `--t-12` ikincil tahmini oy sayısı (merkez senaryo, yurt dışı dahil; "17,2 mn"). Başlıklar `--t-12` ikincil gri ve sağa yaslı, alt çizgisi güçlü; satırlar ince çizgiyle ayrılır. Ana sayı Numeral stilinde. %90 aralık, 1 px rayın üzerinde partinin renginde %35 opak bant ve 4 × 10 px ortanca işaretiyle çizilir; 520 px altında ya da sıkışık modda metne düşer. Barajın altındaki parti soluk griyle yazılır. Artı fark mürekkep, diğer farklar ikincil gri; yeşil/kırmızı yön rengi kullanılmaz.
 
 ### Anket bölümleri (`AnketEgilimi`, `SonAnketler`, `EvEtkileri`)
 Sağ panelde Dağılım'ın altında; `anketler.json` gelmezse hiç görünmezler (projeksiyonu bekletmez).
 - **Eğilim:** Yapısal kırılmadan bugüne günlük ortalama. Parti başına 2 px çizgi, sağ uçta çakışmayı önleyen kısa ad + değer etiketi, gerekirse kılavuz çizgi. %7 baraj ikincil gri kesikli. Üstte parti çipleri hem lejant hem odak düğmesi (`aria-pressed`): seçilen partinin ±1 SD bandı (%16 opak) ve ham anketleri görünür, diğerleri %18 opaklığa iner. İmleç dikey mürekkep çizgi ve o günün tüm değerlerini büyükten küçüğe sıralayan yüzey ipucu açar. Yazılar Dağılım'daki gibi `--olcek` ile ekranda sabit boyutta kalır.
 - **Son anketler:** İlk 8 anket, "Tümünü göster" ile hepsi. Şirket adı yayına ya da anketin kaynak sayfasına bağlanır (yalnızca http/https), altında tarih ve örneklem. Sütunlar ortalamada en yüksek altı parti; satırın önde gideni kalın mürekkep, diğerleri ikincil gri.
 - **Ev etkileri:** Kapalı `details`. İşaretli değerler gerçek eksi (−) ile; |x| ≥ 2 kalın, |x| < 0,5 ikincil gri. Yön rengi yok. 2023 puanı olmayan şirketin ağırlığı gri ve yıldızlı. Dar ekranda tablo yatay kayar, şirket sütunu yapışkan.
+
+### Katılım sürgüsü (`SimKontrolleri`)
+Baraj sürgüsünün altında, aynı biçimde: %70–95, 0,5 adım. Kullanıcı değiştirmedikçe değer 2023 bölge katılımlarının ulusal karşılığıdır ve URL'ye yazılmaz (`k`). Değiştirilince altında "2023 düzeyi" metin düğmesi belirir.
 
 ### Bekleme durumu
 Hesap sürerken (`aria-busy`) sonuç bileşenleri %55–60 opaklığa iner (250 ms). İskelet ya da dönen çark kullanılmaz.

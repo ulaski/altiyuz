@@ -17,6 +17,7 @@
   import PartiTablosu from '../components/PartiTablosu.svelte'
   import SimKontrolleri from '../components/SimKontrolleri.svelte'
   import Dagilim from '../components/Dagilim.svelte'
+  import KilPayi from '../components/KilPayi.svelte'
   import Yontem from '../components/Yontem.svelte'
   import AnketEgilimi from '../components/AnketEgilimi.svelte'
   import SonAnketler from '../components/SonAnketler.svelte'
@@ -64,6 +65,7 @@
     <div class="kutu"><PartiTablosu sikisik /></div>
     <div class="kutu"><KosulluSonuc /></div>
     <div class="kutu"><Dagilim /></div>
+    <div class="kutu"><KilPayi /></div>
     {#if durum.anketler}
       <div class="kutu"><AnketEgilimi /></div>
       <div class="kutu"><SonAnketler /></div>
@@ -159,6 +161,7 @@
 
     .secili-bolge {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
       background: var(--yuzey);
     }

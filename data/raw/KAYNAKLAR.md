@@ -2,6 +2,9 @@
 
 | Dosya | İçerik | Kaynak | Lisans |
 |---|---|---|---|
+| `ysk2023/cevre.csv`, `ysk2023/cevre_parti.csv` | 2023 milletvekili seçimi, 87 seçim çevresi: kayıtlı seçmen, oy kullanan, geçerli/geçersiz oy, yurt dışı payı; 25 parti ve bağımsızların çevre ve yurt dışı oyu | YSK 2023/1255 kesin sonuç kararı, Resmî Gazete 30.05.2023 (32206 mük.), https://www.resmigazete.gov.tr/eskiler/2023/05/20230530M1-1.pdf. Taranmış PDF'ten OCR; tutarlılık testleri ve yeniden üretim: `docs/arastirma/scripts-secmen/` | Resmî belge |
+| `secmen/sandalye_il.csv` | İl milletvekili sayıları: 2023 ve YSK 2026/109 (ADNKS 31.12.2025); ADNKS 2025 il nüfusu | YSK 2026/109, https://www.ysk.gov.tr/doc/karar/dosya/58015403/2026-109.pdf; büyükşehir bölge sayıları `build_bolgeler.py` içinde | Resmî belge |
+| `secmen/secmen_tahmin_2028.csv` | Bölge başına kayıtlı seçmen: 2023 ve 7 Mayıs 2028 tahmini | YSK Seçim İstatistikleri 2020–2024 (kütük serisi) üzerinden hesap; yöntem `docs/arastirma/secmen-verisi-raporu.md` §5 | Türetilmiş |
 | `secim_sonuclari_2023_2018.csv` | 2023 ve 2018 genel seçim ile cumhurbaşkanlığı sonuçları, ilçe bazında (yüzde) | https://github.com/liberbey/secim-sonuclari | MIT |
 
 Bilinen sorunlar (bkz. `docs/arastirma/oy-modeli-raporu.md`):
@@ -28,6 +31,6 @@ Bilinen sorunlar (bkz. `docs/arastirma/oy-modeli-raporu.md`):
 - Uygulamada OSM lisansı gereği "© OpenStreetMap katkıda bulunanlar" ibaresi gösterilmelidir.
 
 ## Yurt dışı oyları hakkında doğrulanmış kural
-YSK, her partinin yurt dışı ve gümrük oylarını o partinin yurt içi bölge oylarıyla orantılı olarak seçim bölgelerine ekler. Sandalyeler bu toplam üzerinden dağıtılır. Vikipedi'deki bölge tablosunun toplamı genel toplama (54.442.588) eşittir. Bu kuralla 2023 sonucu 87/87 bölgede ve 600/600 sandalyede birebir yeniden üretiliyor. Bkz. `pipeline/scripts/build_bolgeler.py` ve `src/lib/veri.test.ts`.
+298 sayılı Kanun md. 94/B: her seçim çevresinin geçerli oyu, yurt dışı geçerli oyunun yurt içi geçerli oya oranında (2023'te %3,448) artırılır; bu ek oy partilere yurt dışı oydaki payları oranında bölünür: `yd[p, c] = YD[p] × geçerli[c] / Σ geçerli`. YSK kesin sonuç tablosuyla 1.526 hücrede ±1 oy içinde doğrulandı. Bu kuralla 2023 sonucu 87/87 bölgede ve 600/600 sandalyede birebir yeniden üretiliyor (`pipeline/scripts/build_bolgeler.py`, `src/lib/veri.test.ts`).
 
-Not: `docs/arastirma/oy-modeli-raporu.md` yurt dışını "sandalye seçmeyen, yalnızca barajda sayılan birim" olarak modelliyor. Bu yaklaşım yanlış; yukarıdaki kural geçerli.
+Not: Bu dosyanın önceki sürümünde yazan "partinin yurt içi bölge oylarıyla orantılı" kural yanlıştı; sandalyeler iki kuralla da tuttuğu için fark edilmemişti. `docs/arastirma/oy-modeli-raporu.md` yurt dışını "yalnızca barajda sayılan birim" olarak modelliyor; o da yanlış.

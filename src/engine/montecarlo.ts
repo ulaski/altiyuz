@@ -7,12 +7,14 @@
  * 2. Bölünen partilerin coğrafi profil belirsizliği (η)
  * 3. Geçiş modeliyle bölgelere dağıtım
  * 4. Coğrafi şok: NUTS-1 bölgesi + seçim bölgesi
- * 5. Ulusal toplamlara yeniden merkezleme
- * 6. Baraj ve D'Hondt
+ * 5. Katılım şoku (ulusal + bölge, log-odds) → bölge oy ağırlıkları
+ * 6. Ulusal toplamlara yeniden merkezleme
+ * 7. Baraj ve D'Hondt
  */
 import { akis, yenidenMerkezle } from './akis'
+import { oyAgirliklari } from './katilim'
 import { dagilim } from './ozet'
-import { hedefDizisi } from './projeksiyon'
+import { hedefDizisi, senaryoKaymasi, ulusalOy } from './projeksiyon'
 import { expit, logit, Rastgele } from './rastgele'
 import { sandalyeDagit } from './sandalye'
 import { yapisal, type Taban23 } from './taban'
@@ -49,6 +51,12 @@ export const MC_PARAMETRELERI = {
   sigmaBolunmeEgimi: 0.3,
   /** Tarihsel sapma (puan) */
   sapmaPuan: 2,
+  /**
+   * Katılım şoku (log-odds): ulusal ortak ve bölgeye özgü. %89 katılımda yaklaşık ±1 ve ±1,8 puan;
+   * 2018→2023 bölge sapması hatası RMSE 1,95 puan (docs/arastirma/secmen-verisi-raporu.md §4).
+   */
+  sigmaKatilimUlusal: 0.1,
+  sigmaKatilimBolge: 0.18,
 } as const
 
 export interface MCSonucu {
@@ -73,6 +81,14 @@ export interface MCSonucu {
   tipikTur: number
   /** I × K: tipik turda her bölgenin parti sandalyeleri (meclis noktalarının bölgesi için) */
   tipikBolgeSandalye: Uint8Array
+  /** I × K: tipik turda bölge oyları (yurt dışı payı eklenmiş, D'Hondt'a giren; tüm partiler) */
+  tipikBolgeOy: Float64Array
+  /** K: tipik turda ülke geneli oy */
+  tipikToplamOy: Float64Array
+  /** K: tipik turda barajı geçen partiler */
+  tipikGecti: Uint8Array
+  /** Tipik turda yurt içi ulusal katılım (oran) */
+  tipikKatilim: number
 }
 
 /**
@@ -86,6 +102,9 @@ export interface MCSonucu {
  *     turlar aday olur (çok azsa tüm turlar).
  *  2. Adaylar üzerinde parti ve blok (ittifak) ortancaları alınır.
  *  3. Parti ve blok toplamlarının bu ortancalara karesel uzaklığı en küçük olan tur seçilir.
+ * Bölge sonuçlarını da ortalamaya yaklaştırmak denendi (bölge sandalyeleri ve bölge oy paylarıyla): toplam
+ * bölge sapması 87 bölge × partiler üzerinden her turda hemen hemen aynıdır, hiçbir aday belirgin biçimde
+ * daha "olağan" değildir. Bu yüzden yalnızca ülke geneline bakılır; tek turda bazı bölgelerin uç çıkması doğaldır.
  */
 export function tipikTurBul(sandalye: Int16Array, tur: number, K: number, gruplar: number[][] = []): number {
   const girdi = new Float64Array(K)
@@ -199,7 +218,13 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
   const u = new Float64Array(nBolge * K)
   const egim: Record<string, number> = {}
 
-  for (let s = 0; s < tur; s++) {
+  const delta = senaryoKaymasi(senaryo, taban)
+
+  const katilimSapma = new Float64Array(I)
+  const durumlar = new Float64Array(tur * 5)
+
+  /** Bir tur: rng'nin o anki durumundan; bolgeOy verilirse bölge oyları yazılır */
+  const birTur = (bolgeOy?: Float64Array) => {
     // 1) Ulusal şok
     const z0 = rng.t5()
     let toplam = 0
@@ -217,9 +242,14 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     // 2) Bölünme eğimi
     for (const id of bolunenler) egim[id] = P.sigmaBolunmeEgimi * rng.normal()
 
+    // 5) Katılım şoku → bölge oy ağırlıkları (akış ve merkezleme de bu ağırlıklarla)
+    const ku = P.sigmaKatilimUlusal * rng.normal()
+    for (let i = 0; i < I; i++) katilimSapma[i] = ku + P.sigmaKatilimBolge * rng.normal()
+    const ag = oyAgirliklari(taban, delta, katilimSapma)
+
     // 3) Yapısal adım + akış
     const p0 = yapisal(taban, partiler, Ts, egim)
-    const p = akis(p0, R, K, taban.w, Ts, theta)
+    const p = akis(p0, R, K, ag.w, Ts, theta)
 
     // 4) Coğrafi şok (yalnızca yurt içi bölgeler)
     for (let r = 0; r < nBolge; r++) for (let k = 0; k < K; k++) u[r * K + k] = sigmaR[k] * rng.normal()
@@ -236,14 +266,21 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
       for (let k = 0; k < K; k++) p[i * K + k] /= satir
     }
 
-    // 5) Ulusal toplamlara yeniden merkezleme
-    yenidenMerkezle(p, R, K, taban.w, Ts, 3)
+    // 6) Ulusal toplamlara yeniden merkezleme
+    yenidenMerkezle(p, R, K, ag.w, Ts, 3)
 
-    // 6) Baraj + D'Hondt
+    // 7) Baraj + D'Hondt
     const sonuc = sandalyeDagit({
-      p, K, w: taban.w, A: taban.A, sandalye: taban.sandalye,
-      partiler, ittifaklar, baraj: senaryo.baraj / 100,
+      p, K, w: ag.w, A: ag.A, sandalye: taban.sandalye,
+      partiler, ittifaklar, baraj: senaryo.baraj / 100, bolgeOy,
     })
+    return { sonuc, p, katilim: ag.ulusalKatilim }
+  }
+
+  for (let s = 0; s < tur; s++) {
+    durumlar.set(rng.durumAl(), s * 5)
+    const { sonuc, p } = birTur()
+
     for (let k = 0; k < K; k++) {
       sandalye[s * K + k] = sonuc.sandalye[k]
       gecti[s * K + k] = sonuc.gecti[k]
@@ -272,9 +309,20 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     .filter((g) => g.length)
   const tipikTur = tipikTurBul(sandalye, tur, K, gruplar)
   const tipikBolgeSandalye = bolgeTur.slice(tipikTur * I * K, (tipikTur + 1) * I * K)
+  // Tipik turu aynı rastgele sayılarla yeniden oyna: bölge oyları her turda saklanmaz
+  rng.durumKur(durumlar.subarray(tipikTur * 5, tipikTur * 5 + 5))
+  const tipikBolgeOy = new Float64Array(I * K)
+  const tekrar = birTur(tipikBolgeOy)
+  for (let n = 0; n < I * K; n++) {
+    if (tekrar.sonuc.bolgeSandalye[n] !== tipikBolgeSandalye[n]) throw new Error('Tipik tur yeniden üretilemedi')
+  }
   return {
     tipikTur,
     tipikBolgeSandalye,
+    tipikBolgeOy,
+    tipikToplamOy: ulusalOy(tipikBolgeOy, I, K),
+    tipikGecti: tekrar.sonuc.gecti,
+    tipikKatilim: tekrar.katilim,
     partiler: partiler.map((pt) => pt.id),
     tur,
     sandalye,

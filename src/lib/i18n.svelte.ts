@@ -7,7 +7,7 @@
 const tr = {
   'urun.alt': 'TBMM sandalye projeksiyonu',
   'urun.baslik': 'Altıyüz · TBMM sandalye projeksiyonu',
-  'partiler.not': "Sandalye: meclis grafiğindeki tahmin (tek, toplamı 600 olan temsilî simülasyon). Küçük rakamlar: 10 simülasyondan 9'unda sonucun düştüğü aralık. Barajı geçme: simülasyonların yüzde kaçında barajı geçtiği.",
+  'partiler.not': "Oy: yurt içi oy oranı; altında yurt dışı dahil tahmini oy sayısı. Sandalye: meclis grafiğindeki tahmin (tek, toplamı 600 olan temsilî simülasyon). Küçük rakamlar: 10 simülasyondan 9'unda sonucun düştüğü aralık. Barajı geçme: simülasyonların yüzde kaçında barajı geçtiği.",
   'harita.lejant': 'Bölgede önde olan parti · soluk renk = belirsiz',
   'harita.bolgeSayisi': '{n} bölge',
   'meclis.partiler': 'Partilere göre',
@@ -66,6 +66,22 @@ const tr = {
   'tema.koyu': 'Koyu temaya geç',
   'tema.acik': 'Açık temaya geç',
   'bolge.2023': '2023 sonucu',
+  'bolge.secmen': '{s} kayıtlı seçmen ({tarih} tahmini) · beklenen katılım {k}. Oy ve sandalye meclis grafiğindeki simülasyondan, yurt dışı payı dahil.',
+
+  'dhondt.baslik': "D'Hondt hesabı",
+  'dhondt.aciklama': "Her partinin oyu 1, 2, 3… ile bölünür; en büyük {s} bölüm sandalye kazanır (kalın). Oylar meclis grafiğindeki simülasyondan, yurt dışı payı dahil. Barajı geçemeyen parti yarışa girmez.",
+  'dhondt.son': 'Son sandalyeyi kazanan bölüm: {p}, {b}. Kazanamayan en büyük bölüm: {r}, {q}.',
+  'dhondt.kilPayi': 'Kıl payı: {o} oy daha alan {p} bir sandalye kazanır, {k} bir sandalye kaybeder.',
+  'dhondt.gereken': 'Bir sandalye daha için',
+  'dhondt.barajAlti': 'baraj altı',
+  'dhondt.oy': 'Oy',
+
+  'kilpayi.baslik': 'Kıl payı bölgeler',
+  'kilpayi.aciklama': 'Meclis grafiğindeki simülasyonda son sandalyenin en az oyla el değiştireceği bölgeler. Ek oy, diğer partilerin oyu sabitken gereken miktardır.',
+  'kilpayi.satir': '{p} kazanır, {k} kaybeder',
+  'kilpayi.oy': '{o} oy',
+  'kilpayi.tumu': 'Tümünü göster ({n})',
+  'kilpayi.daha': 'Daha az göster',
 
   'partiler.baslik': 'Partiler',
   'partiler.parti': 'Parti',
@@ -102,6 +118,9 @@ const tr = {
   'sim.partiCikar': '{parti} simülasyondan çıkar',
   'sim.baraj': 'Ülke barajı',
   'sim.barajDeger': '%{b}',
+  'sim.katilim': 'Katılım (yurt içi)',
+  'sim.katilimAciklama': 'Yurt içinde {s} kayıtlı seçmen ({tarih} tahmini). Varsayılan, her bölgenin 2023 katılımı; değiştirince bölgeler arası fark korunur.',
+  'sim.katilim2023': '2023 düzeyi',
   'sim.sapma': 'Tarihsel anket sapmasını uygula',
   'sim.sapmaAciklama': "Açıkken {kaybeden} 2 puan kaybeder, bu puan {kazananlar} arasında paylaştırılır. Son dört seçimde anketler bu yönde yanıldı. Resmî projeksiyonda kullanılmaz.",
   'sim.sifirla': 'Projeksiyona dön',
@@ -111,7 +130,7 @@ const tr = {
   'sim.senin': 'Senin senaryon',
 
   'yontem.baslik': 'Yöntem ve varsayımlar',
-  'yontem.metin': 'Ulusal oy oranları anket ortalamasından gelir: her anket şirketin 2023 isabeti ve örneklem büyüklüğüyle ağırlıklandırılır, şirketlerin sistematik sapması düzeltilir. Bu oranlar 2023 seçim bölgesi sonuçlarından geçiş modeliyle 87 bölgeye indirilir, D\'Hondt ve %7 baraj kuralıyla sandalyeye çevrilir. Anket hatası ve bölgesel sapmalar 5.000 Monte Carlo turuyla simüle edilir. İttifaklar ve yeni partilere dair varsayımlar geçicidir ve gelişmelere göre güncellenir.',
+  'yontem.metin': 'Ulusal oy oranları anket ortalamasından gelir: her anket şirketin 2023 isabeti ve örneklem büyüklüğüyle ağırlıklandırılır, şirketlerin sistematik sapması düzeltilir. Bu oranlar 2023 seçim bölgesi sonuçlarından (YSK kesin sonuçları) geçiş modeliyle 87 bölgeye indirilir. Her bölgenin oyu kayıtlı seçmen × katılım × geçerli oy oranıyla hesaplanır: seçmen 7 Mayıs 2028 için tahmin, katılım 2023 bölge katılımı. Yurt dışı oyları kanundaki gibi bölgelere eklenir; sandalyeler YSK\'nın 2026 dağılımına göre D\'Hondt ve %7 baraj kuralıyla dağıtılır. Anket hatası, bölgesel sapmalar ve katılım 5.000 Monte Carlo turuyla simüle edilir. İttifaklar ve yeni partilere dair varsayımlar geçicidir ve gelişmelere göre güncellenir.',
   'yontem.ayrinti': 'Yöntemin ayrıntısı',
 
   'anket.baslik': 'Anket eğilimi',
@@ -141,7 +160,7 @@ export type Anahtar = keyof typeof tr
 const en: Record<Anahtar, string> = {
   'urun.alt': 'Turkish parliament seat projection',
   'urun.baslik': 'Altıyüz · Turkish parliament seat projection',
-  'partiler.not': 'Seats: the forecast shown in the parliament chart (a single representative simulation summing to 600). Small numbers: the range the result falls in for 9 of 10 simulations. Clears threshold: share of simulations where the party clears the threshold.',
+  'partiler.not': 'Vote: domestic share; below it, the estimated number of votes including overseas. Seats: the forecast shown in the parliament chart (a single representative simulation summing to 600). Small numbers: the range the result falls in for 9 of 10 simulations. Clears threshold: share of simulations where the party clears the threshold.',
   'harita.lejant': 'Party leading in each district · paler = uncertain',
   'harita.bolgeSayisi': '{n} districts',
   'meclis.partiler': 'By party',
@@ -200,6 +219,22 @@ const en: Record<Anahtar, string> = {
   'tema.koyu': 'Switch to dark theme',
   'tema.acik': 'Switch to light theme',
   'bolge.2023': '2023 result',
+  'bolge.secmen': '{s} registered voters ({tarih} estimate) · expected turnout {k}. Votes and seats from the simulation shown in the parliament chart, overseas share included.',
+
+  'dhondt.baslik': 'D\'Hondt calculation',
+  'dhondt.aciklama': 'Each party\'s vote is divided by 1, 2, 3…; the largest {s} quotients win seats (bold). Votes from the simulation shown in the parliament chart, overseas share included. Parties below the threshold are excluded.',
+  'dhondt.son': 'Lowest winning quotient: {p}, {b}. Highest losing quotient: {r}, {q}.',
+  'dhondt.kilPayi': 'Closest seat: with {o} more votes, {p} gains a seat and {k} loses one.',
+  'dhondt.gereken': 'For one more seat',
+  'dhondt.barajAlti': 'below threshold',
+  'dhondt.oy': 'Votes',
+
+  'kilpayi.baslik': 'Closest seats',
+  'kilpayi.aciklama': 'Districts where the last seat would change hands with the fewest votes in the simulation shown in the parliament chart. Extra votes assume other parties\' votes stay fixed.',
+  'kilpayi.satir': '{p} gains, {k} loses',
+  'kilpayi.oy': '{o} votes',
+  'kilpayi.tumu': 'Show all ({n})',
+  'kilpayi.daha': 'Show fewer',
 
   'partiler.baslik': 'Parties',
   'partiler.parti': 'Party',
@@ -236,6 +271,9 @@ const en: Record<Anahtar, string> = {
   'sim.partiCikar': 'Remove {parti} from the simulation',
   'sim.baraj': 'National threshold',
   'sim.barajDeger': '{b}%',
+  'sim.katilim': 'Turnout (domestic)',
+  'sim.katilimAciklama': '{s} registered voters in Turkey ({tarih} estimate). By default each district keeps its 2023 turnout; when changed, differences between districts are preserved.',
+  'sim.katilim2023': '2023 level',
   'sim.sapma': 'Apply historical polling bias',
   'sim.sapmaAciklama': "When on, {kaybeden} loses 2 points, shared among {kazananlar}. Polls erred in this direction in the last four elections. Not used in the official projection.",
   'sim.sifirla': 'Reset to projection',
@@ -245,7 +283,7 @@ const en: Record<Anahtar, string> = {
   'sim.senin': 'Your scenario',
 
   'yontem.baslik': 'Method and assumptions',
-  'yontem.metin': 'National vote shares come from the poll average: each poll is weighted by the pollster\'s 2023 accuracy and sample size, and systematic pollster bias is corrected. These shares are distributed to the 87 districts with a transition model built on 2023 district results, then converted to seats with D\'Hondt and the 7% threshold. Polling error and regional swings are simulated over 5,000 Monte Carlo runs. Assumptions about alliances and new parties are provisional and will be updated.',
+  'yontem.metin': 'National vote shares come from the poll average: each poll is weighted by the pollster\'s 2023 accuracy and sample size, and systematic pollster bias is corrected. These shares are distributed to the 87 districts with a transition model built on official 2023 district results. Each district\'s vote is registered voters × turnout × valid-vote rate: voters are estimated for 7 May 2028, turnout is the district\'s 2023 turnout. Overseas votes are added to districts as the law prescribes; seats follow the 2026 apportionment of the Supreme Election Council and are allocated with D\'Hondt and the 7% threshold. Polling error, regional swings and turnout are simulated over 5,000 Monte Carlo runs. Assumptions about alliances and new parties are provisional and will be updated.',
   'yontem.ayrinti': 'Method details',
 
   'anket.baslik': 'Polling trend',
@@ -308,6 +346,15 @@ class Ceviri {
       minimumFractionDigits: basamak,
       maximumFractionDigits: basamak,
     })
+
+  /** Oy sayısı: 17.312.000 → "17,3 milyon", 412.345 → "412 bin" (kisa: "17,3 mn"); 1.000'in altı tam sayı */
+  oy = (v: number, kisa = false): string => {
+    const a = Math.abs(v)
+    const tr = this.dil === 'tr'
+    if (a >= 1e6) return `${this.sayi(v / 1e6, 1)}${tr ? (kisa ? ' mn' : ' milyon') : kisa ? 'M' : ' million'}`
+    if (a >= 1e4) return `${this.sayi(v / 1e3, 0)}${tr ? ' bin' : 'k'}`
+    return this.sayi(Math.round(v))
+  }
 
   tarih = (iso: string): string =>
     new Date(iso).toLocaleDateString(this.dil === 'tr' ? 'tr-TR' : 'en-GB', {

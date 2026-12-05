@@ -77,4 +77,6 @@ export interface Senaryo {
   ittifaklar: IttifakTanimi[]
   baraj: number
   hedef: Record<string, number>
+  /** Yurt içi ulusal katılım, yüzde. Boşsa her bölgenin 2023 katılımı. */
+  katilim?: number
 }

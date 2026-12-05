@@ -11,7 +11,7 @@ npm run data:build   # bolgeler.json + harita.topo.json
 |---|---|---|
 | `scripts/fetch_wiki.py` | `data/raw/wiki/*.wiki` | 2023 sonuç sayfalarının wikitext anlık görüntüsü |
 | `scripts/fetch_geo.sh` | `data/raw/geo/*.geojson` | İl ve ilçe sınırları (git'e eklenmez) |
-| `scripts/build_bolgeler.py` | `public/data/bolgeler.json` | 87 bölgenin 2023 yurt içi oyları, yurt dışı oyları, sandalyeler, NUTS-1. 2023 sonucunu resmî sonuçla karşılaştırarak doğrular |
+| `scripts/build_bolgeler.py` | `public/data/bolgeler.json` | 87 bölgenin 2023 yurt içi oyları (YSK 2023/1255), yurt dışı oyları, kayıtlı seçmen ve oy kullanan (2023), bir sonraki seçimin seçmen tahmini ve sandalyeleri (YSK 2026/109), NUTS-1. 2023 sonucunu 298 md. 94/B yurt dışı kuralıyla resmî sonuçla karşılaştırarak doğrular (87/87) |
 | `scripts/build_harita.mjs` | `public/data/harita.topo.json` | İlçe sınırlarından 87 seçim bölgesi, sadeleştirilmiş TopoJSON (~80 KB) |
 
 Ortak tanımlar `secim_bolgeleri.json` dosyasında: büyükşehirlerin ilçe → seçim bölgesi eşlemesi ve NUTS-1 bölgeleri.

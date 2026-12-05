@@ -2,6 +2,14 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-05 — Seçmen, katılım ve yeni sandalye dağılımı
+- **Veri kaynağı.** 2023 bölge oyları artık doğrudan YSK 2023/1255 kesin sonuç kararından (her bölge için kayıtlı seçmen, oy kullanan, geçerli oy ve 25 partinin oyu). Küçük partiler için önceki ilçe verisinden tahmin (IPF) kalktı.
+- **Yurt dışı oyları düzeltildi.** 298 sayılı Kanun md. 94/B'ye göre her bölgenin geçerli oyu aynı oranda artırılır, ek oy partilere yurt dışı paylarıyla bölünür. Önceki kural (partinin yurt içi bölge oyuyla orantılı) yanlıştı; 2023 sandalyeleri iki kuralla da tuttuğu için fark edilmemişti. Bölge oyları parti başına birkaç bin oy düzeldi (YSP'de en çok 18 bin); CHP–İYİ ortak liste illerinde CHP'ye düşen hayali ~1.500 oy kalktı.
+- **Sandalyeler YSK 2026/109 dağılımıyla** (ADNKS 31.12.2025): İstanbul 98→96 (2. bölge 27→25); Ankara III, Antalya, Bursa I, Eskişehir, Muğla, Şanlıurfa, Tunceli +1; Erzurum, Hatay, Kütahya, Yozgat, Karabük −1. 2023 oylarıyla etkisi: AKP −2, MHP −1, CHP +1, İYİ +2. Seçim 2028'de olursa YSK dağılımı bir kez daha güncelleyebilir.
+- **Oy = kayıtlı seçmen × katılım × geçerli oy oranı.** Seçmen 7 Mayıs 2028 için tahmin: yurt içi 65,1 milyon (2015–2024 kütük trendi, geriye dönük hata < %0,5), yurt dışı 3,81 milyon. İl ve bölge payları 2023 genel seçim dağılımından sönümlü trendle (sınanmadı, il başına ±%3 belirsizlik).
+- **Katılım:** varsayılan her bölgenin 2023 katılımı (ulusal ≈ %88,8). Simülasyonda ulusal sürgü; bölgeler ortak bir log-odds kaymasıyla taşınır, aralarındaki fark korunur (2018–2023 bölge katılımı korelasyonu 0,90). Monte Carlo'da ulusal (σ 0,10) ve bölge (σ 0,18, log-odds; ≈ ±1 ve ±1,8 puan) katılım şoku. Yurt dışı katılımı 2023 düzeyinde (%53,8) sabit.
+- Ayrıntı: `docs/arastirma/secmen-verisi-raporu.md`.
+
 ## 2026-12-05 — Aday gösterilmeyen bölgeler ve daha çevik anket ortalaması
 - **Aday gösterilmeyen bölgeler (`girmedigiBolgeler`).**
   - TİP 2023'te 33 bölgede ittifak ortağı YSP lehine aday göstermedi; bunlardan bazıları Ankara I, İzmir I, Aydın, Kocaeli ve doğu illeri. Model bu bölgelerde TİP tabanını sıfır sayıyordu, o yüzden TİP'in oyu ne kadar artırılırsa artırılsın orada büyümüyordu.

@@ -25,6 +25,8 @@
         return {
           id,
           oy: m.yurticiPay[k],
+          // Beklenen ülke geneli oy (yurt içi + yurt dışı), merkez senaryo
+          oySayisi: m.toplamOy[k],
           // Kalın sayı meclis grafiğiyle aynı temsilî turdan (toplam 600); MC gelmeden önce merkez senaryo
           sandalye: s[id] ?? 0,
           alt: po?.sandalye.alt ?? NaN,
@@ -71,7 +73,7 @@
               <span class="ittifak">{r.ittifak ? ittifakGoster(r.ittifak.ad, true) : t('partiler.ittifaksiz')}</span>
             {/if}
           </th>
-          <td>{ceviri.yuzdeEtiket(r.oy, 1)}</td>
+          <td class="oy">{ceviri.yuzdeEtiket(r.oy, 1)}<small>{ceviri.oy(r.oySayisi, true)}</small></td>
           <td class="sandalye">
             <b>{r.sandalye}</b>
             {#if alti}
@@ -192,6 +194,12 @@
     text-align: right;
     color: var(--ikincil);
     white-space: nowrap;
+  }
+
+  td.oy small {
+    display: block;
+    font-size: var(--t-12);
+    line-height: 1.2;
   }
 
   .sandalye b {

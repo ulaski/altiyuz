@@ -46,6 +46,11 @@
     oyAyarla(id, v)
     el.value = ceviri.sayi(durum.sim.hedef[id] ?? 0, 1)
   }
+
+  /** Gösterilen katılım: kullanıcı değiştirmediyse 2023 bölge katılımlarının ulusal karşılığı */
+  const katilim = $derived(durum.sim.katilim ?? Math.round(durum.varsayilanKatilim * 10) / 10)
+  /** Yurt içi kayıtlı seçmen tahmini (katılım yurt içi için) */
+  const secmenToplam = $derived(durum.veri?.bolgeler.reduce((a, b) => a + b.secmen, 0) ?? 0)
 </script>
 
 <section class="sim" aria-labelledby="sim-baslik">
@@ -169,6 +174,31 @@
       />
       <output>{t('sim.barajDeger', { b: ceviri.sayi(durum.sim.baraj, durum.sim.baraj % 1 ? 1 : 0) })}</output>
     </div>
+  </fieldset>
+
+  <fieldset class="baraj">
+    <legend>{t('sim.katilim')}</legend>
+    <div class="baraj-satir">
+      <input
+        type="range"
+        class="surgu"
+        min="70"
+        max="95"
+        step="0.5"
+        value={katilim}
+        aria-label={t('sim.katilim')}
+        style:--dolu={`${((katilim - 70) / 25) * 100}%`}
+        style:--renk="var(--murekkep)"
+        oninput={(e) => (durum.sim.katilim = +(e.currentTarget as HTMLInputElement).value)}
+      />
+      <output>{ceviri.yuzdeEtiket(katilim / 100, 1)}</output>
+    </div>
+    <p class="not">
+      {t('sim.katilimAciklama', { s: ceviri.oy(secmenToplam), tarih: ceviri.tarih(durum.veri?.secim.tarih ?? '2028-05-07') })}
+      {#if durum.sim.katilim !== null}
+        <button type="button" class="metin-dugme" onclick={() => (durum.sim.katilim = null)}>{t('sim.katilim2023')}</button>
+      {/if}
+    </p>
   </fieldset>
 
   <label class="anahtar">
@@ -426,9 +456,26 @@
     flex: none;
   }
 
+  .metin-dugme {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--murekkep);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--cizgi-guclu);
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .metin-dugme:hover {
+    text-decoration-color: currentColor;
+  }
+
   .baraj-satir {
     display: grid;
-    grid-template-columns: 1fr 56px;
+    grid-template-columns: 1fr 64px;
     gap: 12px;
     align-items: center;
   }

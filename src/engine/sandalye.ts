@@ -8,6 +8,8 @@ export interface SandalyeGirdisi {
   w: Float64Array
   /** Yurt dışı + gümrük geçerli oy toplamı */
   A: number
+  /** Doluysa I × K bölge oyları (yurt dışı payı eklenmiş, D'Hondt'a giren) buraya yazılır; tüm partiler */
+  bolgeOy?: Float64Array
   sandalye: Int32Array
   partiler: PartiTanimi[]
   ittifaklar: IttifakTanimi[]
@@ -29,12 +31,13 @@ export interface SandalyeSonucu {
 /**
  * 2839 sayılı Kanun (7393 ile değişik) uyarınca sandalye dağıtımı:
  * 1. Baraj: toplam oyun %baraj'ını geçen parti ya da toplamı barajı geçen ittifakın üyesi.
- * 2. Yurt dışı oyları her partinin yurt içi bölge oylarıyla orantılı olarak bölgelere eklenir.
+ * 2. Yurt dışı oyları (298 md. 94/B): her bölgenin geçerli oyu aynı oranda (A / W) artırılır, bu ek oy
+ *    partilere yurt dışı oydaki payları oranında bölünür: v_ik + A_k · w_i / W.
  * 3. Her bölgede barajı geçen partilerin KENDİ oylarına D'Hondt uygulanır.
  * "Diğer" hiçbir zaman sandalye almaz.
  */
 export function sandalyeDagit(g: SandalyeGirdisi): SandalyeSonucu {
-  const { p, K, w, A, sandalye, partiler, ittifaklar, baraj } = g
+  const { p, K, w, A, sandalye, partiler, ittifaklar, baraj, bolgeOy } = g
   const I = w.length
 
   const yurtici = new Float64Array(K)
@@ -57,15 +60,17 @@ export function sandalyeDagit(g: SandalyeGirdisi): SandalyeSonucu {
     if (s >= baraj) for (const k of uyeler) if (partiler[k].taban.tur !== 'kalan') gecti[k] = 1
   }
 
-  // Yurt dışı çarpanı: v_ik · (1 + A_k / Σᵢ v_ik)
-  const carpan = new Float64Array(K)
-  for (let k = 0; k < K; k++) carpan[k] = yurtici[k] > 0 ? 1 + disOy[k] / yurtici[k] : 1
 
   const bolgeSandalye = new Int32Array(I * K)
   const ulusal = new Int32Array(K)
   const oy = new Float64Array(K)
   for (let i = 0; i < I; i++) {
-    for (let k = 0; k < K; k++) oy[k] = gecti[k] ? w[i] * p[i * K + k] * carpan[k] : 0
+    const ek = w[i] / W
+    for (let k = 0; k < K; k++) {
+      const v = w[i] * p[i * K + k] + disOy[k] * ek
+      if (bolgeOy) bolgeOy[i * K + k] = v
+      oy[k] = gecti[k] ? v : 0
+    }
     const S = sandalye[i]
     const s = bolgeSandalye.subarray(i * K, (i + 1) * K)
     for (let n = 0; n < S; n++) {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { dhondt } from './dhondt'
 import { simuleEt, sapmaUygula } from './montecarlo'
 import { hesapla, hedefDizisi } from './projeksiyon'
 import { blokOzeti, kosulluOzet, partiOzetleri } from './ozet'
@@ -35,7 +36,7 @@ describe('rastgele sayı üreteci', () => {
 
 describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karşılaştırma)', () => {
   // Rapor: girdi = 2023 gerçek yurt içi payları; AKP medyan 266 (224–300), P(Cumhur ≥ 301) = 0,80
-  const taban = tabanHazirla(veri, { ortakListeDuzelt: false, girmedigiBolgeler: [] })
+  const taban = tabanHazirla(veri, { ortakListeDuzelt: false, girmedigiBolgeler: [], secim: '2023' })
   const hedef = Object.fromEntries(veri.partiler.map((p, k) => [p, taban.B23[k]]))
   const partiler = partiler2023.map((p) => (['akp', 'mhp', 'yrp', 'bbp'].includes(p.id) ? { ...p, hukumet: true } : p))
   const senaryo: Senaryo = { partiler, ittifaklar: ittifaklar2023, baraj: 7, hedef }
@@ -60,6 +61,18 @@ describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karş�
       for (let i = 0; i < I; i++) t += mc.tipikBolgeSandalye[i * K + k]
       expect(t).toBe(mc.sandalye[mc.tipikTur * K + k])
     }
+  })
+
+  it('tipik turun bölge oyları D\'Hondt ile o turun bölge sandalyelerini verir', () => {
+    const K = mc.partiler.length
+    for (let i = 0; i < taban.I; i++) {
+      const oy = Array.from({ length: K }, (_, k) => (mc.tipikGecti[k] ? mc.tipikBolgeOy[i * K + k] : 0))
+      expect(dhondt(oy, taban.sandalye[i])).toEqual(Array.from(mc.tipikBolgeSandalye.slice(i * K, (i + 1) * K)))
+    }
+    const G = mc.tipikToplamOy.reduce((a, v) => a + v, 0)
+    mc.tipikToplamOy.forEach((v, k) => expect(v / G).toBeCloseTo(mc.toplamPay[mc.tipikTur * K + k], 5))
+    expect(mc.tipikKatilim).toBeGreaterThan(0.85)
+    expect(mc.tipikKatilim).toBeLessThan(0.93)
   })
 
   it('tipik tur çoğunluk desenine uyar: yarıdan fazla turda sandalye alan parti orada da sandalye alır', () => {

@@ -12,22 +12,38 @@ export interface Taban23 {
   K23: number
   partiler23: string[]
   bolgeler: Bolge[]
-  /** Bölge yurt içi geçerli oyu (2023) */
+  /** Bölge yurt içi geçerli oyu (2023). Coğrafi profiller ve B23 bununla ağırlıklanır. */
   w: Float64Array
-  /** Yurt içi geçerli oy toplamı */
+  /** Yurt içi geçerli oy toplamı (2023) */
   W: number
-  /** Yurt dışı + gümrük geçerli oy toplamı */
+  /** Yurt dışı + gümrük geçerli oy toplamı (2023) */
   A: number
   q: Float64Array
   /** 2023 yurt içi ulusal payları */
   B23: Float64Array
+  /** Hesaplanan seçimin bölge milletvekili sayıları */
   sandalye: Int32Array
+  /** Hesaplanan seçimin bölge kayıtlı seçmeni */
+  secmen: Float64Array
+  /** 2023 bölge katılımı (oy kullanan / kayıtlı) */
+  katilim23: Float64Array
+  /** 2023 bölge geçerli oy oranı (geçerli / oy kullanan) */
+  gecerliOran: Float64Array
+  /** Yurt dışı: kayıtlı seçmen (hesaplanan seçim), 2023 katılımı ve geçerli oranı */
+  ydSecmen: number
+  ydKatilim23: number
+  ydGecerliOran: number
   /** Bölgenin NUTS-1 indeksi (nutsKodlari içinde) */
   nuts: Int32Array
   nutsKodlari: string[]
 }
 
 export interface TabanSecenekleri {
+  /**
+   * Hangi seçim hesaplanıyor: 'gelecek' (varsayılan) bir sonraki seçimin sandalye dağılımı ve seçmen
+   * tahmini; '2023' 2023 seçiminin sandalyeleri ve seçmeni (yeniden üretme testleri).
+   */
+  secim?: 'gelecek' | '2023'
   /**
    * CHP adaylarının İYİ listesinden girdiği 7 ilde İYİ listesinin oyunu 2018 CHP/İYİ
    * oranına göre CHP ve İYİ'ye ayırır. 2026 projeksiyonu için açık olmalı;
@@ -87,7 +103,8 @@ export function girmedigiBolgeleriDoldur(
 }
 
 export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}): Taban23 {
-  const { ortakListeDuzelt = true, girmedigiBolgeler = varsayimlar.girmedigiBolgeler } = secenek
+  const { ortakListeDuzelt = true, girmedigiBolgeler = varsayimlar.girmedigiBolgeler, secim = 'gelecek' } = secenek
+  const gelecek = secim === 'gelecek'
   const I = veri.bolgeler.length
   const K23 = veri.partiler.length
   const iChp = veri.partiler.indexOf('chp')
@@ -97,6 +114,9 @@ export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}):
   const w = new Float64Array(I)
   const q = new Float64Array((I + 1) * K23)
   const sandalye = new Int32Array(I)
+  const secmen = new Float64Array(I)
+  const katilim23 = new Float64Array(I)
+  const gecerliOran = new Float64Array(I)
   const nuts = new Int32Array(I)
   const oylar = veri.bolgeler.map((b) => {
     const oy = b.oy.slice()
@@ -118,7 +138,10 @@ export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}):
     const toplam = oy.reduce((a, v) => a + v, 0)
     w[i] = toplam
     for (let k = 0; k < K23; k++) q[i * K23 + k] = oy[k] / toplam
-    sandalye[i] = b.sandalye
+    sandalye[i] = gelecek ? b.sandalye : b.sandalye2023
+    secmen[i] = gelecek ? b.secmen : b.secmen2023
+    katilim23[i] = b.kullanan2023 / b.secmen2023
+    gecerliOran[i] = toplam / b.kullanan2023
     nuts[i] = nutsKodlari.indexOf(b.nuts1)
   })
   const A = veri.yurtdisi.oy.reduce((a, v) => a + v, 0)
@@ -128,7 +151,14 @@ export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}):
   const B23 = new Float64Array(K23)
   for (let i = 0; i < I; i++) for (let k = 0; k < K23; k++) B23[k] += (w[i] * q[i * K23 + k]) / W
 
-  return { I, K23, partiler23: veri.partiler, bolgeler: veri.bolgeler, w, W, A, q, B23, sandalye, nuts, nutsKodlari }
+  const yd = veri.yurtdisi
+  return {
+    I, K23, partiler23: veri.partiler, bolgeler: veri.bolgeler, w, W, A, q, B23, sandalye, nuts, nutsKodlari,
+    secmen, katilim23, gecerliOran,
+    ydSecmen: gelecek ? yd.secmen : yd.secmen2023,
+    ydKatilim23: yd.kullanan2023 / yd.secmen2023,
+    ydGecerliOran: A / yd.kullanan2023,
+  }
 }
 
 /**

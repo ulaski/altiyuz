@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { oyAgirliklari } from './katilim'
 import { hesapla } from './projeksiyon'
 import { tabanHazirla, type Taban23 } from './taban'
 import { anket20261205, ittifaklar2023, partiler2023, veri } from './yardimci.test-util'
@@ -8,10 +9,15 @@ import { dogrula, varsayimlar } from './varsayimlar'
 const toplam = (a: ArrayLike<number>) => Array.from(a).reduce((s, v) => s + v, 0)
 
 describe('2023 yeniden üretimi (motor üzerinden)', () => {
-  const taban = tabanHazirla(veri, { ortakListeDuzelt: false, girmedigiBolgeler: [] })
+  const taban = tabanHazirla(veri, { ortakListeDuzelt: false, girmedigiBolgeler: [], secim: '2023' })
   const hedef = Object.fromEntries(veri.partiler.map((p, k) => [p, taban.B23[k]]))
   const senaryo: Senaryo = { partiler: partiler2023, ittifaklar: ittifaklar2023, baraj: 7, hedef }
   const s = hesapla(senaryo, taban)
+
+  it('katılım verilmezse bölge oyları 2023 geçerli oylarıdır', () => {
+    taban.w.forEach((w, i) => expect(s.bolgeOy.slice(i * s.partiler.length, (i + 1) * s.partiler.length).reduce((a, v) => a + v, 0)).toBeCloseTo(w * (1 + taban.A / taban.W), 4))
+    expect(s.ulusalKatilim).toBeCloseTo(53_994_049 / 60_774_566, 10)
+  })
 
   it('ulusal sandalyeler resmî sonuçla aynı', () => {
     expect(Array.from(s.sandalye)).toEqual(veri.ulusal2023.sandalye)
@@ -55,12 +61,34 @@ describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () =
     expect(toplam(s.sandalye)).toBe(600)
   })
 
-  it('bölge payları yurt içi hedefi tam tutturur', () => {
+  it('bölge payları, beklenen bölge oylarıyla ağırlıklanınca yurt içi hedefi tam tutturur', () => {
+    const { w } = oyAgirliklari(taban)
+    const W = toplam(w)
     for (let j = 0; j < K; j++) {
       let n = 0
-      for (let i = 0; i < taban.I; i++) n += (taban.w[i] * s.bolgePay[i * K + j]) / taban.W
+      for (let i = 0; i < taban.I; i++) n += (w[i] * s.bolgePay[i * K + j]) / W
       expect(n).toBeCloseTo(s.yurticiPay[j], 10)
     }
+  })
+
+  it('bir sonraki seçimin sandalyeleri ve seçmeniyle hesaplanır', () => {
+    expect(toplam(taban.sandalye)).toBe(600)
+    expect(toplam(taban.secmen)).toBeGreaterThan(64_500_000)
+    expect(s.ulusalKatilim).toBeGreaterThan(0.88)
+    expect(s.ulusalKatilim).toBeLessThan(0.9)
+    // Ülke geneli oy ≈ seçmen × katılım × geçerli oran + yurt dışı
+    expect(toplam(s.toplamOy)).toBeGreaterThan(56_000_000)
+    expect(toplam(s.toplamOy)).toBeLessThan(59_000_000)
+  })
+
+  it('katılım sürgüsü ulusal katılımı tutturur, bölge farklarını korur', () => {
+    const d = hesapla({ ...senaryo, katilim: 80 }, taban)
+    expect(d.ulusalKatilim).toBeCloseTo(0.8, 6)
+    const i1 = veri.bolgeler.findIndex((b) => b.id === 'agri')
+    const i2 = veri.bolgeler.findIndex((b) => b.id === 'duzce')
+    expect(d.katilim[i1]).toBeLessThan(d.katilim[i2])
+    expect(d.katilim[i1]).toBeLessThan(s.katilim[i1])
+    expect(toplam(d.sandalye)).toBe(600)
   })
 
   it('İYİ ittifak sayesinde barajı geçer, tek başına kalan CHP (%6,4) geçemez', () => {
@@ -80,7 +108,8 @@ describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () =
   it('YEP, CHP-İYİ ortak listesi olan illerde de anlamlı oy alır (taban temizliği)', () => {
     for (const id of ['aksaray', 'yozgat', 'mus']) {
       const i = veri.bolgeler.findIndex((b) => b.id === id)
-      expect(s.bolgePay[i * K + k('yep')], id).toBeGreaterThan(0.05)
+      // CHP'nin bu illerdeki 2023 oyu (YSK kesin sonuçlarında 0) İYİ listesinden ayrıştırılmasa YEP ~%0 kalırdı
+      expect(s.bolgePay[i * K + k('yep')], id).toBeGreaterThan(0.04)
     }
   })
 

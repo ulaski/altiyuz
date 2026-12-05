@@ -26,6 +26,19 @@ export class Rastgele {
     this.s3 = sm()
   }
 
+  /** Üretecin durumu (bir turu sonradan aynen tekrarlamak için) */
+  durumAl(): [number, number, number, number, number] {
+    return [this.s0, this.s1, this.s2, this.s3, this.yedekNormal ?? NaN]
+  }
+
+  durumKur(d: ArrayLike<number>): void {
+    this.s0 = d[0] >>> 0
+    this.s1 = d[1] >>> 0
+    this.s2 = d[2] >>> 0
+    this.s3 = d[3] >>> 0
+    this.yedekNormal = Number.isNaN(d[4]) ? null : d[4]
+  }
+
   /** [0, 1) aralığında düzgün dağılım */
   duzgun(): number {
     const sonuc = Math.imul(rotl(Math.imul(this.s1, 5), 7), 9) >>> 0

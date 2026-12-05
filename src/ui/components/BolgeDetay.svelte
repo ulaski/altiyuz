@@ -1,12 +1,30 @@
 <script lang="ts">
-  /** Seçili seçim bölgesinin ayrıntısı: parti başına beklenen sandalye, birincilik ihtimali, tahmini oy. */
+  /**
+   * Seçili seçim bölgesinin ayrıntısı. Oy ve sandalye meclis grafiğindeki simülasyondan (D'Hondt tablosuyla
+   * aynı sayılar); "ort." ve birincilik ihtimali tüm simülasyonlardan. Altında seçmen, katılım ve D'Hondt hesabı.
+   */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import DhondtTablosu from './DhondtTablosu.svelte'
   import PartiAdi from './PartiAdi.svelte'
 
   let { i, kisa = false, baslikli = true }: { i: number; kisa?: boolean; baslikli?: boolean } = $props()
 
   const bolge = $derived(durum.veri!.bolgeler[i])
+
+  /** Beklenen (merkez senaryo) bölge katılımı */
+  const katilim = $derived(durum.aktifMerkez?.katilim[i] ?? NaN)
+
+  /** Meclis grafiğindeki simülasyonun bu bölgedeki oyları (yurt dışı payı dahil) */
+  const temsiliOy = $derived.by(() => {
+    const o = durum.aktifOylar
+    if (!o) return null
+    const K = o.partiler.length
+    const satir = o.bolgeOy.subarray(i * K, (i + 1) * K)
+    let toplam = 0
+    for (let k = 0; k < K; k++) toplam += satir[k]
+    return { partiler: o.partiler, satir, toplam }
+  })
 
   const satirlar = $derived.by(() => {
     const oz = durum.aktif
@@ -20,9 +38,12 @@
         const kk = oz ? oz.mc.partiler.indexOf(id) : -1
         const Km = oz ? oz.mc.partiler.length : 0
         const kt = temsili ? temsili.partiler.indexOf(id) : -1
+        const ko = temsiliOy ? temsiliOy.partiler.indexOf(id) : -1
+        const oy = ko >= 0 ? temsiliOy!.satir[ko] : NaN
         return {
           id,
-          pay: m.bolgePay[i * K + k],
+          pay: ko >= 0 ? oy / temsiliOy!.toplam : m.bolgePay[i * K + k],
+          oy,
           // Meclis grafiğindeki temsilî simülasyonun bu bölgedeki sandalyesi
           vekil: kt >= 0 ? temsili!.v[i * Kt + kt] : 0,
           beklenen: oz && kk >= 0 ? oz.mc.bolgeOrtSandalye[i * Km + kk] : m.bolgeSandalye[i * K + k],
@@ -58,7 +79,10 @@
           <th scope="row"
             ><i style:background={partiHaritasi[s.id]?.renk}></i><PartiAdi id={s.id} {kisa} /></th
           >
-          <td>{ceviri.yuzdeEtiket(s.pay, 1)}</td>
+          <td>
+            {ceviri.yuzdeEtiket(s.pay, 1)}
+            {#if !Number.isNaN(s.oy)}<small>{ceviri.oy(s.oy, true)}</small>{/if}
+          </td>
           <td class="guclu">
             {s.vekil}
             <small>{t('bolge.ortalama', { s: ceviri.sayi(s.beklenen, 1) })}</small>
@@ -68,10 +92,19 @@
       {/each}
     </tbody>
   </table>
+  <p class="secmen">
+    {t('bolge.secmen', {
+      s: ceviri.oy(bolge.secmen),
+      k: Number.isNaN(katilim) ? '–' : ceviri.yuzdeEtiket(katilim, 1),
+      tarih: ceviri.tarih(durum.veri?.secim.tarih ?? '2028-05-07'),
+    })}
+  </p>
+  <DhondtTablosu {i} />
 </div>
 
 <style>
   .detay {
+    min-width: 0;
     border-top: 1px solid var(--cizgi);
     padding-top: 12px;
   }
@@ -135,12 +168,19 @@
   td {
     text-align: right;
     color: var(--ikincil);
+    line-height: 1.15;
   }
 
   td.guclu {
     color: var(--murekkep);
     font-weight: 700;
     line-height: 1.15;
+  }
+
+  .secmen {
+    margin-top: 8px;
+    font-size: var(--t-12);
+    color: var(--ikincil);
   }
 
   td small {

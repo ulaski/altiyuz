@@ -16,9 +16,18 @@ export interface Bolge {
   ilAd: string
   /** NUTS-1 (İBBS-1) bölge kodu: 'TR1' … 'TRC' */
   nuts1: string
+  /** Bir sonraki seçimin milletvekili sayısı (YSK 2026/109) */
   sandalye: number
-  /** 2023 YURT İÇİ geçerli oylar, `partiler` sırasıyla */
+  /** 2023 seçimindeki milletvekili sayısı */
+  sandalye2023: number
+  /** 2023 YURT İÇİ geçerli oylar, `partiler` sırasıyla (YSK 2023/1255) */
   oy: number[]
+  /** 2023 kayıtlı seçmen (bölge tutanağı) */
+  secmen2023: number
+  /** 2023 oy kullanan */
+  kullanan2023: number
+  /** Bir sonraki seçim (`secim.tarih`) için kayıtlı seçmen tahmini */
+  secmen: number
   /** Resmî 2023 sandalyeleri: akp, chp, mhp, iyi, ysp */
   mv2023: number[]
   /** Resmî 2023'te YRP + TİP'in aldığı toplam sandalye */
@@ -32,14 +41,16 @@ export interface Bolge {
 
 export interface BolgeVerisi {
   aciklama: string
+  /** Bir sonraki seçim: varsayılan tarih ve sandalye dağılımının kaynağı */
+  secim: { tarih: string; sandalyeKaynagi: string }
   partiler: TabanParti[]
   nuts1: Record<string, string>
   bolgeler: Bolge[]
   /**
-   * Yurt dışı + gümrük oyları. YSK bunları her partinin yurt içi bölge
-   * oylarıyla orantılı olarak seçim bölgelerine ekler.
+   * Yurt dışı + gümrük. 298 md. 94/B: her bölgenin geçerli oyu aynı oranda artırılır,
+   * ek oy partilere yurt dışı paylarıyla bölünür.
    */
-  yurtdisi: { oy: number[] }
+  yurtdisi: { oy: number[]; secmen2023: number; kullanan2023: number; secmen: number }
   ulusal2023: { yurtici: number[]; sandalye: number[] }
 }
 
