@@ -1,58 +1,68 @@
 <script lang="ts">
-  // GEÇİCİ test düzeneği: Monte Carlo worker'ının tarayıcıda çalıştığını doğrular.
-  // Asıl arayüz Faz 5'te impeccable ile tasarlanacak.
-  import { onDestroy } from 'svelte'
-  import type { MCSonucu } from './engine/montecarlo'
-  import { blokOzeti, partiOzetleri } from './engine/ozet'
-  import { MCIstemci } from './lib/montecarloIstemci'
-  import { varsayilanSenaryo } from './lib/varsayilanSenaryo'
+  import { durum } from './lib/durum.svelte'
+  import { ceviri, t } from './lib/i18n.svelte'
+  import Ust from './ui/components/Ust.svelte'
+  import AnaGorunum from './ui/views/AnaGorunum.svelte'
 
-  const istemci = new MCIstemci()
-  let sonuc = $state<MCSonucu | null>(null)
-  let ilerleme = $state(0)
-  let sure = $state(0)
-  let hata = $state('')
+  durum.baslat()
 
-  const ozet = $derived(sonuc ? partiOzetleri(sonuc) : [])
-  const cumhur = $derived(sonuc ? blokOzeti(sonuc, ['akp', 'mhp', 'yrp', 'bbp']) : null)
+  $effect(() => {
+    document.documentElement.lang = ceviri.dil
+  })
 
-  async function calistir() {
-    const t0 = performance.now()
-    try {
-      sonuc = await istemci.calistir(varsayilanSenaryo(), { tur: 5000 }, (o) => (ilerleme = o))
-      sure = performance.now() - t0
-    } catch (e) {
-      hata = String(e)
-    }
-  }
-  calistir()
-  onDestroy(() => istemci.kapat())
+  const hata = $derived(durum.yuklemeHatasi || (durum.mod === 'projeksiyon' ? durum.projeksiyonHata : durum.simHata))
 </script>
 
-<main>
-  <h1>Altıyüz</h1>
-  <p>Monte Carlo test düzeneği — yapım aşamasında.</p>
+<Ust />
+
+<main class="icerik">
   {#if hata}
-    <p data-testid="hata">{hata}</p>
-  {:else if !sonuc}
-    <p>Hesaplanıyor… %{Math.round(ilerleme * 100)}</p>
-  {:else}
-    <p data-testid="sure">{sonuc.tur} tur, {sure.toFixed(0)} ms</p>
-    <table data-testid="sonuc">
-      <thead><tr><th>Parti</th><th>Medyan</th><th>%5–95</th><th>P(baraj)</th></tr></thead>
-      <tbody>
-        {#each ozet as o (o.id)}
-          <tr>
-            <td>{o.id}</td>
-            <td>{o.sandalye.medyan}</td>
-            <td>{o.sandalye.alt.toFixed(0)}–{o.sandalye.ust.toFixed(0)}</td>
-            <td>{o.pGecti.toFixed(2)}</td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
-    {#if cumhur}
-      <p data-testid="cumhur">Cumhur: medyan {cumhur.sandalye.medyan}, P(≥301) = {cumhur.olasilik[301].toFixed(2)}</p>
-    {/if}
+    <div class="hata" role="alert">
+      <p>{t('hata.genel', { mesaj: hata })}</p>
+      <button onclick={() => location.reload()}>{t('hata.tekrar')}</button>
+    </div>
   {/if}
+
+  {#if durum.veri}
+    <AnaGorunum />
+  {/if}
+
 </main>
+
+
+<style>
+  .icerik {
+    padding: 0 16px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  @media (min-width: 720px) {
+    .icerik {
+      padding: 0 24px 48px;
+    }
+  }
+
+  .hata {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: var(--r-m);
+    background: #fdecea;
+    color: var(--hata);
+    font-size: var(--t-15);
+  }
+
+  .hata button {
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid currentColor;
+    border-radius: var(--r-m);
+    background: none;
+    color: inherit;
+    font-weight: 650;
+  }
+</style>

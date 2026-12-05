@@ -28,7 +28,7 @@
       "id": "chp",
       "ad": "Cumhuriyet Halk Partisi",
       "kisa": "CHP",
-      "renk": "#9F1239",
+      "renk": "#E0738A",
       "taban": {
         "tur": "bolunme",
         "kaynak": "chp"
@@ -49,7 +49,7 @@
       "id": "mhp",
       "ad": "Milliyetçi Hareket Partisi",
       "kisa": "MHP",
-      "renk": "#7F1D1D",
+      "renk": "#6B1F2A",
       "taban": {
         "tur": "mevcut",
         "kolon": "mhp"
@@ -106,7 +106,7 @@
       "id": "tip",
       "ad": "Türkiye İşçi Partisi",
       "kisa": "TİP",
-      "renk": "#B91C1C",
+      "renk": "#C2410C",
       "taban": {
         "tur": "mevcut",
         "kolon": "tip"
@@ -128,7 +128,7 @@
       "id": "diger",
       "ad": "Diğer",
       "kisa": "Diğer",
-      "renk": "#9CA3AF",
+      "renk": "#A1A1AA",
       "taban": {
         "tur": "kalan"
       }

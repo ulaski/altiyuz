@@ -1,7 +1,49 @@
-/* Geçici temel stiller. Tasarım sistemi Faz 5'te kurulacak. */
+@import '@fontsource-variable/public-sans';
+
+/*
+ * Altıyüz temel stilleri.
+ * Arayüz renkleri bilinçli olarak tek mürekkep tonunda: renk yalnızca partilere ait,
+ * böylece hiçbir parti arayüz rengiyle karışmaz ya da kayırılmış görünmez.
+ */
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color-scheme: light dark;
+  --zemin: #f5f5f2;
+  --yuzey: #ffffff;
+  --yuzey-2: #efefea;
+  --murekkep: #16181d;
+  --ikincil: #575c66;
+  --soluk: #8a8f99;
+  --cizgi: #e3e3dd;
+  --cizgi-guclu: #c8c8c0;
+  --odak: #2f5bd3;
+  --uyari: #b45309;
+  --hata: #b42318;
+
+  --yazi: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
+  --t-12: 0.75rem;
+  --t-13: 0.8125rem;
+  --t-15: 0.9375rem;
+  --t-17: 1.0625rem;
+  --t-20: 1.25rem;
+  --t-24: 1.5rem;
+  --t-32: 2rem;
+  --t-40: 2.5rem;
+
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+  --golge: 0 1px 2px rgb(22 24 29 / 0.05), 0 4px 16px rgb(22 24 29 / 0.06);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Yapışkan üst çubuğun yüksekliği */
+  --ust-y: 117px;
+
+  color-scheme: light;
+  font-family: var(--yazi);
+  font-size: 100%;
+  color: var(--murekkep);
+  background: var(--zemin);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'tnum' 1;
 }
 
 *,
@@ -12,5 +54,104 @@
 
 body {
   margin: 0;
+  min-height: 100dvh;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: rgb(22 24 29 / 0.14);
+}
+
+:focus-visible {
+  outline: 2px solid var(--odak);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* İnce, temaya uygun kaydırma çubukları */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cizgi-guclu) transparent;
+}
+
+.gorunmez {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Ortak bölüm başlığı */
+.bolum-baslik {
+  font-size: var(--t-17);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.bolum-aciklama {
+  font-size: var(--t-13);
+  color: var(--ikincil);
+  margin-top: 4px;
+  max-width: 62ch;
+}
+
+.panel {
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-radius: var(--r-l);
   padding: 16px;
+}
+
+@media (min-width: 720px) {
+  .panel {
+    padding: 20px;
+  }
+}
+
+@media (min-width: 720px) {
+  :root {
+    --ust-y: 65px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
