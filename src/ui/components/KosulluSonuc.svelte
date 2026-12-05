@@ -2,6 +2,7 @@
   /** Barajın eşiğindeki partiler geçerse / geçemezse öndeki bloğun çoğunluk ihtimali. */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { ittifakGoster, partiAd } from '../../lib/gorunum'
 
   let { adet = 2 }: { adet?: number } = $props()
 
@@ -11,7 +12,7 @@
 </script>
 
 {#if oz && onde}
-  <section class="kosul" aria-labelledby="kosul-baslik">
+  <section class="kosul" class:soluk={durum.bayat} aria-labelledby="kosul-baslik">
     <h2 id="kosul-baslik" class="bolum-baslik">{t('kosul.baslik')}</h2>
     {#if kosullar.length === 0}
       <p class="bolum-aciklama">{t('kosul.yok')}</p>
@@ -22,7 +23,7 @@
         <div class="kart">
           <p class="soru">
             <i style:background={p?.renk}></i>
-            {t('kosul.gecme', { parti: p?.kisa ?? k.parti, p: ceviri.yuzde(k.pGecti) })}
+            {t('kosul.gecme', { parti: p ? partiAd(k.parti) : k.parti, p: ceviri.yuzde(k.pGecti) })}
           </p>
           <div class="iki">
             {#each [{ e: t('kosul.gecerse'), b: k.gecerse }, { e: t('kosul.gecmezse'), b: k.gecmezse }] as d (d.e)}
@@ -30,7 +31,7 @@
                 <span class="etiket">{d.e}</span>
                 {#if d.b}
                   <b>{ceviri.yuzdeEtiket(d.b.olasilik[301])}</b>
-                  <span class="aciklama">{t('kosul.satir', { ittifak: onde.ad })}</span>
+                  <span class="aciklama">{t('kosul.satir', { ittifak: ittifakGoster(onde.ad) })}</span>
                   <span class="aciklama">{t('cogunluk.medyan', { s: Math.round(d.b.sandalye.medyan) })}</span>
                 {:else}
                   <b>–</b>
@@ -45,7 +46,12 @@
 {/if}
 
 <style>
+  .kosul.soluk {
+    opacity: 0.6;
+  }
+
   .kosul {
+    transition: opacity 250ms var(--ease);
     display: grid;
     gap: 10px;
   }

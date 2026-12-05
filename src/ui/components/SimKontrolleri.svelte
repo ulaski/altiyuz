@@ -5,8 +5,9 @@
    */
   import { durum, partiler } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { ittifakGoster, partiAd, partiKisa } from '../../lib/gorunum'
 
-  const toplam = $derived(partiler.reduce((a, p) => a + (durum.sim.hedef[p.id] ?? 0), 0))
+  const toplam = $derived(durum.simToplam)
   // Sıra yalnızca açılışta belirlenir; sürgü oynarken satırlar yer değiştirmesin
   const sabitSira = [...partiler]
     .sort(
@@ -23,7 +24,18 @@
 
   function oyAyarla(id: string, v: number) {
     if (!Number.isFinite(v)) return
-    durum.sim.hedef[id] = Math.round(Math.max(0, Math.min(60, v)) * 10) / 10
+    durum.sim.hedef[id] = Math.round(Math.max(0, Math.min(50, v)) * 10) / 10
+  }
+
+  /** Sayı kutusu: "12,5" ve "12.5" kabul; geçersizse eski değere dön */
+  function kutudan(id: string, el: HTMLInputElement) {
+    const v = Number(el.value.replace(',', '.').trim())
+    if (el.value.trim() === '' || !Number.isFinite(v)) {
+      el.value = ceviri.sayi(durum.sim.hedef[id] ?? 0, 1)
+      return
+    }
+    oyAyarla(id, v)
+    el.value = ceviri.sayi(durum.sim.hedef[id] ?? 0, 1)
   }
 </script>
 
@@ -42,7 +54,7 @@
         {@const v = durum.sim.hedef[p.id] ?? 0}
         {@const kalan = p.taban.tur === 'kalan'}
         <li>
-          <label class="ad" for="oy-{p.id}"><i style:background={p.renk}></i>{p.kisa}</label>
+          <label class="ad" for="oy-{p.id}" title={partiAd(p.id)}><i style:background={p.renk}></i>{partiKisa(p.id)}</label>
           <input
             id="oy-{p.id}"
             class="surgu"
@@ -57,18 +69,19 @@
           />
           <input
             class="sayi"
-            type="number"
-            min="0"
-            max="60"
-            step="0.1"
+            type="text"
             inputmode="decimal"
-            aria-label={`${p.ad} ${t('partiler.oy')}`}
-            value={v}
-            onchange={(e) => oyAyarla(p.id, +(e.currentTarget as HTMLInputElement).value)}
+            autocomplete="off"
+            aria-label={`${partiAd(p.id)} ${t('partiler.oy')} (%)`}
+            value={ceviri.sayi(v, 1)}
+            onchange={(e) => kutudan(p.id, e.currentTarget as HTMLInputElement)}
+            onkeydown={(e) => {
+              if (e.key === 'Enter') kutudan(p.id, e.currentTarget as HTMLInputElement)
+            }}
           />
           {#if !kalan}
             <select
-              aria-label={`${p.ad}: ${t('sim.ittifaklar')}`}
+              aria-label={`${partiAd(p.id)}: ${t('sim.ittifaklar')}`}
               value={ittifakId(p.id)}
               onchange={(e) => {
                 const val = (e.currentTarget as HTMLSelectElement).value
@@ -77,19 +90,25 @@
             >
               <option value="">{t('sim.ittifaksiz')}</option>
               {#each durum.sim.ittifaklar as i (i.id)}
-                <option value={i.id}>{i.ad.replace(/ İttifakı$/, '')}</option>
+                <option value={i.id}>{ittifakGoster(i.ad, true)}</option>
               {/each}
               <option value="__yeni">+ {t('sim.yeniIttifak')}</option>
             </select>
           {:else}
-            <span></span>
+            <span class="bos"></span>
           {/if}
         </li>
       {/each}
     </ul>
-    <p class="toplam" class:uyari={Math.abs(toplam - 100) > 0.05}>
-      {t('sim.toplam', { t: ceviri.sayi(toplam, 1) })}
-    </p>
+    <div class="toplam" class:uyari={Math.abs(toplam - 100) > 0.05}>
+      <p>
+        <b>{t('sim.toplam', { t: ceviri.sayi(toplam, 1) })}</b>
+        {#if Math.abs(toplam - 100) > 0.05}<span>{t('sim.olceklendi')}</span>{/if}
+      </p>
+      {#if Math.abs(toplam - 100) > 0.05}
+        <button class="ikincil" onclick={() => durum.simNormalize()}>{t('sim.tamamla')}</button>
+      {/if}
+    </div>
   </fieldset>
 
   <fieldset class="baraj">
@@ -116,7 +135,7 @@
     <span class="dugme" aria-hidden="true"></span>
     <span>
       <b>{t('sim.sapma')}</b>
-      <small>{t('sim.sapmaAciklama')}</small>
+      <small>{t('sim.sapmaAciklama', durum.sapmaPartileri)}</small>
     </span>
   </label>
 </section>
@@ -135,7 +154,7 @@
   }
 
   .ikincil {
-    height: 40px;
+    height: 44px;
     padding: 0 14px;
     border: 1px solid var(--cizgi-guclu);
     border-radius: var(--r-m);
@@ -174,13 +193,43 @@
     display: grid;
   }
 
+  /* Dar kapta iki satır: ad · kutu · ittifak, altında tam genişlik sürgü */
   .satirlar li {
     display: grid;
-    grid-template-columns: 76px 1fr 64px 108px;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 72px 124px;
+    grid-template-areas:
+      'ad sayi ittifak'
+      'surgu surgu surgu';
+    column-gap: 8px;
     align-items: center;
-    min-height: 48px;
+    padding-top: 8px;
     border-bottom: 1px solid var(--cizgi);
+  }
+
+  .satirlar li > .ad {
+    grid-area: ad;
+  }
+
+  .satirlar li > .surgu {
+    grid-area: surgu;
+  }
+
+  .satirlar li > .sayi {
+    grid-area: sayi;
+  }
+
+  .satirlar li > select,
+  .satirlar li > .bos {
+    grid-area: ittifak;
+  }
+
+  @container ad-kabi (min-width: 560px) {
+    .satirlar li {
+      grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 72px 124px;
+      grid-template-areas: 'ad surgu sayi ittifak';
+      column-gap: 12px;
+      padding-top: 0;
+    }
   }
 
   .ad {
@@ -240,7 +289,7 @@
 
   .sayi {
     width: 100%;
-    height: 40px;
+    height: 44px;
     padding: 0 8px;
     text-align: right;
     border: 1px solid var(--cizgi-guclu);
@@ -257,7 +306,7 @@
 
   select {
     width: 100%;
-    height: 40px;
+    height: 44px;
     padding: 0 26px 0 8px;
     border: 1px solid var(--cizgi-guclu);
     border-radius: var(--r-s);
@@ -270,14 +319,26 @@
   }
 
   .toplam {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
     font-size: var(--t-13);
     color: var(--ikincil);
-    text-align: right;
+    padding-top: 4px;
   }
 
-  .toplam.uyari {
+  .toplam p {
+    display: grid;
+    gap: 2px;
+  }
+
+  .toplam.uyari b {
     color: var(--uyari);
-    font-weight: 650;
+  }
+
+  .toplam .ikincil {
+    flex: none;
   }
 
   .baraj-satir {
@@ -355,10 +416,4 @@
     line-height: 1.4;
   }
 
-  @media (max-width: 420px) {
-    .satirlar li {
-      grid-template-columns: 64px 1fr 58px 92px;
-      gap: 8px;
-    }
-  }
 </style>

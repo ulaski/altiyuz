@@ -1,13 +1,16 @@
 <script lang="ts">
   import { durum } from './lib/durum.svelte'
   import { ceviri, t } from './lib/i18n.svelte'
+  import { tema } from './lib/tema.svelte'
   import Ust from './ui/components/Ust.svelte'
   import AnaGorunum from './ui/views/AnaGorunum.svelte'
 
+  tema.baslat()
   durum.baslat()
 
   $effect(() => {
     document.documentElement.lang = ceviri.dil
+    document.title = t('urun.baslik')
   })
 
   const hata = $derived(durum.yuklemeHatasi || (durum.mod === 'projeksiyon' ? durum.projeksiyonHata : durum.simHata))
@@ -51,13 +54,13 @@
     justify-content: space-between;
     padding: 12px 16px;
     border-radius: var(--r-m);
-    background: #fdecea;
+    background: var(--hata-zemin);
     color: var(--hata);
     font-size: var(--t-15);
   }
 
   .hata button {
-    height: 40px;
+    height: 44px;
     padding: 0 14px;
     border: 1px solid currentColor;
     border-radius: var(--r-m);

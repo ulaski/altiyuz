@@ -11,7 +11,7 @@
   --yuzey-2: #efefea;
   --murekkep: #16181d;
   --ikincil: #575c66;
-  --soluk: #8a8f99;
+  --soluk: #6b707a;
   --cizgi: #e3e3dd;
   --cizgi-guclu: #c8c8c0;
   --odak: #2f5bd3;
@@ -33,8 +33,13 @@
   --r-l: 14px;
   --golge: 0 1px 2px rgb(22 24 29 / 0.05), 0 4px 16px rgb(22 24 29 / 0.06);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Yapışkan üst çubuğun yüksekliği */
-  --ust-y: 117px;
+  /* Yapışkan üst çubuğun yüksekliği (telefonda üst çubuk yapışkan değil) */
+  --ust-y: 0px;
+
+  --hata-zemin: #fdecea;
+  /* Seçili parça (mod düğmesi vb.) zemini */
+  --secili: var(--yuzey);
+  --karartma: rgb(22 24 29 / 0.45);
 
   color-scheme: light;
   font-family: var(--yazi);
@@ -105,6 +110,14 @@ a {
   scrollbar-color: var(--cizgi-guclu) transparent;
 }
 
+html {
+  scroll-padding-top: calc(var(--ust-y) + 8px);
+}
+
+section {
+  scroll-margin-top: calc(var(--ust-y) + 8px);
+}
+
 .gorunmez {
   position: absolute;
   width: 1px;
@@ -147,11 +160,58 @@ a {
   }
 }
 
+/*
+ * Parti adları: geniş kapta tam ad, dar kapta kısaltma (PartiAdi.svelte).
+ * Kap, .ad-kabi sınıflı en yakın atadır.
+ */
+.ad-kabi {
+  container: ad-kabi / inline-size;
+}
+
+.ad-kisa {
+  display: none;
+}
+
+@container ad-kabi (max-width: 380px) {
+  .ad-tam {
+    display: none;
+  }
+
+  .ad-kisa {
+    display: inline;
+  }
+}
+
+/* Koyu tema (tema.svelte.ts <html data-tema="koyu"> atar) */
+:root[data-tema='koyu'] {
+  --zemin: #121417;
+  --yuzey: #1a1d21;
+  --yuzey-2: #24282e;
+  --murekkep: #eceef1;
+  --ikincil: #a9aeb7;
+  --soluk: #8b909a;
+  --cizgi: #2a2e35;
+  --cizgi-guclu: #3d424b;
+  --odak: #82a8ff;
+  --uyari: #f0a44b;
+  --hata: #ff8a80;
+  --hata-zemin: #3a1d1b;
+  --secili: #3a3f48;
+  --karartma: rgb(0 0 0 / 0.55);
+  --golge: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+:root[data-tema='koyu'] ::selection {
+  background: rgb(236 238 241 / 0.2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

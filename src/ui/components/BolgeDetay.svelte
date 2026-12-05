@@ -2,6 +2,7 @@
   /** Seçili seçim bölgesinin ayrıntısı: parti başına beklenen sandalye, birincilik ihtimali, tahmini oy. */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import PartiAdi from './PartiAdi.svelte'
 
   let { i }: { i: number } = $props()
 
@@ -34,11 +35,6 @@
       <h3>{bolge.ad}</h3>
       <p>{t('bolge.sandalye', { s: bolge.sandalye })}</p>
     </div>
-    <button class="kapat" onclick={() => (durum.secilenBolge = null)} aria-label={t('bolge.kapat')}>
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
-        ><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg
-      >
-    </button>
   </div>
   <table>
     <thead>
@@ -53,7 +49,7 @@
       {#each satirlar as s (s.id)}
         <tr>
           <th scope="row"
-            ><i style:background={partiHaritasi[s.id]?.renk}></i>{partiHaritasi[s.id]?.kisa ?? s.id}</th
+            ><i style:background={partiHaritasi[s.id]?.renk}></i><PartiAdi id={s.id} /></th
           >
           <td>{ceviri.yuzdeEtiket(s.pay, 1)}</td>
           <td class="guclu">{ceviri.sayi(s.beklenen, 1)}</td>
@@ -88,22 +84,7 @@
     font-size: var(--t-13);
   }
 
-  .kapat {
-    width: 44px;
-    height: 44px;
-    margin: -8px -8px 0 0;
-    display: grid;
-    place-items: center;
-    border: 0;
-    background: none;
-    border-radius: var(--r-m);
-    color: var(--ikincil);
-  }
 
-  .kapat:hover {
-    background: var(--yuzey-2);
-    color: var(--murekkep);
-  }
 
   table {
     width: 100%;

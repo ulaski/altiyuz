@@ -16,7 +16,7 @@ import { hesapla, type ProjeksiyonSonucu } from '../engine/projeksiyon'
 import { tabanHazirla, type Taban23 } from '../engine/taban'
 import type { IttifakTanimi, Senaryo } from '../engine/tipler'
 import { varsayimlar } from '../engine/varsayimlar'
-import { merkezSandalye, ortalamaSandalye } from './gorunum'
+import { merkezSandalye, tipikSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
 import { partiHaritasi, partiler } from './partiler'
@@ -182,23 +182,35 @@ class Durum {
   /** Ekranda gösterilen özet: moda göre */
   aktif = $derived(this.mod === 'projeksiyon' ? this.projeksiyon : this.simulasyon)
   aktifMerkez = $derived(this.mod === 'projeksiyon' ? this.projeksiyonMerkez : this.simMerkez)
-  /** Projeksiyonun sandalyeleri: MC ortalaması (tam 600), MC yoksa merkez senaryo */
+  /** Projeksiyonun sandalyeleri: tahmine en yakın simülasyon (tam 600), MC yoksa merkez senaryo */
   projeksiyonSandalye = $derived<Record<string, number> | null>(
-    this.projeksiyonMC
-      ? ortalamaSandalye(this.projeksiyonMC)
+    this.projeksiyon
+      ? tipikSandalye(this.projeksiyon.mc)
       : this.projeksiyonMerkez
         ? merkezSandalye(this.projeksiyonMerkez)
         : null,
   )
-  /** Simülasyon sandalyeleri: sürgü oynarken anlık merkez, MC gelince MC ortalaması */
+  /** Simülasyon sandalyeleri: sürgü oynarken anlık merkez, MC gelince tahmine en yakın simülasyon */
   simSandalye = $derived<Record<string, number> | null>(
-    this.simMC && !this.simHesaplaniyor
-      ? ortalamaSandalye(this.simMC)
+    this.simulasyon && !this.simHesaplaniyor
+      ? tipikSandalye(this.simulasyon.mc)
       : this.simMerkez
         ? merkezSandalye(this.simMerkez)
         : null,
   )
   aktifSandalye = $derived(this.mod === 'projeksiyon' ? this.projeksiyonSandalye : this.simSandalye)
+  /** Gösterilen olasılıklar eski mi (ilk yükleme ya da simülasyon yeniden hesaplanıyor) */
+  bayat = $derived(!this.aktif || (this.mod === 'simulasyon' && this.simHesaplaniyor))
+  /** Kullanıcı senaryosundaki oyların toplamı (yüzde) */
+  simToplam = $derived(partiler.reduce((a, p) => a + (this.sim.hedef[p.id] ?? 0), 0))
+  /** Tarihsel sapma düğmesinin açıklaması için: puan kaybeden ve kazanan partiler */
+  sapmaPartileri = $derived.by(() => {
+    const hukumet = partiler.filter((p) => p.hukumet).map((p) => p.kisa)
+    const muhalefet = partiler
+      .filter((p) => !p.hukumet && p.taban.tur !== 'kalan')
+      .sort((a, b) => (this.sim.hedef[b.id] ?? 0) - (this.sim.hedef[a.id] ?? 0))[0]
+    return { kaybeden: muhalefet?.kisa ?? '', kazananlar: hukumet.join(', ') }
+  })
   aktifIttifaklar = $derived(this.mod === 'projeksiyon' ? this.projeksiyonSenaryo.ittifaklar : this.sim.ittifaklar)
 
   async baslat() {
@@ -251,6 +263,15 @@ class Durum {
 
   private async simCalistir(s: SimDurumu) {
     this.simHata = ''
+    // Senaryo projeksiyonun aynısıysa projeksiyonun (daha çok turlu) sonucunu kullan
+    if (!s.sapma && JSON.stringify(simKodla(s).toString()) === JSON.stringify(simKodla(varsayilanSim()).toString())) {
+      const proj = this.projeksiyonMC ?? (await this.projeksiyonBekle())
+      if (proj) {
+        this.simMC = proj
+        this.simHesaplaniyor = false
+        return
+      }
+    }
     try {
       const mc = await this.simIstemci.calistir(senaryoOlustur(s), { tur: SIM_TUR, tarihselSapma: s.sapma })
       this.simMC = mc
@@ -260,6 +281,22 @@ class Durum {
       this.simHata = e instanceof Error ? e.message : String(e)
       this.simHesaplaniyor = false
     }
+  }
+
+  private async projeksiyonBekle(): Promise<MCSonucu | null> {
+    for (let i = 0; i < 100 && !this.projeksiyonMC && !this.projeksiyonHata; i++) await new Promise((r) => setTimeout(r, 100))
+    return this.projeksiyonMC
+  }
+
+  /** Oyları oranları koruyarak toplam 100'e ölçekler */
+  simNormalize() {
+    const t = this.simToplam
+    if (t <= 0) return
+    // Onda bire yuvarla; yuvarlama artığını en büyük partiye ver ki toplam tam 100 olsun
+    const yeni = partiler.map((p) => ({ id: p.id, v: Math.round(((this.sim.hedef[p.id] ?? 0) * 1000) / t) }))
+    const artik = 1000 - yeni.reduce((a, x) => a + x.v, 0)
+    yeni.reduce((m, x) => (x.v > m.v ? x : m)).v += artik
+    for (const x of yeni) this.sim.hedef[x.id] = x.v / 10
   }
 
   simSifirla() {

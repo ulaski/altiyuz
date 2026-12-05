@@ -112,7 +112,7 @@
   }
 
   .esik-etiket {
-    font-size: 11px;
+    font-size: 14px;
     fill: var(--ikincil);
     font-weight: 600;
   }

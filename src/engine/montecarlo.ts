@@ -11,6 +11,7 @@
  * 6. Baraj ve D'Hondt
  */
 import { akis, yenidenMerkezle } from './akis'
+import { dagilim } from './ozet'
 import { hedefDizisi } from './projeksiyon'
 import { expit, logit, Rastgele } from './rastgele'
 import { sandalyeDagit } from './sandalye'
@@ -65,6 +66,37 @@ export interface MCSonucu {
   bolgeBirincilik: Float32Array
   /** Simülasyonun merkez (gürültüsüz) yurt içi hedefi, sapma uygulanmışsa sapmalı hali */
   merkezPay: Float64Array
+  /**
+   * Tipik tur: parti sandalyeleri parti ortancalarına karesel uzaklıkça en yakın tur.
+   * Meclis grafiği bu turla çizilir (toplamı tam 600, tutarlı tek bir senaryo).
+   */
+  tipikTur: number
+  /** I × K: tipik turda her bölgenin parti sandalyeleri (meclis noktalarının bölgesi için) */
+  tipikBolgeSandalye: Uint8Array
+}
+
+/** Parti ortancalarına en yakın turun sırası (ozet.ts ile aynı yüzdelik yöntemi) */
+export function tipikTurBul(sandalye: Int16Array, tur: number, K: number): number {
+  const ortanca = new Float64Array(K)
+  const sutun = new Float64Array(tur)
+  for (let k = 0; k < K; k++) {
+    for (let s = 0; s < tur; s++) sutun[s] = sandalye[s * K + k]
+    ortanca[k] = dagilim(sutun).medyan
+  }
+  let enIyi = 0
+  let enKucuk = Infinity
+  for (let s = 0; s < tur; s++) {
+    let d = 0
+    for (let k = 0; k < K; k++) {
+      const f = sandalye[s * K + k] - ortanca[k]
+      d += f * f
+    }
+    if (d < enKucuk) {
+      enKucuk = d
+      enIyi = s
+    }
+  }
+  return enIyi
 }
 
 /** Parti şok sınıfı: 0 büyük, 1 orta, 2 küçük ya da profili tahmini yeni parti */
@@ -126,6 +158,8 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
   const toplamPay = new Float32Array(tur * K)
   const bolgeToplam = new Float64Array(I * K)
   const birincilik = new Float64Array(I * K)
+  // Her turun bölge sandalyeleri (tipik turu sonradan seçmek için; bölge başına ≤ 255 sandalye)
+  const bolgeTur = new Uint8Array(tur * I * K)
 
   const Ts = new Float64Array(K)
   const u = new Float64Array(nBolge * K)
@@ -185,6 +219,7 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
       let enIyi = 0
       for (let k = 0; k < K; k++) {
         bolgeToplam[i * K + k] += sonuc.bolgeSandalye[i * K + k]
+        bolgeTur[s * I * K + i * K + k] = sonuc.bolgeSandalye[i * K + k]
         if (p[i * K + k] > p[i * K + enIyi]) enIyi = k
       }
       birincilik[i * K + enIyi] += 1
@@ -198,7 +233,11 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     bolgeOrtSandalye[n] = bolgeToplam[n] / tur
     bolgeBirincilik[n] = birincilik[n] / tur
   }
+  const tipikTur = tipikTurBul(sandalye, tur, K)
+  const tipikBolgeSandalye = bolgeTur.slice(tipikTur * I * K, (tipikTur + 1) * I * K)
   return {
+    tipikTur,
+    tipikBolgeSandalye,
     partiler: partiler.map((pt) => pt.id),
     tur,
     sandalye,

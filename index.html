@@ -4,8 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Altıyüz — TBMM milletvekili seçimi projeksiyonu ve sandalye simülatörü" />
-    <title>Altıyüz</title>
+    <meta name="theme-color" content="#f5f5f2" />
+    <script>
+      try {
+        var k = localStorage.getItem('altiyuz-tema')
+        var d = k ? k === 'koyu' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.tema = d ? 'koyu' : 'acik'
+      } catch (e) {}
+    </script>
+    <title>Altıyüz · TBMM sandalye projeksiyonu</title>
+    <meta
+      name="description"
+      content="Anket ortalaması ve 5.000 Monte Carlo simülasyonuyla 600 sandalyelik meclisin olası dağılımı. Kendi senaryonu kur, ittifakları ve barajı değiştir, linkle paylaş."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Altıyüz" />
+    <meta property="og:title" content="Altıyüz · TBMM sandalye projeksiyonu" />
+    <meta
+      property="og:description"
+      content="600 sandalyelik meclisin olası dağılımı, çoğunluk ihtimalleri ve 87 seçim bölgesi. Kendi senaryonu kur ve paylaş."
+    />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <div id="app"></div>

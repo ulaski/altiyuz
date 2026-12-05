@@ -2,6 +2,7 @@
   /** İlk bakışta cevap: öndeki bloğun çoğunluk ihtimali ve sonucu en çok belirleyen belirsizlik. */
   import { durum, etki, partiHaritasi, PROJEKSIYON_TARIHI } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { ittifakGoster, partiAd } from '../../lib/gorunum'
 
   let { boyut = 'buyuk' }: { boyut?: 'buyuk' | 'orta' } = $props()
 
@@ -9,6 +10,12 @@
   const onde = $derived(oz ? [...oz.bloklar].sort((a, b) => b.olasilik[301] - a.olasilik[301])[0] : null)
   const belirleyen = $derived(oz?.kosullar[0] && etki(oz.kosullar[0]) >= 0.1 ? oz.kosullar[0] : null)
   const hesaplaniyor = $derived(durum.mod === 'simulasyon' ? durum.simHesaplaniyor && !oz : !oz)
+  /** Simülasyon modunda aynı ittifakın projeksiyondaki çoğunluk ihtimali (karşılaştırma için) */
+  const projeksiyonda = $derived.by(() => {
+    if (durum.mod !== 'simulasyon' || !onde || !durum.projeksiyon) return null
+    const b = durum.projeksiyon.bloklar.find((x) => x.id === onde.id)
+    return b ? b.olasilik[301] : null
+  })
 </script>
 
 <div class="manset {boyut}" aria-live="polite">
@@ -20,20 +27,24 @@
     {/if}
     {#if durum.mod === 'simulasyon' && durum.simHesaplaniyor}
       <span class="nabiz" aria-hidden="true"></span>
+      <span>{t('ozet.guncelleniyor')}</span>
     {/if}
   </p>
   {#if hesaplaniyor || !onde}
     <h1 class="bekle">{t('yukleniyor')}</h1>
   {:else}
-    <h1>
+    <h1 class:soluk={durum.bayat}>
       {#if onde.olasilik[301] >= 0.01}
-        {@html t('ozet.cogunluk', { ittifak: onde.ad, p: `<em>${ceviri.yuzde(onde.olasilik[301])}</em>` })}
+        {@html t('ozet.cogunluk', { ittifak: onde.partiler.length === 1 && onde.id === onde.partiler[0] ? partiAd(onde.id) : ittifakGoster(onde.ad), p: `<em>${ceviri.yuzde(onde.olasilik[301])}</em>` })}
       {:else}
         {t('ozet.cogunlukYok')}
       {/if}
     </h1>
+    {#if projeksiyonda !== null}
+      <p class="karsi">{t('ozet.projeksiyonda', { p: ceviri.yuzde(projeksiyonda) })}</p>
+    {/if}
     {#if belirleyen}
-      <p class="alt">{t('ozet.belirleyen', { parti: partiHaritasi[belirleyen.parti]?.kisa ?? belirleyen.parti })}</p>
+      <p class="alt">{t('ozet.belirleyen', { parti: partiHaritasi[belirleyen.parti] ? partiAd(belirleyen.parti) : belirleyen.parti })}</p>
     {/if}
   {/if}
 </div>
@@ -67,7 +78,21 @@
   h1 :global(em) {
     font-style: normal;
     font-weight: 850;
-    background: linear-gradient(transparent 62%, rgb(22 24 29 / 0.1) 62%);
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--murekkep) 12%, transparent) 62%);
+  }
+
+  h1 {
+    transition: opacity 250ms var(--ease);
+  }
+
+  h1.soluk {
+    opacity: 0.55;
+  }
+
+  .karsi {
+    font-size: var(--t-13);
+    font-weight: 600;
+    color: var(--ikincil);
   }
 
   h1.bekle {

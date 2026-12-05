@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T12:00:00Z",
+  "title": "Design System: Altıyüz",
+  "extensions": {
+    "colorMeta": {
+      "zemin": {
+        "role": "neutral",
+        "displayName": "Kâğıt Zemin",
+        "canonical": "#f5f5f2",
+        "tonalRamp": [
+          "#0b0b09",
+          "#252523",
+          "#424240",
+          "#61615f",
+          "#828280",
+          "#a5a5a2",
+          "#c9c9c6",
+          "#efefec"
+        ]
+      },
+      "yuzey": {
+        "role": "neutral",
+        "displayName": "Beyaz Yüzey",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "yuzey-2": {
+        "role": "neutral",
+        "displayName": "Taş Yüzey",
+        "canonical": "#efefea",
+        "tonalRamp": [
+          "#0b0b08",
+          "#252522",
+          "#42423e",
+          "#61615d",
+          "#83837e",
+          "#a5a5a1",
+          "#c9c9c5",
+          "#efefea"
+        ]
+      },
+      "murekkep": {
+        "role": "primary",
+        "displayName": "Mürekkep",
+        "canonical": "#16181d",
+        "tonalRamp": [
+          "#090b10",
+          "#23252a",
+          "#404248",
+          "#5f6167",
+          "#808289",
+          "#a2a5ac",
+          "#c6c9d0",
+          "#ebeef6"
+        ]
+      },
+      "ikincil": {
+        "role": "neutral",
+        "displayName": "İkincil Gri",
+        "canonical": "#575c66",
+        "tonalRamp": [
+          "#080b13",
+          "#21252e",
+          "#3d424c",
+          "#5c616b",
+          "#7d828d",
+          "#a0a5b0",
+          "#c3c9d5",
+          "#e9effb"
+        ]
+      },
+      "soluk": {
+        "role": "neutral",
+        "displayName": "Soluk Gri",
+        "canonical": "#6b707a",
+        "tonalRamp": [
+          "#080b12",
+          "#21252d",
+          "#3e424b",
+          "#5c616b",
+          "#7d828d",
+          "#a0a5b0",
+          "#c4c9d4",
+          "#e9effa"
+        ]
+      },
+      "cizgi": {
+        "role": "neutral",
+        "displayName": "İnce Çizgi",
+        "canonical": "#e3e3dd",
+        "tonalRamp": [
+          "#0b0b08",
+          "#252521",
+          "#42423d",
+          "#62625c",
+          "#83837d",
+          "#a5a5a0",
+          "#c9c9c4",
+          "#efefe9"
+        ]
+      },
+      "cizgi-guclu": {
+        "role": "neutral",
+        "displayName": "Güçlü Çizgi",
+        "canonical": "#c8c8c0",
+        "tonalRamp": [
+          "#0c0b07",
+          "#26251f",
+          "#42423c",
+          "#62625b",
+          "#83837b",
+          "#a6a69e",
+          "#cacac2",
+          "#efefe7"
+        ]
+      },
+      "odak": {
+        "role": "status",
+        "displayName": "Odak Mavisi",
+        "canonical": "#2f5bd3",
+        "tonalRamp": [
+          "#010037",
+          "#020478",
+          "#0e2fa5",
+          "#2954cc",
+          "#4879f3",
+          "#7ba2fb",
+          "#b1c9fc",
+          "#e7effe"
+        ]
+      },
+      "uyari": {
+        "role": "status",
+        "displayName": "Uyarı Kehribarı",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "#1d0200",
+          "#401700",
+          "#6c2d00",
+          "#974711",
+          "#c56323",
+          "#ed864b",
+          "#fdb792",
+          "#ffeadf"
+        ]
+      },
+      "hata": {
+        "role": "status",
+        "displayName": "Hata Kırmızısı",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#220000",
+          "#4e0000",
+          "#800200",
+          "#b12015",
+          "#da4a3b",
+          "#fc7664",
+          "#fcb5a9",
+          "#ffe9e5"
+        ]
+      },
+      "hata-zemin": {
+        "role": "status",
+        "displayName": "Hata Zemini",
+        "canonical": "#fdecea",
+        "tonalRamp": [
+          "#120807",
+          "#2e2220",
+          "#4c3e3d",
+          "#6c5d5c",
+          "#8d7e7d",
+          "#b1a19f",
+          "#d5c5c3",
+          "#fbeae8"
+        ]
+      },
+      "zemin-koyu": {
+        "role": "neutral",
+        "displayName": "Kâğıt Zemin (koyu tema)",
+        "canonical": "#121417",
+        "tonalRamp": [
+          "#090b0e",
+          "#232528",
+          "#404246",
+          "#5f6165",
+          "#808286",
+          "#a2a5a9",
+          "#c6c9ce",
+          "#eceff3"
+        ]
+      },
+      "yuzey-koyu": {
+        "role": "neutral",
+        "displayName": "Beyaz Yüzey (koyu tema)",
+        "canonical": "#1a1d21",
+        "tonalRamp": [
+          "#090b0f",
+          "#222529",
+          "#3f4247",
+          "#5e6266",
+          "#7f8388",
+          "#a1a5ab",
+          "#c5c9cf",
+          "#ebeff5"
+        ]
+      },
+      "yuzey-2-koyu": {
+        "role": "neutral",
+        "displayName": "Taş Yüzey (koyu tema)",
+        "canonical": "#24282e",
+        "tonalRamp": [
+          "#080b10",
+          "#21252b",
+          "#3e4249",
+          "#5d6268",
+          "#7e838a",
+          "#a0a5ad",
+          "#c4cad1",
+          "#e9eff7"
+        ]
+      },
+      "murekkep-koyu": {
+        "role": "primary",
+        "displayName": "Mürekkep (koyu tema)",
+        "canonical": "#eceef1",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#404244",
+          "#606164",
+          "#818285",
+          "#a3a5a8",
+          "#c7c9cc",
+          "#edeff2"
+        ]
+      },
+      "ikincil-koyu": {
+        "role": "neutral",
+        "displayName": "İkincil Gri (koyu tema)",
+        "canonical": "#a9aeb7",
+        "tonalRamp": [
+          "#080b11",
+          "#21252c",
+          "#3e424a",
+          "#5d6169",
+          "#7e838b",
+          "#a0a5ae",
+          "#c4c9d3",
+          "#e9eff8"
+        ]
+      },
+      "soluk-koyu": {
+        "role": "neutral",
+        "displayName": "Soluk Gri (koyu tema)",
+        "canonical": "#8b909a",
+        "tonalRamp": [
+          "#080b12",
+          "#21252d",
+          "#3e424b",
+          "#5d616b",
+          "#7e828c",
+          "#a0a5af",
+          "#c4c9d4",
+          "#e9effa"
+        ]
+      },
+      "cizgi-koyu": {
+        "role": "neutral",
+        "displayName": "İnce Çizgi (koyu tema)",
+        "canonical": "#2a2e35",
+        "tonalRamp": [
+          "#080b11",
+          "#21252c",
+          "#3e424a",
+          "#5d6169",
+          "#7e838b",
+          "#a0a5ae",
+          "#c4c9d2",
+          "#e9eff8"
+        ]
+      },
+      "cizgi-guclu-koyu": {
+        "role": "neutral",
+        "displayName": "Güçlü Çizgi (koyu tema)",
+        "canonical": "#3d424b",
+        "tonalRamp": [
+          "#070b12",
+          "#21252d",
+          "#3d424b",
+          "#5c616b",
+          "#7d838d",
+          "#9fa5b0",
+          "#c3c9d4",
+          "#e8effa"
+        ]
+      },
+      "secili-koyu": {
+        "role": "neutral",
+        "displayName": "Seçili Parça (koyu tema)",
+        "canonical": "#3a3f48",
+        "tonalRamp": [
+          "#070b12",
+          "#21252d",
+          "#3d424b",
+          "#5c616b",
+          "#7d838d",
+          "#9fa5b0",
+          "#c3c9d5",
+          "#e8effa"
+        ]
+      },
+      "odak-koyu": {
+        "role": "status",
+        "displayName": "Odak Mavisi (koyu tema)",
+        "canonical": "#82a8ff",
+        "tonalRamp": [
+          "#010039",
+          "#061964",
+          "#1f3b88",
+          "#3c5cac",
+          "#5b7ed2",
+          "#7ca2f9",
+          "#b0c9ff",
+          "#e7efff"
+        ]
+      },
+      "uyari-koyu": {
+        "role": "status",
+        "displayName": "Uyarı Kehribarı (koyu tema)",
+        "canonical": "#f0a44b",
+        "tonalRamp": [
+          "#180600",
+          "#381e00",
+          "#5f3801",
+          "#885305",
+          "#b37118",
+          "#dd9237",
+          "#fcba73",
+          "#feebd8"
+        ]
+      },
+      "hata-koyu": {
+        "role": "status",
+        "displayName": "Hata Kırmızısı (koyu tema)",
+        "canonical": "#ff8a80",
+        "tonalRamp": [
+          "#220000",
+          "#4e0003",
+          "#7d0e13",
+          "#a33733",
+          "#ca5b53",
+          "#f27e75",
+          "#fdb4ac",
+          "#ffe9e6"
+        ]
+      },
+      "hata-zemin-koyu": {
+        "role": "status",
+        "displayName": "Hata Zemini (koyu tema)",
+        "canonical": "#3a1d1b",
+        "tonalRamp": [
+          "#1b0303",
+          "#381c1a",
+          "#583836",
+          "#795754",
+          "#9c7875",
+          "#c09a97",
+          "#e6beba",
+          "#fee9e7"
+        ]
+      },
+      "parti-akp": {
+        "role": "data",
+        "displayName": "AK Parti Turuncusu",
+        "canonical": "#F28C00",
+        "tonalRamp": [
+          "#1a0500",
+          "#3a1d00",
+          "#623501",
+          "#8d5005",
+          "#b96d18",
+          "#e98b23",
+          "#fdb97c",
+          "#ffead9"
+        ]
+      },
+      "parti-yep": {
+        "role": "data",
+        "displayName": "YENİ Parti Kırmızısı",
+        "canonical": "#E3262E",
+        "tonalRamp": [
+          "#220000",
+          "#4c0206",
+          "#7e0b12",
+          "#b31921",
+          "#e92e33",
+          "#fe736b",
+          "#feb3ac",
+          "#fee9e6"
+        ]
+      },
+      "parti-chp": {
+        "role": "data",
+        "displayName": "CHP Açık Mercanı",
+        "canonical": "#F2727C",
+        "tonalRamp": [
+          "#220002",
+          "#4b0111",
+          "#7d0924",
+          "#a82e3f",
+          "#cf535f",
+          "#f87781",
+          "#fdb2b4",
+          "#fee9e9"
+        ]
+      },
+      "parti-dem": {
+        "role": "data",
+        "displayName": "DEM Moru",
+        "canonical": "#8044A8",
+        "tonalRamp": [
+          "#160026",
+          "#380054",
+          "#5b1c80",
+          "#7c40a4",
+          "#9f63c9",
+          "#c386f0",
+          "#deb6fd",
+          "#f5e9fe"
+        ]
+      },
+      "parti-mhp": {
+        "role": "data",
+        "displayName": "MHP Bordosu",
+        "canonical": "#8B2F4A",
+        "tonalRamp": [
+          "#200007",
+          "#4b001d",
+          "#751938",
+          "#9a3d56",
+          "#c05f77",
+          "#e78199",
+          "#fdb1c0",
+          "#ffe8ec"
+        ]
+      },
+      "parti-iyi": {
+        "role": "data",
+        "displayName": "İYİ Turkuazı",
+        "canonical": "#2BA6DE",
+        "tonalRamp": [
+          "#000d19",
+          "#00293c",
+          "#004865",
+          "#036a92",
+          "#198dbf",
+          "#3bb2ea",
+          "#8ad4fd",
+          "#def2fe"
+        ]
+      },
+      "parti-zafer": {
+        "role": "data",
+        "displayName": "Zafer Arduvaz Grisi",
+        "canonical": "#56606E",
+        "tonalRamp": [
+          "#050b16",
+          "#1d2632",
+          "#394350",
+          "#586270",
+          "#798392",
+          "#9ba6b5",
+          "#bfcada",
+          "#e5efff"
+        ]
+      },
+      "parti-anahtar": {
+        "role": "data",
+        "displayName": "Anahtar Lacivert-Mavisi",
+        "canonical": "#2E5A9C",
+        "tonalRamp": [
+          "#00003b",
+          "#002254",
+          "#143f7f",
+          "#3460a3",
+          "#5583c8",
+          "#76a6ee",
+          "#aacbfc",
+          "#e6effe"
+        ]
+      },
+      "parti-yrp": {
+        "role": "data",
+        "displayName": "Yeniden Refah Yeşili",
+        "canonical": "#2E8B45",
+        "tonalRamp": [
+          "#001101",
+          "#002e0d",
+          "#04501e",
+          "#0d7530",
+          "#3d9851",
+          "#62bc73",
+          "#87e296",
+          "#c9ffd0"
+        ]
+      },
+      "parti-tip": {
+        "role": "data",
+        "displayName": "TİP Koyu Kırmızısı",
+        "canonical": "#A3161E",
+        "tonalRamp": [
+          "#230000",
+          "#4c0106",
+          "#7e0912",
+          "#ae2528",
+          "#d64d49",
+          "#f97870",
+          "#feb3ac",
+          "#fee9e6"
+        ]
+      },
+      "parti-bbp": {
+        "role": "data",
+        "displayName": "BBP Hardal-Kahvesi",
+        "canonical": "#A0702A",
+        "tonalRamp": [
+          "#160700",
+          "#362000",
+          "#5c3a00",
+          "#845602",
+          "#a87833",
+          "#cd9a57",
+          "#f3bf7b",
+          "#ffebd3"
+        ]
+      },
+      "parti-diger": {
+        "role": "data",
+        "displayName": "Diğer Açık Grisi",
+        "canonical": "#B4B8BF",
+        "tonalRamp": [
+          "#090b10",
+          "#22252a",
+          "#3f4248",
+          "#5e6168",
+          "#7f8289",
+          "#a1a5ac",
+          "#c5c9d0",
+          "#eaeff6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Manşet",
+        "purpose": "Ana manşet cümlesi; <em> 850 ağırlık ve %12 mürekkep fosforlu şerit."
+      },
+      "headline": {
+        "displayName": "Orta Manşet",
+        "purpose": "Harita sahnesindeki manşet."
+      },
+      "title": {
+        "displayName": "Bölüm Başlığı",
+        "purpose": "Bölüm ve kart başlıkları (--t-17)."
+      },
+      "numeral": {
+        "displayName": "Ana Sayı",
+        "purpose": "Tablolarda sandalye ve olasılık değerleri (--t-20, 750)."
+      },
+      "body": {
+        "displayName": "Gövde",
+        "purpose": "Tablo gövdesi, girdiler, listeler (--t-15)."
+      },
+      "label": {
+        "displayName": "Etiket",
+        "purpose": "Düğmeler, lejantlar, ipuçları (--t-13, 600-650)."
+      },
+      "caption": {
+        "displayName": "Dipnot",
+        "purpose": "Farklar, aralıklar, notlar, OSM atfı (--t-12)."
+      }
+    },
+    "typeScale": [
+      {
+        "name": "--t-12",
+        "value": "0.75rem"
+      },
+      {
+        "name": "--t-13",
+        "value": "0.8125rem"
+      },
+      {
+        "name": "--t-15",
+        "value": "0.9375rem"
+      },
+      {
+        "name": "--t-17",
+        "value": "1.0625rem"
+      },
+      {
+        "name": "--t-20",
+        "value": "1.25rem"
+      },
+      {
+        "name": "--t-24",
+        "value": "1.5rem"
+      },
+      {
+        "name": "--t-32",
+        "value": "2rem"
+      },
+      {
+        "name": "--t-40",
+        "value": "2.5rem"
+      }
+    ],
+    "shadows": [
+      {
+        "name": "golge",
+        "value": "0 1px 2px rgb(22 24 29 / 0.05), 0 4px 16px rgb(22 24 29 / 0.06)",
+        "purpose": "Yüzen öğeler: harita kartı, harita denetimleri, ipucu, arama listesi, bildirim, seçili mod parçası."
+      },
+      {
+        "name": "golge-koyu",
+        "value": "0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.35)",
+        "purpose": "Koyu temada aynı rol."
+      },
+      {
+        "name": "topuz",
+        "value": "0 1px 3px rgb(22 24 29 / 0.2)",
+        "purpose": "Sürgü topuzu."
+      },
+      {
+        "name": "odak-parilti",
+        "value": "0 0 0 3px color-mix(in srgb, var(--odak) 30%, transparent)",
+        "purpose": "Arama kutusu odak parıltısı."
+      },
+      {
+        "name": "karartma",
+        "value": "rgb(22 24 29 / 0.45) | koyu: rgb(0 0 0 / 0.55)",
+        "purpose": "Modal arka plan karartması (--karartma)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Tüm CSS geçişleri için tek eğri."
+      },
+      {
+        "name": "durum-gecisi",
+        "value": "200ms",
+        "purpose": "Hover, mod seçici, anahtar."
+      },
+      {
+        "name": "bayat-soldurma",
+        "value": "250ms",
+        "purpose": "Hesap sürerken sonuçların %55-60 opaklığa inmesi."
+      },
+      {
+        "name": "veri-gecisi",
+        "value": "240-300ms",
+        "purpose": "Meclis koltuk rengi, şerit ve aralık bantları, harita dolgusu."
+      },
+      {
+        "name": "harita-odak",
+        "value": "650ms cubicOut",
+        "purpose": "Seçili bölgeye hafif yakınlaşma; geri dönüş 450ms."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion altında tüm CSS geçişleri; d3/Svelte geçişleri ayrıca kısaltılır."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablo-sikisik",
+        "value": "520px"
+      },
+      {
+        "name": "ust-yapiskan",
+        "value": "720px"
+      },
+      {
+        "name": "iki-sutun",
+        "value": "1024px"
+      },
+      {
+        "name": "container:ad-kabi-kisaltma",
+        "value": "380px"
+      },
+      {
+        "name": "container:sim-satir",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Birincil Düğme (Paylaş)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ekrandaki tek birincil eylem; mürekkep zemin.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13\"/></svg>Paylaş</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:0;border-radius:var(--r-m,10px);background:var(--murekkep,#16181d);color:var(--zemin,#f5f5f2);font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif);font-size:var(--t-13,0.8125rem);font-weight:650;cursor:pointer}.ds-btn-primary:hover{background:color-mix(in srgb,var(--murekkep,#16181d) 85%,var(--zemin,#f5f5f2))}.ds-btn-primary:focus-visible{outline:2px solid var(--odak,#2f5bd3);outline-offset:2px}"
+    },
+    {
+      "name": "Hayalet Düğme",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Üst çubuktaki ikincil metin düğmeleri.",
+      "html": "<button class=\"ds-btn-ghost\">Yöntem</button>",
+      "css": ".ds-btn-ghost{height:44px;padding:0 12px;border:0;border-radius:var(--r-m,10px);background:none;color:var(--ikincil,#575c66);font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif);font-size:var(--t-13,0.8125rem);font-weight:650;cursor:pointer}.ds-btn-ghost:hover{background:var(--yuzey-2,#efefea);color:var(--murekkep,#16181d)}.ds-btn-ghost:focus-visible{outline:2px solid var(--odak,#2f5bd3);outline-offset:2px}"
+    },
+    {
+      "name": "İkincil Düğme",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Simülasyonda sıfırla gibi kenarlı eylemler.",
+      "html": "<button class=\"ds-btn-secondary\">Projeksiyona dön</button>",
+      "css": ".ds-btn-secondary{height:44px;padding:0 14px;border:1px solid var(--cizgi-guclu,#c8c8c0);border-radius:var(--r-m,10px);background:var(--yuzey,#fff);color:var(--murekkep,#16181d);font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif);font-size:var(--t-13,0.8125rem);font-weight:650;cursor:pointer}.ds-btn-secondary:hover{border-color:var(--murekkep,#16181d)}.ds-btn-secondary:focus-visible{outline:2px solid var(--odak,#2f5bd3);outline-offset:2px}"
+    },
+    {
+      "name": "Mod Seçici",
+      "kind": "nav",
+      "refersTo": "segmented-mode",
+      "description": "Projeksiyon / Simülasyon arasında iki parçalı geçiş.",
+      "html": "<div class=\"ds-modlar\"><button aria-pressed=\"true\">Altıyüz Projeksiyonu</button><button aria-pressed=\"false\">Kendi Simülasyonun</button></div>",
+      "css": ".ds-modlar{display:grid;grid-template-columns:1fr 1fr;width:380px;max-width:100%;padding:3px;background:var(--yuzey-2,#efefea);border-radius:12px;font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif)}.ds-modlar button{height:44px;border:0;border-radius:9px;background:none;font:inherit;font-size:var(--t-15,0.9375rem);font-weight:600;color:var(--ikincil,#575c66);cursor:pointer;transition:background 200ms var(--ease,cubic-bezier(0.16,1,0.3,1)),color 200ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-modlar button[aria-pressed=\"true\"]{background:var(--secili,#fff);color:var(--murekkep,#16181d);box-shadow:var(--golge,0 1px 2px rgb(22 24 29 / 0.05),0 4px 16px rgb(22 24 29 / 0.06))}.ds-modlar button:focus-visible{outline:2px solid var(--odak,#2f5bd3);outline-offset:2px}"
+    },
+    {
+      "name": "Arama Kutusu",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Seçim bölgesi arama; odakta mürekkep kenar ve odak parıltısı.",
+      "html": "<label class=\"ds-arama\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input type=\"search\" placeholder=\"Bölge ara\"></label>",
+      "css": ".ds-arama{position:relative;display:block;width:320px;max-width:100%}.ds-arama svg{position:absolute;left:12px;top:14px;color:var(--ikincil,#575c66);pointer-events:none}.ds-arama input{width:100%;height:44px;padding:0 40px 0 38px;border:1px solid var(--cizgi-guclu,#c8c8c0);border-radius:var(--r-m,10px);background:var(--yuzey,#fff);color:var(--murekkep,#16181d);font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif);font-size:var(--t-15,0.9375rem);box-sizing:border-box}.ds-arama input::placeholder{color:var(--soluk,#6b707a)}.ds-arama input:focus{border-color:var(--murekkep,#16181d);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--odak,#2f5bd3) 30%,transparent)}"
+    },
+    {
+      "name": "Sonuç Şeridi",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "600 sandalyelik yatay çubuk, 301 eşiği mürekkep çizgi.",
+      "html": "<div class=\"ds-serit\"><div class=\"ds-cubuk\"><span style=\"flex-grow:268;background:#F28C00\"></span><span style=\"flex-grow:50;background:#8B2F4A\"></span><span style=\"flex-grow:150;background:#E3262E\"></span><span style=\"flex-grow:62;background:#8044A8\"></span><span style=\"flex-grow:70;background:#2BA6DE\"></span><i class=\"ds-esik\"></i></div><ul><li><i style=\"background:#F28C00\"></i>Cumhur <b>318</b></li><li><i style=\"background:#E3262E\"></i>Millet <b>220</b></li></ul></div>",
+      "css": ".ds-serit{display:grid;gap:6px;font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif);font-feature-settings:\"tnum\" 1;color:var(--murekkep,#16181d)}.ds-cubuk{position:relative;display:flex;gap:1px;height:12px;border-radius:4px;overflow:hidden;background:var(--cizgi,#e3e3dd)}.ds-cubuk span{flex-basis:0;transition:flex-grow 300ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-esik{position:absolute;left:calc(301 / 600 * 100%);top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--murekkep,#16181d)}.ds-serit ul{list-style:none;margin:0;padding:0;display:flex;gap:2px 14px;font-size:var(--t-13,0.8125rem);font-weight:600}.ds-serit li{display:flex;align-items:center;gap:5px}.ds-serit li i{width:8px;height:8px;border-radius:50%}.ds-serit b{font-weight:780}.ds-serit li:first-child b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}"
+    },
+    {
+      "name": "Harita Bölge Kartı",
+      "kind": "card",
+      "refersTo": "map-card",
+      "description": "Seçili bölgenin yanında yüzen, sandalye noktalı kart.",
+      "html": "<div class=\"ds-kart\"><div class=\"ds-kart-ust\"><div><h3>İstanbul 1. Bölge</h3><p>35 sandalye</p></div><button aria-label=\"Kapat\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></div><div class=\"ds-noktalar\"><i style=\"background:#F28C00\"></i><i style=\"background:#F28C00\"></i><i style=\"background:#E3262E\"></i><i style=\"background:#E3262E\"></i><i style=\"background:#8044A8\"></i></div></div>",
+      "css": ".ds-kart{width:300px;padding:14px;background:var(--yuzey,#fff);border:1px solid var(--cizgi-guclu,#c8c8c0);border-radius:var(--r-l,14px);box-shadow:var(--golge,0 1px 2px rgb(22 24 29 / 0.05),0 4px 16px rgb(22 24 29 / 0.06));display:grid;gap:10px;font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif);color:var(--murekkep,#16181d)}.ds-kart-ust{display:flex;justify-content:space-between;align-items:start}.ds-kart h3{margin:0;font-size:var(--t-17,1.0625rem);font-weight:750;letter-spacing:-0.01em}.ds-kart p{margin:0;font-size:var(--t-12,0.75rem);color:var(--ikincil,#575c66)}.ds-kart button{width:44px;height:44px;margin:-10px -10px -8px 0;display:grid;place-items:center;border:0;background:none;border-radius:var(--r-m,10px);color:var(--ikincil,#575c66);cursor:pointer}.ds-kart button:hover{background:var(--yuzey-2,#efefea);color:var(--murekkep,#16181d)}.ds-kart button:focus-visible{outline:2px solid var(--odak,#2f5bd3);outline-offset:2px}.ds-noktalar{display:flex;flex-wrap:wrap;gap:4px}.ds-noktalar i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0 / 0.08)}"
+    },
+    {
+      "name": "Parti Tablosu Satırı",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Renk karesi + ad, ana sayı ve %90 aralık bandı.",
+      "html": "<table class=\"ds-tablo\"><thead><tr><th class=\"sol\">Parti</th><th>Sandalye</th><th>%90 aralık</th></tr></thead><tbody><tr><th><span class=\"ad\"><i style=\"background:#F2727C\"></i>Cumhuriyet Halk Partisi</span></th><td><b>142</b><small>+4</small></td><td class=\"aralik\"><span class=\"ray\"><span class=\"bant\" style=\"left:30%;width:25%;background:#F2727C\"></span><span class=\"nokta\" style=\"left:42%;background:#F2727C\"></span></span></td></tr></tbody></table>",
+      "css": ".ds-tablo{width:100%;border-collapse:collapse;font-family:var(--yazi,\"Public Sans\",system-ui,sans-serif);font-feature-settings:\"tnum\" 1;font-size:var(--t-15,0.9375rem);color:var(--murekkep,#16181d)}.ds-tablo thead th{font-size:var(--t-12,0.75rem);font-weight:600;color:var(--ikincil,#575c66);text-align:right;padding:4px 0 8px 8px;border-bottom:1px solid var(--cizgi-guclu,#c8c8c0)}.ds-tablo .sol{text-align:left;padding-left:0}.ds-tablo tbody th,.ds-tablo td{border-bottom:1px solid var(--cizgi,#e3e3dd);padding:8px 0 8px 8px;text-align:right}.ds-tablo tbody th{font-weight:600;text-align:left;padding-left:0}.ds-tablo .ad{display:flex;align-items:center;gap:8px}.ds-tablo .ad i{width:10px;height:10px;border-radius:3px}.ds-tablo b{font-size:var(--t-20,1.25rem);font-weight:750;letter-spacing:-0.01em}.ds-tablo small{display:block;font-size:var(--t-12,0.75rem);font-weight:650;color:var(--murekkep,#16181d)}.ds-tablo .aralik{width:34%}.ds-tablo .ray{position:relative;display:block;height:12px;background:linear-gradient(var(--cizgi,#e3e3dd),var(--cizgi,#e3e3dd)) center / 100% 1px no-repeat}.ds-tablo .bant{position:absolute;top:3px;height:6px;border-radius:3px;opacity:0.35}.ds-tablo .nokta{position:absolute;top:1px;width:4px;height:10px;margin-left:-2px;border-radius:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tarafsız Mürekkep",
+    "overview": "Altıyüz'ün arayüzü bir veri gazetesinin sayfası gibi davranır: kâğıt tonunda bir zemin, tek bir mürekkep rengi ve bu sayfanın üzerine yalnızca partilerin renkleri düşer. Arayüzün kendi rengi yoktur; bu bilinçli bir tarafsızlık kararıdır. Bir düğmenin, vurgunun ya da başlığın rengi hiçbir partiyle karışamaz, hiçbir partiyi kayırıyormuş gibi okunamaz.\n\nYoğunluk orta-yüksektir: harita ana yüzeydir, sonuçlar (meclis yarım dairesi, çoğunluk olasılıkları, parti tablosu) onun yanında ya da altında sıkı tablolar halinde dizilir. Sayılar tablo hizalı (`tnum`) ve kalın ağırlıktadır; açıklamalar küçük ve ikincil gri tondadır. Belirsizlik görsel olarak söylenir: birincilik olasılığı düşük bölgeler soldurulur, %90 aralıklar bant olarak çizilir, hesap sürerken sonuçlar yarı saydam bekler.\n\nHareket kısa ve yumuşaktır (tek bir `--ease` eğrisi, 160–650 ms), her yerde `prefers-reduced-motion` ile susturulur. Açık ve koyu tema eşdeğerdir; koyu tema yalnızca renkleri ters çevirmez, parti renklerinin soldurulma mantığını da değiştirir.",
+    "keyCharacteristics": [
+      "Tek mürekkep tonunda monokrom arayüz; renk yalnızca partilere ait.",
+      "Parti renkleri siyasi konumu kodlar ve her zaman etiketle birlikte gelir.",
+      "Public Sans Variable, tablo hizalı rakamlar, ince ayarlı ağırlıklar (600–850).",
+      "Harita önde: telefonda tek sütun, geniş ekranda yapışkan harita sahnesi + 440 px sonuç çubuğu.",
+      "En az 44 px dokunma hedefi; odak halkası her yerde görünür.",
+      "Düz yüzeyler; gölge yalnızca yüzen öğelerde."
+    ],
+    "rules": [
+      {
+        "name": "The Tarafsız Mürekkep Rule",
+        "body": "Arayüz kromu monokromdur. Düğme, başlık, vurgu, ikon ya da arka plan için kromatik renk kullanılmaz; kromatik renk yalnızca bir partiyi (ya da odak/uyarı/hata durumunu) temsil eder. Yeni bir bileşende \"marka rengi\" gerekiyorsa cevap mürekkeptir.",
+        "section": "colors"
+      },
+      {
+        "name": "The Konum Kodlar Rule",
+        "body": "Parti rengi siyasi konumu kodlar: aynı ailedeki partiler aynı ton ailesinde, konuma göre açıklık farkıyla ayrılır. Yeni bir parti eklenirken renk bu haritaya göre seçilir ve gerekçesi `DEGISIKLIKLER.md`'ye yazılır.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gri'ye Solar Rule",
+        "body": "Belirsizlik soldurmayla gösterilir (`karistir`, `src/lib/gorunum.ts`). Açık temada renk zemine doğru açılır. Koyu temada zemine karıştırmak rengi karartıp başka partiye benzetir (turuncu kahveye, kırmızı bordoya döner); bu yüzden renk kendi açıklığındaki, en az orta açıklıktaki bir griye doğru soldurulur. Harita doygunluğu `0.28 + 0.72 × (p − 0.35) / 0.6` ile sınırlanır. Bu fonksiyon dışında elle renk karıştırılmaz.",
+        "section": "colors"
+      },
+      {
+        "name": "The Renk Asla Yalnız Rule",
+        "body": "Parti rengi her yerde ad, kısaltma ya da sayıyla birlikte görünür (lejant, tablo satırı, kart listesi). Renk körlüğüne dayanıklılık bu kurala dayanır.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tablo Rakamı Rule",
+        "body": "Rakamlar her zaman tablo hizalıdır ve sayı, etiketinden en az bir ağırlık kademesi kalındır. Sayı mürekkep, birim ve açıklama ikincil gridir.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tam Ad / Kısaltma Rule",
+        "body": "Parti adı kabın genişliğine göre seçilir: `.ad-kabi` sınıflı en yakın ata 380 px'ten genişse tam resmî ad (\"Cumhuriyet Halk Partisi\"), darsa kısaltma (\"CHP\", `title` ile tam ad). `PartiAdi` bileşeni ve app.css'teki container query bunu yapar; bileşenler parti adını elle kısaltmaz. Kısaltmalar resmî kullanıma göredir: \"AK Parti\" (AKP değil), \"YENİ\", \"A Parti\", \"ZP\".",
+        "section": "typography"
+      },
+      {
+        "name": "The Kâğıt Düzlüğü Rule",
+        "body": "Paneller ve kutular dinlenirken gölgesizdir; gölge bir öğenin içeriğin üzerinde yüzdüğünü söyler, süs değildir.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do arayüz kromunu mürekkep, gri ve kâğıt tonlarıyla kurun; kromatik rengi yalnızca partilere (ve odak/uyarı/hata durumlarına) bırakın.",
+      "Do parti rengini her zaman `partiHaritasi` üzerinden okuyun ve soldurmayı `karistir` ile yapın; koyu temada soldurma griye doğru gider.",
+      "Do parti adını `PartiAdi` ile yazın ve kabına `.ad-kabi` verin; 380 px altında kısaltma kendiliğinden çıkar.",
+      "Do her etkileşimli öğeyi en az 44 px yapın ve global odak halkasını koruyun.",
+      "Do boyutları `--t-*`, köşeleri `--r-*`, geçişleri `var(--ease)` ile verin; yeni animasyon `prefers-reduced-motion` altında susmalı (CSS geçişleri app.css'teki genel kuralla susar; d3 ve Svelte geçişleri `Harita`'daki gibi `prefers-reduced-motion` sorgusuyla süreyi kısaltmalı).",
+      "Do haritada işbirlikçi yakınlaştırmayı koruyun: sayfa kaydırması tek parmak ve düz tekerlekle her zaman çalışmalı.",
+      "Do harita altında \"© OpenStreetMap katkıda bulunanlar\" atfını koruyun."
+    ],
+    "donts": [
+      "Don't düğme, bağlantı, başlık ya da vurgu için kromatik \"marka rengi\" kullanmayın; bir partinin rengine benzeyen her arayüz rengi tarafsızlığı bozar.",
+      "Don't artı/eksi farkları yeşil/kırmızıyla boyamayın; yön ağırlık ve mürekkep/gri ayrımıyla söylenir.",
+      "Don't rengi tek bilgi taşıyıcısı yapmayın; her renk göstergesinin yanında ad, kısaltma ya da sayı olsun.",
+      "Don't partileri elle sıralamayın ya da öne çıkarmayın; sıra her zaman veriden (sandalye) gelir.",
+      "Don't OpenStreetMap dışında bir veri kaynağı atfı eklemeyin (anket kaynakları için atıf konmaz).",
+      "Don't \"AKP\", \"YEP\" gibi resmî olmayan kısaltmalar kullanmayın.",
+      "Don't dinlenen panellere gölge vermeyin; `--golge` yüzen öğeler içindir."
+    ]
+  }
+}

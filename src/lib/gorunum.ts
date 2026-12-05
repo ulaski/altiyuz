@@ -5,23 +5,32 @@ import type { MCSonucu } from '../engine/montecarlo'
 import type { ProjeksiyonSonucu } from '../engine/projeksiyon'
 import type { IttifakTanimi } from '../engine/tipler'
 import type { Ozet } from './durum.svelte'
+import { ceviri } from './i18n.svelte'
 import { partiHaritasi } from './partiler'
 
-/** Turlar boyunca ortalama sandalyeyi en büyük kalan yöntemiyle tam 600'e yuvarlar. */
-export function ortalamaSandalye(mc: MCSonucu): Record<string, number> {
+/**
+ * Tahmine en yakın tek simülasyon turu: parti ortancalarına karesel uzaklığı en küçük olan.
+ * Meclis grafiği ve blok toplamları bununla çizilir: toplamı tam 600'dür ve tutarlı bir
+ * senaryodur (ör. barajın eşiğindeki parti ya hiç ya da tam grup olarak görünür; ortalamanın
+ * ürettiği "9 sandalyelik CHP" gibi hiç gerçekleşmeyen bir durum oluşmaz).
+ */
+export function tipikSandalye(mc: MCSonucu): Record<string, number> {
   const K = mc.partiler.length
-  const ort = new Float64Array(K)
-  for (let s = 0; s < mc.tur; s++) for (let k = 0; k < K; k++) ort[k] += mc.sandalye[s * K + k]
-  for (let k = 0; k < K; k++) ort[k] /= mc.tur
-  const taban = Array.from(ort, Math.floor)
-  let kalan = 600 - taban.reduce((a, b) => a + b, 0)
-  const sira = [...ort.keys()].sort((a, b) => ort[b] - Math.floor(ort[b]) - (ort[a] - Math.floor(ort[a])))
-  for (const k of sira) {
-    if (kalan <= 0) break
-    taban[k]++
-    kalan--
-  }
-  return Object.fromEntries(mc.partiler.map((id, k) => [id, taban[k]]))
+  return Object.fromEntries(mc.partiler.map((id, k) => [id, mc.sandalye[mc.tipikTur * K + k]]))
+}
+
+/** Blok (ittifak ya da ittifaksız parti) toplamları, büyükten küçüğe */
+export function blokToplamlari(sandalye: Record<string, number>, ittifaklar: IttifakTanimi[]) {
+  const dolu = ittifaklar.filter((i) => i.partiler.length)
+  const ittifakli = new Set(dolu.flatMap((i) => i.partiler))
+  return [
+    ...dolu.map((i) => ({ id: i.id, ad: i.ad, partiler: i.partiler, s: i.partiler.reduce((a, p) => a + (sandalye[p] ?? 0), 0) })),
+    ...Object.entries(sandalye)
+      .filter(([p, v]) => !ittifakli.has(p) && v > 0)
+      .map(([p, v]) => ({ id: p, ad: partiKisa(p), partiler: [p], s: v })),
+  ]
+    .filter((b) => b.s > 0)
+    .sort((a, b) => b.s - a.s)
 }
 
 export function merkezSandalye(m: ProjeksiyonSonucu): Record<string, number> {
@@ -47,7 +56,7 @@ export function meclisSirasi(sandalye: Record<string, number>, ittifaklar: Ittif
 export function meclisDilimleri(sandalye: Record<string, number>, ittifaklar: IttifakTanimi[]) {
   return meclisSirasi(sandalye, ittifaklar).map((id) => ({
     id,
-    kisa: partiHaritasi[id]?.kisa ?? id,
+    kisa: partiKisa(id),
     renk: partiHaritasi[id]?.renk ?? '#999',
     sandalye: sandalye[id] ?? 0,
   }))
@@ -58,17 +67,28 @@ export function partininIttifaki(parti: string, ittifaklar: IttifakTanimi[]): It
   return ittifaklar.find((i) => i.partiler.includes(parti))
 }
 
-/** Hex rengi zemin rengine doğru karıştırır (oran 1: tam renk, 0: zemin). */
+/**
+ * Belirsizliği gösteren soldurma (oran 1: tam renk). Açık zeminde renk zemine doğru açılır.
+ * Koyu zeminde zemine karıştırmak rengi karartır (turuncu → kahve, kırmızı → bordo) ve başka
+ * partilerle karışır; bu yüzden koyu temada renk kendi açıklığındaki griye doğru soldurulur.
+ */
 export function karistir(hex: string, oran: number, zemin = '#f5f5f2'): string {
   const c = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
   const a = c(hex)
-  const b = c(zemin)
+  const z = c(zemin)
+  const koyu = 0.299 * z[0] + 0.587 * z[1] + 0.114 * z[2] < 128
+  let b = z
+  if (koyu) {
+    const gri = 0.299 * a[0] + 0.587 * a[1] + 0.114 * a[2]
+    // Hedef gri en az orta açıklıkta: soluk kırmızı bordoya değil tozlu pembeye döner
+    b = z.map((v) => Math.max(gri, 128) * 0.75 + v * 0.25)
+  }
   const m = a.map((v, i) => Math.round(b[i] + (v - b[i]) * oran))
   return `rgb(${m[0]} ${m[1]} ${m[2]})`
 }
 
 /** Haritada bölge rengi: birincilik olasılığı en yüksek parti, olasılığa göre doygunluk. */
-export function bolgeRenkleri(ozet: Ozet | null, merkez: ProjeksiyonSonucu | null, I: number) {
+export function bolgeRenkleri(ozet: Ozet | null, merkez: ProjeksiyonSonucu | null, I: number, zemin = '#f5f5f2') {
   const out: { parti: string; p: number; renk: string }[] = []
   for (let i = 0; i < I; i++) {
     let parti = ''
@@ -96,7 +116,25 @@ export function bolgeRenkleri(ozet: Ozet | null, merkez: ProjeksiyonSonucu | nul
     }
     // %40 altı birincilik bile en az %35 doygunlukla gösterilir; 1'e yaklaştıkça tam renk
     const doygunluk = 0.28 + 0.72 * Math.min(1, Math.max(0, (p - 0.35) / 0.6))
-    out.push({ parti, p, renk: parti ? karistir(partiHaritasi[parti]?.renk ?? '#999999', doygunluk) : 'var(--cizgi)' })
+    out.push({ parti, p, renk: parti ? karistir(partiHaritasi[parti]?.renk ?? '#999999', doygunluk, zemin) : 'var(--cizgi)' })
   }
   return out
+}
+
+/** Parti kısa adı, dile göre ("Diğer" → "Other") */
+export function partiKisa(id: string): string {
+  if (id === 'diger' && ceviri.dil === 'en') return 'Other'
+  return partiHaritasi[id]?.kisa ?? id
+}
+
+/** Parti tam adı, dile göre */
+export function partiAd(id: string): string {
+  if (id === 'diger' && ceviri.dil === 'en') return 'Other'
+  return partiHaritasi[id]?.ad ?? id
+}
+
+/** İttifak adı, dile göre ("Cumhur İttifakı" → "Cumhur Alliance"); kisa: "İttifakı" ekini at */
+export function ittifakGoster(ad: string, kisa = false): string {
+  if (kisa) return ad.replace(/ İttifakı$/, '')
+  return ceviri.dil === 'en' ? ad.replace(/ İttifakı$/, ' Alliance') : ad
 }

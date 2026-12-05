@@ -7,7 +7,7 @@
       "id": "akp",
       "ad": "Adalet ve Kalkınma Partisi",
       "kisa": "AK Parti",
-      "renk": "#F59E0B",
+      "renk": "#F28C00",
       "taban": {
         "tur": "mevcut",
         "kolon": "akp"
@@ -16,9 +16,9 @@
     },
     {
       "id": "yep",
-      "ad": "Yeni Parti",
-      "kisa": "YEP",
-      "renk": "#DC2626",
+      "ad": "YENİ Parti",
+      "kisa": "YENİ",
+      "renk": "#E3262E",
       "taban": {
         "tur": "bolunme",
         "kaynak": "chp"
@@ -28,7 +28,7 @@
       "id": "chp",
       "ad": "Cumhuriyet Halk Partisi",
       "kisa": "CHP",
-      "renk": "#E0738A",
+      "renk": "#F2727C",
       "taban": {
         "tur": "bolunme",
         "kaynak": "chp"
@@ -37,8 +37,8 @@
     {
       "id": "dem",
       "ad": "Halkların Eşitlik ve Demokrasi Partisi",
-      "kisa": "DEM Parti",
-      "renk": "#7C3AED",
+      "kisa": "DEM",
+      "renk": "#8044A8",
       "taban": {
         "tur": "mevcut",
         "kolon": "ysp"
@@ -49,7 +49,7 @@
       "id": "mhp",
       "ad": "Milliyetçi Hareket Partisi",
       "kisa": "MHP",
-      "renk": "#6B1F2A",
+      "renk": "#8B2F4A",
       "taban": {
         "tur": "mevcut",
         "kolon": "mhp"
@@ -60,7 +60,7 @@
       "id": "iyi",
       "ad": "İYİ Parti",
       "kisa": "İYİ",
-      "renk": "#0EA5E9",
+      "renk": "#2BA6DE",
       "taban": {
         "tur": "mevcut",
         "kolon": "iyi"
@@ -69,8 +69,8 @@
     {
       "id": "zafer",
       "ad": "Zafer Partisi",
-      "kisa": "Zafer",
-      "renk": "#1E3A8A",
+      "kisa": "ZP",
+      "renk": "#56606E",
       "taban": {
         "tur": "mevcut",
         "kolon": "zafer"
@@ -79,8 +79,8 @@
     {
       "id": "anahtar",
       "ad": "Anahtar Parti",
-      "kisa": "Anahtar",
-      "renk": "#0F766E",
+      "kisa": "A Parti",
+      "renk": "#2E5A9C",
       "taban": {
         "tur": "yeni",
         "duz": 0.5,
@@ -95,7 +95,7 @@
       "id": "yrp",
       "ad": "Yeniden Refah Partisi",
       "kisa": "YRP",
-      "renk": "#15803D",
+      "renk": "#2E8B45",
       "taban": {
         "tur": "mevcut",
         "kolon": "yrp"
@@ -106,7 +106,7 @@
       "id": "tip",
       "ad": "Türkiye İşçi Partisi",
       "kisa": "TİP",
-      "renk": "#C2410C",
+      "renk": "#A3161E",
       "taban": {
         "tur": "mevcut",
         "kolon": "tip"
@@ -117,7 +117,7 @@
       "id": "bbp",
       "ad": "Büyük Birlik Partisi",
       "kisa": "BBP",
-      "renk": "#92400E",
+      "renk": "#A0702A",
       "taban": {
         "tur": "mevcut",
         "kolon": "bbp"
@@ -128,7 +128,7 @@
       "id": "diger",
       "ad": "Diğer",
       "kisa": "Diğer",
-      "renk": "#A1A1AA",
+      "renk": "#B4B8BF",
       "taban": {
         "tur": "kalan"
       }

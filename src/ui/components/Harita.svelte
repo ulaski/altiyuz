@@ -5,15 +5,20 @@
    * Yakınlaştırma (d3-zoom) sayfa kaydırmasını engellememek için "işbirlikçi" çalışır:
    * - Fare tekerleği yalnızca Ctrl/⌘ ile yakınlaştırır (dokunmatik yüzey kıstırması da bu yoldan gelir).
    * - Dokunmatikte iki parmakla yakınlaştırılır; yakınken tek parmakla kaydırılır.
-   * - Düğmeler (+ / − / sıfırla), çift tıklama ve listeden bölge seçimi de yakınlaştırır.
-   * İstanbul'un üç bölgesi küçük kaldığı için yakın değilken Karadeniz üzerinde büyütülmüş ek harita görünür.
+   * - Düğmeler (+ / − / sıfırla) ve çift tıklama da yakınlaştırır.
+   *
+   * Bölge seçilince (haritadan ya da aramadan) harita bölgeye hafifçe yakınlaşır ve `kart`
+   * içeriği bölgenin yanında açılır (dar ekranda haritanın altında). Dışarı tıklayınca ya da
+   * Esc'ye basınca kart kapanır, harita seçimden önceki haline döner.
    */
   import { geoMercator, geoPath, type GeoPath } from 'd3-geo'
   import { select } from 'd3-selection'
   import 'd3-transition'
   import { zoom, zoomIdentity, type D3ZoomEvent, type ZoomBehavior, type ZoomTransform } from 'd3-zoom'
   import type { Feature, FeatureCollection, Geometry } from 'geojson'
-  import { onMount } from 'svelte'
+  import { onMount, untrack, type Snippet } from 'svelte'
+  import { fade, fly, scale } from 'svelte/transition'
+  import { cubicOut } from 'svelte/easing'
   import { feature } from 'topojson-client'
   import type { GeometryCollection, Topology } from 'topojson-specification'
   import { t } from '../../lib/i18n.svelte'
@@ -25,6 +30,7 @@
     renkler,
     secili = null,
     onsec,
+    kart,
   }: {
     topo: unknown
     /** bolgeler.json sırasıyla bölge kimlikleri */
@@ -35,20 +41,30 @@
     renkler: string[]
     secili?: number | null
     onsec?: (i: number | null) => void
+    /** Seçili bölge için açılan mini kartın içeriği */
+    kart?: Snippet<[number]>
   } = $props()
 
   const G = 1000
   const Y = 500
   const UST = 64
   const K_MAKS = 10
+  const DAR = 600
 
+  let kap: HTMLDivElement
   let svg: SVGSVGElement
+  let genislik = $state(G)
   let donusum = $state<ZoomTransform>(zoomIdentity)
   let ipucu = $state('')
   let ipucuZaman: ReturnType<typeof setTimeout> | undefined
   let davranis: ZoomBehavior<SVGSVGElement, unknown> | null = null
+  /** Seçimden önceki görünüm; seçim kalkınca buna dönülür */
+  let onceki: ZoomTransform | null = null
 
   const yakin = $derived(donusum.k > 1.02)
+  const dar = $derived(genislik < DAR)
+  /** Ekrandaki 1 piksel kaç SVG birimi: metinler ekranda sabit boyutta kalsın */
+  const olcek = $derived(G / Math.max(1, genislik))
 
   const cizim = $derived.by(() => {
     const tp = topo as Topology<{ bolgeler: GeometryCollection }>
@@ -70,31 +86,43 @@
       const [cx, cy] = yol.centroid(f)
       return { i, d: yol(f) ?? '', cx, cy, genislik: bx1 - bx0 }
     })
+    return { ana, yol, ozellik, fc, indeks }
+  })
 
-    // İstanbul eki
-    const ist = fc.features.filter((f) => String(f.id).startsWith('istanbul'))
+  /** İstanbul eki: dar ekranda daha büyük */
+  const ekCizim = $derived.by(() => {
+    const ist = cizim.fc.features.filter((f) => String(f.id).startsWith('istanbul'))
     const istFc = { type: 'FeatureCollection', features: ist } as FeatureCollection<Geometry>
-    const ek = { x: 250, y: 4, g: 200, y2: 116 }
+    const ek = dar ? { x: 190, y: 2, g: 290, y2: 150 } : { x: 250, y: 4, g: 200, y2: 116 }
+    const ust = ek.y + 16 * olcek * 0.9
     const yi = geoPath(
       geoMercator().fitExtent(
         [
-          [ek.x + 10, ek.y + 22],
+          [ek.x + 10, ust + 4],
           [ek.x + ek.g - 10, ek.y + ek.y2 - 8],
         ],
         istFc,
       ),
     )
-    const istanbul = ist.map((f) => ({ i: indeks.get(String(f.id)) ?? -1, d: yi(f) ?? '' }))
-    const [[, y0], [x1]] = yol.bounds(istFc)
-    return { ana, istanbul, ek, istKutu: { y0, x1 }, yol, ozellik }
+    const yollar = ist.map((f) => ({ i: cizim.indeks.get(String(f.id)) ?? -1, d: yi(f) ?? '' }))
+    const [[, y0], [x1]] = cizim.yol.bounds(istFc)
+    return { ek, yollar, kutu: { y0, x1 } }
   })
 
   const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+  const sure = (ms: number) => (azHareket() ? 0 : ms)
 
-  function ipucuGoster(metin: string) {
-    ipucu = metin
+  function ipucuGoster() {
+    try {
+      if (sessionStorage.getItem('altiyuz-teker-ipucu')) return
+      sessionStorage.setItem('altiyuz-teker-ipucu', '1')
+    } catch {
+      /* depolama kapalı */
+    }
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
+    ipucu = t('harita.ipucuTeker', { tus: mac ? '⌘' : 'Ctrl' })
     clearTimeout(ipucuZaman)
-    ipucuZaman = setTimeout(() => (ipucu = ''), 1600)
+    ipucuZaman = setTimeout(() => (ipucu = ''), 2600)
   }
 
   onMount(() => {
@@ -108,7 +136,7 @@
         if (e.type === 'wheel') {
           const w = e as WheelEvent
           if (w.ctrlKey || w.metaKey) return true
-          ipucuGoster(t('harita.ipucuTeker'))
+          ipucuGoster()
           return false
         }
         if (e.type === 'touchstart') return (e as TouchEvent).touches.length > 1 || donusum.k > 1.02
@@ -119,9 +147,24 @@
         donusum = e.transform
       })
     select(svg).call(davranis)
+
+    // Harita alanının dışına tıklanınca seçimi kapat
+    const disari = (e: PointerEvent) => {
+      if (secili === null) return
+      const hedef = e.target as Element | null
+      if (hedef?.closest('[data-harita-alani]')) return
+      onsec?.(null)
+    }
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && secili !== null) onsec?.(null)
+    }
+    document.addEventListener('pointerdown', disari)
+    window.addEventListener('keydown', esc)
     return () => {
       select(svg).on('.zoom', null)
       clearTimeout(ipucuZaman)
+      document.removeEventListener('pointerdown', disari)
+      window.removeEventListener('keydown', esc)
     }
   })
 
@@ -130,118 +173,184 @@
     if (svg) svg.style.touchAction = yakin ? 'none' : 'pan-y'
   })
 
-  function uygula(hedef: ZoomTransform) {
+  // Seçim değişince bölgeye yakınlaş; seçim kalkınca önceki görünüme dön
+  $effect(() => {
+    const i = secili
+    untrack(() => {
+      if (!davranis) return
+      if (i === null) {
+        if (onceki) uygula(onceki, 550)
+        onceki = null
+      } else {
+        onceki ??= donusum
+        odakla(i)
+      }
+    })
+  })
+
+  function uygula(hedef: ZoomTransform, ms = 450) {
     if (!davranis) return
-    select(svg)
-      .transition()
-      .duration(azHareket() ? 0 : 450)
-      .call(davranis.transform, hedef)
+    select(svg).transition().duration(sure(ms)).ease(cubicOut).call(davranis.transform, hedef)
   }
 
   function olcekle(carpan: number) {
     if (!davranis) return
-    select(svg)
-      .transition()
-      .duration(azHareket() ? 0 : 250)
-      .call(davranis.scaleBy, carpan)
+    select(svg).transition().duration(sure(250)).call(davranis.scaleBy, carpan)
   }
 
   export function sifirla() {
+    onceki = null
     uygula(zoomIdentity)
   }
 
-  /** Bölgeye yakınlaştır (listeden seçimde kullanılır). */
-  export function odakla(i: number) {
+  /** Bölgeye hafifçe yakınlaş: bölge ekranın yaklaşık üçte birini kaplasın, en fazla 6 kat */
+  function odakla(i: number) {
     const f = cizim.ozellik.get(i)
     if (!f) return
     const [[x0, y0], [x1, y1]] = cizim.yol.bounds(f)
-    const k = Math.max(1, Math.min(K_MAKS, 0.55 / Math.max((x1 - x0) / G, (y1 - y0) / Y)))
+    const sigdir = 0.34 / Math.max((x1 - x0) / G, (y1 - y0) / Y)
+    const k = Math.max(Math.min(donusum.k, 6), Math.min(6, Math.max(1.6, sigdir)))
     const cx = (x0 + x1) / 2
-    const cy = (y0 + y1) / 2
-    uygula(zoomIdentity.translate(G / 2, Y / 2).scale(k).translate(-cx, -cy))
+    // Geniş ekranda kart için yer açmak üzere bölgeyi biraz aşağıda tut
+    const cy = (y0 + y1) / 2 - (dar ? 0 : Y * 0.06) / k
+    uygula(zoomIdentity.translate(G / 2, Y / 2).scale(k).translate(-cx, -cy), 650)
   }
 
   function tikla(i: number) {
     onsec?.(secili === i ? null : i)
   }
+
+  /** Seçili bölgenin ekrandaki konumu (kartı yerleştirmek için, piksel) */
+  const kartKonum = $derived.by(() => {
+    if (secili === null) return null
+    const b = cizim.ana.find((x) => x.i === secili)
+    if (!b) return null
+    const px = genislik / G
+    const x = donusum.applyX(b.cx) * px
+    const y = donusum.applyY(b.cy) * px
+    const yukseklik = Y * px
+    const kartG = Math.min(320, genislik - 24)
+    const sol = Math.max(12, Math.min(genislik - kartG - 12, x - kartG / 2))
+    const altta = y < yukseklik * 0.42
+    return { x, y, sol, kartG, altta, yukseklik }
+  })
 </script>
 
-<div class="harita" class:yakin>
-  <svg bind:this={svg} class="cizim" viewBox="0 0 {G} {Y}" aria-hidden="true">
-    <g transform={donusum.toString()}>
-      {#each cizim.ana as b (b.i)}
-        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (klavye için bölge seçici var) -->
-        <path
-          d={b.d}
-          fill={renkler[b.i]}
-          class:soluk={secili !== null && secili !== b.i}
-          onclick={() => tikla(b.i)}
-        />
-      {/each}
-      {#if secili !== null}
-        {#each cizim.ana.filter((b) => b.i === secili) as b (b.i)}
-          <path d={b.d} class="vurgu" />
+<div class="harita" class:yakin bind:this={kap} bind:clientWidth={genislik}>
+  <div class="sahne">
+    <svg bind:this={svg} class="cizim" viewBox="0 0 {G} {Y}" aria-hidden="true">
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (klavye için arama kutusu var) -->
+      <rect class="arka" width={G} height={Y} onclick={() => onsec?.(null)} />
+      <g transform={donusum.toString()}>
+        {#each cizim.ana as b (b.i)}
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (klavye için arama kutusu var) -->
+          <path
+            d={b.d}
+            fill={renkler[b.i]}
+            class:soluk={secili !== null && secili !== b.i}
+            onclick={() => tikla(b.i)}
+          />
         {/each}
-      {/if}
-      {#if donusum.k >= 2}
-        {#each cizim.ana.filter((b) => b.genislik * donusum.k > 70 && bolgeAdlari[b.i]) as b (b.i)}
-          <text x={b.cx} y={b.cy} font-size={13 / donusum.k} class="etiket">{bolgeAdlari[b.i]}</text>
-        {/each}
-      {/if}
-    </g>
-    <g class="ek" class:gizli={yakin}>
-      <line x1={cizim.istKutu.x1} y1={cizim.istKutu.y0} x2={cizim.ek.x} y2={cizim.ek.y + cizim.ek.y2} class="bag" />
-      <rect x={cizim.ek.x} y={cizim.ek.y} width={cizim.ek.g} height={cizim.ek.y2} rx="8" />
-      <text x={cizim.ek.x + 10} y={cizim.ek.y + 16}>İstanbul</text>
-      {#each cizim.istanbul as b (b.i)}
-        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (klavye için bölge seçici var) -->
-        <path
-          d={b.d}
-          fill={renkler[b.i]}
-          class:soluk={secili !== null && secili !== b.i}
-          onclick={() => tikla(b.i)}
-        />
-        {#if secili === b.i}
-          <path d={b.d} class="vurgu" />
+        {#if secili !== null}
+          {#each cizim.ana.filter((b) => b.i === secili) as b (b.i)}
+            <path d={b.d} class="vurgu" />
+          {/each}
         {/if}
-      {/each}
-    </g>
-  </svg>
+        {#if donusum.k >= 2}
+          {#each cizim.ana.filter((b) => b.genislik * donusum.k > 80 * olcek && bolgeAdlari[b.i]) as b (b.i)}
+            <text x={b.cx} y={b.cy} font-size={(12 * olcek) / donusum.k} class="etiket">{bolgeAdlari[b.i]}</text>
+          {/each}
+        {/if}
+      </g>
+      <g class="ek" class:gizli={yakin}>
+        <line
+          x1={ekCizim.kutu.x1}
+          y1={ekCizim.kutu.y0}
+          x2={ekCizim.ek.x}
+          y2={ekCizim.ek.y + ekCizim.ek.y2}
+          class="bag"
+        />
+        <rect x={ekCizim.ek.x} y={ekCizim.ek.y} width={ekCizim.ek.g} height={ekCizim.ek.y2} rx={8 * olcek * 0.6} />
+        <text x={ekCizim.ek.x + 8 * olcek * 0.6} y={ekCizim.ek.y + 13 * olcek * 0.9} font-size={11 * olcek * 0.9}
+          >İstanbul</text
+        >
+        {#each ekCizim.yollar as b (b.i)}
+          <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (klavye için arama kutusu var) -->
+          <path
+            d={b.d}
+            fill={renkler[b.i]}
+            class:soluk={secili !== null && secili !== b.i}
+            onclick={() => tikla(b.i)}
+          />
+        {/each}
+      </g>
+    </svg>
 
-  <div class="kontroller">
-    <button onclick={() => olcekle(1.8)} aria-label={t('harita.yakinlas')} disabled={donusum.k >= K_MAKS - 0.01}>
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
-        ><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg
-      >
-    </button>
-    <button onclick={() => olcekle(1 / 1.8)} aria-label={t('harita.uzaklas')} disabled={!yakin}>
-      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
-        ><path d="M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg
-      >
-    </button>
-    {#if yakin}
-      <button onclick={sifirla} aria-label={t('harita.sifirla')}>
+    <div class="kontroller">
+      <button onclick={() => olcekle(1.8)} aria-label={t('harita.yakinlas')} disabled={donusum.k >= K_MAKS - 0.01}>
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
-          ><path
-            d="M4 8V4h4M16 12v4h-4M4 4l5 5M16 16l-5-5"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          /></svg
+          ><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg
         >
       </button>
+      <button onclick={() => olcekle(1 / 1.8)} aria-label={t('harita.uzaklas')} disabled={!yakin}>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
+          ><path d="M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg
+        >
+      </button>
+      {#if yakin}
+        <button onclick={() => (secili !== null ? onsec?.(null) : sifirla())} aria-label={t('harita.sifirla')}>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"
+            ><path
+              d="M4 8V4h4M16 12v4h-4M4 4l5 5M16 16l-5-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >
+        </button>
+      {/if}
+    </div>
+
+    {#if ipucu}
+      <p class="ipucu" role="status" transition:fade={{ duration: sure(160) }}>{ipucu}</p>
+    {/if}
+
+    {#if kart && secili !== null && kartKonum && !dar}
+      {#key secili}
+        <div
+          class="kart yuzen"
+          class:altta={kartKonum.altta}
+          style:left="{kartKonum.sol}px"
+          style:width="{kartKonum.kartG}px"
+          style:top={kartKonum.altta ? `${kartKonum.y + 18}px` : 'auto'}
+          style:bottom={kartKonum.altta ? 'auto' : `${kartKonum.yukseklik - kartKonum.y + 18}px`}
+          style:transform-origin="{kartKonum.x - kartKonum.sol}px {kartKonum.altta ? '0%' : '100%'}"
+          in:scale={{ start: 0.9, duration: sure(260), easing: cubicOut, opacity: 0 }}
+          out:fade={{ duration: sure(140) }}
+        >
+          {@render kart(secili)}
+        </div>
+      {/key}
     {/if}
   </div>
 
-  {#if ipucu}
-    <p class="ipucu" role="status">{ipucu}</p>
+  {#if kart && secili !== null && dar}
+    {#key secili}
+      <div class="kart altkart" in:fly={{ y: 12, duration: sure(260), easing: cubicOut }} out:fade={{ duration: sure(120) }}>
+        {@render kart(secili)}
+      </div>
+    {/key}
   {/if}
 </div>
 
 <style>
   .harita {
+    position: relative;
+  }
+
+  .sahne {
     position: relative;
     border-radius: var(--r-m);
     overflow: hidden;
@@ -263,6 +372,10 @@
     cursor: grabbing;
   }
 
+  .arka {
+    fill: transparent;
+  }
+
   .cizim path {
     stroke: var(--zemin);
     stroke-width: 0.9;
@@ -271,7 +384,7 @@
     cursor: pointer;
     transition:
       fill 300ms var(--ease),
-      opacity 200ms var(--ease);
+      opacity 250ms var(--ease);
   }
 
   .cizim path:hover {
@@ -279,14 +392,22 @@
   }
 
   .cizim path.soluk {
-    opacity: 0.55;
+    opacity: 0.4;
   }
 
   .cizim path.vurgu {
     fill: none;
     stroke: var(--murekkep);
-    stroke-width: 2.2;
+    stroke-width: 2.4;
     pointer-events: none;
+    animation: ciz 420ms var(--ease);
+  }
+
+  @keyframes ciz {
+    from {
+      stroke-width: 8;
+      opacity: 0;
+    }
   }
 
   .etiket {
@@ -295,8 +416,9 @@
     text-anchor: middle;
     dominant-baseline: middle;
     paint-order: stroke;
-    stroke: rgb(255 255 255 / 0.85);
+    stroke: var(--zemin);
     stroke-width: 3px;
+    stroke-opacity: 0.85;
     vector-effect: non-scaling-stroke;
     pointer-events: none;
   }
@@ -314,10 +436,10 @@
     fill: var(--yuzey);
     stroke: var(--cizgi-guclu);
     stroke-width: 1;
+    vector-effect: non-scaling-stroke;
   }
 
   .ek text {
-    font-size: 13px;
     font-weight: 700;
     fill: var(--ikincil);
   }
@@ -326,6 +448,7 @@
     stroke: var(--cizgi-guclu);
     stroke-width: 1;
     stroke-dasharray: 3 3;
+    vector-effect: non-scaling-stroke;
   }
 
   .kontroller {
@@ -338,9 +461,7 @@
     overflow: hidden;
     border: 1px solid var(--cizgi-guclu);
     background: var(--cizgi-guclu);
-    box-shadow:
-      0 1px 2px rgb(22 24 29 / 0.06),
-      0 2px 8px rgb(22 24 29 / 0.06);
+    box-shadow: var(--golge);
   }
 
   .kontroller button {
@@ -364,23 +485,34 @@
 
   .ipucu {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
+    left: 8px;
+    bottom: 8px;
     margin: 0;
-    background: rgb(22 24 29 / 0.45);
-    color: #fff;
-    font-size: var(--t-15);
-    font-weight: 650;
-    text-align: center;
-    padding: 16px;
+    max-width: calc(100% - 16px);
+    padding: 8px 12px;
+    border-radius: var(--r-m);
+    background: var(--murekkep);
+    color: var(--zemin);
+    font-size: var(--t-13);
+    font-weight: 600;
     pointer-events: none;
-    animation: belir 160ms var(--ease);
+    box-shadow: var(--golge);
   }
 
-  @keyframes belir {
-    from {
-      opacity: 0;
-    }
+  .kart {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: var(--r-l);
+    box-shadow: var(--golge);
+    padding: 14px;
+  }
+
+  .yuzen {
+    position: absolute;
+    z-index: 2;
+  }
+
+  .altkart {
+    margin-top: 10px;
   }
 </style>

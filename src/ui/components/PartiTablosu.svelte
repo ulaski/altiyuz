@@ -5,7 +5,8 @@
    * Her satır aynı künyeyi taşır; sıra sandalye ve oya göre, elle öne alma yok.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
-  import { partininIttifaki } from '../../lib/gorunum'
+  import { ittifakGoster, partininIttifaki } from '../../lib/gorunum'
+  import PartiAdi from './PartiAdi.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
 
   let { baslikli = true, sikisik = false }: { baslikli?: boolean; sikisik?: boolean } = $props()
@@ -24,14 +25,21 @@
         return {
           id,
           oy: m.yurticiPay[k],
-          sandalye: s[id] ?? 0,
+          // Kalın sayı ortanca tahmindir; MC gelmeden önce deterministik sonuç
+          sandalye: po ? Math.round(po.sandalye.medyan) : (s[id] ?? 0),
           alt: po?.sandalye.alt ?? NaN,
           ust: po?.sandalye.ust ?? NaN,
           pGecti: po?.pGecti ?? NaN,
-          fark: proj ? (s[id] ?? 0) - (proj[id] ?? 0) : 0,
+          fark: 0,
           ittifak: partininIttifaki(id, durum.aktifIttifaklar),
           kalan: partiHaritasi[id]?.taban.tur === 'kalan',
         }
+      })
+      .map((r) => {
+        // Simülasyonda farkı ortancalar üzerinden hesapla (projeksiyon ortancası)
+        const pp = durum.projeksiyon?.partiler.find((x) => x.id === r.id)
+        const projS = pp ? Math.round(pp.sandalye.medyan) : (proj?.[r.id] ?? 0)
+        return { ...r, fark: proj || pp ? r.sandalye - projS : 0 }
       })
       .sort((a, b) => Number(a.kalan) - Number(b.kalan) || b.sandalye - a.sandalye || b.oy - a.oy)
   })
@@ -40,7 +48,7 @@
   const x = (v: number) => `${(Math.min(v, olcekUst) / olcekUst) * 100}%`
 </script>
 
-<section class="partiler" class:sikisik aria-labelledby="partiler-baslik">
+<section class="partiler ad-kabi" class:sikisik class:soluk={durum.bayat} aria-labelledby="partiler-baslik">
   {#if baslikli}
     <h2 id="partiler-baslik" class="bolum-baslik">{t('partiler.baslik')}</h2>
   {:else}
@@ -62,15 +70,17 @@
         {@const alti = !r.kalan && r.pGecti < 0.5}
         <tr class:alti>
           <th scope="row" class="sol">
-            <span class="ad" title={p?.ad}><i style:background={p?.renk}></i>{p?.kisa ?? r.id}</span>
+            <span class="ad"><i style:background={p?.renk}></i><span><PartiAdi id={r.id} /></span></span>
             {#if !r.kalan}
-              <span class="ittifak">{r.ittifak ? r.ittifak.ad.replace(/ İttifakı$/, '') : t('partiler.ittifaksiz')}</span>
+              <span class="ittifak">{r.ittifak ? ittifakGoster(r.ittifak.ad, true) : t('partiler.ittifaksiz')}</span>
             {/if}
           </th>
           <td>{ceviri.yuzdeEtiket(r.oy, 1)}</td>
           <td class="sandalye">
             <b>{r.sandalye}</b>
-            {#if !Number.isNaN(r.alt) && !r.kalan}
+            {#if alti}
+              <span class="aralik-mobil alti-not">{t('partiler.barajAlti')}</span>
+            {:else if !Number.isNaN(r.alt) && !r.kalan && r.ust > 0}
               <span class="aralik-mobil">{Math.round(r.alt)}–{Math.round(r.ust)}</span>
             {/if}
             {#if karsilastir && r.fark !== 0}
@@ -78,7 +88,9 @@
             {/if}
           </td>
           <td class="aralik">
-            {#if !Number.isNaN(r.alt) && !r.kalan}
+            {#if alti}
+              <span class="aralik-metin">{t('partiler.barajAlti')}</span>
+            {:else if !Number.isNaN(r.alt) && !r.kalan && r.ust > 0}
               <span class="ray" aria-hidden="true">
                 <span class="bant" style:left={x(r.alt)} style:width={`calc(${x(r.ust)} - ${x(r.alt)})`} style:background={p?.renk}></span>
                 <span class="nokta" style:left={x(r.sandalye)} style:background={p?.renk}></span>
@@ -99,12 +111,24 @@
       {/each}
     </tbody>
   </table>
+  <p class="not">{t('partiler.not')}</p>
 </section>
 
 <style>
   .partiler {
     display: grid;
     gap: 8px;
+    transition: opacity 250ms var(--ease);
+  }
+
+  .partiler.soluk {
+    opacity: 0.6;
+  }
+
+  .not {
+    font-size: var(--t-12);
+    color: var(--ikincil);
+    line-height: 1.45;
   }
 
   table {
@@ -142,12 +166,14 @@
 
   .ad {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 8px;
-    white-space: nowrap;
+    line-height: 1.3;
+    text-wrap: balance;
   }
 
   .ad i {
+    transform: translateY(1px);
     flex: none;
     width: 10px;
     height: 10px;
@@ -245,6 +271,14 @@
   .aralik-mobil {
     display: none;
     font-size: var(--t-12);
+  }
+
+  .sikisik .aralik-mobil {
+    display: block;
+  }
+
+  .alti-not {
+    white-space: nowrap;
   }
 
   @media (max-width: 520px) {

@@ -2,6 +2,7 @@
   /** Üst çubuk: ürün adı, mod seçimi, dil ve paylaş. */
   import { durum, type Mod } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { tema } from '../../lib/tema.svelte'
 
   let bildirim = $state('')
   let zaman: ReturnType<typeof setTimeout> | undefined
@@ -10,7 +11,7 @@
     const url = durum.mod === 'simulasyon' ? durum.paylasimLinki() : location.origin + location.pathname
     try {
       if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-        await navigator.share({ title: 'Altıyüz', url })
+        await navigator.share({ title: t('urun.baslik'), url })
         return
       }
       await navigator.clipboard.writeText(url)
@@ -38,6 +39,18 @@
       <span>Altıyüz</span>
     </a>
     <div class="araclar">
+      <button class="metin ikon" onclick={() => tema.degistir()} aria-label={tema.koyu ? t('tema.acik') : t('tema.koyu')} title={tema.koyu ? t('tema.acik') : t('tema.koyu')}>
+        {#if tema.koyu}
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        {:else}
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M16.5 12.3A7 7 0 0 1 7.7 3.5a7 7 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          </svg>
+        {/if}
+      </button>
       <button class="metin" onclick={() => (ceviri.dil = ceviri.dil === 'tr' ? 'en' : 'tr')} lang={ceviri.dil === 'tr' ? 'en' : 'tr'}>
         {t('dil.degistir')}
       </button>
@@ -61,10 +74,9 @@
 
 <style>
   .ust {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 20;
-    background: rgb(245 245 242 / 0.92);
+    background: color-mix(in srgb, var(--zemin) 92%, transparent);
     backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--cizgi);
     padding: 0 16px 10px;
@@ -98,7 +110,7 @@
   }
 
   .araclar button {
-    height: 40px;
+    height: 44px;
     padding: 0 12px;
     border-radius: var(--r-m);
     font-size: var(--t-13);
@@ -126,7 +138,13 @@
   }
 
   .paylas:hover {
-    background: #2b2e36;
+    background: color-mix(in srgb, var(--murekkep) 85%, var(--zemin));
+  }
+
+  .ikon {
+    width: 44px;
+    justify-content: center;
+    padding: 0 !important;
   }
 
   .modlar {
@@ -142,6 +160,8 @@
 
   @media (min-width: 720px) {
     .ust {
+      position: sticky;
+      top: 0;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       padding: 0 24px;
@@ -172,7 +192,7 @@
   }
 
   .modlar button {
-    height: 40px;
+    height: 44px;
     border: 0;
     border-radius: 9px;
     background: none;
@@ -185,9 +205,9 @@
   }
 
   .modlar button[aria-pressed='true'] {
-    background: var(--yuzey);
+    background: var(--secili);
     color: var(--murekkep);
-    box-shadow: 0 1px 2px rgb(22 24 29 / 0.1), 0 2px 8px rgb(22 24 29 / 0.06);
+    box-shadow: var(--golge);
   }
 
   .bildirim {

@@ -2,6 +2,7 @@
   /** Bloklar için 301 / 360 / 400 olasılıkları ve sandalye aralığı. */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { ittifakGoster, partiKisa } from '../../lib/gorunum'
 
   let { baslikli = true }: { baslikli?: boolean } = $props()
 
@@ -10,9 +11,19 @@
     oz ? oz.bloklar.filter((b) => b.sandalye.ust > 0 && (b.partiler.length > 1 || b.olasilik[301] >= 0.01)) : [],
   )
   const esikler = [301, 360, 400] as const
+  /** Simülasyonda aynı bloğun projeksiyondaki 301 ihtimaline göre fark (yüzde puan) */
+  function fark(id: string, p: number): number | null {
+    if (durum.mod !== 'simulasyon' || !durum.projeksiyon) return null
+    const b = durum.projeksiyon.bloklar.find((x) => x.id === id)
+    if (!b) return null
+    const d = Math.round((p - b.olasilik[301]) * 100)
+    return d === 0 ? null : d
+  }
+  const blokAdi = (b: { id: string; ad: string; partiler: string[] }) =>
+    b.partiler.length === 1 && b.id === b.partiler[0] ? partiKisa(b.id) : ittifakGoster(b.ad)
 </script>
 
-<section class="cogunluk" aria-labelledby="cogunluk-baslik">
+<section class="cogunluk" class:soluk={durum.bayat} aria-labelledby="cogunluk-baslik">
   {#if baslikli}
     <h2 id="cogunluk-baslik" class="bolum-baslik">{t('cogunluk.baslik')}</h2>
   {:else}
@@ -38,7 +49,7 @@
               <span class="renkler" aria-hidden="true">
                 {#each b.partiler as p (p)}<i style:background={partiHaritasi[p]?.renk}></i>{/each}
               </span>
-              {b.ad}
+              {blokAdi(b)}
             </span>
             <span class="alt">
               {t('cogunluk.medyan', { s: Math.round(b.sandalye.medyan) })}
@@ -48,8 +59,13 @@
           {#each esikler as e (e)}
             {@const p = b.olasilik[e]}
             <td class:guclu={e === 301}>
-              <span class="cubuk" style:--p={p} aria-hidden="true"></span>
               <span class="deger">{ceviri.yuzdeEtiket(p)}</span>
+              {#if e === 301}
+                {@const d = fark(b.id, p)}
+                {#if d !== null}
+                  <span class="fark">{d > 0 ? '+' : '−'}{Math.abs(d)} {ceviri.dil === 'tr' ? 'puan' : 'pts'}</span>
+                {/if}
+              {/if}
             </td>
           {/each}
         </tr>
@@ -165,20 +181,20 @@
     font-size: var(--t-20);
   }
 
-  .cubuk {
-    position: absolute;
-    right: 0;
-    bottom: 4px;
-    height: 3px;
-    width: calc(var(--p) * (100% - 8px));
-    background: var(--murekkep);
-    opacity: 0.18;
-    border-radius: 2px;
-    transition: width 300ms var(--ease);
+  .fark {
+    display: block;
+    font-size: var(--t-12);
+    font-weight: 600;
+    color: var(--ikincil);
+    white-space: nowrap;
   }
 
-  td.guclu .cubuk {
-    opacity: 0.45;
+  .cogunluk {
+    transition: opacity 250ms var(--ease);
+  }
+
+  .cogunluk.soluk {
+    opacity: 0.6;
   }
 
   .kimse th {

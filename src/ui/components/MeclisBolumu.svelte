@@ -1,28 +1,17 @@
 <script lang="ts">
-  /** Meclis grafiği + blok toplamları. Simülasyonda projeksiyonla yan yana karşılaştırma seçeneği. */
+  /** Meclis grafiği + parti lejantı (blok toplamları SonucSeridi'nde). */
   import { durum } from '../../lib/durum.svelte'
   import { meclisDilimleri } from '../../lib/gorunum'
   import { t } from '../../lib/i18n.svelte'
   import Meclis from './Meclis.svelte'
+  import PartiAdi from './PartiAdi.svelte'
 
   let { baslikli = true }: { baslikli?: boolean } = $props()
 
   const dilimler = $derived(durum.aktifSandalye ? meclisDilimleri(durum.aktifSandalye, durum.aktifIttifaklar) : [])
 
-  const bloklar = $derived.by(() => {
-    const s = durum.aktifSandalye
-    if (!s) return []
-    const dolu = durum.aktifIttifaklar.filter((i) => i.partiler.length)
-    const ittifakli = new Set(dolu.flatMap((i) => i.partiler))
-    return [
-      ...dolu.map((i) => ({ id: i.id, ad: i.ad, s: i.partiler.reduce((a, p) => a + (s[p] ?? 0), 0) })),
-      ...Object.entries(s)
-        .filter(([p, v]) => !ittifakli.has(p) && v > 0)
-        .map(([p, v]) => ({ id: p, ad: dilimler.find((d) => d.id === p)?.kisa ?? p, s: v })),
-    ]
-      .filter((b) => b.s > 0)
-      .sort((a, b) => b.s - a.s)
-  })
+  /** Parti lejantı: tipik simülasyondaki sandalyeler, meclisteki sırayla */
+  const lejant = $derived(dilimler.filter((d) => d.sandalye > 0))
 </script>
 
 <section class="meclis-bolumu" aria-labelledby="meclis-baslik">
@@ -32,9 +21,9 @@
     <h2 id="meclis-baslik" class="gorunmez">{t('meclis.baslik')}</h2>
   {/if}
   <Meclis {dilimler} />
-  <ul class="bloklar">
-    {#each bloklar as b (b.id)}
-      <li class:cogunluk={b.s >= 301}><span>{b.ad}</span><b>{b.s}</b></li>
+  <ul class="lejant" aria-label={t('meclis.partiler')}>
+    {#each lejant as d (d.id)}
+      <li><i style:background={d.renk}></i><PartiAdi id={d.id} kisa /><b>{d.sandalye}</b></li>
     {/each}
   </ul>
   <p class="bolum-aciklama">{t('meclis.aciklama')}</p>
@@ -46,33 +35,32 @@
     gap: 8px;
   }
 
-  .bloklar {
+  .lejant {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 16px;
+    gap: 4px 14px;
     justify-content: center;
     font-size: var(--t-13);
+    font-weight: 600;
   }
 
-  .bloklar li {
+  .lejant li {
     display: flex;
     gap: 6px;
-    align-items: baseline;
-    color: var(--ikincil);
+    align-items: center;
   }
 
-  .bloklar b {
-    font-size: var(--t-17);
-    color: var(--murekkep);
+  .lejant i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .lejant b {
     font-weight: 750;
-  }
-
-  .bloklar li.cogunluk b {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+    color: var(--ikincil);
   }
 </style>

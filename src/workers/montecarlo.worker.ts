@@ -32,6 +32,7 @@ self.onmessage = async (e: MessageEvent<MCIstek>) => {
       sonuc.toplamPay.buffer,
       sonuc.bolgeOrtSandalye.buffer,
       sonuc.bolgeBirincilik.buffer,
+      sonuc.tipikBolgeSandalye.buffer,
     ])
   } catch (err) {
     self.postMessage({ id, tip: 'hata', mesaj: err instanceof Error ? err.message : String(err) })

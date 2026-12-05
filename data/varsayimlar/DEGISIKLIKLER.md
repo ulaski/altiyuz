@@ -2,6 +2,29 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-05 — Parti adları ve renkleri siyasi konuma göre yeniden düzenlendi
+- **Adlar.** Geniş alanlarda tam resmî ad, dar alanlarda kısaltma kullanılıyor. Kısaltmalar resmî kullanıma göre seçildi:
+  - AK Parti tüzükte resmî; "AKP" resmî değil.
+  - YENİ Parti'nin resmî bir kısaltması yok. Basında "YENİ" yazılıyor; "YEP" kaynaksız olduğu için bırakıldı.
+  - Anahtar Parti'nin Yargıtay kaydındaki kısa adı "A Parti".
+  - Zafer Partisi için Türkçe Vikipedi'deki "ZP" kullanılıyor.
+  - DEM ve İYİ için basındaki yaygın kısa biçim alındı.
+- **Renkler.** Ölçüt: partinin kendi rengi ya da Vikipedi grafik rengi, sol–sağ konumu ve haritada ayırt edilebilirlik. Hepsi açık ve koyu temada okunabilir açıklıkta.
+  - **Sol kırmızılar, sola gittikçe koyulaşır:**
+    - CHP açık mercan (#F2727C).
+    - YENİ Parti marka kırmızısı (#E3262E).
+    - TİP koyu kırmızı (#A3161E).
+  - DEM mor (#8044A8).
+  - AK Parti turuncu (#F28C00).
+  - MHP bordo (#8B2F4A). Partinin kırmızısı mavi alt tonla koyulaştırıldı, sol kırmızılarla karışmasın diye.
+  - İYİ turkuaz (#2BA6DE).
+  - Anahtar Parti lacivert-mavi (#2E5A9C). Marka laciverti koyu temada görünsün diye açıldı.
+  - Zafer arduvaz gri (#56606E). Vikipedi'deki koyu gri geleneği izlendi.
+  - Yeniden Refah yeşil (#2E8B45). Marka kırmızısı kalabalık olduğu için İslamcı partilerin yaygın yeşili seçildi.
+  - BBP hardal-kahve (#A0702A).
+  - Diğer açık gri (#B4B8BF).
+- **Ayırt edilebilirlik.** Lab ΔE ile ölçüldü; en yakın çiftler YENİ–TİP (aynı aile, bilerek) ve Zafer–Anahtar.
+
 ## 2026-12-05 — Parti renkleri ayrıştırıldı
 - Dört parti aynı kırmızı tonlarındaydı (YEP, CHP, MHP, TİP). Haritada ve grafikte ayırt edilebilsinler diye CHP açık gül (#E0738A), MHP bordo (#6B1F2A), TİP kiremit (#C2410C), Diğer gri (#A1A1AA) yapıldı. Renkler hâlâ geçici.
 

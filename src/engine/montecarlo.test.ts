@@ -51,6 +51,24 @@ describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karş�
     }
   })
 
+  it('tipik turun bölge sandalyeleri o turun parti toplamlarını verir', () => {
+    const K = mc.partiler.length
+    const I = mc.tipikBolgeSandalye.length / K
+    expect(I).toBe(87)
+    for (let k = 0; k < K; k++) {
+      let t = 0
+      for (let i = 0; i < I; i++) t += mc.tipikBolgeSandalye[i * K + k]
+      expect(t).toBe(mc.sandalye[mc.tipikTur * K + k])
+    }
+  })
+
+  it('tipik tur parti ortancalarına en yakın turdur', () => {
+    const K = mc.partiler.length
+    const uzak = (s: number) => mc.partiler.reduce((d, id, k) => d + (mc.sandalye[s * K + k] - oz[id].sandalye.medyan) ** 2, 0)
+    const enIyi = uzak(mc.tipikTur)
+    for (let s = 0; s < mc.tur; s += 37) expect(uzak(s)).toBeGreaterThanOrEqual(enIyi)
+  })
+
   it('AKP medyanı ve aralığı raporla uyumlu', () => {
     expect(oz.akp.sandalye.medyan).toBeGreaterThan(255)
     expect(oz.akp.sandalye.medyan).toBeLessThan(277)
