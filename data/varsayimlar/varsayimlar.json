@@ -1,0 +1,38 @@
+{
+  "$aciklama": "Altıyüz projeksiyonunun değiştirilebilir varsayımları. Kod bu dosyayı okur; siyasi gelişmelerde yalnızca bu dosya ve DEGISIKLIKLER.md güncellenir.",
+  "surum": "2026-12-05",
+  "baraj": 7,
+  "partiler": [
+    { "id": "akp", "ad": "Adalet ve Kalkınma Partisi", "kisa": "AK Parti", "renk": "#F59E0B", "taban": { "tur": "mevcut", "kolon": "akp" } },
+    { "id": "yep", "ad": "Yeni Parti", "kisa": "YEP", "renk": "#DC2626", "taban": { "tur": "bolunme", "kaynak": "chp" } },
+    { "id": "chp", "ad": "Cumhuriyet Halk Partisi", "kisa": "CHP", "renk": "#9F1239", "taban": { "tur": "bolunme", "kaynak": "chp" } },
+    { "id": "dem", "ad": "Halkların Eşitlik ve Demokrasi Partisi", "kisa": "DEM Parti", "renk": "#7C3AED", "taban": { "tur": "mevcut", "kolon": "ysp" } },
+    { "id": "mhp", "ad": "Milliyetçi Hareket Partisi", "kisa": "MHP", "renk": "#7F1D1D", "taban": { "tur": "mevcut", "kolon": "mhp" } },
+    { "id": "iyi", "ad": "İYİ Parti", "kisa": "İYİ", "renk": "#0EA5E9", "taban": { "tur": "mevcut", "kolon": "iyip" } },
+    { "id": "zafer", "ad": "Zafer Partisi", "kisa": "Zafer", "renk": "#1E3A8A", "taban": { "tur": "mevcut", "kolon": "zafer" } },
+    { "id": "anahtar", "ad": "Anahtar Parti", "kisa": "Anahtar", "renk": "#0F766E", "taban": { "tur": "yeni", "duz": 0.5, "donorler": { "iyip": 0.3, "zafer": 0.1, "mhp": 0.1 } } },
+    { "id": "yrp", "ad": "Yeniden Refah Partisi", "kisa": "YRP", "renk": "#15803D", "taban": { "tur": "mevcut", "kolon": "yrefah" } },
+    { "id": "tip", "ad": "Türkiye İşçi Partisi", "kisa": "TİP", "renk": "#B91C1C", "taban": { "tur": "mevcut", "kolon": "tip" } },
+    { "id": "bbp", "ad": "Büyük Birlik Partisi", "kisa": "BBP", "renk": "#92400E", "taban": { "tur": "mevcut", "kolon": "bbp" } },
+    { "id": "diger", "ad": "Diğer", "kisa": "Diğer", "renk": "#9CA3AF", "taban": { "tur": "kalan" } }
+  ],
+  "ittifaklar": [
+    { "id": "cumhur", "ad": "Cumhur İttifakı", "partiler": ["akp", "mhp", "yrp", "bbp"] },
+    { "id": "millet", "ad": "Millet İttifakı", "partiler": ["yep", "iyi"] },
+    { "id": "emek", "ad": "Emek ve Özgürlük İttifakı", "partiler": ["dem", "tip"] },
+    { "id": "ata", "ad": "Ata İttifakı", "partiler": ["zafer"] }
+  ],
+  "olaylar": [
+    {
+      "tarih": "2026-07-24",
+      "tur": "kirilma",
+      "partiler": ["yep", "chp"],
+      "aciklama": "CHP hakkındaki mutlak butlan kararı sonrası Özgür Özel'in Yeni Parti'yi kurması. Anket eğiliminde yapısal kırılma."
+    }
+  ],
+  "$notlar": [
+    "taban.tur: 'mevcut' = 2023 ilçe verisindeki kolon; 'bolunme' = kaynak partinin 2023 coğrafyasını paylaşan partiler; 'yeni' = duz oranında düz + donör partilerin profili; 'kalan' = 100 - diğerleri.",
+    "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
+    "İttifaklar varsayımdır (2023 yapısı, CHP yerine YEP). Gelişmelere göre güncellenecek."
+  ]
+}
