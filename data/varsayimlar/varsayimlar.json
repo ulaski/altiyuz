@@ -31,8 +31,14 @@
       "renk": "#F2727C",
       "taban": {
         "tur": "bolunme",
-        "kaynak": "chp"
-      }
+        "kaynak": "chp",
+        "egim": -0.4,
+        "demografi": {
+          "kirilim": "chp_yep",
+          "guc": 0.5
+        }
+      },
+      "$not": "CHP'de kalan oy: 2023 CHP tabanının YENİ Parti'ye geçmeyen kısmı. Eğim −0,4: ayrılan partiler ana partiden daha düz dağılır, kalan CHP oyu CHP'nin güçlü olduğu yerlerde orantıdan az, zayıf olduğu yerlerde fazladır (İYİ, Zafer, Memleket geçmişinden; docs/arastirma/demografik-model-raporu.md). Yaş ve eğitim çarpanı yarım güçle (Özdemir kırılımı, demografi.chp_yep)."
     },
     {
       "id": "dem",
@@ -41,9 +47,15 @@
       "renk": "#8044A8",
       "taban": {
         "tur": "mevcut",
-        "kolon": "ysp"
+        "kolon": "ysp",
+        "yerel": {
+          "olcu": "dem",
+          "agirlik": 0.3,
+          "enFazla": 0.5
+        }
       },
-      "theta": 0.5
+      "theta": 0.5,
+      "$not": "2023 YSP tabanı 2024 meclis oyunun gösterdiği coğrafyaya λ = 0,3 ile eğilir (DEM'in listesi olan ilçelerde 2024 meclis payı / 2023 YSP payı; Monte Carlo'da λ ~ U(0; 0,5)). 2018 + 2019 meclis → 2023 geri testinde YSP bölge hatası 1,83 → 0,85 puan; 2014 → 2015'te de aynı yönde. En iyi değer 0,5 iken temkinli 0,3: kazancın emanet oyun dönmesinden mi, stratejik aday çıkarmamadan mı geldiği ayrılamıyor (docs/arastirma/yerel-geri-test-raporu.md)."
     },
     {
       "id": "mhp",
@@ -88,6 +100,10 @@
           "iyi": 0.3,
           "zafer": 0.1,
           "mhp": 0.1
+        },
+        "demografi": {
+          "kirilim": "anahtar_yas",
+          "guc": 0.5
         }
       }
     },
@@ -143,13 +159,13 @@
       "baslangic": 1.2,
       "taban": {
         "tur": "yeni",
-        "duz": 0.3,
-        "donorler": {
-          "yrp": 0.4,
-          "akp": 0.3
+        "duz": 0.5,
+        "donorler": {},
+        "yerelDonorler": {
+          "saadet": 0.5
         }
       },
-      "$not": "Milli Görüş çizgisi; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,2)."
+      "$not": "Milli Görüş çizgisi; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,2). Profil: yarısı düz, yarısı 2024 Saadet meclis coğrafyası (87 bölgede listeli). Geri testte BBP'nin kendi 2019 meclis coğrafyası 2023 hatasını 0,57 → 0,43 puana indirdi (docs/arastirma/yerel-geri-test-raporu.md §3.4)."
     },
     {
       "id": "deva",
@@ -159,13 +175,13 @@
       "baslangic": 1.1,
       "taban": {
         "tur": "yeni",
-        "duz": 0.4,
-        "donorler": {
-          "akp": 0.3,
-          "chp": 0.3
+        "duz": 0.5,
+        "donorler": {},
+        "yerelDonorler": {
+          "deva": 0.5
         }
       },
-      "$not": "Merkez sağ, eski AK Parti kadroları; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,1)."
+      "$not": "Merkez sağ, eski AK Parti kadroları; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,1). Profil: yarısı düz, yarısı 2024 DEVA meclis coğrafyası (86 bölgede listeli; bkz. Saadet notu)."
     },
     {
       "id": "gelecek",
@@ -175,13 +191,16 @@
       "baslangic": 0.5,
       "taban": {
         "tur": "yeni",
-        "duz": 0.3,
+        "duz": 0.4,
         "donorler": {
-          "akp": 0.5,
-          "yrp": 0.2
+          "akp": 0.25,
+          "yrp": 0.1
+        },
+        "yerelDonorler": {
+          "gelecek": 0.25
         }
       },
-      "$not": "Eski AK Parti kadroları, muhafazakâr; 2023'te CHP listesinden girdi."
+      "$not": "Eski AK Parti kadroları, muhafazakâr; 2023'te CHP listesinden girdi. 2024'te yalnız 135 ilçede (51 bölge) meclis listesi verdi; meclis coğrafyası bu yüzden çeyrek ağırlıkla, kalanı düz ve donör profili."
     },
     {
       "id": "hudapar",
@@ -273,8 +292,14 @@
       "kaynak": [
         "ysp"
       ],
-      "tavan": 0.5,
-      "$not": "2023'te TİP 33 bölgede (Ankara I, İzmir I, Aydın, Kocaeli, doğu illeri…) ittifak ortağı YSP lehine aday göstermedi; seçmeni YSP'ye oy verdi. Gizli TİP oyu = bölgedeki CHP oyu × aynı NUTS-1 bölgesinde TİP'in girdiği yerlerdeki TİP/CHP oranı; YSP oyundan alınır, YSP oyunun en fazla yarısı."
+      "tavan": 0.65,
+      "$not": "2023'te TİP 33 bölgede (Ankara I, İzmir I, Aydın, Kocaeli, doğu illeri…) ittifak ortağı YSP lehine aday göstermedi. Gizli TİP oyu iki tahminin ortalaması: (a) 2023 tahmini = NUTS-1 TİP/CHP oranı ile bölge profili modelinin ortalaması; (b) 2024 yerel meclis oyu × ρ24 (TİP'in her iki seçimde de girdiği 54 bölgede 2023 oyu / 2024 meclis oyu ≈ 3,8). Doğrulama (birini-dışarıda-bırak, 54 bölge): oy ağırlıklı hata 0,74 → 0,67 puan, korelasyon 0,64 → 0,87 (docs/arastirma/scripts-model/yerel2024_cv.py). Önce YSP oyundan alınır (en fazla %65'i; TİP'in girdiği batı bölgelerinde TİP/(TİP+YSP) 0,43–0,63), sığmayan kısım CHP'den (en fazla %10'u): TİP'e yakın seçmenin bir kısmı 2023'te TİP'in girmediği bölgede CHP'ye oy verdi.",
+      "profilAgirligi": 0.5,
+      "yerelAgirligi": 0.5,
+      "tasma": [
+        "chp"
+      ],
+      "tasmaTavan": 0.1
     },
     {
       "parti": "zafer",
@@ -287,9 +312,41 @@
         "iyi"
       ],
       "tavan": 0.25,
-      "$not": "2023'te Zafer 12 doğu ilinde aday göstermedi. Gizli Zafer oyu = MHP + İYİ oyu × aynı NUTS-1 bölgesindeki Zafer/(MHP + İYİ) oranı; MHP ve İYİ'den oranlı alınır."
+      "$not": "2023'te Zafer 12 doğu ilinde aday göstermedi. Gizli Zafer oyu: bölge profili modeli (Zafer'in girdiği 75 bölgede kuruldu) ile 2024 yerel meclis oyu × ρ24 (≈ 0,93) ortalaması; 2024'te listesi olmayan Kars ve Şanlıurfa'da yalnızca profil. Doğrulama: oy ağırlıklı hata profil 0,54, ortalama 0,44 puan. MHP ve İYİ'den oranlı alınır, en fazla %25'i.",
+      "profilAgirligi": 1,
+      "yerelAgirligi": 0.5
     }
   ],
+  "demografi": {
+    "chp_yep": {
+      "olcu": "CHP / (CHP + YENİ Parti), anketteki oy oranlarından",
+      "yas": [
+        0.373,
+        0.525,
+        0.38,
+        0.254,
+        0.127
+      ],
+      "egitim": [
+        0.12,
+        0.244,
+        0.259,
+        0.125
+      ],
+      "kaynak": "Özdemir Araştırma; yaş kırılımı Temmuz 2026, eğitim kırılımı Eylül 2026 (docs/arastirma/anket-kirilimlari-raporu.md). Ayrılıktan sonra YENİ ve CHP'yi yaş ve eğitime göre ayrı veren tek kaynak; tek şirket olduğu için yarım güçle uygulanır. Yaş: https://www.gazetepencere.com/siyaset/son-anket-yeni-partinin-oy-orani-belli-oldu-iki-parti-baraj-sinirinda-710537h · Eğitim: https://www.yenicaggazetesi.com/ozdemir-arastirma-egitim-seviyesine-gore-secmen-tercihlerini-arastirdi-1084365h.htm"
+    },
+    "anahtar_yas": {
+      "olcu": "Anahtar Parti oy oranı (%)",
+      "yas": [
+        2.5,
+        5.5,
+        3.8,
+        2.4,
+        2.2
+      ],
+      "kaynak": "Özdemir Araştırma, Temmuz 2026 yaş kırılımı (docs/arastirma/anket-kirilimlari-raporu.md). https://www.gazetepencere.com/siyaset/son-anket-yeni-partinin-oy-orani-belli-oldu-iki-parti-baraj-sinirinda-710537h"
+    }
+  },
   "ittifaklar": [
     {
       "id": "cumhur",
@@ -337,12 +394,15 @@
     }
   ],
   "$notlar": [
-    "taban.tur: 'mevcut' = 2023 bölge verisindeki parti (kolon: akp, chp, mhp, iyi, ysp, yrp, zafer, tip, bbp, memleket, diger); 'bolunme' = kaynak partinin 2023 coğrafyasını hedef oyları oranında paylaşan partiler; 'yeni' = duz oranında her yere eşit + donör partilerin coğrafi profili (ağırlıklar toplamı 1); 'kalan' = hiçbir partiye atanmamış 2023 oyları.",
+    "taban.tur: 'mevcut' = 2023 bölge verisindeki parti (kolon: akp, chp, mhp, iyi, ysp, yrp, zafer, tip, bbp, memleket, diger); 'bolunme' = kaynak partinin 2023 coğrafyasını hedef oyları oranında paylaşan partiler; 'yeni' = duz oranında her yere eşit + donör partilerin coğrafi profili ve 'yerelDonorler' ile 2024 yerel meclis profili (ağırlıklar toplamı 1); 'kalan' = hiçbir partiye atanmamış 2023 oyları.",
     "theta: bölgesel olarak yoğun partilerde oy kazancının partinin zaten güçlü olduğu yerlere yönelme derecesi (0 = saf geçiş modeli). Araştırma önerisi: DEM ve TİP için 0,5.",
     "hukumet: Monte Carlo'daki ortak 'hükümet bloğu' anket hatası faktörü için işaret. İttifaktan bağımsızdır.",
     "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
     "İttifaklar varsayımdır (2023 yapısı, CHP yerine YEP). Gelişmelere göre güncellenecek.",
     "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Yalnızca simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok.",
-    "girmedigiBolgeler: 2023'te bir partinin bazı bölgelerde aday göstermemesi (ittifak ortağına bırakması) o bölgede tabanını sıfır gösterir. Bu kurallar o bölgelerdeki gizli oyu, partinin aynı NUTS-1 bölgesinde girdiği yerlerdeki 'benzer' partilere oranından tahmin eder ve 'kaynak' partilerin oyundan alır (en fazla 'tavan' kadarı). Bölgede partinin girdiği 2'den az yer varsa ülke oranı kullanılır."
+    "girmedigiBolgeler: 2023'te bir partinin bazı bölgelerde aday göstermemesi (ittifak ortağına bırakması) o bölgede tabanını sıfır gösterir. Bu kurallar o bölgelerdeki gizli oyu iki tahminle bulur: partinin aynı NUTS-1 bölgesinde girdiği yerlerdeki 'benzer' partilere oranı (bölgede 2'den az yer varsa ülke oranı) ve bölge profili modeli (bolgeler.json gizliOy); 'profilAgirligi' ikincinin ağırlığıdır. Gizli oy 'kaynak' partilerin oyundan alınır, en fazla 'tavan' kadarı.",
+    "bolunme.egim (η): bölünen partinin kaynaktaki payı φ_i ∝ ((q_i + 0,02)/(B + 0,02))^η; negatif η kaynağın zayıf olduğu yerlerde daha büyük pay. Ulusal pay hedef oyları oranında kalır. Monte Carlo'da η ~ N(egim; 0,25).",
+    "mevcut.yerel: 2024 yerel meclis oyuyla taban eğimi. Bölgede q' = (1 − λ)·q + λ·ρ·q·r; r partinin 2024'te listesi olan ilçelerde 2024 meclis payının 2023 genel seçim payına oranı (bolgeler.json yerelOran; bu ilçeler bölge oyunun yarısından azını kapsıyorsa eğim yok), ρ ulusal düzeyi korur. Monte Carlo'da λ ~ U(0; enFazla). Geri testte yalnız DEM'de tutarlı kazanç verdi; AKP, CHP, MHP ve İYİ'de vermedi.",
+    "demografi: anket kırılımından bölge çarpanı. Bölgenin yaş (18+) ve eğitim (25+) yapısı kırılımdaki grup oranlarıyla ağırlıklanır, ülke ortalamasına bölünür ve 'guc' üssüyle uygulanır (0,5 = yarım güç). Monte Carlo'da güç ~ U(0; 2 × guc). Bölge profili: TÜİK ADNKS ve Ulusal Eğitim İstatistikleri 2025."
   ]
 }

@@ -1,10 +1,13 @@
 <script lang="ts">
   /**
    * Seçili seçim bölgesinin ayrıntısı. Oy ve sandalye meclis grafiğindeki simülasyondan (D'Hondt tablosuyla
-   * aynı sayılar); "ort." ve birincilik ihtimali tüm simülasyonlardan. Altında seçmen, katılım ve D'Hondt hesabı.
+   * aynı sayılar), oya göre sıralı. "Tahmin" bütün simülasyonlardaki bölge oyunun ortancası ve %80 aralığı;
+   * "ort." ortalama sandalye. Altında seçmen, katılım, D'Hondt hesabı
+   * ve bölge profili.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import BolgeProfili from './BolgeProfili.svelte'
   import DhondtTablosu from './DhondtTablosu.svelte'
   import PartiAdi from './PartiAdi.svelte'
 
@@ -47,12 +50,20 @@
           // Meclis grafiğindeki temsilî simülasyonun bu bölgedeki sandalyesi
           vekil: kt >= 0 ? temsili!.v[i * Kt + kt] : 0,
           beklenen: oz && kk >= 0 ? oz.mc.bolgeOrtSandalye[i * Km + kk] : m.bolgeSandalye[i * K + k],
-          birinci: oz && kk >= 0 ? oz.mc.bolgeBirincilik[i * Km + kk] : NaN,
+          ortanca: oz && kk >= 0 ? oz.mc.bolgePayOrtanca[i * Km + kk] : NaN,
+          alt: oz && kk >= 0 ? oz.mc.bolgePayAlt[i * Km + kk] : NaN,
+          ust: oz && kk >= 0 ? oz.mc.bolgePayUst[i * Km + kk] : NaN,
         }
       })
-      .filter((s) => s.vekil > 0 || s.beklenen >= 0.05 || s.pay >= 0.03)
-      .sort((a, b) => b.vekil - a.vekil || b.beklenen - a.beklenen || b.pay - a.pay)
+      .filter((s) => s.vekil > 0 || s.beklenen >= 0.05 || s.pay >= 0.03 || s.ortanca >= 0.02)
+      .sort((a, b) => b.pay - a.pay || b.vekil - a.vekil)
   })
+
+  /** %80 aralık: %10'un altındaki paylarda bir ondalık */
+  const aralik = (alt: number, ust: number) => {
+    const b = ust < 0.1 ? 1 : 0
+    return `${ceviri.yuzdeEtiket(alt, b)}–${ceviri.yuzde(ust, b)}`
+  }
 </script>
 
 <div class="detay">
@@ -69,8 +80,8 @@
       <tr>
         <th scope="col"><span class="gorunmez">{t('partiler.parti')}</span></th>
         <th scope="col">{t('bolge.oy')}</th>
+        <th scope="col">{t('bolge.tahmin')}</th>
         <th scope="col">{t('bolge.vekil')}</th>
-        <th scope="col">{t('bolge.birincilik')}</th>
       </tr>
     </thead>
     <tbody>
@@ -83,11 +94,15 @@
             {ceviri.yuzdeEtiket(s.pay, 1)}
             {#if !Number.isNaN(s.oy)}<small>{ceviri.oy(s.oy, true)}</small>{/if}
           </td>
+          <td>
+            {#if Number.isNaN(s.ortanca)}–{:else}
+              {ceviri.yuzdeEtiket(s.ortanca, 1)}<small>{aralik(s.alt, s.ust)}</small>
+            {/if}
+          </td>
           <td class="guclu">
             {s.vekil}
             <small>{t('bolge.ortalama', { s: ceviri.sayi(s.beklenen, 1) })}</small>
           </td>
-          <td>{Number.isNaN(s.birinci) ? '–' : ceviri.yuzdeEtiket(s.birinci)}</td>
         </tr>
       {/each}
     </tbody>
@@ -100,6 +115,7 @@
     })}
   </p>
   <DhondtTablosu {i} />
+  <BolgeProfili {i} />
 </div>
 
 <style>

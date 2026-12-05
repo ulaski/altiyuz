@@ -60,7 +60,16 @@ def hazirla(anketler: list[dict], puanlar: dict[str, float], partiler: list[str]
     return hazir
 
 
-def kalman_rts(gozlem, bas: dt.date, son: dt.date, m: float, ns_var: float):
+def gozlem_varyansi(m: float, q: dict, ns_var: float) -> float:
+    """Gözlem varyansı R = (örnekleme varyansı + örneklem dışı varyans) × √k / şirket puanı
+    (docs/arastirma/anket-raporu.md §4). Puan ve aynı şirket cezası (k: 30 gün içinde aynı şirketin anket sayısı)
+    toplam varyansı ölçekler; yalnızca örnekleme kısmını ölçeklemek, örneklem dışı varyansı büyük partilerde
+    şirket puanının etkisini sulandırırdı."""
+    orn = max(m, 0.5) * (100 - m) / q['n'] * PARAMETRE['deff']
+    return (orn + ns_var) * math.sqrt(q['k']) / q['rw']
+
+
+def kalman_rts(gozlem, bas: dt.date, son: dt.date, m: float):
     gun = (son - bas).days + 1
     q = gunluk_sd(m) ** 2
     gune = {}
@@ -75,7 +84,7 @@ def kalman_rts(gozlem, bas: dt.date, son: dt.date, m: float, ns_var: float):
         xp.append(x)
         Pp.append(P)
         for y, R in gune.get(i, []):
-            K = P / (P + R + ns_var)
+            K = P / (P + R)
             x += K * (y - x)
             P *= 1 - K
         xf.append(x)
@@ -93,22 +102,21 @@ def ortala(anketler, puanlar, partiler, bugun: dt.date, kirilma: dt.date) -> dic
     firmalar = sorted({q['firma'] for q in hazir})
     ev = {f: {p: 0.0 for p in partiler} for f in firmalar}
     ns_var = {p: 1.0 for p in partiler}
-    egilim = {}
-    for _ in range(PARAMETRE['tur']):
-        egilim = {}
+
+    def egilim_hesapla():
+        sonuc = {}
         for p in partiler:
             degerler = [q['oy'][p] for q in hazir if q['oy'][p] is not None]
             if len(degerler) < PARAMETRE['en_az_anket']:
                 continue
             m = st.mean(degerler)
-            gozlem = []
-            for q in hazir:
-                y = q['oy'][p]
-                if y is None:
-                    continue
-                orn = max(m, 0.5) * (100 - m) / q['n'] * PARAMETRE['deff']
-                gozlem.append((q['t'], y - ev[q['firma']][p], orn / q['rw'] * math.sqrt(q['k'])))
-            egilim[p] = (*kalman_rts(gozlem, kirilma, bugun, m, ns_var[p]), m)
+            gozlem = [(q['t'], q['oy'][p] - ev[q['firma']][p], gozlem_varyansi(m, q, ns_var[p]))
+                      for q in hazir if q['oy'][p] is not None]
+            sonuc[p] = (*kalman_rts(gozlem, kirilma, bugun, m), m)
+        return sonuc
+
+    for _ in range(PARAMETRE['tur']):
+        egilim = egilim_hesapla()
         yeni = {f: {} for f in firmalar}
         for p, (xs, _Ps, _xf, _Pf, m) in egilim.items():
             tau2 = ev_onsel_sd(m) ** 2
@@ -121,7 +129,7 @@ def ortala(anketler, puanlar, partiler, bugun: dt.date, kirilma: dt.date) -> dic
                     continue
                 mu = xs[(q['t'] - kirilma).days]
                 orn = max(m, 0.5) * (100 - m) / q['n'] * PARAMETRE['deff']
-                R = orn + ns_var[p]
+                R = gozlem_varyansi(m, q, ns_var[p])
                 pay[q['firma']] += (y - mu) / R
                 payda[q['firma']] += 1 / R
                 e = y - mu - ev[q['firma']][p]
@@ -138,6 +146,8 @@ def ortala(anketler, puanlar, partiler, bugun: dt.date, kirilma: dt.date) -> dic
             if say > 5:
                 ns_var[p] = max(0.25, kare / say - orn_top / say)
         ev = {f: {p: yeni[f].get(p, 0.0) for p in partiler} for f in firmalar}
+    # Son eğilim, yayımlanan (son yinelemenin) ev etkileriyle
+    egilim = egilim_hesapla()
 
     T = (bugun - kirilma).days
     sonuc = {}

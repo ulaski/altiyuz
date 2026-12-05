@@ -17,7 +17,7 @@ import { dagilim } from './ozet'
 import { hedefDizisi, senaryoKaymasi, ulusalOy } from './projeksiyon'
 import { expit, logit, Rastgele } from './rastgele'
 import { sandalyeDagit } from './sandalye'
-import { yapisal, type Taban23 } from './taban'
+import { yapisal, type Taban23, type YapisalDegisken } from './taban'
 import type { PartiTanimi, Senaryo } from './tipler'
 
 export interface MCSecenekleri {
@@ -26,6 +26,11 @@ export interface MCSecenekleri {
   tohum?: number
   /** Ulusal anket hatası çarpanı: 0,5 düşük, 1 orta, 1,5 yüksek */
   belirsizlik?: number
+  /**
+   * Anket ortalamasının kendi belirsizliği (puan, parti kimliğine göre; data/anketler/ozet.json `sd`).
+   * Tarihsel anket hatasına karesel olarak eklenir: σ_k = min(σ_maks, √(σ_tarihsel² + (sd / (T(1−T)))²)).
+   */
+  anketSd?: Record<string, number>
   /**
    * Tarihsel anket sapmasını uygula: ana muhalefet partisi (hükümet dışındaki en büyük
    * parti) −2 puan, hükümet bloğu +2 puan. Türkiye'de son 4 seçimde gözlenen ortalama
@@ -47,8 +52,11 @@ export const MC_PARAMETRELERI = {
   sigmaBolge: [0.08, 0.15, 0.3],
   /** Seçim bölgesi şoku, aynı sınıflar */
   sigmaSecimBolgesi: [0.18, 0.35, 0.5],
-  /** Bölünen partilerin coğrafi eğim belirsizliği η ~ N(0, σ) */
-  sigmaBolunmeEgimi: 0.3,
+  /**
+   * Bölünen partilerin coğrafi eğim belirsizliği: eğimi tanımlı parti η ~ N(egim, σ); grubunda eğim tanımlı
+   * parti yoksa her üye η ~ N(0, σ). Demografik çarpanın gücü ~ U(0, 2 × guc).
+   */
+  sigmaBolunmeEgimi: 0.25,
   /** Tarihsel sapma (puan) */
   sapmaPuan: 2,
   /**
@@ -70,8 +78,15 @@ export interface MCSonucu {
   toplamPay: Float32Array
   /** I × K: ortalama bölge sandalyesi */
   bolgeOrtSandalye: Float32Array
-  /** I × K: bölgede birinci olma olasılığı */
+  /** I × K: bölgede birinci olma olasılığı (yalnızca harita rengi) */
   bolgeBirincilik: Float32Array
+  /**
+   * I × K: bölge oy payı (yurt dışı payı eklenmiş) dağılımının ortancası ve %10 / %90 yüzdelikleri, bütün turlardan.
+   * Paylar √pay ölçeğinde 400 kutulu histogramla toplanır (%2 civarında ±0,07, %50 civarında ±0,35 puan çözünürlük).
+   */
+  bolgePayOrtanca: Float32Array
+  bolgePayAlt: Float32Array
+  bolgePayUst: Float32Array
   /** Simülasyonun merkez (gürültüsüz) yurt içi hedefi, sapma uygulanmışsa sapmalı hali */
   merkezPay: Float64Array
   /**
@@ -160,6 +175,23 @@ function sinif(pt: PartiTanimi, T: number): number {
   return 2
 }
 
+/** Bölge oy payı histogramının kutu sayısı (√pay ölçeğinde eşit aralıklı) */
+const KUTU = 400
+
+/** √pay ölçeğindeki histogramdan q yüzdeliği; kutu içinde √pay doğrusal aradeğerlenir. */
+export function histogramYuzdelik(h: ArrayLike<number>, n: number, q: number): number {
+  const hedef = q * n
+  let birikim = 0
+  for (let b = 0; b < h.length; b++) {
+    if (h[b] > 0 && birikim + h[b] >= hedef) {
+      const x = (b + (hedef - birikim) / h[b]) / h.length
+      return x * x
+    }
+    birikim += h[b]
+  }
+  return 1
+}
+
 /** Tarihsel sapmayı merkez hedefe uygular (toplam korunur). */
 export function sapmaUygula(partiler: PartiTanimi[], T: Float64Array, puan: number): Float64Array {
   const out = T.slice()
@@ -178,7 +210,8 @@ export function sapmaUygula(partiler: PartiTanimi[], T: Float64Array, puan: numb
 }
 
 export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekleri = {}): MCSonucu {
-  const { tur = 5000, tohum = 20261205, belirsizlik = 1, tarihselSapma = false, ilerleme } = secenek
+  const { tur = 5000, tohum = 20261205, belirsizlik = 1, tarihselSapma = false, anketSd = {}, ilerleme } = secenek
+  if (tur > 65_535) throw new Error('En fazla 65.535 tur (bölge pay histogramı Uint16)')
   const P = MC_PARAMETRELERI
   const { partiler, ittifaklar } = senaryo
   const K = partiler.length
@@ -199,24 +232,50 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     theta[k] = pt.theta ?? 0
     blokIsareti[k] = pt.taban.tur === 'kalan' ? 0 : pt.hukumet ? 1 : -1
     const t = Math.min(Math.max(T[k], 1e-4), 1 - 1e-4)
-    sigmaUlusal[k] = Math.min(P.sigmaMaks, P.a / Math.sqrt(t * (1 - t))) * belirsizlik
+    // Tarihsel anket hatası (seçim günü ortalama ile sonuç farkı) + ortalamanın bugünkü istatistik belirsizliği
+    const tarihsel = P.a / Math.sqrt(t * (1 - t))
+    const ortalama = (anketSd[pt.id] ?? 0) / 100 / (t * (1 - t))
+    sigmaUlusal[k] = Math.min(P.sigmaMaks, Math.sqrt(tarihsel * tarihsel + ortalama * ortalama)) * belirsizlik
     const c = sinif(pt, T[k])
     sigmaR[k] = P.sigmaBolge[c]
     sigmaD[k] = P.sigmaSecimBolgesi[c]
   })
-  const bolunenler = partiler.filter((pt) => pt.taban.tur === 'bolunme').map((pt) => pt.id)
+  const bolunmeGruplari = new Map<string, PartiTanimi[]>()
+  for (const pt of partiler) {
+    if (pt.taban.tur === 'bolunme') bolunmeGruplari.set(pt.taban.kaynak, [...(bolunmeGruplari.get(pt.taban.kaynak) ?? []), pt])
+  }
+  const egimDagilimi: { id: string; ort: number }[] = []
+  for (const uyeler of bolunmeGruplari.values()) {
+    const egimli = uyeler.filter((pt) => pt.taban.tur === 'bolunme' && pt.taban.egim !== undefined)
+    for (const pt of egimli.length ? egimli : uyeler) {
+      egimDagilimi.push({ id: pt.id, ort: pt.taban.tur === 'bolunme' ? (pt.taban.egim ?? 0) : 0 })
+    }
+  }
+  const gucDagilimi = partiler.flatMap((pt) =>
+    (pt.taban.tur === 'bolunme' || pt.taban.tur === 'yeni') && pt.taban.demografi && pt.taban.demografi.guc > 0
+      ? [{ id: pt.id, ust: 2 * pt.taban.demografi.guc }]
+      : [],
+  )
+
+  const yerelDagilimi = partiler.flatMap((pt) =>
+    pt.taban.tur === 'mevcut' && pt.taban.yerel && pt.taban.yerel.agirlik > 0
+      ? [{ id: pt.id, ust: pt.taban.yerel.enFazla ?? Math.min(1, 2 * pt.taban.yerel.agirlik) }]
+      : [],
+  )
 
   const sandalye = new Int16Array(tur * K)
   const gecti = new Uint8Array(tur * K)
   const toplamPay = new Float32Array(tur * K)
   const bolgeToplam = new Float64Array(I * K)
   const birincilik = new Float64Array(I * K)
+  // Bölge oy payı histogramı (√pay ölçeğinde KUTU kutu; tur ≤ 65.535)
+  const payHistogram = new Uint16Array(I * K * KUTU)
   // Her turun bölge sandalyeleri (tipik turu sonradan seçmek için; bölge başına ≤ 255 sandalye)
   const bolgeTur = new Uint8Array(tur * I * K)
 
   const Ts = new Float64Array(K)
   const u = new Float64Array(nBolge * K)
-  const egim: Record<string, number> = {}
+  const degisken: Required<YapisalDegisken> = { egim: {}, guc: {}, yerel: {} }
 
   const delta = senaryoKaymasi(senaryo, taban)
 
@@ -239,8 +298,10 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     }
     for (let k = 0; k < K; k++) Ts[k] /= toplam
 
-    // 2) Bölünme eğimi
-    for (const id of bolunenler) egim[id] = P.sigmaBolunmeEgimi * rng.normal()
+    // 2) Bölünme eğimi, demografi gücü ve yerel eğim λ
+    for (const e of egimDagilimi) degisken.egim[e.id] = e.ort + P.sigmaBolunmeEgimi * rng.normal()
+    for (const g of gucDagilimi) degisken.guc[g.id] = g.ust * rng.duzgun()
+    for (const y of yerelDagilimi) degisken.yerel[y.id] = y.ust * rng.duzgun()
 
     // 5) Katılım şoku → bölge oy ağırlıkları (akış ve merkezleme de bu ağırlıklarla)
     const ku = P.sigmaKatilimUlusal * rng.normal()
@@ -248,7 +309,7 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     const ag = oyAgirliklari(taban, delta, katilimSapma)
 
     // 3) Yapısal adım + akış
-    const p0 = yapisal(taban, partiler, Ts, egim)
+    const p0 = yapisal(taban, partiler, Ts, degisken)
     const p = akis(p0, R, K, ag.w, Ts, theta)
 
     // 4) Coğrafi şok (yalnızca yurt içi bölgeler)
@@ -274,12 +335,21 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
       p, K, w: ag.w, A: ag.A, sandalye: taban.sandalye,
       partiler, ittifaklar, baraj: senaryo.baraj / 100, bolgeOy,
     })
-    return { sonuc, p, katilim: ag.ulusalKatilim }
+    return { sonuc, p, katilim: ag.ulusalKatilim, A: ag.A, W: ag.w.reduce((a, v) => a + v, 0) }
   }
 
   for (let s = 0; s < tur; s++) {
     durumlar.set(rng.durumAl(), s * 5)
-    const { sonuc, p } = birTur()
+    const { sonuc, p, A, W } = birTur()
+    // Bölge oy payı (yurt dışı payı eklenmiş, D'Hondt'a giren): (p_ik + (A/W) p_yd,k) / (1 + A/W)
+    const ydOran = A / W
+    for (let i = 0; i < I; i++) {
+      for (let k = 0; k < K; k++) {
+        const pay = (p[i * K + k] + ydOran * p[I * K + k]) / (1 + ydOran)
+        const kutu = Math.min(KUTU - 1, Math.max(0, Math.floor(Math.sqrt(Math.max(0, pay)) * KUTU)))
+        payHistogram[(i * K + k) * KUTU + kutu]++
+      }
+    }
 
     for (let k = 0; k < K; k++) {
       sandalye[s * K + k] = sonuc.sandalye[k]
@@ -300,9 +370,16 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
 
   const bolgeOrtSandalye = new Float32Array(I * K)
   const bolgeBirincilik = new Float32Array(I * K)
+  const bolgePayOrtanca = new Float32Array(I * K)
+  const bolgePayAlt = new Float32Array(I * K)
+  const bolgePayUst = new Float32Array(I * K)
   for (let n = 0; n < I * K; n++) {
     bolgeOrtSandalye[n] = bolgeToplam[n] / tur
     bolgeBirincilik[n] = birincilik[n] / tur
+    const h = payHistogram.subarray(n * KUTU, (n + 1) * KUTU)
+    bolgePayAlt[n] = histogramYuzdelik(h, tur, 0.1)
+    bolgePayOrtanca[n] = histogramYuzdelik(h, tur, 0.5)
+    bolgePayUst[n] = histogramYuzdelik(h, tur, 0.9)
   }
   const gruplar = ittifaklar
     .map((it) => it.partiler.map((id) => partiler.findIndex((pt) => pt.id === id)).filter((k) => k >= 0))
@@ -330,6 +407,9 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     toplamPay,
     bolgeOrtSandalye,
     bolgeBirincilik,
+    bolgePayOrtanca,
+    bolgePayAlt,
+    bolgePayUst,
     merkezPay: T,
   }
 }

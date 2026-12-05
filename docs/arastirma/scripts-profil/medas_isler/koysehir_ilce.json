@@ -1,0 +1,26 @@
+{
+ "ad": "koysehir_ilce",
+ "konu": "Adrese Dayalı Nüfus Kayıt Sistemi Sonuçları",
+ "gosterge": "İl ve İlçe Nüfusları",
+ "kirilim": [
+  "Köy/Şehir"
+ ],
+ "kirilimSec": {
+  "Köy/Şehir": [
+   "Şehir",
+   "Köy"
+  ]
+ },
+ "yillar": [
+  "2025",
+  "2023",
+  "2018"
+ ],
+ "duzey": "İlçe Düzeyi",
+ "iller": [
+  "İSTANBUL",
+  "ANKARA",
+  "İZMIR",
+  "BURSA"
+ ]
+}

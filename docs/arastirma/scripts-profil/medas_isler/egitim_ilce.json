@@ -1,0 +1,47 @@
+{
+ "ad": "egitim_ilce",
+ "konu": "Ulusal Eğitim İstatistikleri",
+ "gosterge": "Bitirilen Eğitim Düzeyi",
+ "kirilim": [
+  "Eğitim Düzeyi",
+  "Yaş Grubu",
+  "6+ veya 15+"
+ ],
+ "kirilimSec": {
+  "Eğitim Düzeyi": [
+   "Okuma Yazma Bilmeyen",
+   "Okuma Yazma Bilen Fakat Bir Okul Bitirmeyen",
+   "İlkokul",
+   "İlköğretim",
+   "Ortaokul Veya Dengi Meslek Ortaokul",
+   "Lise Ve Dengi Meslek Okulu",
+   "Yüksekokul Veya Fakülte",
+   "Yüksek Lisans (5 Veya 6 Yıllık Fakülteler Dahil)",
+   "Doktora",
+   "Bilinmeyen"
+  ],
+  "Yaş Grubu": [
+   "25-29",
+   "30-34",
+   "35-39",
+   "40-44",
+   "45-49",
+   "50-54",
+   "55-59",
+   "60-64",
+   "65+"
+  ]
+ },
+ "yillar": [
+  "2025",
+  "2023",
+  "2018"
+ ],
+ "duzey": "İlçe Düzeyi",
+ "iller": [
+  "İSTANBUL",
+  "ANKARA",
+  "İZMIR",
+  "BURSA"
+ ]
+}

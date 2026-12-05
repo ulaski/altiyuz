@@ -2,6 +2,69 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-05 — 2024 yerel meclis oyu: DEM tabanı ve ek parti profilleri
+- **Geri test.** 2024 meclis oyunun tabanın genelinde kullanılıp kullanılmayacağı 2019 ve 2014 meclis oyuyla sınandı (`docs/arastirma/yerel-geri-test-raporu.md`; veri `data/raw/yerel2019/`, `data/raw/yerel2014/`, YSK Sonuç Bilgi Sistemi; 2019 Türkiye toplamları Resmî Gazete'deki kesin sonuçla birebir).
+  - 2018 genel + 2019 meclis → 2023, 87 bölge: bütün partilere ortak bir eğim ortalama bölge hatasını 1,50'den en iyi 1,49 puana indiriyor (gürültü düzeyi). CHP ve İYİ'de her varyant hatayı büyütüyor; AKP'nin küçük kazancı 2014 testinde zarara dönüyor; MHP'nin kazancı büyükşehirlerde liste vermemesinden doğan ölçüm yapaylığı.
+  - İstisna 1, HDP → YSP: oran karışımı YSP bölge hatasını 1,83'ten 0,85 puana indiriyor; 2011 + 2014 → 2015 Haziran testinde de aynı yönde.
+  - İstisna 2, önceki genel seçimde listesi olmayan parti: BBP'nin 2019 meclis coğrafyası 2023 hatasını 0,57'den 0,43 puana indiriyor.
+  - Önceki araştırmanın "yerel seçim hatayı büyütüyor" sonucu belediye başkanlığı oyuyla yapılmıştı; meclis oyuyla da genel olarak doğrulandı.
+- **DEM tabanı 2024 meclis coğrafyasına eğiliyor.** Her bölgede DEM'in 2024'te listesi olan ilçelerde 2024 meclis payı / 2023 YSP payı oranı r hesaplanır (bu ilçeler bölge oyunun yarısından azıysa eğim yok: 58 bölgede var, İstanbul'da yok). q' = 0,7·q + 0,3·ρ·q·r; Monte Carlo'da λ ~ U(0; 0,5). Testteki en iyi değer 0,5; kazancın nedeni (2018 emanet oyunun dönmesi mi, stratejik aday çıkarmama mı) ayrılamadığı için 0,3.
+  - Oran en düşük Niğde 0,27, Karaman 0,32, Ankara I 0,35; en yüksek Van 1,02, Iğdır 1,01, Diyarbakır 1,01.
+  - Bugünkü senaryoda etkisi küçük: merkez DEM 68 → 67 sandalye (AK Parti 260 → 261); Adıyaman'daki DEM sandalyesi gidiyor. Ulusal DEM oyu değişmiyor.
+- **Saadet, DEVA, Gelecek (yalnız simülasyonda "Parti ekle") profilleri.** SP ve DEVA: yarısı düz, yarısı kendi 2024 meclis coğrafyası (önce AKP/YRP ve AKP/CHP donörleri). Gelecek yalnız 51 bölgede listeli olduğu için: düz 0,4, AKP 0,25, YRP 0,1, 2024 meclis 0,25.
+- AKP, CHP, MHP, İYİ, YRP: 2024 meclis eğimi yok.
+
+## 2026-12-05 — Anket ortalaması düzeltmesi, ulusal belirsizlik, bölge tahmin aralığı
+- **Anket ağırlığı tasarımdaki gibi.**
+  - Kalman süzgecinde şirket puanı ve aynı şirket cezası (√k) yalnızca örnekleme varyansını ölçekliyordu. Örneklem dışı varyans (σ²_ns) ölçeksiz ekleniyordu; büyük partilerde bu, puanın etkisini sulandırıyordu.
+  - Artık R = (örnekleme varyansı + σ²_ns) × √k / puan; şirket sapması (ev etkisi) tahmininde de aynı R kullanılıyor (`docs/arastirma/anket-raporu.md` §4.3).
+  - Ayrıca son eğilim artık yayımlanan son ev etkileriyle hesaplanıyor; önceden bir yineleme geriden geliyordu.
+  - Etki: YENİ 23,6 → 23,5, İYİ 7,8 → 7,7, Anahtar 3,5 → 3,6, BBP 1,7 → 1,6, Diğer 3,0 → 3,2; ötekiler aynı.
+- **Monte Carlo'da anket ortalamasının belirsizliği.**
+  - Ulusal parti şoku yalnızca tarihsel anket hatasıydı (σ = 0,05 / √(T(1−T)), log-odds). Artık ortalamanın kendi SD'si (`ozet.json` `sd`) karesel olarak ekleniyor.
+  - Etki: Cumhur %90 aralığı 250–353 → 247–354, P(≥ 301) %51,8 → %51,4.
+- **Bölge ayrıntısında tahmin aralığı.**
+  - Temsilî simülasyonun oyunun yanında, bütün simülasyonlardaki bölge oyunun ortancası ve %80 aralığı gösteriliyor. Örnek, Ankara I'de TİP: "%3,8 · tahmin %2,9 (%1,3–6,5)".
+  - Birincilik ihtimali gösterilmiyor (harita renginde kullanılmaya devam ediyor). Parti listesi oya göre sıralı.
+
+## 2026-12-05 — 2024 yerel seçimi: gizli TİP ve Zafer oyu
+- **Veri:** 31 Mart 2024 yerel seçimi, 973 ilçe, dört seçim türü, YSK Sonuç Bilgi Sistemi (`data/raw/yerel2024/`, rapor `docs/arastirma/yerel2024-veri-raporu.md`). Parti gücü ölçüsü olarak meclis oyu kullanılıyor: büyükşehirde belediye meclisi, öteki illerde il genel meclisi. Başkanlık oyu aday etkisi taşıyor; örneğin Çankaya'da TİP'in başkan adayı %6,1, meclis listesi %3,3 aldı.
+- **Neden:** TİP 2023'te Ankara I'de aday göstermediği için bu bölgedeki tabanı dolaylı tahmin ediliyordu (%2,6). 2024'te ise Ankara I, TİP'in Ankara'daki açık ara en güçlü yeriydi: meclis oyu %1,74; Ankara III'te %0,35, Ankara II'de %0,17. Oysa 2023'te Ankara III'te %2,46 almıştı.
+- **Kural:**
+  - Gizli oy, eski tahmin ile "2024 meclis payı × ρ24" ortalaması. ρ24, partinin iki seçimde de girdiği bölgelerde 2023 oyunun 2024 meclis oyuna oranı: TİP ≈ 3,8, Zafer ≈ 0,93.
+  - TİP'in gizli oyu önce YSP'den alınıyor (en fazla %65'i), sığmayan kısım CHP'den (en fazla %10'u).
+- **Doğrulama** (birini-dışarıda-bırak; partinin 2023'te girdiği bölgeler):
+  - TİP: oy ağırlıklı hata 0,74 → 0,67 puan, tahminle gerçek arasındaki korelasyon 0,64 → 0,87.
+  - Zafer: hata 0,54 → 0,44 puan.
+  - Betik: `docs/arastirma/scripts-model/yerel2024_cv.py`.
+- **2023 tabanında TİP:**
+
+  | Bölge | Önce | Şimdi |
+  |---|---:|---:|
+  | Ankara I | %2,6 | %4,9 |
+  | İzmir I | %3,3 | %4,0 |
+  | Kocaeli | %1,6 | %4,5 |
+  | Tunceli | %1,7 | %4,2 |
+  | Türkiye | %2,11 | %2,26 |
+
+- **Ortadaki tahminde Ankara I:** TİP %2,0 → %3,5 (yaklaşık 53 bin oy), DEM %1,9 → %2,1.
+- **Not:** Önceki araştırmanın "yerel seçim tahmini kötüleştirir" bulgusu, belediye başkanlığı oylarından oluşan bir il dosyasına dayanıyordu; dosya yanlışlıkla meclis oyu sanılmıştı. Bu sonuç 2019 meclis oyuyla yeniden sınanmalı. O zamana kadar 2024 yereli tabanın genelinde kullanılmıyor.
+
+## 2026-12-05 — Bölge profili ve demografik eğilimler
+- **Bölge profili.** 87 bölge için yaş, eğitim, öğrenci, emekli, göç, SEGE, yoğunluk ve istihdam verisi derlendi (TÜİK ADNKS ve Ulusal Eğitim İstatistikleri/MEDAS, SGK, YÖK, SEGE-2022; `data/raw/profil/`, rapor `docs/arastirma/bolge-profili-veri-raporu.md`). Bölge ayrıntısında "Bölge profili" olarak görünüyor; Türkiye ortalaması ve en çok benzeyen üç bölgeyle.
+- **CHP'de kalan oyun coğrafyası.** Önceden kalan CHP, 2023 CHP oyunun her bölgede aynı oranıydı (CHP'nin güçlü olduğu yerde kalan CHP de güçlü). Artık iki eğilim var:
+  - Eğim η = −0,4: ayrılan partilerin ana partiden daha düz dağıldığı geçmişten (İYİ −0,45, Memleket ≈ −0,3, Zafer ≈ −1; `docs/arastirma/demografik-model-raporu.md`). Kalan CHP oyu CHP'nin güçlü olduğu yerlerde orantıdan az.
+  - Yaş ve eğitim çarpanı: Özdemir kırılımında CHP / (CHP + YENİ) 18–24'te 0,37, 25–34'te 0,53, 55+'da 0,13; eğitimde ilkokul 0,12, ortaokul–lise ~0,25, üniversite 0,13. Bölgenin yaş ve eğitim yapısıyla ağırlıklanıyor, tek şirket olduğu için yarım güçle.
+  - Ulusal CHP ve YENİ payı değişmiyor; yalnızca bölgeler arasındaki dağılım. Monte Carlo'da η ~ N(−0,4; 0,25), çarpan gücü ~ U(0; 1).
+  - Ortadaki tahmin, CHP payı: İzmir I %9,7 → %8,5; Ankara I %9,7 → %8,4; Denizli %7,7 → %7,4; Diyarbakır %2,1 → %2,8.
+- **Anahtar Parti:** yaş eğilimi (Özdemir, Temmuz 2026: 25–34'te %5,5, 55+'da %2,2), yarım güçle.
+- **Aday gösterilmeyen bölgelerde gizli oy.** Bölge profili modeli eklendi (partinin aday gösterdiği bölgelerde logit pay ~ 11 profil değişkeni, ridge). Birini-dışarıda-bırak doğrulaması (`docs/arastirma/scripts-model/gizli_oy_cv.py`):
+  - Zafer: hata 0,80 → 0,39 puan; artık yalnızca profil modeli.
+  - TİP: en iyisi NUTS-1 oranıyla ortalaması (oy ağırlıklı hata 0,83 → 0,74). Tavan YSP oyunun %50'sinden %65'ine çıktı: TİP'in girdiği batı bölgelerinde TİP / (TİP + YSP) 0,43–0,63, Ankara III'te 0,50. Ankara I'de TİP tabanı %2,0 → %2,6 (YSP %2,0 → %1,4), Aydın %3,6 → %2,3.
+  - Ortadaki tahminde Ankara I: TİP %1,5 → %2,0, DEM %2,6 → %1,9.
+- **Etki:** ulusal sandalyelerde ±1 (merkez: AK Parti +1, YENİ −1, DEM +1, İYİ −1).
+- **Bilinen sınır:** bölge düzeyindeki rastgele sapma (Monte Carlo, %5–20 sınıfında σ 0,35 log-odds; 2018→2023 artıklarından) değişmedi. Meclis grafiğindeki simülasyon tek bir tur olduğu için bazı bölgelerde kalan CHP hâlâ %12–15 görünebilir; 400 turda Denizli'de medyan %7,0, %97,5'lik %13,6.
+
 ## 2026-12-05 — Seçmen, katılım ve yeni sandalye dağılımı
 - **Veri kaynağı.** 2023 bölge oyları artık doğrudan YSK 2023/1255 kesin sonuç kararından (her bölge için kayıtlı seçmen, oy kullanan, geçerli oy ve 25 partinin oyu). Küçük partiler için önceki ilçe verisinden tahmin (IPF) kalktı.
 - **Yurt dışı oyları düzeltildi.** 298 sayılı Kanun md. 94/B'ye göre her bölgenin geçerli oyu aynı oranda artırılır, ek oy partilere yurt dışı paylarıyla bölünür. Önceki kural (partinin yurt içi bölge oyuyla orantılı) yanlıştı; 2023 sandalyeleri iki kuralla da tuttuğu için fark edilmemişti. Bölge oyları parti başına birkaç bin oy düzeldi (YSP'de en çok 18 bin); CHP–İYİ ortak liste illerinde CHP'ye düşen hayali ~1.500 oy kalktı.

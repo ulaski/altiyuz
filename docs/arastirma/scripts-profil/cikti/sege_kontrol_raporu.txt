@@ -1,0 +1,31 @@
+[il2025] satır=81 (beklenen 81) OK; sıra 1..N OK; endeks sırayla monoton OK; kademe monoton OK; kademe dağılımı {1: 8, 2: 13, 3: 17, 4: 11, 5: 15, 6: 17}
+[il2025 alt boyut] il=81; her sütun 1..81 permütasyon: OK; genel sıra ile uyum: OK
+[il2017] satır=81 (beklenen 81) OK; sıra 1..N OK; endeks sırayla monoton OK; kademe monoton OK; kademe dağılımı {1: 9, 2: 15, 3: 13, 4: 14, 5: 14, 6: 16}
+[il2017 alt boyut] il=81; her sütun 1..81 permütasyon: OK; genel sıra ile uyum: OK
+[il2011] kademe tablolarıyla (Tablo-15..20) uyum: OK
+[il2011] satır=81 (beklenen 81) OK; sıra 1..N OK; endeks sırayla monoton OK; kademe monoton OK; kademe dağılımı {1: 8, 2: 13, 3: 12, 4: 17, 5: 16, 6: 15}
+[ilce2022] satır=973 (beklenen 973) OK; sıra 1..N OK; endeks sırayla monoton OK; kademe monoton OK; kademe dağılımı {1: 67, 2: 173, 3: 175, 4: 215, 5: 222, 6: 121}
+[ilce2022] Ek-1 (genel liste) satır=973; Ek-2 ile çapraz kontrol: OK
+[ilce2022] rapor metnindeki kademe sayıları [67, 173, 175, 215, 222, 121] ile tutarlılık: OK
+[ilce2022] il sayısı=81; il içi sıralar 1..n: OK
+[ilce2022] yinelenen (il, ilçe): yok
+[ilce2022 eşleşme istanbul] secim_bolgeleri=39 SEGE=39; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2022 eşleşme ankara] secim_bolgeleri=25 SEGE=25; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2022 eşleşme izmir] secim_bolgeleri=30 SEGE=30; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2022 eşleşme bursa] secim_bolgeleri=17 SEGE=17; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2017] Ek-1'den tamamlandı: 890 kars Kağızman -1.129
+[ilce2017] Ek-1'den tamamlandı: 934 kars Digor -1.376
+[ilce2017] satır=970 (beklenen 970) OK; sıra 1..N OK; endeks sırayla monoton OK; kademe monoton OK; kademe dağılımı {1: 56, 2: 173, 3: 229, 4: 205, 5: 197, 6: 110}
+[ilce2017] Ek-1 (genel liste) satır=970; Ek-2 ile çapraz kontrol: FARK [(461, ('denizli', 'Denizli - Kale', -0.147), ('denizli', 'Kale', -0.147))]
+[ilce2017] rapor metnindeki kademe sayıları [56, 173, 229, 205, 197, 110] ile tutarlılık: OK
+[ilce2017] il sayısı=81; il içi sıralar 1..n: OK
+[ilce2017] yinelenen (il, ilçe): yok
+[ilce2017] ad düzeltmeleri: [('Keçiören-', 'Keçiören')]
+[ilce2017 eşleşme istanbul] secim_bolgeleri=39 SEGE=39; SEGE'de bulunmayan: ['Eyüpsultan']; secim_bolgeleri'nde olmayan: ['Eyüp']
+[ilce2017 eşleşme ankara] secim_bolgeleri=25 SEGE=25; SEGE'de bulunmayan: ['Kahramankazan']; secim_bolgeleri'nde olmayan: ['Kazan']
+[ilce2017 eşleşme izmir] secim_bolgeleri=30 SEGE=30; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2017 eşleşme bursa] secim_bolgeleri=17 SEGE=17; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2017 (ilce_guncel) eşleşme istanbul] secim_bolgeleri=39 SEGE=39; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2017 (ilce_guncel) eşleşme ankara] secim_bolgeleri=25 SEGE=25; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2017 (ilce_guncel) eşleşme izmir] secim_bolgeleri=30 SEGE=30; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok
+[ilce2017 (ilce_guncel) eşleşme bursa] secim_bolgeleri=17 SEGE=17; SEGE'de bulunmayan: yok; secim_bolgeleri'nde olmayan: yok

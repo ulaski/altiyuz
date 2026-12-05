@@ -36,3 +36,7 @@ data/raw/geo/
 
 # Playwright MCP anlık görüntüleri
 .playwright-mcp/
+
+# Yerel seçim ham indirmeleri ve tüm partili ilçe tablosu (docs/arastirma/scripts-yerel20xx/ ile yeniden üretilir)
+data/raw/yerel*/ham/
+data/raw/yerel*/ilce_tam.csv

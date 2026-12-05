@@ -37,6 +37,46 @@ export interface Bolge {
    * oyunun CHP'ye ait sayılacak kısmı (2018 CHP / (CHP + İYİ) oranı).
    */
   ortakListeChpOrani?: number
+  /** Bölge profili (`profil.yil` değerleri; paylar 0–1) */
+  profil: BolgeProfili
+  /** Profili en çok benzeyen üç bölgenin kimliği */
+  benzer: string[]
+  /**
+   * Partinin 2023'te aday göstermediği bölgede bölge profili modelinin tahmin ettiği yurt içi oy payı
+   * (pipeline/scripts/profil.py). Motor bunu varsayimlar.json `girmedigiBolgeler` kuralıyla kullanır.
+   */
+  gizliOy?: Partial<Record<TabanParti, number>>
+  /**
+   * 31 Mart 2024 yerel seçimi meclis oyu payları (büyükşehirde belediye meclisi, öteki illerde il genel meclisi;
+   * YSK). Anahtarlar 2024 parti kimlikleri (dem, tip, zafer…); listesi olmayan parti yok.
+   */
+  yerel2024: Record<string, number>
+  /**
+   * Partinin 2024 meclis payının 2023 genel seçim payına oranı, partinin 2024'te listesi olan ilçelerden
+   * (pipeline/scripts/yerel.py). Bu ilçeler bölgenin 2023 oyunun yarısından azını kapsıyorsa yok.
+   */
+  yerelOran?: Record<string, number>
+}
+
+export interface BolgeProfili {
+  /** 18+ nüfus içinde 18–24, 25–34, 35–44, 45–54, 55+ */
+  yas: number[]
+  /** 25+ nüfus içinde ilkokul ve altı, ortaokul, lise, yükseköğretim (bilinmeyen hariç) */
+  egitim: number[]
+  /** 65 yaş ve üstü / 18+ */
+  p65: number
+  /** Yüz yüze yükseköğretim öğrencisi / 18+ (kampüs ilçesine göre) */
+  ogrenci: number
+  /** Yaşlılık aylığı alan / 18+ (il değeri) */
+  emekli: number
+  /** Nüfusu başka ilde kayıtlı olanların payı (yüksek = göç almış) */
+  gocmen: number
+  /** İlçe SEGE-2022 endeksinin nüfus ağırlıklı ortalaması */
+  sege: number
+  /** SEGE sırası, 87 bölge içinde (1 = en gelişmiş) */
+  segeSira: number
+  /** Kişi / km² */
+  yogunluk: number
 }
 
 export interface BolgeVerisi {
@@ -52,6 +92,12 @@ export interface BolgeVerisi {
    */
   yurtdisi: { oy: number[]; secmen2023: number; kullanan2023: number; secmen: number }
   ulusal2023: { yurtici: number[]; sandalye: number[] }
+  /** Profil verisinin yılı, kaynağı ve Türkiye ortalaması (18+ nüfusla ağırlıklı) */
+  profil: {
+    yil: number
+    kaynak: string
+    ortalama: Pick<BolgeProfili, 'yas' | 'egitim' | 'p65' | 'ogrenci' | 'emekli' | 'gocmen'>
+  }
 }
 
 const taban = import.meta.env.BASE_URL

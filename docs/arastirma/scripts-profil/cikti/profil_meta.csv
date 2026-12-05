@@ -1,0 +1,38 @@
+degisken_koku,kaynak,buyuksehir_duzeyi,aciklama
+nufus,TÜİK ADNKS (MEDAS),ilçe,ADNKS toplam nüfus (31.12)
+nufus18,TÜİK ADNKS (MEDAS),ilçe,"18+ nüfus tahmini = 20+ + 0,4×(15-19)"
+p18_24,TÜİK ADNKS (MEDAS),ilçe,"18-24 / 18+ (18-19 = 0,4×15-19 varsayımı)"
+p25_34,TÜİK ADNKS (MEDAS),ilçe,25-34 / 18+
+p35_44,TÜİK ADNKS (MEDAS),ilçe,35-44 / 18+
+p45_54,TÜİK ADNKS (MEDAS),ilçe,45-54 / 18+
+p55_64,TÜİK ADNKS (MEDAS),ilçe,55-64 / 18+
+p65,TÜİK ADNKS (MEDAS),ilçe,65+ / 18+
+p0_14_nufus,TÜİK ADNKS (MEDAS),ilçe,0-14 / toplam nüfus
+egt_univ,TÜİK Ulusal Eğitim İstatistikleri (MEDAS),ilçe,"25+ nüfusta yükseköğretim (yüksekokul/fakülte, yüksek lisans, doktora) payı (bilinmeyen hariç payda)"
+egt_lise,TÜİK Ulusal Eğitim İstatistikleri (MEDAS),ilçe,25+ nüfusta lise ve dengi payı (bilinmeyen hariç payda)
+egt_ortaokul,TÜİK Ulusal Eğitim İstatistikleri (MEDAS),ilçe,25+ nüfusta ilköğretim + ortaokul ve dengi payı (bilinmeyen hariç payda)
+egt_ilkokul_alti,TÜİK Ulusal Eğitim İstatistikleri (MEDAS),ilçe,"25+ nüfusta ilkokul, okul bitirmeyen, okuma yazma bilmeyen payı (bilinmeyen hariç payda)"
+egt_okumayazma_yok,TÜİK Ulusal Eğitim İstatistikleri (MEDAS),ilçe,25+ nüfusta okuma yazma bilmeyen payı (bilinmeyen hariç payda)
+egt_bilinmeyen,TÜİK Ulusal Eğitim İstatistikleri (MEDAS),ilçe,25+ nüfusta eğitim durumu bilinmeyenlerin payı (payda tüm 25+)
+hane_buyuklugu,TÜİK ADNKS (MEDAS),ilçe,ortalama hanehalkı büyüklüğü (büyükşehirde ilçe nüfus/hane sayısıyla birleştirildi)
+kayit_ayni_il,TÜİK ADNKS (MEDAS),ilçe,nüfusu ikamet ettiği ilde kayıtlı olanların payı (TC vatandaşı; düşük = göç almış)
+yogunluk,ADNKS nüfus / geoBoundaries ADM2 alanı,ilçe,kişi/km²
+alan_km2,"geoBoundaries ADM2 (OSM, ODbL)",ilçe,"bölge yüzölçümü, km²"
+sege2022_ilce_ort,Sanayi ve Teknoloji Bak. İlçe SEGE-2022,ilçe,ilçe SEGE endeksinin 2023 ilçe nüfusuyla ağırlıklı ortalaması
+sege2017_ilce_ort,Sanayi ve Teknoloji Bak. İlçe SEGE-2017,ilçe,ilçe SEGE endeksinin 2018 ilçe nüfusuyla ağırlıklı ortalaması
+sege2025_il,Sanayi ve Teknoloji Bak. İl SEGE,il_degeri,il SEGE endeksi (büyükşehir bölgelerinde il değeri)
+sege2017_il,Sanayi ve Teknoloji Bak. İl SEGE,il_degeri,il SEGE endeksi (büyükşehir bölgelerinde il değeri)
+sgk_4a_pay,SGK İstatistik Yıllığı,il_degeri,4/a hizmet akdiyle çalışan sayısı / il 18+ nüfusu
+sgk_4b_tarim_haric_pay,SGK İstatistik Yıllığı,il_degeri,4/b esnaf (tarım hariç) sayısı / il 18+ nüfusu
+sgk_4b_tarim_pay,SGK İstatistik Yıllığı,il_degeri,4/b tarım sayısı / il 18+ nüfusu
+sgk_4c_pay,SGK İstatistik Yıllığı,il_degeri,4/c kamu görevlisi sayısı / il 18+ nüfusu
+emekli_toplam_pay,SGK İstatistik Yıllığı,il_degeri,yaşlılık aylığı alan (4a+4b+4c) sayısı / il 18+ nüfusu
+ogrenci_pay,YÖK Tablo 102 (öğrenim görülen il/ilçe),ilçe,yüz yüze (örgün+ikinci öğretim) yükseköğretim öğrencisi / 18+ nüfus; kampüs ilçesine göre; yil = öğretim yılının başladığı yıl
+issizlik,TÜİK HİA via Eurostat lfst_r_lfu3rt,nuts2,işsizlik oranı 15+ (%) — NUTS-2 bölge değeri
+kadin_katilim,TÜİK HİA via Eurostat lfst_r_lfp2actrt,nuts2,kadın işgücüne katılım 15+ (%) — NUTS-2
+istihdam_tarim_payi,TÜİK HİA via Eurostat lfst_r_lfe2en2,nuts2,tarım istihdam payı (%) — NUTS-2
+bkd_tarim_payi,TÜİK il GSYH via Eurostat nama_10r_3gva,il_degeri,tarımın brüt katma değer payı (%); yıl yoksa bir önceki yıl
+tdh,TÜİK doğum ist. via Eurostat demo_r_find3,il_degeri,"toplam doğurganlık hızı; Eurostat serisinde 2021 ve 2023 yok: yıl yoksa bir önceki, o da yoksa bir sonraki yıl (2023 → 2022, 2025 → 2024)"
+kurt_mutlu_1965_1990,"Mutlu 1996 (Hazama 2003 Ek I), 1965 ve 1990 ortalaması",il_degeri,Kürt nüfus payı tahmini (%); 1965 sonrası kurulan iller ebeveyn ilin değeri
+kurtce_zazaca_anadil_1965,1965 sayımı ana dil (Buran 2012 / Vikipedi),il_degeri,"ana dili Kürtçe veya Zazaca olanların payı (%), 1965"
+kurt_konda2006_nuts1,KONDA Biz Kimiz 2006 (Ağırdır 2008),nuts1,Kürt+Zaza payı (%) — NUTS-1 bölge değeri

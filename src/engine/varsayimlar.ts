@@ -26,13 +26,19 @@ export function dogrula(partiler: PartiTanimi[], ittifaklar: IttifakTanimi[]): s
       const onceki = mevcutKolon.get(t.kolon)
       if (onceki) hatalar.push(`${p.id} ve ${onceki} aynı 2023 kolonunu (${t.kolon}) kullanıyor; bölünme tanımlayın`)
       mevcutKolon.set(t.kolon, p.id)
+      if (t.yerel) {
+        const { agirlik, enFazla } = t.yerel
+        if (!(agirlik >= 0 && agirlik <= 1)) hatalar.push(`${p.id}: yerel eğim ağırlığı 0–1 arasında olmalı`)
+        if (enFazla !== undefined && !(enFazla >= 0 && enFazla <= 1)) hatalar.push(`${p.id}: yerel eğim enFazla 0–1 arasında olmalı`)
+      }
     } else if (t.tur === 'bolunme') {
       if (!tabanMi(t.kaynak)) hatalar.push(`${p.id}: bilinmeyen bölünme kaynağı ${t.kaynak}`)
       bolunmeKaynak.add(t.kaynak)
     } else if (t.tur === 'yeni') {
-      const toplam = t.duz + Object.values(t.donorler).reduce((a, b) => a + (b ?? 0), 0)
+      const agirliklar = [...Object.values(t.donorler), ...Object.values(t.yerelDonorler ?? {})].map((v) => v ?? 0)
+      const toplam = t.duz + agirliklar.reduce((a, b) => a + b, 0)
       if (!(toplam > 0)) hatalar.push(`${p.id}: yeni parti ağırlıklarının toplamı sıfır`)
-      if (t.duz < 0 || Object.values(t.donorler).some((v) => (v ?? 0) < 0)) hatalar.push(`${p.id}: negatif ağırlık`)
+      if (t.duz < 0 || agirliklar.some((v) => v < 0)) hatalar.push(`${p.id}: negatif ağırlık`)
       for (const d of Object.keys(t.donorler)) if (!tabanMi(d)) hatalar.push(`${p.id}: bilinmeyen donör ${d}`)
     }
   }
@@ -57,6 +63,7 @@ function yukle(): Varsayimlar {
   const v = ham as unknown as Varsayimlar
   v.ekPartiler ??= []
   v.girmedigiBolgeler ??= []
+  v.demografi ??= {}
   const hatalar = dogrula([...v.partiler, ...v.ekPartiler], v.ittifaklar)
   const tabanMi = (k: string) => (TABAN_PARTILERI as readonly string[]).includes(k)
   for (const k of v.girmedigiBolgeler) {
@@ -64,6 +71,25 @@ function yukle(): Varsayimlar {
     if (!k.benzer.length || !k.kaynak.length) hatalar.push(`girmedigiBolgeler ${k.parti}: benzer ve kaynak boş olamaz`)
     if (k.kaynak.includes(k.parti) || k.benzer.includes(k.parti)) hatalar.push(`girmedigiBolgeler ${k.parti}: parti kendi kaynağı olamaz`)
     if (!(k.tavan > 0 && k.tavan <= 1)) hatalar.push(`girmedigiBolgeler ${k.parti}: tavan 0–1 arasında olmalı`)
+    const a = k.profilAgirligi ?? 0
+    if (!(a >= 0 && a <= 1)) hatalar.push(`girmedigiBolgeler ${k.parti}: profilAgirligi 0–1 arasında olmalı`)
+    const ya = k.yerelAgirligi ?? 0
+    if (!(ya >= 0 && ya <= 1)) hatalar.push(`girmedigiBolgeler ${k.parti}: yerelAgirligi 0–1 arasında olmalı`)
+    for (const x of k.tasma ?? []) if (!tabanMi(x) || x === k.parti) hatalar.push(`girmedigiBolgeler ${k.parti}: geçersiz taşma partisi ${x}`)
+    const tt = k.tasmaTavan ?? 0
+    if (!(tt >= 0 && tt <= 1)) hatalar.push(`girmedigiBolgeler ${k.parti}: tasmaTavan 0–1 arasında olmalı`)
+  }
+  for (const [ad, d] of Object.entries(v.demografi)) {
+    if (d.yas && d.yas.length !== 5) hatalar.push(`demografi ${ad}: yas 5 grup olmalı`)
+    if (d.egitim && d.egitim.length !== 4) hatalar.push(`demografi ${ad}: egitim 4 grup olmalı`)
+    if ([...(d.yas ?? []), ...(d.egitim ?? [])].some((x) => !(x > 0))) hatalar.push(`demografi ${ad}: oranlar pozitif olmalı`)
+  }
+  for (const p of [...v.partiler, ...v.ekPartiler]) {
+    const t = p.taban
+    if ((t.tur === 'bolunme' || t.tur === 'yeni') && t.demografi) {
+      if (!v.demografi[t.demografi.kirilim]) hatalar.push(`${p.id}: bilinmeyen demografi kırılımı ${t.demografi.kirilim}`)
+      if (!(t.demografi.guc >= 0 && t.demografi.guc <= 1)) hatalar.push(`${p.id}: demografi gücü 0–1 arasında olmalı`)
+    }
   }
   for (const p of v.ekPartiler) {
     if (p.taban.tur !== 'yeni') hatalar.push(`${p.id}: ek parti yalnızca 'yeni' tabanlı olabilir`)

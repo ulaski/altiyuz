@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { oyAgirliklari } from './katilim'
-import { hesapla } from './projeksiyon'
-import { tabanHazirla, type Taban23 } from './taban'
+import { hedefDizisi, hesapla } from './projeksiyon'
+import { demografiCarpani, tabanHazirla, yapisal, yerelEgimliTaban, type Taban23 } from './taban'
 import { anket20261205, ittifaklar2023, partiler2023, veri } from './yardimci.test-util'
 import type { Senaryo } from './tipler'
 import { dogrula, varsayimlar } from './varsayimlar'
@@ -113,9 +113,9 @@ describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () =
     }
   })
 
-  it('YEP ve CHP her bölgede aynı oranda bölünür (eğim yok)', () => {
+  it('YEP / (YEP + CHP) oranı bölgeden bölgeye eğilse de ulusal orana yakın kalır', () => {
     const oran = s.yurticiPay[k('yep')] / (s.yurticiPay[k('yep')] + s.yurticiPay[k('chp')])
-    // Akış adımı sonrası ikisi de kazanan/kaybeden olabileceği için oran tam sabit değil; makul aralıkta kalmalı
+    // CHP'nin eğimi (η) ve demografik çarpanı oranı bölgeye göre eğer; akış da ikisini farklı etkiler. Sapma sınırlı kalmalı
     for (let i = 0; i < taban.I; i++) {
       const y = s.bolgePay[i * K + k('yep')]
       const c = s.bolgePay[i * K + k('chp')]
@@ -212,6 +212,64 @@ describe('ek partiler (simülasyonda "Parti ekle")', () => {
     const k = r.partiler.indexOf('hudapar')
     expect(r.bolgePay[bolge('diyarbakir') * K + k]).toBeGreaterThan(r.bolgePay[bolge('izmir1') * K + k] * 2)
   })
+
+  it('Saadet ve DEVA profili 2024 meclis coğrafyasını izler', () => {
+    for (const [id, y] of [['sp', 'saadet'], ['deva', 'deva']] as const) {
+      const k = r.partiler.indexOf(id)
+      const sirali = veri.bolgeler.map((b, i) => [b.yerel2024[y] ?? 0, i] as const).sort((a, b) => a[0] - b[0])
+      const [enAz, enCok] = [sirali[0][1], sirali[86][1]]
+      expect(r.bolgePay[enCok * K + k], id).toBeGreaterThan(r.bolgePay[enAz * K + k] * 2)
+    }
+  })
+})
+
+describe('2024 yerel meclis eğimi (DEM)', () => {
+  const taban = tabanHazirla(veri)
+  const P = varsayimlar.partiler
+  const c = taban.partiler23.indexOf('ysp')
+  const { I, K23, w } = taban
+  const r = taban.yerelOran.dem
+  const i = (id: string) => veri.bolgeler.findIndex((b) => b.id === id)
+  const egik = yerelEgimliTaban(taban, P)
+  const pay = (q: Float64Array, b: string) => q[i(b) * K23 + c]
+
+  it('λ = 0 ve eğimsiz tanım tabanı değiştirmez', () => {
+    expect(yerelEgimliTaban(taban, P, { yerel: { dem: 0 } }).q).toBe(taban.q)
+    const yalin = P.map((p) => (p.id === 'dem' ? { ...p, taban: { tur: 'mevcut' as const, kolon: 'ysp' as const } } : p))
+    expect(yerelEgimliTaban(taban, yalin).q).toBe(taban.q)
+  })
+
+  it('oran 58 bölgede var; İstanbul\'da (DEM listesi az) yok ve o bölgeler aynen kalır', () => {
+    expect(Array.from(r).filter((x) => !Number.isNaN(x)).length).toBe(58)
+    for (const b of ['istanbul1', 'istanbul2', 'istanbul3']) {
+      expect(Number.isNaN(r[i(b)])).toBe(true)
+      for (let k = 0; k < K23; k++) expect(egik.q[i(b) * K23 + k]).toBe(taban.q[i(b) * K23 + k])
+    }
+  })
+
+  it('satırlar 1 eder; oranı yüksek doğuda DEM artar, batıda azalır; eğim λ ile büyür', () => {
+    for (let b = 0; b <= I; b++) {
+      let t = 0
+      for (let k = 0; k < K23; k++) t += egik.q[b * K23 + k]
+      expect(t).toBeCloseTo(1, 12)
+    }
+    expect(pay(egik.q, 'van')).toBeGreaterThan(pay(taban.q, 'van'))
+    expect(pay(egik.q, 'ankara1')).toBeLessThan(pay(taban.q, 'ankara1'))
+    const guclu = yerelEgimliTaban(taban, P, { yerel: { dem: 0.5 } })
+    expect(pay(guclu.q, 'van') - pay(taban.q, 'van')).toBeGreaterThan(pay(egik.q, 'van') - pay(taban.q, 'van'))
+  })
+
+  it('oranı olan bölgelerde DEM\'in 2023 oyuyla toplamı neredeyse korunur (ρ)', () => {
+    let once = 0
+    let sonra = 0
+    for (let b = 0; b < I; b++) {
+      if (Number.isNaN(r[b])) continue
+      once += w[b] * taban.q[b * K23 + c]
+      sonra += w[b] * egik.q[b * K23 + c]
+    }
+    // Satır normalleştirmesi yüzünden birebir değil (~%1,3); ulusal düzeyi zaten akış adımı hedefe getirir
+    expect(Math.abs(sonra / once - 1)).toBeLessThan(0.02)
+  })
 })
 
 describe('2023\'te aday gösterilmeyen bölgeler', () => {
@@ -230,15 +288,29 @@ describe('2023\'te aday gösterilmeyen bölgeler', () => {
     }
   })
 
-  it('TİP girmediği bölgelerde gizli oy alır; YSP en fazla yarısını verir; Kürt illerinde küçük kalır', () => {
+  it('TİP girmediği bölgelerde gizli oy alır; YSP\'nin en fazla %65\'i; Kürt illerinde küçük kalır', () => {
     for (const ad of ['Ankara I', 'İzmir I', 'Aydın']) {
       expect(ham.q[i(ad) * K + ix('tip')]).toBe(0)
       expect(t.q[i(ad) * K + ix('tip')]).toBeGreaterThan(0.015)
-      expect(t.q[i(ad) * K + ix('ysp')]).toBeGreaterThanOrEqual(ham.q[i(ad) * K + ix('ysp')] * 0.5 - 1e-12)
+      expect(t.q[i(ad) * K + ix('ysp')]).toBeGreaterThanOrEqual(ham.q[i(ad) * K + ix('ysp')] * 0.35 - 1e-12)
     }
+    // Ankara I: TİP'in girdiği Ankara III'te TİP ≈ YSP; Ankara I daha da kentli ve eğitimli
+    expect(t.q[i('Ankara I') * K + ix('tip')]).toBeGreaterThan(t.q[i('Ankara I') * K + ix('ysp')])
     for (const ad of ['Diyarbakır', 'Hakkâri', 'Şırnak', 'Van']) expect(t.q[i(ad) * K + ix('tip')]).toBeLessThan(0.015)
     // TİP'in girdiği bölgeler değişmez
     expect(t.q[i('Hatay') * K + ix('tip')]).toBeCloseTo(ham.q[i('Hatay') * K + ix('tip')], 12)
+  })
+
+  it('2024 yerel meclis oyu yüksek olan Ankara I\'de gizli TİP YSP\'ye sığmaz, kalanı CHP\'den gelir', () => {
+    const r = i('Ankara I')
+    const ysp = (x: Taban23) => x.q[r * K + ix('ysp')]
+    const chp = (x: Taban23) => x.q[r * K + ix('chp')]
+    expect(ysp(t)).toBeCloseTo(ysp(ham) * 0.35, 9)
+    expect(chp(t)).toBeLessThan(chp(ham))
+    expect(chp(t)).toBeGreaterThanOrEqual(chp(ham) * 0.9 - 1e-12)
+    expect(t.q[r * K + ix('tip')]).toBeCloseTo(ysp(ham) - ysp(t) + chp(ham) - chp(t), 9)
+    // 2024'te TİP'in Ankara'daki en güçlü yeri Ankara I: tabanı TİP'in girdiği Ankara III'ten yüksek
+    expect(t.q[r * K + ix('tip')]).toBeGreaterThan(t.q[i('Ankara III') * K + ix('tip')])
   })
 
   it('Zafer girmediği doğu illerinde sıfır olmaz, MHP + İYİ\'den alır', () => {
@@ -247,5 +319,62 @@ describe('2023\'te aday gösterilmeyen bölgeler', () => {
     expect(t.q[r * K + ix('zafer')]).toBeGreaterThan(0.005)
     const mi = (x: Taban23) => x.q[r * K + ix('mhp')] + x.q[r * K + ix('iyi')]
     expect(mi(ham) - mi(t)).toBeCloseTo(t.q[r * K + ix('zafer')], 9)
+  })
+})
+
+describe('Bölünmede eğim ve demografik çarpan', () => {
+  const taban = tabanHazirla(veri)
+  const P = varsayimlar.partiler
+  const K = P.length
+  const T = hedefDizisi({ partiler: P, ittifaklar: [], baraj: 7, hedef: anket20261205 })
+  const k = (id: string) => P.findIndex((p) => p.id === id)
+  const i = (id: string) => veri.bolgeler.findIndex((b) => b.id === id)
+  const ic = taban.partiler23.indexOf('chp')
+  const duz = P.map((p) =>
+    p.taban.tur === 'bolunme' ? { ...p, taban: { tur: 'bolunme' as const, kaynak: p.taban.kaynak } } : p,
+  )
+  const p = yapisal(taban, P, T)
+  const p0 = yapisal(taban, duz, T)
+  const ulusal = (m: Float64Array, j: number) => {
+    let s = 0
+    for (let r = 0; r < taban.I; r++) s += (taban.w[r] * m[r * K + j]) / taban.W
+    return s
+  }
+
+  it('ulusal CHP ve YENİ payı eğimsiz bölünmeyle aynı (hedef oran φ korunur)', () => {
+    // Bölünme 2023 oyuyla ulusal φ'yi tam korur; ardından yeni partilere yer açılırken satırlar küçülür
+    expect(ulusal(p, k('chp'))).toBeCloseTo(ulusal(p0, k('chp')), 4)
+    expect(ulusal(p, k('yep'))).toBeCloseTo(ulusal(p0, k('yep')), 4)
+  })
+
+  it('bölünme yalnızca CHP tabanını paylaştırır; kalan CHP hiçbir yerde onu aşmaz', () => {
+    for (let r = 0; r <= taban.I; r++) {
+      const c = p[r * K + k('chp')] + p[r * K + k('yep')]
+      expect(c).toBeCloseTo(p0[r * K + k('chp')] + p0[r * K + k('yep')], 12)
+      expect(p[r * K + k('chp')]).toBeLessThanOrEqual(c)
+      expect(p[r * K + k('chp')]).toBeLessThanOrEqual(taban.q[r * taban.K23 + ic])
+    }
+  })
+
+  it('negatif eğim: kalan CHP oranı CHP\'nin zayıf olduğu bölgede güçlü olduğundan büyük', () => {
+    const oran = (id: string) => p[i(id) * K + k('chp')] / taban.q[i(id) * taban.K23 + ic]
+    expect(oran('konya')).toBeGreaterThan(oran('izmir1'))
+  })
+
+  it('demografik çarpan 2023 oyuyla ağırlıklı ortalamada 1; yaşlı bölgede kalan CHP için 1\'in altında', () => {
+    const m = demografiCarpani(taban, varsayimlar.demografi.chp_yep)
+    let ort = 0
+    for (let r = 0; r < taban.I; r++) ort += (taban.w[r] * m[r]) / taban.W
+    // Yaş ve eğitim çarpanlarının çarpımı: ortalaması tam 1 değil ama yakın
+    expect(ort).toBeGreaterThan(0.97)
+    expect(ort).toBeLessThan(1.03)
+    expect(m[taban.I]).toBe(1)
+    const yasli = veri.bolgeler.reduce((a, b, j) => (b.profil.yas[4] > veri.bolgeler[a].profil.yas[4] ? j : a), 0)
+    expect(m[yasli]).toBeLessThan(1)
+  })
+
+  it('yeni partinin demografik eğilimi ulusal payını değiştirmez', () => {
+    const yalin = P.map((x) => (x.taban.tur === 'yeni' ? { ...x, taban: { ...x.taban, demografi: undefined } } : x))
+    expect(ulusal(p, k('anahtar'))).toBeCloseTo(ulusal(yapisal(taban, yalin, T), k('anahtar')), 10)
   })
 })

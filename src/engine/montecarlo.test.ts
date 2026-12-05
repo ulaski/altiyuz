@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { dhondt } from './dhondt'
-import { simuleEt, sapmaUygula } from './montecarlo'
+import { histogramYuzdelik, simuleEt, sapmaUygula } from './montecarlo'
 import { hesapla, hedefDizisi } from './projeksiyon'
 import { blokOzeti, kosulluOzet, partiOzetleri } from './ozet'
 import { Rastgele } from './rastgele'
@@ -139,6 +139,51 @@ describe('Monte Carlo — 2026 senaryosu', () => {
     const a = simuleEt(senaryo, taban, { tur: 200, tohum: 1 })
     const b = simuleEt(senaryo, taban, { tur: 200, tohum: 1 })
     expect(Array.from(a.sandalye)).toEqual(Array.from(b.sandalye))
+  })
+
+  it('bölge oy payı aralığı: alt ≤ ortanca ≤ üst, ortanca merkez senaryoya yakın, tipik tur çoğunlukla aralıkta', () => {
+    const mc = simuleEt(senaryo, taban, { tur: 1500 })
+    const det = hesapla(senaryo, taban)
+    const K = mc.partiler.length
+    let icinde = 0
+    let n = 0
+    for (let i = 0; i < taban.I; i++) {
+      let top = 0
+      for (let k = 0; k < K; k++) top += mc.tipikBolgeOy[i * K + k]
+      for (const id of ['akp', 'yep', 'dem', 'chp']) {
+        const k = mc.partiler.indexOf(id)
+        const j = i * K + k
+        expect(mc.bolgePayAlt[j]).toBeLessThanOrEqual(mc.bolgePayOrtanca[j])
+        expect(mc.bolgePayOrtanca[j]).toBeLessThanOrEqual(mc.bolgePayUst[j])
+        const merkez = det.bolgeOy[j] / det.bolgeOy.slice(i * K, (i + 1) * K).reduce((a, v) => a + v, 0)
+        expect(Math.abs(mc.bolgePayOrtanca[j] - merkez)).toBeLessThan(0.02 + 0.1 * merkez)
+        const t = mc.tipikBolgeOy[j] / top
+        if (t >= mc.bolgePayAlt[j] && t <= mc.bolgePayUst[j]) icinde++
+        n++
+      }
+    }
+    // %80 aralık: tipik turun bölge payları kabaca %80'inde aralıkta
+    expect(icinde / n).toBeGreaterThan(0.65)
+  })
+
+  it('anket ortalamasının belirsizliği ulusal dağılımı genişletir', () => {
+    const sd = (mc: ReturnType<typeof simuleEt>, id: string) => {
+      const K = mc.partiler.length
+      const k = mc.partiler.indexOf(id)
+      const v = Array.from({ length: mc.tur }, (_, s) => mc.toplamPay[s * K + k])
+      const m = v.reduce((a, x) => a + x, 0) / v.length
+      return Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / v.length)
+    }
+    const yalin = simuleEt(senaryo, taban, { tur: 1500 })
+    const genis = simuleEt(senaryo, taban, { tur: 1500, anketSd: { akp: 1.06, yep: 1.18 } })
+    expect(sd(genis, 'akp')).toBeGreaterThan(sd(yalin, 'akp') * 1.03)
+    expect(sd(genis, 'akp')).toBeLessThan(sd(yalin, 'akp') * 1.3)
+  })
+
+  it('histogram yüzdeliği', () => {
+    const h = new Uint16Array(400)
+    h[Math.floor(Math.sqrt(0.25) * 400)] = 10 // hepsi %25 civarında
+    expect(histogramYuzdelik(h, 10, 0.5)).toBeCloseTo(0.25, 2)
   })
 
   it('MC medyanları deterministik projeksiyona yakın', () => {

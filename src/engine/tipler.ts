@@ -2,14 +2,66 @@ import type { TabanParti } from '../lib/veri'
 
 /** Bir partinin 2023 tabanından coğrafi profilinin nasıl türetileceği. */
 export type TabanKurali =
-  /** 2023'te kendi listesiyle giren parti. */
-  | { tur: 'mevcut'; kolon: TabanParti }
-  /** Kaynak partinin 2023 coğrafyasını hedef oyları oranında paylaşan partiler (ör. YEP + CHP). */
-  | { tur: 'bolunme'; kaynak: TabanParti }
-  /** 2023'te olmayan parti: `duz` kadar her yere eşit, kalanı donör partilerin profili. */
-  | { tur: 'yeni'; duz: number; donorler: Partial<Record<TabanParti, number>> }
+  /**
+   * 2023'te kendi listesiyle giren parti. `yerel`: 2023 bölge payı 2024 yerel meclis oyunun gösterdiği
+   * coğrafyaya doğru eğilir (bkz. YerelEgim).
+   */
+  | { tur: 'mevcut'; kolon: TabanParti; yerel?: YerelEgim }
+  /**
+   * Kaynak partinin 2023 coğrafyasını hedef oyları oranında paylaşan partiler (ör. YEP + CHP).
+   * `egim` (η): partinin kaynaktaki payının kaynağın bölge gücüne göre eğimi; φ_i ∝ ((q_i + 0,02) / (B + 0,02))^η.
+   * Negatif η, kaynağın zayıf olduğu yerlerde daha büyük pay demektir (ayrılan partiler genelde daha düz dağılır).
+   */
+  | { tur: 'bolunme'; kaynak: TabanParti; egim?: number; demografi?: DemografiEgilimi }
+  /**
+   * 2023'te olmayan parti: `duz` kadar her yere eşit, kalanı donör partilerin 2023 profili ve `yerelDonorler`
+   * ile 2024 yerel meclis profili (2024 parti kimliğiyle; bölge payı / ülke ortalaması).
+   */
+  | {
+      tur: 'yeni'
+      duz: number
+      donorler: Partial<Record<TabanParti, number>>
+      yerelDonorler?: Record<string, number>
+      demografi?: DemografiEgilimi
+    }
   /** Hiçbir partiye atanmamış 2023 oyları. */
   | { tur: 'kalan' }
+
+/**
+ * 2024 yerel meclis oyuyla taban eğimi (oran karışımı): q'_i = (1 − λ)·q_i + λ·ρ·q_i·r_i, sonra satır yeniden
+ * normalleştirilir. r_i: bölgede partinin 2024 meclis payının 2023 genel seçim payına oranı, yalnız partinin
+ * 2024'te listesi olan ilçelerden (bolgeler.json `yerelOran`); ρ ulusal düzeyi korur. Oranı olmayan bölge aynen
+ * kalır. Geri test: docs/arastirma/yerel-geri-test-raporu.md.
+ */
+export interface YerelEgim {
+  /** bolgeler.json `yerelOran` anahtarı */
+  olcu: string
+  /** λ (0–1) */
+  agirlik: number
+  /** Monte Carlo'da λ ~ U(0; enFazla); verilmezse 2 × agirlik (en çok 1) */
+  enFazla?: number
+}
+
+/**
+ * Bölge profiline göre çarpan: anket kırılımındaki yaş ve eğitim gruplarının oranı, bölgenin yaş ve eğitim
+ * yapısıyla ağırlıklanıp ülke ortalamasına bölünür; `guc` üssüyle uygulanır (0 = etkisiz, 1 = tam güç).
+ */
+export interface DemografiEgilimi {
+  /** varsayimlar.json `demografi` tablosundaki kırılımın anahtarı */
+  kirilim: string
+  guc: number
+}
+
+/**
+ * Anket kırılımı: yaş (18–24, 25–34, 35–44, 45–54, 55+) ve eğitim (ilkokul ve altı, ortaokul, lise,
+ * yükseköğretim) gruplarında partinin göreli gücü. Ölçek önemsizdir; yalnızca gruplar arası oran kullanılır.
+ */
+export interface DemografiKirilimi {
+  olcu: string
+  yas?: number[]
+  egitim?: number[]
+  kaynak: string
+}
 
 export interface PartiTanimi {
   id: string
@@ -39,6 +91,23 @@ export interface GirmedigiBolgeKurali {
   benzer: TabanParti[]
   kaynak: TabanParti[]
   tavan: number
+  /**
+   * Bölge profili modelinin (bolgeler.json `gizliOy`) ağırlığı, 0–1. Gizli oy = (1 − a) × NUTS-1 oranı tahmini
+   * + a × profil tahmini. Profil tahmini olmayan bölgede yalnızca oran kullanılır.
+   */
+  profilAgirligi?: number
+  /**
+   * 2024 yerel seçimi meclis oyunun ağırlığı, 0–1. Yerel tahmin = ρ24 × partinin 2024 meclis payı × bölge oyu;
+   * ρ24, partinin 2023'te aday gösterdiği ve 2024'te liste çıkardığı bölgelerde 2023 oyu / 2024 meclis oyu.
+   * Gizli oy = (1 − y) × (oran ve profil tahmini) + y × yerel tahmin. 2024'te listesi olmayan bölgede yerel yok sayılır.
+   */
+  yerelAgirligi?: number
+  /**
+   * Kaynak partilerin `tavan`ı dolunca kalan gizli oyun alınacağı partiler (oranlı), en fazla `tasmaTavan` × oyları.
+   * Ör. TİP'e yakın seçmenin bir kısmı 2023'te TİP'in girmediği bölgede CHP'ye oy verdi.
+   */
+  tasma?: TabanParti[]
+  tasmaTavan?: number
 }
 
 export interface IttifakTanimi {
@@ -63,6 +132,8 @@ export interface Varsayimlar {
   ekPartiler: EkParti[]
   /** 2023'te aday göstermediği bölgelerde partinin gizli oyunu tahmin eden kurallar */
   girmedigiBolgeler: GirmedigiBolgeKurali[]
+  /** Demografik eğilimler için anket kırılımları */
+  demografi: Record<string, DemografiKirilimi>
   ittifaklar: IttifakTanimi[]
   olaylar: Olay[]
 }

@@ -21,7 +21,7 @@ import { merkezSandalye, tipikSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
 import { ekPartiler, partiHaritasi, partiler } from './partiler'
-import { ANKET_ORTALAMASI, ANKET_TARIHI } from './varsayilanSenaryo'
+import { ANKET_ORTALAMASI, ANKET_SD, ANKET_TARIHI } from './varsayilanSenaryo'
 import { anketlerYukle, bolgeVerisiYukle, haritaYukle, type AnketVerisi, type BolgeVerisi } from './veri'
 
 export type Mod = 'projeksiyon' | 'simulasyon'
@@ -324,7 +324,7 @@ class Durum {
   async projeksiyonCalistir() {
     this.projeksiyonHata = ''
     try {
-      this.projeksiyonMC = await this.projIstemci.calistir(this.projeksiyonSenaryo, { tur: PROJEKSIYON_TUR })
+      this.projeksiyonMC = await this.projIstemci.calistir(this.projeksiyonSenaryo, { tur: PROJEKSIYON_TUR, anketSd: ANKET_SD })
     } catch (e) {
       if (!(e instanceof IptalEdildi)) this.projeksiyonHata = e instanceof Error ? e.message : String(e)
     }
@@ -342,7 +342,7 @@ class Durum {
       }
     }
     try {
-      const mc = await this.simIstemci.calistir(senaryoOlustur(s), { tur: SIM_TUR, tarihselSapma: s.sapma })
+      const mc = await this.simIstemci.calistir(senaryoOlustur(s), { tur: SIM_TUR, tarihselSapma: s.sapma, anketSd: ANKET_SD })
       this.simMC = mc
       this.simHesaplaniyor = false
     } catch (e) {

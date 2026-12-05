@@ -7,6 +7,8 @@ import { varsayimlar } from '../engine/varsayimlar'
  * derlemeye gömülüdür, böylece projeksiyon ilk boyamada senkron hesaplanır.
  */
 export const ANKET_ORTALAMASI: Record<string, number> = ozet.ortalama
+/** Ortalamanın istatistik belirsizliği (SD, puan); Monte Carlo'da tarihsel anket hatasına eklenir */
+export const ANKET_SD: Record<string, number> = ozet.sd
 /** Ortalamanın hesaplandığı gün */
 export const ANKET_TARIHI: string = ozet.tarih
 

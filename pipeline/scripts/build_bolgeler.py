@@ -7,6 +7,12 @@ Kaynaklar (bkz. data/raw/KAYNAKLAR.md, docs/arastirma/secmen-verisi-raporu.md):
 - data/raw/secmen/sandalye_il.csv: il milletvekili sayıları, 2023 ve YSK 2026/109 (ADNKS 31.12.2025).
 - data/raw/secmen/secmen_tahmin_2028.csv: 7 Mayıs 2028 için bölge bazında kayıtlı seçmen tahmini.
 - data/raw/secim_sonuclari_2023_2018.csv: yalnızca CHP–İYİ ortak liste illerinde 2018 CHP/İYİ oranı.
+- data/raw/yerel2024/bolge.csv: 31 Mart 2024 yerel seçimi, meclis oyu (büyükşehirde belediye meclisi, öteki illerde
+  il genel meclisi; YSK Sonuç Bilgi Sistemi, docs/arastirma/yerel2024-veri-raporu.md), bölgelere toplanmış.
+- data/raw/yerel2024/ilce.csv + data/raw/secim_sonuclari_2023_2018.csv: DEM'in 2024 meclis / 2023 genel oranı
+  (yerel.py; taban eğimi).
+- data/raw/profil/bolge_profili.csv: bölge profili (yaş, eğitim, göç, SEGE…); arayüz özeti, benzer bölgeler,
+  aday gösterilmeyen bölgelerde gizli oy tahmini (bkz. profil.py).
 
 Yurt dışı oyları (298 sayılı Kanun md. 94/B): her bölgenin geçerli oyu aynı oranda
 (yurt dışı geçerli / yurt içi geçerli) artırılır, bu ek oy partilere yurt dışı oydaki
@@ -20,13 +26,19 @@ import json
 import math
 import pathlib
 import re
+import sys
 import unicodedata
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import profil as PROFIL  # noqa: E402
+import yerel as YEREL  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 WIKI = ROOT / 'data' / 'raw' / 'wiki' / 'tr_2023_genel_secim.wiki'
 CSV = ROOT / 'data' / 'raw' / 'secim_sonuclari_2023_2018.csv'
 YSK = ROOT / 'data' / 'raw' / 'ysk2023'
 SECMEN = ROOT / 'data' / 'raw' / 'secmen'
+YEREL2024 = ROOT / 'data' / 'raw' / 'yerel2024' / 'bolge.csv'
 OUT = ROOT / 'public' / 'data' / 'bolgeler.json'
 
 # 2023 taban partileri (sıra JSON'daki dizilerin sırasıdır); geri kalan partiler ve bağımsızlar "diger"
@@ -267,6 +279,42 @@ def main() -> None:
     print('CHP-İYİ ortak liste bölgeleri:', ', '.join(ortak))
     assert len(ortak) == 7, ortak
 
+    # Bölge profili (2025), benzer bölgeler, gizli oy tahmini (2023 profili; TİP ve Zafer)
+    prof = PROFIL.oku()
+    ids = [k['id'] for k in kayitlar]
+    assert set(prof) >= set(ids), set(ids) - set(prof)
+    benzer = PROFIL.benzer_bolgeler(prof, ids)
+    sege_sira = {i: n + 1 for n, i in enumerate(sorted(ids, key=lambda i: -float(prof[i]['sege2022_ilce_ort'])))}
+    gizli = {p: PROFIL.gizli_oy(prof, {k['id']: k['oy'][PARTILER.index(p)] / sum(k['oy']) for k in kayitlar})
+             for p in ('tip', 'zafer')}
+    for k in kayitlar:
+        k['profil'] = PROFIL.ozet(prof[k['id']]) | {'segeSira': sege_sira[k['id']]}
+        k['benzer'] = benzer[k['id']]
+        g = {p: round(v[k['id']], 5) for p, v in gizli.items() if k['id'] in v}
+        if g:
+            k['gizliOy'] = g
+    # 2024 yerel seçimi meclis oyu (parti → pay); gizli oy tahmininde ve bölge ayrıntısında
+    yerel = {}
+    for r in oku_csv(YEREL2024):
+        if r['tur'] == 'meclis' and float(r['pay']) > 0:
+            yerel.setdefault(r['bolge_id'], {})[r['parti']] = round(float(r['pay']), 5)
+    assert set(yerel) == set(ids), set(ids) ^ set(yerel)
+    for k in kayitlar:
+        k['yerel2024'] = yerel[k['id']]
+    # Taban eğimi için 2024 meclis / 2023 genel oranı (eşleşik ilçeler; docs/arastirma/yerel-geri-test-raporu.md).
+    # Yalnız DEM: geri testte tutarlı kazanç veren tek parti.
+    oran, eslesmeyen = YEREL.oran('dem', 'ysp')
+    assert not eslesmeyen, eslesmeyen
+    for k in kayitlar:
+        if k['id'] in oran:
+            k['yerelOran'] = {'dem': round(oran[k['id']], 4)}
+    print(f'DEM 2024/2023 oranı: {len(oran)} bölge (kapsaması yetersiz {len(kayitlar) - len(oran)});',
+          ', '.join(f'{i} {v:.2f}' for i, v in sorted(oran.items(), key=lambda t: t[1])[:4]), '…',
+          ', '.join(f'{i} {v:.2f}' for i, v in sorted(oran.items(), key=lambda t: t[1])[-3:]))
+    for p, v in gizli.items():
+        print(f'Gizli {p} (profil modeli, {len(v)} bölge):',
+              ', '.join(f"{i} {100 * x:.1f}" for i, x in sorted(v.items(), key=lambda t: -t[1])[:6]), '…')
+
     degisen = [f"{k['ad']} {k['sandalye2023']}→{k['sandalye']}" for k in kayitlar if k['sandalye'] != k['sandalye2023']]
     print('Sandalyesi değişen bölgeler:', ', '.join(degisen))
 
@@ -282,6 +330,11 @@ def main() -> None:
         'partiler': PARTILER,
         'nuts1': {k: ad for k, (ad, _) in NUTS1.items()},
         'bolgeler': kayitlar,
+        'profil': {
+            'yil': 2025,
+            'kaynak': 'TÜİK ADNKS ve Ulusal Eğitim İstatistikleri (MEDAS), SGK, YÖK, Sanayi ve Teknoloji Bak. SEGE-2022',
+            'ortalama': PROFIL.ortalama(prof, ids),
+        },
         'yurtdisi': {
             'oy': [dis[p] for p in PARTILER],
             'secmen2023': YD_2023['kayitli'], 'kullanan2023': YD_2023['kullanan'],

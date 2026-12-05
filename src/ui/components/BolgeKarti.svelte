@@ -2,7 +2,7 @@
   /**
    * Haritada seçilen bölge için mini kart: bölgenin milletvekilleri nokta nokta, partilere göre.
    * Noktalar meclis grafiğindeki temsilî simülasyonun bu bölgedeki sandalyeleridir; böylece bütün bölge
-   * kartlarının toplamı meclis grafiğini verir. Birincilik ihtimali tüm simülasyonlardan.
+   * kartlarının toplamı meclis grafiğini verir. Oy payı da aynı simülasyondan.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { partiAd, partiKisa } from '../../lib/gorunum'
@@ -19,18 +19,23 @@
     if (!temsili) return []
     const K = temsili.partiler.length
     const Km = oz?.mc.partiler.length ?? 0
+    const o = durum.aktifOylar
+    const Ko = o?.partiler.length ?? 0
+    let toplam = 0
+    if (o) for (let k = 0; k < Ko; k++) toplam += o.bolgeOy[i * Ko + k]
     return temsili.partiler
       .map((id, k) => {
         const km = oz ? oz.mc.partiler.indexOf(id) : -1
+        const ko = o ? o.partiler.indexOf(id) : -1
         return {
           id,
           vekil: temsili.v[i * K + k],
           beklenen: km >= 0 ? oz!.mc.bolgeOrtSandalye[i * Km + km] : temsili.v[i * K + k],
-          birinci: km >= 0 ? oz!.mc.bolgeBirincilik[i * Km + km] : NaN,
+          pay: ko >= 0 && toplam > 0 ? o!.bolgeOy[i * Ko + ko] / toplam : NaN,
         }
       })
-      .filter((p) => p.vekil > 0 || p.birinci >= 0.05)
-      .sort((a, b) => b.vekil - a.vekil || b.beklenen - a.beklenen)
+      .filter((p) => p.vekil > 0)
+      .sort((a, b) => b.vekil - a.vekil || b.pay - a.pay || b.beklenen - a.beklenen)
   })
 
   const noktalar = $derived(dagilim.flatMap((p) => Array.from({ length: p.vekil }, () => p.id)))
@@ -61,8 +66,8 @@
         <i style:background={partiHaritasi[p.id]?.renk}></i>
         <span class="ad" title={partiAd(p.id)}>{partiKisa(p.id)}</span>
         <b>{p.vekil}</b>
-        {#if !Number.isNaN(p.birinci)}
-          <span class="birinci">{t('bolge.birinciKisa', { p: ceviri.yuzdeEtiket(p.birinci) })}</span>
+        {#if !Number.isNaN(p.pay)}
+          <span class="pay">{t('bolge.oyKisa', { p: ceviri.yuzdeEtiket(p.pay, 1) })}</span>
         {/if}
       </li>
     {/each}
@@ -166,7 +171,7 @@
     font-weight: 750;
   }
 
-  .birinci {
+  .pay {
     grid-column: 2 / -1;
     font-size: var(--t-12);
     color: var(--ikincil);
