@@ -25,8 +25,8 @@
         return {
           id,
           oy: m.yurticiPay[k],
-          // Kalın sayı ortanca tahmindir; MC gelmeden önce deterministik sonuç
-          sandalye: po ? Math.round(po.sandalye.medyan) : (s[id] ?? 0),
+          // Kalın sayı meclis grafiğiyle aynı temsilî turdan (toplam 600); MC gelmeden önce merkez senaryo
+          sandalye: s[id] ?? 0,
           alt: po?.sandalye.alt ?? NaN,
           ust: po?.sandalye.ust ?? NaN,
           pGecti: po?.pGecti ?? NaN,
@@ -35,12 +35,8 @@
           kalan: partiHaritasi[id]?.taban.tur === 'kalan',
         }
       })
-      .map((r) => {
-        // Simülasyonda farkı ortancalar üzerinden hesapla (projeksiyon ortancası)
-        const pp = durum.projeksiyon?.partiler.find((x) => x.id === r.id)
-        const projS = pp ? Math.round(pp.sandalye.medyan) : (proj?.[r.id] ?? 0)
-        return { ...r, fark: proj || pp ? r.sandalye - projS : 0 }
-      })
+      // Simülasyonda fark, projeksiyonun gösterilen sandalyelerine göre
+      .map((r) => ({ ...r, fark: proj ? r.sandalye - (proj[r.id] ?? 0) : 0 }))
       .sort((a, b) => Number(a.kalan) - Number(b.kalan) || b.sandalye - a.sandalye || b.oy - a.oy)
   })
 

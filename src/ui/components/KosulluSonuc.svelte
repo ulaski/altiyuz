@@ -32,7 +32,7 @@
                 {#if d.b}
                   <b>{ceviri.yuzdeEtiket(d.b.olasilik[301])}</b>
                   <span class="aciklama">{t('kosul.satir', { ittifak: ittifakGoster(onde.ad) })}</span>
-                  <span class="aciklama">{t('cogunluk.medyan', { s: Math.round(d.b.sandalye.medyan) })}</span>
+                  <span class="aciklama">{t('cogunluk.ortanca', { s: Math.round(d.b.sandalye.medyan) })}</span>
                 {:else}
                   <b>–</b>
                 {/if}

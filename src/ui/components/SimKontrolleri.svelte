@@ -3,20 +3,29 @@
    * Kullanıcı senaryosu: oy sürgüleri, ittifak seçimi, baraj, tarihsel sapma.
    * Her parti satırında sürgü + sayı kutusu + ittifak seçici aynı düzende.
    */
-  import { durum, partiler } from '../../lib/durum.svelte'
+  import { durum } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { ittifakGoster, partiAd, partiKisa } from '../../lib/gorunum'
 
   const toplam = $derived(durum.simToplam)
-  // Sıra yalnızca açılışta belirlenir; sürgü oynarken satırlar yer değiştirmesin
-  const sabitSira = [...partiler]
+  // Sıra yalnızca açılışta belirlenir; sürgü oynarken satırlar yer değiştirmesin.
+  // Sonradan eklenen partiler Diğer'in hemen üstüne, eklenme sırasıyla gelir.
+  const acilisSirasi = [...durum.simPartiler]
     .sort(
       (a, b) =>
         Number(a.taban.tur === 'kalan') - Number(b.taban.tur === 'kalan') ||
         (durum.sim.hedef[b.id] ?? 0) - (durum.sim.hedef[a.id] ?? 0),
     )
     .map((p) => p.id)
-  const satirlar = $derived(sabitSira.map((id) => partiler.find((p) => p.id === id)!))
+  const satirlar = $derived.by(() => {
+    const etkin = durum.simPartiler
+    const bul = (id: string) => etkin.find((p) => p.id === id)
+    const kalan = etkin.filter((p) => p.taban.tur === 'kalan')
+    const acilista = acilisSirasi.map(bul).filter((p) => p !== undefined && p.taban.tur !== 'kalan')
+    const sonradan = durum.sim.ekli.filter((id) => !acilisSirasi.includes(id)).map(bul)
+    return [...acilista, ...sonradan, ...kalan].filter((p) => p !== undefined)
+  })
+  const ekMi = (id: string) => durum.sim.ekli.includes(id)
 
   function ittifakId(parti: string): string {
     return durum.sim.ittifaklar.find((i) => i.partiler.includes(parti))?.id ?? ''
@@ -54,7 +63,20 @@
         {@const v = durum.sim.hedef[p.id] ?? 0}
         {@const kalan = p.taban.tur === 'kalan'}
         <li>
-          <label class="ad" for="oy-{p.id}" title={partiAd(p.id)}><i style:background={p.renk}></i>{partiKisa(p.id)}</label>
+          <span class="ad">
+            <label for="oy-{p.id}" title={partiAd(p.id)}><i style:background={p.renk}></i>{partiKisa(p.id)}</label>
+            {#if ekMi(p.id)}
+              <button
+                type="button"
+                class="cikar"
+                aria-label={t('sim.partiCikar', { parti: partiAd(p.id) })}
+                title={t('sim.partiCikar', { parti: partiAd(p.id) })}
+                onclick={() => durum.partiCikar(p.id)}
+              >
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" /></svg>
+              </button>
+            {/if}
+          </span>
           <input
             id="oy-{p.id}"
             class="surgu"
@@ -100,6 +122,25 @@
         </li>
       {/each}
     </ul>
+    {#if durum.eklenebilir.length}
+      <div class="ekle">
+        <select
+          aria-label={t('sim.partiEkle')}
+          value=""
+          onchange={(e) => {
+            const el = e.currentTarget as HTMLSelectElement
+            if (el.value) durum.partiEkle(el.value)
+            el.value = ''
+          }}
+        >
+          <option value="" disabled>+ {t('sim.partiEkle')}</option>
+          {#each durum.eklenebilir as p (p.id)}
+            <option value={p.id}>{partiAd(p.id)} ({p.kisa})</option>
+          {/each}
+        </select>
+        <p class="not">{t('sim.partiEkleAciklama')}</p>
+      </div>
+    {/if}
     <div class="toplam" class:uyari={Math.abs(toplam - 100) > 0.05}>
       <p>
         <b>{t('sim.toplam', { t: ceviri.sayi(toplam, 1) })}</b>
@@ -239,6 +280,50 @@
     font-weight: 650;
     font-size: var(--t-15);
     white-space: nowrap;
+  }
+
+  .ad label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .cikar {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: -6px 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-s);
+    background: none;
+    color: var(--ikincil);
+    cursor: pointer;
+  }
+
+  .cikar:hover {
+    background: var(--yuzey-2);
+    color: var(--murekkep);
+  }
+
+  .cikar path {
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .ekle {
+    display: grid;
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .ekle select {
+    max-width: 280px;
+    font-size: var(--t-15);
+    font-weight: 600;
   }
 
   .ad i {

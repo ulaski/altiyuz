@@ -147,3 +147,40 @@ describe('doğrulama', () => {
     expect(h.length).toBeGreaterThanOrEqual(3)
   })
 })
+
+describe('ek partiler (simülasyonda "Parti ekle")', () => {
+  const taban = tabanHazirla(veri)
+  const ek = varsayimlar.ekPartiler
+  const kalan = varsayimlar.partiler.filter((p) => p.taban.tur === 'kalan')
+  const partiler = [...varsayimlar.partiler.filter((p) => p.taban.tur !== 'kalan'), ...ek, ...kalan]
+  const hedef: Record<string, number> = { ...anket20261205 }
+  for (const p of ek) hedef[p.id] = p.baslangic
+  const s: Senaryo = { partiler, ittifaklar: varsayimlar.ittifaklar, baraj: 7, hedef }
+  const r = hesapla(s, taban)
+  const K = r.partiler.length
+  const bolge = (id: string) => veri.bolgeler.findIndex((b) => b.id === id)
+
+  it('tanımlar geçerli ve projeksiyon partileriyle çakışmıyor', () => {
+    expect(ek.length).toBeGreaterThanOrEqual(6)
+    expect(dogrula(partiler, varsayimlar.ittifaklar)).toEqual([])
+  })
+
+  it('her bölgede paylar 1 eder, sandalyeler 600', () => {
+    for (let i = 0; i < 87; i++) {
+      let t = 0
+      for (let k = 0; k < K; k++) t += r.bolgePay[i * K + k]
+      expect(t).toBeCloseTo(1, 6)
+    }
+    expect(r.sandalye.reduce((a, b) => a + b, 0)).toBe(600)
+  })
+
+  it('ulusal payları girdiyle tutarlı ve coğrafyaları profillerine uygun', () => {
+    const toplam = Object.values(hedef).reduce((a, b) => a + b, 0)
+    for (const p of ek) {
+      const k = r.partiler.indexOf(p.id)
+      expect(r.yurticiPay[k]).toBeCloseTo(p.baslangic / toplam, 4)
+    }
+    const k = r.partiler.indexOf('hudapar')
+    expect(r.bolgePay[bolge('diyarbakir') * K + k]).toBeGreaterThan(r.bolgePay[bolge('izmir1') * K + k] * 2)
+  })
+})

@@ -19,6 +19,11 @@
     const d = Math.round((p - b.olasilik[301]) * 100)
     return d === 0 ? null : d
   }
+  /** Şerit ve meclis grafiğiyle aynı temsilî turdaki blok toplamı */
+  function gosterilen(partiler: string[], yedek: number): number {
+    const s = durum.aktifSandalye
+    return s ? partiler.reduce((t, p) => t + (s[p] ?? 0), 0) : Math.round(yedek)
+  }
   const blokAdi = (b: { id: string; ad: string; partiler: string[] }) =>
     b.partiler.length === 1 && b.id === b.partiler[0] ? partiKisa(b.id) : ittifakGoster(b.ad)
 </script>
@@ -52,7 +57,7 @@
               {blokAdi(b)}
             </span>
             <span class="alt">
-              {t('cogunluk.medyan', { s: Math.round(b.sandalye.medyan) })}
+              {t('cogunluk.medyan', { s: gosterilen(b.partiler, b.sandalye.medyan) })}
               <span class="aralik">· {t('cogunluk.aralik', { alt: Math.round(b.sandalye.alt), ust: Math.round(b.sandalye.ust) })}</span>
             </span>
           </th>

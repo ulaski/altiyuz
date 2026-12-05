@@ -62,11 +62,24 @@ describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karş�
     }
   })
 
-  it('tipik tur parti ortancalarına en yakın turdur', () => {
+  it('tipik tur çoğunluk desenine uyar: yarıdan fazla turda sandalye alan parti orada da sandalye alır', () => {
     const K = mc.partiler.length
-    const uzak = (s: number) => mc.partiler.reduce((d, id, k) => d + (mc.sandalye[s * K + k] - oz[id].sandalye.medyan) ** 2, 0)
-    const enIyi = uzak(mc.tipikTur)
-    for (let s = 0; s < mc.tur; s += 37) expect(uzak(s)).toBeGreaterThanOrEqual(enIyi)
+    mc.partiler.forEach((id, k) => {
+      let girdi = 0
+      for (let s = 0; s < mc.tur; s++) if (mc.sandalye[s * K + k] > 0) girdi++
+      expect(mc.sandalye[mc.tipikTur * K + k] > 0).toBe(girdi >= mc.tur / 2)
+    })
+  })
+
+  it('tipik turda her parti 90% aralığının içinde, büyük partiler ortancaya yakın', () => {
+    const K = mc.partiler.length
+    mc.partiler.forEach((id, k) => {
+      const v = mc.sandalye[mc.tipikTur * K + k]
+      const d = oz[id].sandalye
+      expect(v).toBeGreaterThanOrEqual(Math.floor(d.alt))
+      expect(v).toBeLessThanOrEqual(Math.ceil(d.ust))
+      if (d.medyan >= 50) expect(Math.abs(v - d.medyan)).toBeLessThanOrEqual(Math.max(8, d.medyan * 0.04))
+    })
   })
 
   it('AKP medyanı ve aralığı raporla uyumlu', () => {

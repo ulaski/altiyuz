@@ -238,9 +238,8 @@ Değerler `data/varsayimlar/varsayimlar.json` dosyasından gelir ve PRODUCT.md'y
 **Character:** Tek bir kamusal, nötr grotesk; hiyerarşi aile değişimiyle değil, değişken ağırlıkla (500–850) ve sıkı harf aralığıyla kurulur. Tüm sayfada `font-feature-settings: 'tnum' 1` açıktır, sayılar sütunlarda alt alta hizalanır.
 
 ### Hierarchy
-Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), `--t-15` (0.9375rem), `--t-17` (1.0625rem), `--t-20` (1.25rem), `--t-24`, `--t-32`, `--t-40`. Yeni boyut icat edilmez; manşetin akışkan `clamp()` değerleri tek istisnadır.
-- **Display** (780, akışkan 26–40 px, 1.1, −0.025em, en fazla 22ch): Büyük manşet cümlesi. İçindeki `<em>` 850 ağırlıkla ve mürekkebin %12'si kadar alt yarı fosforlu kalem şeridiyle vurgulanır, italik kullanılmaz.
-- **Headline** (780, akışkan 22–30 px): Harita sahnesindeki orta boy manşet.
+Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), `--t-15` (0.9375rem), `--t-17` (1.0625rem), `--t-20` (1.25rem), `--t-24`, `--t-32`, `--t-40`. Yeni boyut icat edilmez.
+- **Display / Headline:** Şu an kullanılmıyor. Sayfa manşet cümlesiyle açılmaz; sayfanın `h1`'i görünmezdir ("Altıyüz · TBMM sandalye projeksiyonu"). Cevap sonuç şeridinde, meclis grafiğinde ve çoğunluk tablosunda zaten okunur, manşet bunu tekrar edip haritanın yerini alıyordu.
 - **Title** (700, `--t-17`, −0.01em): Bölüm başlıkları; bölge kartı başlığı 750.
 - **Numeral** (750, `--t-20`, −0.01em, mürekkep): Tablolardaki ana sayı (sandalye, çoğunluk olasılığı). Meclis ortasındaki toplam 800, 30 px.
 - **Body** (400, `--t-15`, 1.5): Tablo gövdesi, girdiler, arama listesi. Açıklama metinleri 52–62ch ile sınırlanır.
@@ -256,12 +255,11 @@ Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), 
 ## Layout
 
 Harita önde düzen (`AnaGorunum`):
-- **Telefon (< 1024 px):** Tek sütun. Üstte beyaz harita sahnesi (manşet, sonuç şeridi, harita), altında sonuç kutuları 20 px × 16 px iç boşlukla ve aralarında ince çizgiyle dizilir. Simülasyon modunda sonuç şeridi alttan yapışkan, %94 yüzey + 10 px bulanıklıkla tekrar görünür (sürgüleri oynarken sonuç gözden kaybolmasın diye).
+- **Telefon (< 1024 px):** Tek sütun. Üstte beyaz harita sahnesi (sonuç şeridi, arama, harita), altında sonuç kutuları 20 px × 16 px iç boşlukla ve aralarında ince çizgiyle dizilir. Simülasyon modunda sonuç şeridi alttan yapışkan, %94 yüzey + 10 px bulanıklıkla tekrar görünür (sürgüleri oynarken sonuç gözden kaybolmasın diye).
 - **Geniş ekran (≥ 1024 px), sabit kabuk:** Sayfa kaymaz. İki pano `minmax(0, 1fr) 440px`, yükseklik `100dvh − --ust-y`.
-  - Sol pano (harita sahnesi) yerinde durur. Manşet ve şerit üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
+  - Sol pano (harita sahnesi) yerinde durur. Sonuç şeridi üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
   - Sağ panel kendi içinde kayar (`overflow-y: auto`, `overscroll-behavior: contain`, `position: relative`; görünmez başlıklar taşmasın diye).
   - Bölge seçilince ayrıntı tablosu sağ panelin başında açılır ve panel başa kayar. Harita 400 px'ten kısaysa nokta kartı haritanın üstüne değil bu panele konur.
-  - Yüksekliği 820 px'ten az ekranlarda manşet sıkışır.
 - **Üst çubuk:** Telefonda 52 px satır + altında tam genişlik mod seçici, yapışkan değil. ≥ 720 px'te 64 px yapışkan, üç sütun (marka · 380 px mod seçici · araçlar), `--ust-y: 65px`.
 - **Kırılımlar:** 520 px (tablolar aralık sütununu bırakır), 720 px (yapışkan üst çubuk, panel 20 px iç boşluk, sayfa kenarı 16 → 24 px), 1024 px (iki sütun). Kap sorguları: 380 px (parti adı), 560 px (simülasyon satırı tek satıra açılır).
 - **Ritim:** 4 px tabanlı; en sık adımlar 4, 8, 12, 16, 20, 24. Bileşen içi boşluklar 6–14 px.
@@ -302,6 +300,7 @@ Taş yüzey rayında 3 px iç boşluk, iki eşit parça ("Altıyüz Projeksiyonu
 - **Sürgü:** 44 px dokunma alanı, 6 px ray partinin rengiyle dolar (`--renk` / `--dolu`), topuz beyaz ve 2 px mürekkep kenarlı. Sürgünün dolgusu partiye aittir, topuzu arayüze.
 - **Sayı kutusu ve açılır liste:** 44 px, 6 px köşe, güçlü çizgi kenar; açılır listenin oku ikincil gri SVG.
 - **Anahtar:** 44 × 26 px; kapalıyken güçlü çizgi, açıkken mürekkep.
+- **Parti ekle:** Sürgü listesinin altında en fazla 280 px açılır liste ("+ Parti ekle", tam ad ve kısaltma). Eklenen parti Diğer'in hemen üstüne gelir; adının yanında 32 px'lik ikincil gri × düğmesi onu çıkarır (oy Diğer'e döner). Listede eklenecek parti kalmayınca gizlenir.
 
 ### Cards / Containers
 - **Kutu (sonuç çubuğu bölümleri):** Kart değil; 20 px dikey iç boşluk ve alt çizgiyle ayrılan şerit. Her kutu `.ad-kabi` kabıdır.
@@ -311,7 +310,7 @@ Taş yüzey rayında 3 px iç boşluk, iki eşit parça ("Altıyüz Projeksiyonu
 ### Harita (`Harita`, imza bileşen)
 87 bölgelik SVG; bölgeler en olası birincinin rengiyle, olasılığa göre soldurularak boyanır, sınırlar 0,9 px zemin rengiyle çizilir. Hover %82 opaklık, seçili bölge 2,4 px mürekkep çerçeveyle ve 420 ms'lik "çizilme" animasyonuyla vurgulanır.
 - **İşbirlikçi yakınlaştırma:** Fare tekerleği yalnızca Ctrl/⌘ ile yakınlaştırır (dokunmatik yüzey kıstırması da bu yoldan gelir); dokunmatikte iki parmakla yakınlaştırılır, yakınken tek parmakla kaydırılır. Ctrl/⌘ olmadan tekerlek çevrilirse sayfa kayar ve oturumda bir kez mürekkep bir ipucu balonu tuşu söyler (2,6 sn). + / − / sıfırla düğmeleri ve çift tıklama da yakınlaştırır.
-- **Seçim:** Haritadan ya da aramadan seçilen bölgeye harita hafifçe yakınlaşır (bölge ekranın yaklaşık üçte biri, 1,6–6 kat, 650 ms), yanında sandalye noktalı bölge kartı (`BolgeKarti`) açılır.
+- **Seçim:** Haritadan ya da aramadan seçilen bölgeye harita hafifçe yakınlaşır (bölge ekranın yaklaşık üçte biri, 1,6–6 kat, 650 ms), yanında sandalye noktalı bölge kartı (`BolgeKarti`) açılır. Kart önce bölgenin üstüne ya da altına konur; ölçülen yüksekliği ikisine de sığmıyorsa bölgenin yanına geçer ve haritanın içine sıkıştırılır (en fazla harita yüksekliği, gerekirse kendi içinde kayar).
 - **Geri dönüş:** Dışarı tıklamak ya da Esc kartı kapatır ve haritayı seçimden önceki dönüşüme geri götürür.
 - **Atıf:** Haritanın altında `--t-12` soluk gri "© OpenStreetMap katkıda bulunanlar" (ODbL gereği zorunlu).
 
@@ -324,7 +323,9 @@ Başlık (`--t-17`, 750), altında ikincil gri bilgi satırı, sağ üstte 44 px
 ### Meclis (`Meclis`, `MeclisBolumu`)
 600 koltuklu yarım daire; koltuk renkleri 240 ms'de geçer. 301 eşiği 1,6 px düz mürekkep çizgi, 360 ve 400 eşikleri noktalı ve %55 opak. Ortada toplam (800, 30 px). Sıra veriden gelir: bloklar ve blok içi partiler sandalyeye göre büyükten küçüğe; hiçbir parti elle öne alınmaz.
 
-Koltuklar tipik turun gerçek bölge dağılımını taşır (`koltukBolgeleri`); parti içinde aynı bölgenin koltukları yan yana durur.
+**The Tek Meclis Rule.** Sayfadaki bütün sandalye sayıları (şerit, meclis, parti tablosu, çoğunluk tablosundaki blok sayısı) aynı temsilî simülasyondan okunur; toplamı her zaman 600'dür ve hiçbir yerde başka bir sayı yazmaz. Aralıklar ve olasılıklar tüm simülasyonlardan gelir. Ortanca yalnızca dağılımı anlatan yerlerde (Dağılım histogramı, koşullu sonuçlar) "ortanca" etiketiyle yazılır.
+
+Koltuklar temsilî turun gerçek bölge dağılımını taşır (`koltukBolgeleri`); parti içinde aynı bölgenin koltukları yan yana durur.
 - Fareyle üstüne gelince ya da dokununca mürekkep zeminli bir ipucu açılır: "TİP · İstanbul III · Bu bölgeden 1 vekil · partinin toplamı 6".
 - Aynı parti ve bölgenin koltukları dolu kalır, diğerleri %18 opaklığa iner.
 - Bölge haritada 2,6 px mürekkep çizgiyle vurgulanır; varsa İstanbul ekinde de.
@@ -339,7 +340,7 @@ Sağ panelde Dağılım'ın altında; `anketler.json` gelmezse hiç görünmezle
 - **Ev etkileri:** Kapalı `details`. İşaretli değerler gerçek eksi (−) ile; |x| ≥ 2 kalın, |x| < 0,5 ikincil gri. Yön rengi yok. 2023 puanı olmayan şirketin ağırlığı gri ve yıldızlı. Dar ekranda tablo yatay kayar, şirket sütunu yapışkan.
 
 ### Bekleme durumu
-Hesap sürerken (`aria-busy`) sonuç bileşenleri %55–60 opaklığa iner (250 ms); manşetin yanında 8 px mürekkep nokta 900 ms'de nabız atar. İskelet ya da dönen çark kullanılmaz.
+Hesap sürerken (`aria-busy`) sonuç bileşenleri %55–60 opaklığa iner (250 ms). İskelet ya da dönen çark kullanılmaz.
 
 ## Do's and Don'ts
 

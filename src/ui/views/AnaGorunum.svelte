@@ -6,12 +6,12 @@
   import { onMount } from 'svelte'
   import { slide } from 'svelte/transition'
   import { durum } from '../../lib/durum.svelte'
+  import { t } from '../../lib/i18n.svelte'
   import BolgeDetay from '../components/BolgeDetay.svelte'
   import BolgeKarti from '../components/BolgeKarti.svelte'
   import CogunlukTablosu from '../components/CogunlukTablosu.svelte'
   import HaritaBolumu from '../components/HaritaBolumu.svelte'
   import KosulluSonuc from '../components/KosulluSonuc.svelte'
-  import Manset from '../components/Manset.svelte'
   import SonucSeridi from '../components/SonucSeridi.svelte'
   import MeclisBolumu from '../components/MeclisBolumu.svelte'
   import PartiTablosu from '../components/PartiTablosu.svelte'
@@ -41,9 +41,9 @@
   })
 </script>
 
+<h1 class="gorunmez">{t('urun.baslik')}</h1>
 <div class="harita-once" aria-busy={durum.bayat}>
   <div class="sahne">
-    <div class="sahne-manset"><Manset boyut="orta" /></div>
     <SonucSeridi />
     <div class="sahne-harita"><HaritaBolumu baslikli={false} detayli={!genis} doldur={genis} bind:kartHaritada /></div>
   </div>
@@ -142,10 +142,6 @@
       min-height: 0;
     }
 
-    .sahne-manset {
-      flex: none;
-    }
-
     .yan {
       /* Görünmez başlıklar (position: absolute) panelin dışına taşıp sayfayı uzatmasın */
       position: relative;
@@ -170,22 +166,6 @@
     .secili-bolge :global(.detay) {
       border-top: 0;
       padding-top: 0;
-    }
-  }
-
-  /* Kısa dizüstü ekranlarda manşeti sıkıştır, haritaya yer kalsın */
-  @media (min-width: 1024px) and (max-height: 820px) {
-    .sahne {
-      gap: 8px;
-      padding-top: 14px;
-    }
-
-    .sahne-manset :global(h1) {
-      font-size: 1.5rem;
-    }
-
-    .sahne-manset :global(.alt) {
-      font-size: var(--t-13);
     }
   }
 </style>

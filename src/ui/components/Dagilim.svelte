@@ -62,7 +62,7 @@
   <section class="dagilim" aria-labelledby="dagilim-baslik">
     <h2 id="dagilim-baslik" class="bolum-baslik">{t('dagilim.baslik', { ittifak: blokAdi })}</h2>
     <p class="bolum-aciklama">{t('dagilim.aciklama', { tur: ceviri.sayi(oz.mc.tur), ittifak: blokAdi })}</p>
-    <svg bind:clientWidth={genislik} style:--olcek={olcek} viewBox="0 0 {G} {Y + ALT}" role="img" aria-label={t('cogunluk.medyan', { s: Math.round(blok.sandalye.medyan) })}>
+    <svg bind:clientWidth={genislik} style:--olcek={olcek} viewBox="0 0 {G} {Y + ALT}" role="img" aria-label={t('cogunluk.ortanca', { s: Math.round(blok.sandalye.medyan) })}>
       {#each veri.kovalar as c, i (i)}
         {@const v0 = veri.bas + i * KOVA}
         {@const h = (c / veri.enCok) * (Y - 18)}
@@ -86,7 +86,7 @@
       {/each}
     </svg>
     <p class="ozet">
-      <b>{ceviri.yuzdeEtiket(blok.olasilik[301])}</b> ≥ 301 · {t('cogunluk.medyan', { s: Math.round(blok.sandalye.medyan) })}
+      <b>{ceviri.yuzdeEtiket(blok.olasilik[301])}</b> ≥ 301 · {t('cogunluk.ortanca', { s: Math.round(blok.sandalye.medyan) })}
     </p>
   </section>
 {/if}

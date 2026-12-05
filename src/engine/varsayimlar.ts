@@ -55,7 +55,12 @@ export function dogrula(partiler: PartiTanimi[], ittifaklar: IttifakTanimi[]): s
 
 function yukle(): Varsayimlar {
   const v = ham as unknown as Varsayimlar
-  const hatalar = dogrula(v.partiler, v.ittifaklar)
+  v.ekPartiler ??= []
+  const hatalar = dogrula([...v.partiler, ...v.ekPartiler], v.ittifaklar)
+  for (const p of v.ekPartiler) {
+    if (p.taban.tur !== 'yeni') hatalar.push(`${p.id}: ek parti yalnızca 'yeni' tabanlı olabilir`)
+    if (!(p.baslangic >= 0 && p.baslangic <= 50)) hatalar.push(`${p.id}: geçersiz başlangıç oyu`)
+  }
   if (hatalar.length) throw new Error(`varsayimlar.json geçersiz:\n${hatalar.join('\n')}`)
   return v
 }

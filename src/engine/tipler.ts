@@ -23,6 +23,12 @@ export interface PartiTanimi {
   hukumet?: boolean
 }
 
+/** Yalnızca simülasyonda eklenebilen parti (anketlerde ayrı ölçülmez; projeksiyonda "Diğer" içinde). */
+export interface EkParti extends PartiTanimi {
+  /** Eklendiğinde verilen başlangıç oyu (yüzde); Diğer'den alınır */
+  baslangic: number
+}
+
 export interface IttifakTanimi {
   id: string
   ad: string
@@ -41,6 +47,8 @@ export interface Varsayimlar {
   /** Ülke barajı, yüzde (ör. 7) */
   baraj: number
   partiler: PartiTanimi[]
+  /** Simülasyonda "Parti ekle" listesindeki partiler */
+  ekPartiler: EkParti[]
   ittifaklar: IttifakTanimi[]
   olaylar: Olay[]
 }

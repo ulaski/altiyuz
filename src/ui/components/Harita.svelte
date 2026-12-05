@@ -226,7 +226,13 @@
     onsec?.(secili === i ? null : i)
   }
 
-  /** Seçili bölgenin ekrandaki konumu (kartı yerleştirmek için, piksel) */
+  /** Yüzen kartın ölçülen yüksekliği (yerleşim için) */
+  let kartY = $state(0)
+
+  /**
+   * Seçili bölgenin ekrandaki konumu ve kartın yeri (piksel). Kart önce bölgenin üstüne ya da altına
+   * konur; ikisine de sığmıyorsa bölgenin yanına geçer ve haritanın içinde kalacak şekilde kaydırılır.
+   */
   const kartKonum = $derived.by(() => {
     if (secili === null) return null
     const b = cizim.ana.find((x) => x.i === secili)
@@ -236,9 +242,32 @@
     const y = donusum.applyY(b.cy) * px
     const yukseklik = Y * px
     const kartG = Math.min(320, genislik - 24)
-    const sol = Math.max(12, Math.min(genislik - kartG - 12, x - kartG / 2))
-    const altta = y < yukseklik * 0.42
-    return { x, y, sol, kartG, altta, yukseklik }
+    const BOSLUK = 18
+    const KENAR = 8
+    const h = kartY
+    const ustSigar = y - BOSLUK - h >= KENAR
+    const altSigar = y + BOSLUK + h <= yukseklik - KENAR
+    const tercihAlt = y < yukseklik * 0.42
+    const yer: 'ust' | 'alt' | 'yan' =
+      tercihAlt
+        ? altSigar ? 'alt' : ustSigar ? 'ust' : 'yan'
+        : ustSigar ? 'ust' : altSigar ? 'alt' : 'yan'
+    const maxY = yukseklik - 2 * KENAR
+    let sol = Math.max(12, Math.min(genislik - kartG - 12, x - kartG / 2))
+    let ust: number | null = null
+    let alt: number | null = null
+    let koken = `${x - sol}px ${yer === 'alt' ? '0%' : '100%'}`
+    if (yer === 'alt') ust = y + BOSLUK
+    else if (yer === 'ust') alt = yukseklik - y + BOSLUK
+    else {
+      // Yanda: bölgenin sağına, sığmazsa soluna; dikeyde ortalanıp haritanın içine sıkıştırılır
+      const sag = x + 24
+      const soldan = x - 24 - kartG
+      sol = sag + kartG <= genislik - 12 ? sag : soldan >= 12 ? soldan : sol
+      ust = Math.max(KENAR, Math.min(yukseklik - Math.min(h, maxY) - KENAR, y - h / 2))
+      koken = `${sol > x ? '0%' : '100%'} ${y - ust}px`
+    }
+    return { sol, kartG, ust, alt, koken, maxY, altta: yer === 'alt' }
   })
 </script>
 
@@ -340,9 +369,11 @@
           class:altta={kartKonum.altta}
           style:left="{kartKonum.sol}px"
           style:width="{kartKonum.kartG}px"
-          style:top={kartKonum.altta ? `${kartKonum.y + 18}px` : 'auto'}
-          style:bottom={kartKonum.altta ? 'auto' : `${kartKonum.yukseklik - kartKonum.y + 18}px`}
-          style:transform-origin="{kartKonum.x - kartKonum.sol}px {kartKonum.altta ? '0%' : '100%'}"
+          style:top={kartKonum.ust === null ? 'auto' : `${kartKonum.ust}px`}
+          style:bottom={kartKonum.alt === null ? 'auto' : `${kartKonum.alt}px`}
+          style:max-height="{kartKonum.maxY}px"
+          style:transform-origin={kartKonum.koken}
+          bind:offsetHeight={kartY}
           in:scale={{ start: 0.9, duration: sure(260), easing: cubicOut, opacity: 0 }}
           out:fade={{ duration: sure(140) }}
         >
@@ -540,6 +571,8 @@
   .yuzen {
     position: absolute;
     z-index: 2;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .altkart {

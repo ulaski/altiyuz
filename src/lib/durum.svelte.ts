@@ -19,7 +19,7 @@ import { varsayimlar } from '../engine/varsayimlar'
 import { merkezSandalye, tipikSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
-import { partiHaritasi, partiler } from './partiler'
+import { ekPartiler, partiHaritasi, partiler } from './partiler'
 import { ANKET_ORTALAMASI, ANKET_TARIHI } from './varsayilanSenaryo'
 import { anketlerYukle, bolgeVerisiYukle, haritaYukle, type AnketVerisi, type BolgeVerisi } from './veri'
 
@@ -27,6 +27,8 @@ export type Mod = 'projeksiyon' | 'simulasyon'
 
 export interface SimDurumu {
   hedef: Record<string, number>
+  /** "Parti ekle" ile etkinleştirilen ek partiler, eklenme sırasıyla */
+  ekli: string[]
   ittifaklar: IttifakTanimi[]
   baraj: number
   sapma: boolean
@@ -48,20 +50,28 @@ export const PROJEKSIYON_TARIHI = ANKET_TARIHI
 const PROJEKSIYON_TUR = 5000
 const SIM_TUR = 3000
 
-export { partiler, partiHaritasi }
+export { ekPartiler, partiler, partiHaritasi }
 
 function varsayilanSim(): SimDurumu {
   return {
     hedef: { ...ANKET_ORTALAMASI },
+    ekli: [],
     ittifaklar: varsayimlar.ittifaklar.map((i) => ({ ...i, partiler: [...i.partiler] })),
     baraj: varsayimlar.baraj,
     sapma: false,
   }
 }
 
+/** Senaryodaki partiler: projeksiyon partileri, eklenen ek partiler ve en sonda "Diğer" */
+export function simPartileri(s: Pick<SimDurumu, 'ekli'>) {
+  const kalan = partiler.filter((p) => p.taban.tur === 'kalan')
+  const ek = s.ekli.map((id) => ekPartiler.find((p) => p.id === id)).filter((p) => p !== undefined)
+  return [...partiler.filter((p) => p.taban.tur !== 'kalan'), ...ek, ...kalan]
+}
+
 function senaryoOlustur(s: SimDurumu): Senaryo {
   return {
-    partiler,
+    partiler: simPartileri(s),
     ittifaklar: s.ittifaklar.filter((i) => i.partiler.length > 0),
     baraj: s.baraj,
     hedef: s.hedef,
@@ -103,7 +113,7 @@ export function etki(k: KosulluOzet): number {
 
 function simKodla(s: SimDurumu): URLSearchParams {
   const p = new URLSearchParams()
-  p.set('o', partiler.map((x) => `${x.id}_${+(s.hedef[x.id] ?? 0).toFixed(1)}`).join('-'))
+  p.set('o', simPartileri(s).map((x) => `${x.id}_${+(s.hedef[x.id] ?? 0).toFixed(1)}`).join('-'))
   p.set('i', s.ittifaklar.filter((i) => i.partiler.length).map((i) => `${i.id}_${i.partiler.join('.')}`).join('-'))
   p.set('b', String(s.baraj))
   if (s.sapma) p.set('s', '1')
@@ -115,7 +125,9 @@ function simCoz(p: URLSearchParams): SimDurumu | null {
   const s = varsayilanSim()
   for (const parca of p.get('o')!.split('-')) {
     const [id, v] = parca.split('_')
-    if (id in partiHaritasi && Number.isFinite(+v)) s.hedef[id] = Math.max(0, Math.min(100, +v))
+    if (!(id in partiHaritasi) || !Number.isFinite(+v)) continue
+    s.hedef[id] = Math.max(0, Math.min(100, +v))
+    if (ekPartiler.some((e) => e.id === id) && !s.ekli.includes(id)) s.ekli.push(id)
   }
   if (p.has('i') && /^[a-z0-9]+_[a-z.]+(-[a-z0-9]+_[a-z.]+)*$/.test(p.get('i')!)) {
     const bilinen = Object.fromEntries(varsayimlar.ittifaklar.map((i) => [i.id, i.ad]))
@@ -127,7 +139,11 @@ function simCoz(p: URLSearchParams): SimDurumu | null {
       .map((parca) => {
         const [id, liste] = parca.split('_')
         const ad = bilinen[id] ?? `${ceviri.t('sim.yeniIttifak')} ${++n}`
-        return { id, ad, partiler: (liste ?? '').split('.').filter((x) => x in partiHaritasi) }
+        return {
+          id,
+          ad,
+          partiler: (liste ?? '').split('.').filter((x) => partiler.some((p) => p.id === x) || s.ekli.includes(x)),
+        }
       })
     // Bilinen ama URL'de olmayan ittifakları boş olarak geri ekle ki seçicide görünsünler
     for (const i of varsayimlar.ittifaklar)
@@ -217,7 +233,11 @@ class Durum {
   /** Gösterilen olasılıklar eski mi (ilk yükleme ya da simülasyon yeniden hesaplanıyor) */
   bayat = $derived(!this.aktif || (this.mod === 'simulasyon' && this.simHesaplaniyor))
   /** Kullanıcı senaryosundaki oyların toplamı (yüzde) */
-  simToplam = $derived(partiler.reduce((a, p) => a + (this.sim.hedef[p.id] ?? 0), 0))
+  /** Simülasyondaki partiler (eklenen ek partiler dahil) */
+  simPartiler = $derived(simPartileri(this.sim))
+  /** Henüz eklenmemiş ek partiler ("Parti ekle" listesi) */
+  eklenebilir = $derived(ekPartiler.filter((p) => !this.sim.ekli.includes(p.id)))
+  simToplam = $derived(this.simPartiler.reduce((a, p) => a + (this.sim.hedef[p.id] ?? 0), 0))
   /** Tarihsel sapma düğmesinin açıklaması için: puan kaybeden ve kazanan partiler */
   sapmaPartileri = $derived.by(() => {
     const hukumet = partiler.filter((p) => p.hukumet).map((p) => p.kisa)
@@ -312,7 +332,7 @@ class Durum {
     const t = this.simToplam
     if (t <= 0) return
     // Onda bire yuvarla; yuvarlama artığını en büyük partiye ver ki toplam tam 100 olsun
-    const yeni = partiler.map((p) => ({ id: p.id, v: Math.round(((this.sim.hedef[p.id] ?? 0) * 1000) / t) }))
+    const yeni = this.simPartiler.map((p) => ({ id: p.id, v: Math.round(((this.sim.hedef[p.id] ?? 0) * 1000) / t) }))
     const artik = 1000 - yeni.reduce((a, x) => a + x.v, 0)
     yeni.reduce((m, x) => (x.v > m.v ? x : m)).v += artik
     for (const x of yeni) this.sim.hedef[x.id] = x.v / 10
@@ -320,6 +340,29 @@ class Durum {
 
   simSifirla() {
     this.sim = varsayilanSim()
+  }
+
+  /** Ek partiyi simülasyona katar; başlangıç oyu Diğer'den alınır (yetmezse toplam 100'e ölçeklenir) */
+  partiEkle(id: string) {
+    const p = ekPartiler.find((e) => e.id === id)
+    if (!p || this.sim.ekli.includes(id)) return
+    const kalan = partiler.find((x) => x.taban.tur === 'kalan')?.id
+    const diger = kalan ? (this.sim.hedef[kalan] ?? 0) : 0
+    const alinan = Math.min(diger, p.baslangic)
+    if (kalan) this.sim.hedef[kalan] = Math.round((diger - alinan) * 10) / 10
+    this.sim.hedef[id] = p.baslangic
+    this.sim.ekli.push(id)
+    if (alinan < p.baslangic) this.simNormalize()
+  }
+
+  /** Ek partiyi çıkarır; oyu Diğer'e döner, ittifaktan düşer */
+  partiCikar(id: string) {
+    if (!this.sim.ekli.includes(id)) return
+    const kalan = partiler.find((x) => x.taban.tur === 'kalan')?.id
+    if (kalan) this.sim.hedef[kalan] = Math.round(((this.sim.hedef[kalan] ?? 0) + (this.sim.hedef[id] ?? 0)) * 10) / 10
+    delete this.sim.hedef[id]
+    this.sim.ekli = this.sim.ekli.filter((x) => x !== id)
+    for (const i of this.sim.ittifaklar) i.partiler = i.partiler.filter((x) => x !== id)
   }
 
   /** Partiyi bir ittifaka taşır (null: ittifaksız). */

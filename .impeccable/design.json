@@ -563,11 +563,11 @@
     "typographyMeta": {
       "display": {
         "displayName": "Manşet",
-        "purpose": "Ana manşet cümlesi; <em> 850 ağırlık ve %12 mürekkep fosforlu şerit."
+        "purpose": "Şu an kullanılmıyor (manşet kaldırıldı; h1 görünmez)."
       },
       "headline": {
         "displayName": "Orta Manşet",
-        "purpose": "Harita sahnesindeki manşet."
+        "purpose": "Şu an kullanılmıyor."
       },
       "title": {
         "displayName": "Bölüm Başlığı",

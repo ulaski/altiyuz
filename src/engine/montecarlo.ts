@@ -67,30 +67,64 @@ export interface MCSonucu {
   /** Simülasyonun merkez (gürültüsüz) yurt içi hedefi, sapma uygulanmışsa sapmalı hali */
   merkezPay: Float64Array
   /**
-   * Tipik tur: parti sandalyeleri parti ortancalarına karesel uzaklıkça en yakın tur.
-   * Meclis grafiği bu turla çizilir (toplamı tam 600, tutarlı tek bir senaryo).
+   * Temsilî tur (bkz. `tipikTurBul`). Arayüzdeki sandalye sayıları bu turdan okunur: toplamı tam 600,
+   * parti, ittifak ve bölge sayıları birbiriyle tutarlı tek bir meclis.
    */
   tipikTur: number
   /** I × K: tipik turda her bölgenin parti sandalyeleri (meclis noktalarının bölgesi için) */
   tipikBolgeSandalye: Uint8Array
 }
 
-/** Parti ortancalarına en yakın turun sırası (ozet.ts ile aynı yüzdelik yöntemi) */
-export function tipikTurBul(sandalye: Int16Array, tur: number, K: number): number {
+/**
+ * Temsilî tur: arayüzdeki tüm sandalye sayıları (şerit, meclis, tablolar) bu turdan okunur, böylece
+ * toplamı tam 600 olan ve kendi içinde tutarlı tek bir meclis gösterilir.
+ *
+ * Parti ortancaları doğrudan kullanılamaz: barajın kıyısındaki bir parti turların yarısından fazlasında
+ * sıfır alırsa ortancası 0 olur, ama geçtiği turlarda sandalyeleri başka partilerden gelir; ortancaların
+ * toplamı 600 tutmaz. Bu yüzden:
+ *  1. Çoğunluk deseni: turların en az yarısında sandalye alan partiler "girer". Yalnızca bu desene uyan
+ *     turlar aday olur (çok azsa tüm turlar).
+ *  2. Adaylar üzerinde parti ve blok (ittifak) ortancaları alınır.
+ *  3. Parti ve blok toplamlarının bu ortancalara karesel uzaklığı en küçük olan tur seçilir.
+ */
+export function tipikTurBul(sandalye: Int16Array, tur: number, K: number, gruplar: number[][] = []): number {
+  const girdi = new Float64Array(K)
+  for (let s = 0; s < tur; s++) for (let k = 0; k < K; k++) if (sandalye[s * K + k] > 0) girdi[k]++
+  const desen = Array.from(girdi, (v) => v >= tur / 2)
+  let aday: number[] = []
+  for (let s = 0; s < tur; s++) {
+    let uyar = true
+    for (let k = 0; k < K && uyar; k++) if (sandalye[s * K + k] > 0 !== desen[k]) uyar = false
+    if (uyar) aday.push(s)
+  }
+  if (aday.length < Math.max(20, tur * 0.02)) aday = Array.from({ length: tur }, (_, s) => s)
+
+  const n = aday.length
+  const sutun = new Float64Array(n)
   const ortanca = new Float64Array(K)
-  const sutun = new Float64Array(tur)
   for (let k = 0; k < K; k++) {
-    for (let s = 0; s < tur; s++) sutun[s] = sandalye[s * K + k]
+    for (let a = 0; a < n; a++) sutun[a] = sandalye[aday[a] * K + k]
     ortanca[k] = dagilim(sutun).medyan
   }
-  let enIyi = 0
+  const bloklar = gruplar.filter((g) => g.length > 1)
+  const blokToplam = (s: number, g: number[]) => g.reduce((t, k) => t + sandalye[s * K + k], 0)
+  const blokOrtanca = bloklar.map((g) => {
+    for (let a = 0; a < n; a++) sutun[a] = blokToplam(aday[a], g)
+    return dagilim(sutun).medyan
+  })
+
+  let enIyi = aday[0]
   let enKucuk = Infinity
-  for (let s = 0; s < tur; s++) {
+  for (const s of aday) {
     let d = 0
     for (let k = 0; k < K; k++) {
       const f = sandalye[s * K + k] - ortanca[k]
       d += f * f
     }
+    bloklar.forEach((g, b) => {
+      const f = blokToplam(s, g) - blokOrtanca[b]
+      d += f * f
+    })
     if (d < enKucuk) {
       enKucuk = d
       enIyi = s
@@ -233,7 +267,10 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     bolgeOrtSandalye[n] = bolgeToplam[n] / tur
     bolgeBirincilik[n] = birincilik[n] / tur
   }
-  const tipikTur = tipikTurBul(sandalye, tur, K)
+  const gruplar = ittifaklar
+    .map((it) => it.partiler.map((id) => partiler.findIndex((pt) => pt.id === id)).filter((k) => k >= 0))
+    .filter((g) => g.length)
+  const tipikTur = tipikTurBul(sandalye, tur, K, gruplar)
   const tipikBolgeSandalye = bolgeTur.slice(tipikTur * I * K, (tipikTur + 1) * I * K)
   return {
     tipikTur,

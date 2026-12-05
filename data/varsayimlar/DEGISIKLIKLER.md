@@ -2,6 +2,23 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-05 — Simülasyona eklenebilir partiler
+- `ekPartiler` listesi eklendi. Bu partiler anketlerde ayrı ölçülmüyor (son dört ayda Saadet 19, DEVA 3 ankette; diğerleri hiç). Projeksiyonda "Diğer" içinde kalıyorlar. Simülasyonda "Parti ekle" ile etkinleşiyorlar ve başlangıç oyları Diğer'den alınıyor.
+- Hiçbiri 2023'te kendi listesiyle girmediği için bölge sonucu yok. Coğrafi profiller tahmini: oyun bir kısmı her yere eşit dağılıyor, kalanı yakın partilerin 2023 coğrafyasını izliyor.
+
+| Parti | Başlangıç | Her yere eşit | Yakın partilerin 2023 coğrafyası |
+|---|---:|---:|---|
+| Saadet (SP) | %1,2 (anket ortancası) | 0,3 | YRP 0,4 · AK Parti 0,3 |
+| DEVA | %1,1 (anket ortancası) | 0,4 | AK Parti 0,3 · CHP 0,3 |
+| Gelecek (GP) | %0,5 | 0,3 | AK Parti 0,5 · YRP 0,2 |
+| HÜDA PAR | %0,5 | 0,1 | YSP (DEM) 0,5 · AK Parti 0,4 |
+| Demokrat Parti (DP) | %0,5 | 0,4 | İYİ 0,4 · AK Parti 0,2 |
+| TKP | %0,3 | 0,3 | TİP 0,5 · CHP 0,2 |
+| SOL Parti | %0,3 | 0,3 | TİP 0,4 · CHP 0,3 |
+| EMEP | %0,3 | 0,2 | YSP (DEM) 0,4 · TİP 0,4 |
+
+- Renkler mevcut paletle karışmaması için seçildi; parti marka renkleri çoğunlukla kırmızı olduğundan birebir izlenmedi.
+
 ## 2026-12-05 — Projeksiyon gerçek anket ortalamasına bağlandı
 - Elle girilen geçici oy oranlarının yerine `pipeline/scripts/anket/` hattının ürettiği ortalama kullanılıyor (`data/anketler/ozet.json`). 25 Temmuz 2026 sonrası 31 şirketin 72 anketi.
 - Kırılma tarihi `olaylar` içindeki YENİ Parti kuruluşundan (2026-07-24) okunur; ortalama ertesi günden başlar.

@@ -134,6 +134,136 @@
       }
     }
   ],
+  "ekPartiler": [
+    {
+      "id": "sp",
+      "ad": "Saadet Partisi",
+      "kisa": "SP",
+      "renk": "#1F6F5C",
+      "baslangic": 1.2,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.3,
+        "donorler": {
+          "yrp": 0.4,
+          "akp": 0.3
+        }
+      },
+      "$not": "Milli Görüş çizgisi; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,2)."
+    },
+    {
+      "id": "deva",
+      "ad": "Demokrasi ve Atılım Partisi",
+      "kisa": "DEVA",
+      "renk": "#5C6BC0",
+      "baslangic": 1.1,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.4,
+        "donorler": {
+          "akp": 0.3,
+          "chp": 0.3
+        }
+      },
+      "$not": "Merkez sağ, eski AK Parti kadroları; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,1)."
+    },
+    {
+      "id": "gelecek",
+      "ad": "Gelecek Partisi",
+      "kisa": "GP",
+      "renk": "#19A7A0",
+      "baslangic": 0.5,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.3,
+        "donorler": {
+          "akp": 0.5,
+          "yrp": 0.2
+        }
+      },
+      "$not": "Eski AK Parti kadroları, muhafazakâr; 2023'te CHP listesinden girdi."
+    },
+    {
+      "id": "hudapar",
+      "ad": "Hür Dava Partisi",
+      "kisa": "HÜDA PAR",
+      "renk": "#8A9A2B",
+      "baslangic": 0.5,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.1,
+        "donorler": {
+          "ysp": 0.5,
+          "akp": 0.4
+        }
+      },
+      "$not": "Muhafazakâr Kürt seçmen, Güneydoğu'da yoğun; 2023'te AK Parti listesinden girdi."
+    },
+    {
+      "id": "dp",
+      "ad": "Demokrat Parti",
+      "kisa": "DP",
+      "renk": "#C9A227",
+      "baslangic": 0.5,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.4,
+        "donorler": {
+          "iyi": 0.4,
+          "akp": 0.2
+        }
+      },
+      "$not": "Merkez sağ; 2023'te İYİ Parti listesinden girdi."
+    },
+    {
+      "id": "tkp",
+      "ad": "Türkiye Komünist Partisi",
+      "kisa": "TKP",
+      "renk": "#D84315",
+      "baslangic": 0.3,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.3,
+        "donorler": {
+          "tip": 0.5,
+          "chp": 0.2
+        }
+      },
+      "$not": "Sol; kentlerde ve kıyı illerinde."
+    },
+    {
+      "id": "sol",
+      "ad": "Sol Parti",
+      "kisa": "SOL",
+      "renk": "#F06292",
+      "baslangic": 0.3,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.3,
+        "donorler": {
+          "tip": 0.4,
+          "chp": 0.3
+        }
+      },
+      "$not": "Sol; kentlerde ve kıyı illerinde."
+    },
+    {
+      "id": "emep",
+      "ad": "Emek Partisi",
+      "kisa": "EMEP",
+      "renk": "#C2185B",
+      "baslangic": 0.3,
+      "taban": {
+        "tur": "yeni",
+        "duz": 0.2,
+        "donorler": {
+          "ysp": 0.4,
+          "tip": 0.4
+        }
+      },
+      "$not": "Sol; 2023'te Yeşil Sol Parti listesinden girdi."
+    }
+  ],
   "ittifaklar": [
     {
       "id": "cumhur",
@@ -185,6 +315,7 @@
     "theta: bölgesel olarak yoğun partilerde oy kazancının partinin zaten güçlü olduğu yerlere yönelme derecesi (0 = saf geçiş modeli). Araştırma önerisi: DEM ve TİP için 0,5.",
     "hukumet: Monte Carlo'daki ortak 'hükümet bloğu' anket hatası faktörü için işaret. İttifaktan bağımsızdır.",
     "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
-    "İttifaklar varsayımdır (2023 yapısı, CHP yerine YEP). Gelişmelere göre güncellenecek."
+    "İttifaklar varsayımdır (2023 yapısı, CHP yerine YEP). Gelişmelere göre güncellenecek.",
+    "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Yalnızca simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok."
   ]
 }

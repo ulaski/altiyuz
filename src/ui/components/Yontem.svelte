@@ -1,10 +1,14 @@
 <script lang="ts">
-  import { t } from '../../lib/i18n.svelte'
+  import { durum, PROJEKSIYON_TARIHI } from '../../lib/durum.svelte'
+  import { ceviri, t } from '../../lib/i18n.svelte'
 </script>
 
 <footer class="yontem">
   <h2 class="bolum-baslik">{t('yontem.baslik')}</h2>
   <p>{t('yontem.metin')}</p>
+  <p class="tarih">
+    {t('ozet.tarih', { tarih: ceviri.tarih(PROJEKSIYON_TARIHI), tur: ceviri.sayi(durum.projeksiyon?.mc.tur ?? 5000) })}
+  </p>
 </footer>
 
 <style>
