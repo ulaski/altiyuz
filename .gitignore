@@ -33,3 +33,6 @@ __pycache__/
 
 # Büyük ham harita dosyaları (pipeline/scripts/fetch_geo.sh ile indirilir)
 data/raw/geo/
+
+# Playwright MCP anlık görüntüleri
+.playwright-mcp/

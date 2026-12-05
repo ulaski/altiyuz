@@ -1,0 +1,211 @@
+/**
+ * Monte Carlo sandalye simülasyonu.
+ * Parametreler ve kalibrasyon: docs/arastirma/oy-modeli-raporu.md §6.3 ve §7.4
+ *
+ * Her turda:
+ * 1. Ulusal şok (log-odds, t₅): parti başına bağımsız + hükümet bloğu ortak faktörü
+ * 2. Bölünen partilerin coğrafi profil belirsizliği (η)
+ * 3. Geçiş modeliyle bölgelere dağıtım
+ * 4. Coğrafi şok: NUTS-1 bölgesi + seçim bölgesi
+ * 5. Ulusal toplamlara yeniden merkezleme
+ * 6. Baraj ve D'Hondt
+ */
+import { akis, yenidenMerkezle } from './akis'
+import { hedefDizisi } from './projeksiyon'
+import { expit, logit, Rastgele } from './rastgele'
+import { sandalyeDagit } from './sandalye'
+import { yapisal, type Taban23 } from './taban'
+import type { PartiTanimi, Senaryo } from './tipler'
+
+export interface MCSecenekleri {
+  /** Tur sayısı */
+  tur?: number
+  tohum?: number
+  /** Ulusal anket hatası çarpanı: 0,5 düşük, 1 orta, 1,5 yüksek */
+  belirsizlik?: number
+  /**
+   * Tarihsel anket sapmasını uygula: ana muhalefet partisi (hükümet dışındaki en büyük
+   * parti) −2 puan, hükümet bloğu +2 puan. Türkiye'de son 4 seçimde gözlenen ortalama
+   * sapma. Varsayılan kapalı; resmî projeksiyonda kullanılmaz.
+   */
+  tarihselSapma?: boolean
+  /** İlerleme bildirimi (tamamlanan tur sayısı) */
+  ilerleme?: (tamamlanan: number) => void
+}
+
+/** Kalibre edilmiş model parametreleri (log-odds ölçeği) */
+export const MC_PARAMETRELERI = {
+  /** Ulusal parti şoku: σ_k = min(0,6; a / √(T(1−T))) */
+  a: 0.05,
+  sigmaMaks: 0.6,
+  /** Hükümet bloğu ortak faktörü */
+  sigmaBlok: 0.08,
+  /** NUTS-1 bölgesel şok: büyük (≥%20) / orta (%5–20) / küçük ya da yeni */
+  sigmaBolge: [0.08, 0.15, 0.3],
+  /** Seçim bölgesi şoku, aynı sınıflar */
+  sigmaSecimBolgesi: [0.18, 0.35, 0.5],
+  /** Bölünen partilerin coğrafi eğim belirsizliği η ~ N(0, σ) */
+  sigmaBolunmeEgimi: 0.3,
+  /** Tarihsel sapma (puan) */
+  sapmaPuan: 2,
+} as const
+
+export interface MCSonucu {
+  partiler: string[]
+  tur: number
+  /** tur × K: her turdaki parti sandalyeleri */
+  sandalye: Int16Array
+  /** tur × K: barajı geçti mi */
+  gecti: Uint8Array
+  /** tur × K: toplam (yurt içi + yurt dışı) oy payı */
+  toplamPay: Float32Array
+  /** I × K: ortalama bölge sandalyesi */
+  bolgeOrtSandalye: Float32Array
+  /** I × K: bölgede birinci olma olasılığı */
+  bolgeBirincilik: Float32Array
+  /** Simülasyonun merkez (gürültüsüz) yurt içi hedefi, sapma uygulanmışsa sapmalı hali */
+  merkezPay: Float64Array
+}
+
+/** Parti şok sınıfı: 0 büyük, 1 orta, 2 küçük ya da profili tahmini yeni parti */
+function sinif(pt: PartiTanimi, T: number): number {
+  if (pt.taban.tur === 'yeni') return 2
+  if (T >= 0.2) return 0
+  if (T >= 0.05) return 1
+  return 2
+}
+
+/** Tarihsel sapmayı merkez hedefe uygular (toplam korunur). */
+export function sapmaUygula(partiler: PartiTanimi[], T: Float64Array, puan: number): Float64Array {
+  const out = T.slice()
+  const d = puan / 100
+  let muhalefet = -1
+  partiler.forEach((pt, k) => {
+    if (!pt.hukumet && pt.taban.tur !== 'kalan' && (muhalefet < 0 || T[k] > T[muhalefet])) muhalefet = k
+  })
+  const hukumet = partiler.map((pt, k) => (pt.hukumet ? k : -1)).filter((k) => k >= 0)
+  const hToplam = hukumet.reduce((a, k) => a + T[k], 0)
+  if (muhalefet < 0 || hToplam <= 0) return out
+  const kesinti = Math.min(d, out[muhalefet] * 0.5)
+  out[muhalefet] -= kesinti
+  for (const k of hukumet) out[k] += (kesinti * T[k]) / hToplam
+  return out
+}
+
+export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekleri = {}): MCSonucu {
+  const { tur = 5000, tohum = 20261205, belirsizlik = 1, tarihselSapma = false, ilerleme } = secenek
+  const P = MC_PARAMETRELERI
+  const { partiler, ittifaklar } = senaryo
+  const K = partiler.length
+  const I = taban.I
+  const R = I + 1
+  const nBolge = taban.nutsKodlari.length
+  const rng = new Rastgele(tohum)
+
+  let T = hedefDizisi(senaryo)
+  if (tarihselSapma) T = sapmaUygula(partiler, T, P.sapmaPuan)
+
+  const theta = new Float64Array(K)
+  const blokIsareti = new Float64Array(K)
+  const sigmaUlusal = new Float64Array(K)
+  const sigmaR = new Float64Array(K)
+  const sigmaD = new Float64Array(K)
+  partiler.forEach((pt, k) => {
+    theta[k] = pt.theta ?? 0
+    blokIsareti[k] = pt.taban.tur === 'kalan' ? 0 : pt.hukumet ? 1 : -1
+    const t = Math.min(Math.max(T[k], 1e-4), 1 - 1e-4)
+    sigmaUlusal[k] = Math.min(P.sigmaMaks, P.a / Math.sqrt(t * (1 - t))) * belirsizlik
+    const c = sinif(pt, T[k])
+    sigmaR[k] = P.sigmaBolge[c]
+    sigmaD[k] = P.sigmaSecimBolgesi[c]
+  })
+  const bolunenler = partiler.filter((pt) => pt.taban.tur === 'bolunme').map((pt) => pt.id)
+
+  const sandalye = new Int16Array(tur * K)
+  const gecti = new Uint8Array(tur * K)
+  const toplamPay = new Float32Array(tur * K)
+  const bolgeToplam = new Float64Array(I * K)
+  const birincilik = new Float64Array(I * K)
+
+  const Ts = new Float64Array(K)
+  const u = new Float64Array(nBolge * K)
+  const egim: Record<string, number> = {}
+
+  for (let s = 0; s < tur; s++) {
+    // 1) Ulusal şok
+    const z0 = rng.t5()
+    let toplam = 0
+    for (let k = 0; k < K; k++) {
+      if (T[k] <= 0) {
+        Ts[k] = 0
+        continue
+      }
+      const e = blokIsareti[k] * P.sigmaBlok * belirsizlik * z0 + sigmaUlusal[k] * rng.t5()
+      Ts[k] = expit(logit(T[k]) + e)
+      toplam += Ts[k]
+    }
+    for (let k = 0; k < K; k++) Ts[k] /= toplam
+
+    // 2) Bölünme eğimi
+    for (const id of bolunenler) egim[id] = P.sigmaBolunmeEgimi * rng.normal()
+
+    // 3) Yapısal adım + akış
+    const p0 = yapisal(taban, partiler, Ts, egim)
+    const p = akis(p0, R, K, taban.w, Ts, theta)
+
+    // 4) Coğrafi şok (yalnızca yurt içi bölgeler)
+    for (let r = 0; r < nBolge; r++) for (let k = 0; k < K; k++) u[r * K + k] = sigmaR[k] * rng.normal()
+    for (let i = 0; i < I; i++) {
+      const r = taban.nuts[i]
+      let satir = 0
+      for (let k = 0; k < K; k++) {
+        const v = p[i * K + k]
+        if (v <= 0) continue
+        const q = expit(logit(v) + u[r * K + k] + sigmaD[k] * rng.normal())
+        p[i * K + k] = q
+        satir += q
+      }
+      for (let k = 0; k < K; k++) p[i * K + k] /= satir
+    }
+
+    // 5) Ulusal toplamlara yeniden merkezleme
+    yenidenMerkezle(p, R, K, taban.w, Ts, 3)
+
+    // 6) Baraj + D'Hondt
+    const sonuc = sandalyeDagit({
+      p, K, w: taban.w, A: taban.A, sandalye: taban.sandalye,
+      partiler, ittifaklar, baraj: senaryo.baraj / 100,
+    })
+    for (let k = 0; k < K; k++) {
+      sandalye[s * K + k] = sonuc.sandalye[k]
+      gecti[s * K + k] = sonuc.gecti[k]
+      toplamPay[s * K + k] = sonuc.toplamPay[k]
+    }
+    for (let i = 0; i < I; i++) {
+      let enIyi = 0
+      for (let k = 0; k < K; k++) {
+        bolgeToplam[i * K + k] += sonuc.bolgeSandalye[i * K + k]
+        if (p[i * K + k] > p[i * K + enIyi]) enIyi = k
+      }
+      birincilik[i * K + enIyi] += 1
+    }
+    if (ilerleme && (s + 1) % 500 === 0) ilerleme(s + 1)
+  }
+
+  const bolgeOrtSandalye = new Float32Array(I * K)
+  const bolgeBirincilik = new Float32Array(I * K)
+  for (let n = 0; n < I * K; n++) {
+    bolgeOrtSandalye[n] = bolgeToplam[n] / tur
+    bolgeBirincilik[n] = birincilik[n] / tur
+  }
+  return {
+    partiler: partiler.map((pt) => pt.id),
+    tur,
+    sandalye,
+    gecti,
+    toplamPay,
+    bolgeOrtSandalye,
+    bolgeBirincilik,
+    merkezPay: T,
+  }
+}

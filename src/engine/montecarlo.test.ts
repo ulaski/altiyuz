@@ -1,0 +1,142 @@
+import { describe, expect, it } from 'vitest'
+import { simuleEt, sapmaUygula } from './montecarlo'
+import { hesapla, hedefDizisi } from './projeksiyon'
+import { blokOzeti, kosulluOzet, partiOzetleri } from './ozet'
+import { Rastgele } from './rastgele'
+import { tabanHazirla } from './taban'
+import type { Senaryo } from './tipler'
+import { varsayimlar } from './varsayimlar'
+import { anket20261205, ittifaklar2023, partiler2023, veri } from './yardimci.test-util'
+
+describe('rastgele sayı üreteci', () => {
+  it('aynı tohum aynı diziyi verir', () => {
+    const a = new Rastgele(42)
+    const b = new Rastgele(42)
+    for (let i = 0; i < 100; i++) expect(a.duzgun()).toBe(b.duzgun())
+  })
+
+  it('normal ve t5 birim varyanslı', () => {
+    const r = new Rastgele(7)
+    const n = 200_000
+    for (const f of [() => r.normal(), () => r.t5()]) {
+      let s = 0
+      let s2 = 0
+      for (let i = 0; i < n; i++) {
+        const v = f()
+        s += v
+        s2 += v * v
+      }
+      expect(Math.abs(s / n)).toBeLessThan(0.01)
+      expect(s2 / n).toBeGreaterThan(0.95)
+      expect(s2 / n).toBeLessThan(1.05)
+    }
+  })
+})
+
+describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karşılaştırma)', () => {
+  // Rapor: girdi = 2023 gerçek yurt içi payları; AKP medyan 266 (224–300), P(Cumhur ≥ 301) = 0,80
+  const taban = tabanHazirla(veri, { ortakListeDuzelt: false })
+  const hedef = Object.fromEntries(veri.partiler.map((p, k) => [p, taban.B23[k]]))
+  const partiler = partiler2023.map((p) => (['akp', 'mhp', 'yrp', 'bbp'].includes(p.id) ? { ...p, hukumet: true } : p))
+  const senaryo: Senaryo = { partiler, ittifaklar: ittifaklar2023, baraj: 7, hedef }
+  const mc = simuleEt(senaryo, taban, { tur: 2000 })
+  const oz = Object.fromEntries(partiOzetleri(mc).map((o) => [o.id, o]))
+
+  it('her turda 600 sandalye dağıtılır', () => {
+    const K = mc.partiler.length
+    for (let s = 0; s < mc.tur; s++) {
+      let t = 0
+      for (let k = 0; k < K; k++) t += mc.sandalye[s * K + k]
+      expect(t).toBe(600)
+    }
+  })
+
+  it('AKP medyanı ve aralığı raporla uyumlu', () => {
+    expect(oz.akp.sandalye.medyan).toBeGreaterThan(255)
+    expect(oz.akp.sandalye.medyan).toBeLessThan(277)
+    expect(oz.akp.sandalye.ust - oz.akp.sandalye.alt).toBeGreaterThan(50)
+    expect(oz.akp.sandalye.ust - oz.akp.sandalye.alt).toBeLessThan(110)
+  })
+
+  it('Cumhur çoğunluk olasılığı raporla uyumlu ve gerçek sonuç (323) dağılımın içinde', () => {
+    const c = blokOzeti(mc, ['akp', 'mhp', 'yrp', 'bbp'])
+    expect(c.olasilik[301]).toBeGreaterThan(0.65)
+    expect(c.olasilik[301]).toBeLessThan(0.92)
+    expect(c.sandalye.alt).toBeLessThan(323)
+    expect(c.sandalye.ust).toBeGreaterThan(323)
+  })
+
+  it('ulusal pay belirsizliği raporla aynı büyüklükte (AKP SD ≈ 2,9 puan)', () => {
+    const K = mc.partiler.length
+    const k = mc.partiler.indexOf('akp')
+    let s = 0
+    let s2 = 0
+    for (let t = 0; t < mc.tur; t++) {
+      const v = mc.toplamPay[t * K + k] * 100
+      s += v
+      s2 += v * v
+    }
+    const sd = Math.sqrt(s2 / mc.tur - (s / mc.tur) ** 2)
+    expect(sd).toBeGreaterThan(2.0)
+    expect(sd).toBeLessThan(4.0)
+  })
+})
+
+describe('Monte Carlo — 2026 senaryosu', () => {
+  const taban = tabanHazirla(veri)
+  const senaryo: Senaryo = {
+    partiler: varsayimlar.partiler,
+    ittifaklar: varsayimlar.ittifaklar,
+    baraj: varsayimlar.baraj,
+    hedef: anket20261205,
+  }
+
+  it('aynı tohumla tekrarlanabilir', () => {
+    const a = simuleEt(senaryo, taban, { tur: 200, tohum: 1 })
+    const b = simuleEt(senaryo, taban, { tur: 200, tohum: 1 })
+    expect(Array.from(a.sandalye)).toEqual(Array.from(b.sandalye))
+  })
+
+  it('MC medyanları deterministik projeksiyona yakın', () => {
+    const mc = simuleEt(senaryo, taban, { tur: 1500 })
+    const det = hesapla(senaryo, taban)
+    const oz = partiOzetleri(mc)
+    for (const id of ['akp', 'yep', 'dem']) {
+      const k = det.partiler.indexOf(id)
+      const o = oz.find((x) => x.id === id)!
+      expect(Math.abs(o.sandalye.medyan - det.sandalye[k]), id).toBeLessThan(15)
+    }
+  })
+
+  it('tek başına kalan CHP ve İYİ için baraj belirsizliği ve koşullu sonuçlar', () => {
+    // Araştırma prototipi: Cumhur = AKP + MHP, diğerleri tek başına → P(İYİ ≥ 7) ≈ 0,63, P(CHP ≥ 7) ≈ 0,27
+    const yalniz: Senaryo = { ...senaryo, ittifaklar: [{ id: 'cumhur', ad: 'Cumhur', partiler: ['akp', 'mhp'] }] }
+    const mc = simuleEt(yalniz, taban, { tur: 2000 })
+    const oz = Object.fromEntries(partiOzetleri(mc).map((o) => [o.id, o]))
+    expect(oz.iyi.pGecti).toBeGreaterThan(0.45)
+    expect(oz.iyi.pGecti).toBeLessThan(0.8)
+    expect(oz.chp.pGecti).toBeGreaterThan(0.12)
+    expect(oz.chp.pGecti).toBeLessThan(0.42)
+    const k = kosulluOzet(mc, 'iyi', ['akp', 'mhp'])
+    expect(k.gecerse && k.gecmezse).toBeTruthy()
+    // İYİ barajı geçemezse onun oyları sandalyeye dönüşmez → Cumhur'un çoğunluk olasılığı artar
+    expect(k.gecmezse!.olasilik[301]).toBeGreaterThan(k.gecerse!.olasilik[301])
+  })
+
+  it('tarihsel sapma hükümet bloğunu güçlendirir, toplamı korur', () => {
+    const T = hedefDizisi(senaryo)
+    const S = sapmaUygula(senaryo.partiler, T, 2)
+    expect(S.reduce((a, v) => a + v, 0)).toBeCloseTo(1, 12)
+    const yep = senaryo.partiler.findIndex((p) => p.id === 'yep')
+    expect(T[yep] - S[yep]).toBeCloseTo(0.02, 12)
+    const a = blokOzeti(simuleEt(senaryo, taban, { tur: 800 }), ['akp', 'mhp', 'yrp', 'bbp'])
+    const b = blokOzeti(simuleEt(senaryo, taban, { tur: 800, tarihselSapma: true }), ['akp', 'mhp', 'yrp', 'bbp'])
+    expect(b.sandalye.medyan).toBeGreaterThan(a.sandalye.medyan)
+  })
+
+  it('5000 tur makul sürede biter', () => {
+    const t0 = performance.now()
+    simuleEt(senaryo, taban, { tur: 5000 })
+    expect(performance.now() - t0).toBeLessThan(8000)
+  })
+})
