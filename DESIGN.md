@@ -315,7 +315,7 @@ Taş yüzey rayında 3 px iç boşluk, iki eşit parça ("Altıyüz Projeksiyonu
 - **Atıf:** Haritanın altında `--t-12` soluk gri "© OpenStreetMap katkıda bulunanlar" (ODbL gereği zorunlu).
 
 ### Bölge Kartı (`BolgeKarti`)
-Başlık (`--t-17`, 750), altında ikincil gri bilgi satırı, sağ üstte 44 px kapat düğmesi. Bölgenin sandalyeleri 14 px parti renkli noktalar olarak 320 ms'de ölçeklenerek belirir; altında iki sütunlu parti listesi (10 px kare, ad, sayı).
+Başlık (`--t-17`, 750), altında ikincil gri bilgi satırı, sağ üstte 44 px kapat düğmesi. Bölgenin sandalyeleri 14 px parti renkli noktalar olarak 320 ms'de ölçeklenerek belirir; altında iki sütunlu parti listesi (10 px kare, ad, sayı). Noktalar ve sayılar meclis grafiğiyle aynı temsilî simülasyonun o bölgedeki sandalyeleridir; bölge tablosu bunu "Sandalye" sütununda yazar, simülasyon ortalamasını altında "ort." olarak ikincil gösterir.
 
 ### Sonuç Şeridi (`SonucSeridi`)
 12 px yüksek, 4 px köşeli, partiler arasında 1 px boşluklu 600 sandalyelik yatay çubuk; 301'de 2 px mürekkep eşik çizgisi. Altında blok toplamları; çoğunluğu alan blok 2 px alt çizgiyle işaretlenir (renkle değil).
@@ -323,7 +323,7 @@ Başlık (`--t-17`, 750), altında ikincil gri bilgi satırı, sağ üstte 44 px
 ### Meclis (`Meclis`, `MeclisBolumu`)
 600 koltuklu yarım daire; koltuk renkleri 240 ms'de geçer. 301 eşiği 1,6 px düz mürekkep çizgi, 360 ve 400 eşikleri noktalı ve %55 opak. Ortada toplam (800, 30 px). Sıra veriden gelir: bloklar ve blok içi partiler sandalyeye göre büyükten küçüğe; hiçbir parti elle öne alınmaz.
 
-**The Tek Meclis Rule.** Sayfadaki bütün sandalye sayıları (şerit, meclis, parti tablosu, çoğunluk tablosundaki blok sayısı) aynı temsilî simülasyondan okunur; toplamı her zaman 600'dür ve hiçbir yerde başka bir sayı yazmaz. Aralıklar ve olasılıklar tüm simülasyonlardan gelir. Ortanca yalnızca dağılımı anlatan yerlerde (Dağılım histogramı, koşullu sonuçlar) "ortanca" etiketiyle yazılır.
+**The Tek Meclis Rule.** Sayfadaki bütün sandalye sayıları (şerit, meclis, parti tablosu, çoğunluk tablosundaki blok sayısı, bölge kartı noktaları ve bölge tablosundaki "Sandalye" sütunu) aynı temsilî simülasyondan okunur; toplamı her zaman 600'dür ve hiçbir yerde başka bir sayı yazmaz. Aralıklar ve olasılıklar tüm simülasyonlardan gelir. Ortanca yalnızca dağılımı anlatan yerlerde (Dağılım histogramı, koşullu sonuçlar) "ortanca" etiketiyle yazılır.
 
 Koltuklar temsilî turun gerçek bölge dağılımını taşır (`koltukBolgeleri`); parti içinde aynı bölgenin koltukları yan yana durur.
 - Fareyle üstüne gelince ya da dokununca mürekkep zeminli bir ipucu açılır: "TİP · İstanbul III · Bu bölgeden 1 vekil · partinin toplamı 6".

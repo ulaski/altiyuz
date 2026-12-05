@@ -1,7 +1,8 @@
 <script lang="ts">
   /**
    * Haritada seçilen bölge için mini kart: bölgenin milletvekilleri nokta nokta, partilere göre.
-   * Noktalar beklenen sandalyelerin en büyük kalan yöntemiyle bölge sandalye sayısına yuvarlanmasıdır.
+   * Noktalar meclis grafiğindeki temsilî simülasyonun bu bölgedeki sandalyeleridir; böylece bütün bölge
+   * kartlarının toplamı meclis grafiğini verir. Birincilik ihtimali tüm simülasyonlardan.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { partiAd, partiKisa } from '../../lib/gorunum'
@@ -13,32 +14,21 @@
 
   const dagilim = $derived.by(() => {
     const oz = durum.aktif
-    const m = durum.aktifMerkez
-    const n = bolge.sandalye
-    let ids: string[] = []
-    let beklenen: number[] = []
-    let birinci: number[] = []
-    if (oz) {
-      const K = oz.mc.partiler.length
-      ids = oz.mc.partiler
-      beklenen = ids.map((_, k) => oz.mc.bolgeOrtSandalye[i * K + k])
-      birinci = ids.map((_, k) => oz.mc.bolgeBirincilik[i * K + k])
-    } else if (m) {
-      const K = m.partiler.length
-      ids = m.partiler
-      beklenen = ids.map((_, k) => m.bolgeSandalye[i * K + k])
-      birinci = ids.map(() => NaN)
-    }
-    const taban = beklenen.map(Math.floor)
-    let kalan = n - taban.reduce((a, b) => a + b, 0)
-    const sira = beklenen.map((v, k) => k).sort((a, b) => beklenen[b] - Math.floor(beklenen[b]) - (beklenen[a] - Math.floor(beklenen[a])))
-    for (const k of sira) {
-      if (kalan <= 0) break
-      taban[k]++
-      kalan--
-    }
-    return ids
-      .map((id, k) => ({ id, vekil: taban[k], beklenen: beklenen[k], birinci: birinci[k] }))
+    // Milletvekilleri meclis grafiğiyle aynı temsilî simülasyondan (bölge toplamları parti toplamlarını verir)
+    const temsili = durum.aktifBolgeSandalye
+    if (!temsili) return []
+    const K = temsili.partiler.length
+    const Km = oz?.mc.partiler.length ?? 0
+    return temsili.partiler
+      .map((id, k) => {
+        const km = oz ? oz.mc.partiler.indexOf(id) : -1
+        return {
+          id,
+          vekil: temsili.v[i * K + k],
+          beklenen: km >= 0 ? oz!.mc.bolgeOrtSandalye[i * Km + km] : temsili.v[i * K + k],
+          birinci: km >= 0 ? oz!.mc.bolgeBirincilik[i * Km + km] : NaN,
+        }
+      })
       .filter((p) => p.vekil > 0 || p.birinci >= 0.05)
       .sort((a, b) => b.vekil - a.vekil || b.beklenen - a.beklenen)
   })

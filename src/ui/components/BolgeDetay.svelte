@@ -11,21 +11,26 @@
   const satirlar = $derived.by(() => {
     const oz = durum.aktif
     const m = durum.aktifMerkez
+    const temsili = durum.aktifBolgeSandalye
     if (!m) return []
+    const Kt = temsili?.partiler.length ?? 0
     const K = m.partiler.length
     return m.partiler
       .map((id, k) => {
         const kk = oz ? oz.mc.partiler.indexOf(id) : -1
         const Km = oz ? oz.mc.partiler.length : 0
+        const kt = temsili ? temsili.partiler.indexOf(id) : -1
         return {
           id,
           pay: m.bolgePay[i * K + k],
+          // Meclis grafiğindeki temsilî simülasyonun bu bölgedeki sandalyesi
+          vekil: kt >= 0 ? temsili!.v[i * Kt + kt] : 0,
           beklenen: oz && kk >= 0 ? oz.mc.bolgeOrtSandalye[i * Km + kk] : m.bolgeSandalye[i * K + k],
           birinci: oz && kk >= 0 ? oz.mc.bolgeBirincilik[i * Km + kk] : NaN,
         }
       })
-      .filter((s) => s.beklenen >= 0.05 || s.pay >= 0.03)
-      .sort((a, b) => b.beklenen - a.beklenen || b.pay - a.pay)
+      .filter((s) => s.vekil > 0 || s.beklenen >= 0.05 || s.pay >= 0.03)
+      .sort((a, b) => b.vekil - a.vekil || b.beklenen - a.beklenen || b.pay - a.pay)
   })
 </script>
 
@@ -43,7 +48,7 @@
       <tr>
         <th scope="col"><span class="gorunmez">{t('partiler.parti')}</span></th>
         <th scope="col">{t('bolge.oy')}</th>
-        <th scope="col">{t('bolge.beklenen')}</th>
+        <th scope="col">{t('bolge.vekil')}</th>
         <th scope="col">{t('bolge.birincilik')}</th>
       </tr>
     </thead>
@@ -54,7 +59,10 @@
             ><i style:background={partiHaritasi[s.id]?.renk}></i><PartiAdi id={s.id} {kisa} /></th
           >
           <td>{ceviri.yuzdeEtiket(s.pay, 1)}</td>
-          <td class="guclu">{ceviri.sayi(s.beklenen, 1)}</td>
+          <td class="guclu">
+            {s.vekil}
+            <small>{t('bolge.ortalama', { s: ceviri.sayi(s.beklenen, 1) })}</small>
+          </td>
           <td>{Number.isNaN(s.birinci) ? '–' : ceviri.yuzdeEtiket(s.birinci)}</td>
         </tr>
       {/each}
@@ -132,5 +140,13 @@
   td.guclu {
     color: var(--murekkep);
     font-weight: 700;
+    line-height: 1.15;
+  }
+
+  td small {
+    display: block;
+    font-size: var(--t-12);
+    font-weight: 400;
+    color: var(--ikincil);
   }
 </style>
