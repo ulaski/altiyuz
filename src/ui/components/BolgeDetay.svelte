@@ -4,7 +4,7 @@
   import { ceviri, t } from '../../lib/i18n.svelte'
   import PartiAdi from './PartiAdi.svelte'
 
-  let { i }: { i: number } = $props()
+  let { i, kisa = false, baslikli = true }: { i: number; kisa?: boolean; baslikli?: boolean } = $props()
 
   const bolge = $derived(durum.veri!.bolgeler[i])
 
@@ -30,12 +30,14 @@
 </script>
 
 <div class="detay">
+  {#if baslikli}
   <div class="ust">
     <div>
       <h3>{bolge.ad}</h3>
       <p>{t('bolge.sandalye', { s: bolge.sandalye })}</p>
     </div>
   </div>
+  {/if}
   <table>
     <thead>
       <tr>
@@ -49,7 +51,7 @@
       {#each satirlar as s (s.id)}
         <tr>
           <th scope="row"
-            ><i style:background={partiHaritasi[s.id]?.renk}></i><PartiAdi id={s.id} /></th
+            ><i style:background={partiHaritasi[s.id]?.renk}></i><PartiAdi id={s.id} {kisa} /></th
           >
           <td>{ceviri.yuzdeEtiket(s.pay, 1)}</td>
           <td class="guclu">{ceviri.sayi(s.beklenen, 1)}</td>

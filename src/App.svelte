@@ -47,6 +47,13 @@
     }
   }
 
+  /* Geniş ekranda sabit kabuk: sayfa kaymaz, yalnızca sağ panel kayar */
+  @media (min-width: 1024px) {
+    .icerik {
+      padding-bottom: 0;
+    }
+  }
+
   .hata {
     display: flex;
     gap: 12px;

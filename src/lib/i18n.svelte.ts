@@ -41,7 +41,8 @@ const tr = {
   'cogunluk.aralik': "10 simülasyondan 9'unda {alt}–{ust}",
 
   'meclis.baslik': 'Meclis dağılımı',
-  'meclis.aciklama': "Her nokta bir sandalye. Gösterilen, tahmine en yakın tek simülasyon; toplamı her zaman 600.",
+  'meclis.aciklama': "Her nokta bir sandalye; üstüne gelince ya da dokununca milletvekilinin seçim bölgesi görünür. Gösterilen, tahmine en yakın tek simülasyon; toplamı her zaman 600.",
+  'meclis.ipucuSayi': 'Bu bölgeden {n} vekil · partinin toplamı {toplam}',
   'meclis.cizgi': '{e} sandalye',
 
   'harita.baslik': 'Seçim bölgeleri',
@@ -156,7 +157,8 @@ const en: Record<Anahtar, string> = {
   'cogunluk.aralik': "9 in 10 simulations: {alt}–{ust}",
 
   'meclis.baslik': 'Parliament',
-  'meclis.aciklama': "Each dot is a seat. Shown is the single simulation closest to the forecast; it always sums to 600.",
+  'meclis.aciklama': "Each dot is a seat; hover or tap to see the MP's electoral district. Shown is the single simulation closest to the forecast; it always sums to 600.",
+  'meclis.ipucuSayi': '{n} from this district · {toplam} in total',
   'meclis.cizgi': '{e} seats',
 
   'harita.baslik': 'Electoral districts',

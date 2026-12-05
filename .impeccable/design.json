@@ -779,7 +779,7 @@
       "Tek mürekkep tonunda monokrom arayüz; renk yalnızca partilere ait.",
       "Parti renkleri siyasi konumu kodlar ve her zaman etiketle birlikte gelir.",
       "Public Sans Variable, tablo hizalı rakamlar, ince ayarlı ağırlıklar (600–850).",
-      "Harita önde: telefonda tek sütun, geniş ekranda yapışkan harita sahnesi + 440 px sonuç çubuğu.",
+      "Harita önde: telefonda tek sütun, geniş ekranda sabit kabuk (harita panosu yerinde durur) + 440 px kendi içinde kayan sonuç paneli.",
       "En az 44 px dokunma hedefi; odak halkası her yerde görünür.",
       "Düz yüzeyler; gölge yalnızca yüzen öğelerde."
     ],

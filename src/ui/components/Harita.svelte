@@ -29,6 +29,8 @@
     bolgeAdlari = [],
     renkler,
     secili = null,
+    isaretli = null,
+    yuzenKart = false,
     onsec,
     kart,
   }: {
@@ -40,6 +42,10 @@
     /** bolgeIdleri sırasıyla dolgu renkleri */
     renkler: string[]
     secili?: number | null
+    /** Geçici vurgu (ör. meclis grafiğinde üstüne gelinen sandalyenin bölgesi) */
+    isaretli?: number | null
+    /** Dar olsa da kartı haritanın üstünde göster (yüksekliği sabit yerleşimde alta kart sığmaz) */
+    yuzenKart?: boolean
     onsec?: (i: number | null) => void
     /** Seçili bölge için açılan mini kartın içeriği */
     kart?: Snippet<[number]>
@@ -256,6 +262,11 @@
             <path d={b.d} class="vurgu" />
           {/each}
         {/if}
+        {#if isaretli !== null && isaretli !== secili}
+          {#each cizim.ana.filter((b) => b.i === isaretli) as b (b.i)}
+            <path d={b.d} class="isaret" />
+          {/each}
+        {/if}
         {#if donusum.k >= 2}
           {#each cizim.ana.filter((b) => b.genislik * donusum.k > 80 * olcek && bolgeAdlari[b.i]) as b (b.i)}
             <text x={b.cx} y={b.cy} font-size={(12 * olcek) / donusum.k} class="etiket">{bolgeAdlari[b.i]}</text>
@@ -283,6 +294,11 @@
             onclick={() => tikla(b.i)}
           />
         {/each}
+        {#if isaretli !== null}
+          {#each ekCizim.yollar.filter((b) => b.i === isaretli) as b (b.i)}
+            <path d={b.d} class="isaret" />
+          {/each}
+        {/if}
       </g>
     </svg>
 
@@ -317,7 +333,7 @@
       <p class="ipucu" role="status" transition:fade={{ duration: sure(160) }}>{ipucu}</p>
     {/if}
 
-    {#if kart && secili !== null && kartKonum && !dar}
+    {#if kart && secili !== null && kartKonum && (!dar || yuzenKart)}
       {#key secili}
         <div
           class="kart yuzen"
@@ -336,7 +352,7 @@
     {/if}
   </div>
 
-  {#if kart && secili !== null && dar}
+  {#if kart && secili !== null && dar && !yuzenKart}
     {#key secili}
       <div class="kart altkart" in:fly={{ y: 12, duration: sure(260), easing: cubicOut }} out:fade={{ duration: sure(120) }}>
         {@render kart(secili)}
@@ -393,6 +409,20 @@
 
   .cizim path.soluk {
     opacity: 0.4;
+  }
+
+  .cizim path.isaret {
+    fill: none;
+    stroke: var(--murekkep);
+    stroke-width: 2.6;
+    pointer-events: none;
+    animation: belir 160ms var(--ease);
+  }
+
+  @keyframes belir {
+    from {
+      opacity: 0;
+    }
   }
 
   .cizim path.vurgu {

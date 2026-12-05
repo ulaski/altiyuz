@@ -186,7 +186,7 @@ Hareket kısa ve yumuşaktır (tek bir `--ease` eğrisi, 160–650 ms), her yerd
 - Tek mürekkep tonunda monokrom arayüz; renk yalnızca partilere ait.
 - Parti renkleri siyasi konumu kodlar ve her zaman etiketle birlikte gelir.
 - Public Sans Variable, tablo hizalı rakamlar, ince ayarlı ağırlıklar (600–850).
-- Harita önde: telefonda tek sütun, geniş ekranda yapışkan harita sahnesi + 440 px sonuç çubuğu.
+- Harita önde: telefonda tek sütun, geniş ekranda sabit kabuk (harita panosu yerinde durur) + 440 px kendi içinde kayan sonuç paneli.
 - En az 44 px dokunma hedefi; odak halkası her yerde görünür.
 - Düz yüzeyler; gölge yalnızca yüzen öğelerde.
 
@@ -257,13 +257,16 @@ Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), 
 
 Harita önde düzen (`AnaGorunum`):
 - **Telefon (< 1024 px):** Tek sütun. Üstte beyaz harita sahnesi (manşet, sonuç şeridi, harita), altında sonuç kutuları 20 px × 16 px iç boşlukla ve aralarında ince çizgiyle dizilir. Simülasyon modunda sonuç şeridi alttan yapışkan, %94 yüzey + 10 px bulanıklıkla tekrar görünür (sürgüleri oynarken sonuç gözden kaybolmasın diye).
-- **Geniş ekran (≥ 1024 px):** İki sütun, `minmax(0, 1fr) 440px`. Solda harita sahnesi üst çubuğun altında yapışkandır (`top: var(--ust-y)`, yükseklik `100dvh − --ust-y`, 24 × 32 px iç boşluk); sağda zemin renginde, sol kenarı çizgili 440 px sonuç çubuğu.
+- **Geniş ekran (≥ 1024 px), sabit kabuk:** Sayfa kaymaz. İki pano `minmax(0, 1fr) 440px`, yükseklik `100dvh − --ust-y`.
+  - Sol pano (harita sahnesi) yerinde durur. Manşet ve şerit üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
+  - Sağ panel kendi içinde kayar (`overflow-y: auto`, `overscroll-behavior: contain`, `position: relative`; görünmez başlıklar taşmasın diye).
+  - Bölge seçilince ayrıntı tablosu sağ panelin başında açılır ve panel başa kayar. Harita 400 px'ten kısaysa nokta kartı haritanın üstüne değil bu panele konur.
+  - Yüksekliği 820 px'ten az ekranlarda manşet sıkışır.
 - **Üst çubuk:** Telefonda 52 px satır + altında tam genişlik mod seçici, yapışkan değil. ≥ 720 px'te 64 px yapışkan, üç sütun (marka · 380 px mod seçici · araçlar), `--ust-y: 65px`.
 - **Kırılımlar:** 520 px (tablolar aralık sütununu bırakır), 720 px (yapışkan üst çubuk, panel 20 px iç boşluk, sayfa kenarı 16 → 24 px), 1024 px (iki sütun). Kap sorguları: 380 px (parti adı), 560 px (simülasyon satırı tek satıra açılır).
 - **Ritim:** 4 px tabanlı; en sık adımlar 4, 8, 12, 16, 20, 24. Bileşen içi boşluklar 6–14 px.
 - **Kaydırma:** `scroll-padding-top` ve bölümlerde `scroll-margin-top` yapışkan üst çubuğu hesaba katar.
 
-**Bilinen açık konu:** Geniş ekranda yapışkan harita sahnesinin sayfanın sonundaki davranışı yeniden tasarlanıyor. Mevcut çözüm geçicidir; bu bölüm kurala bağlanmamıştır.
 
 ## Elevation & Depth
 
@@ -320,6 +323,11 @@ Başlık (`--t-17`, 750), altında ikincil gri bilgi satırı, sağ üstte 44 px
 
 ### Meclis (`Meclis`, `MeclisBolumu`)
 600 koltuklu yarım daire; koltuk renkleri 240 ms'de geçer. 301 eşiği 1,6 px düz mürekkep çizgi, 360 ve 400 eşikleri noktalı ve %55 opak. Ortada toplam (800, 30 px). Sıra veriden gelir: bloklar ve blok içi partiler sandalyeye göre büyükten küçüğe; hiçbir parti elle öne alınmaz.
+
+Koltuklar tipik turun gerçek bölge dağılımını taşır (`koltukBolgeleri`); parti içinde aynı bölgenin koltukları yan yana durur.
+- Fareyle üstüne gelince ya da dokununca mürekkep zeminli bir ipucu açılır: "TİP · İstanbul III · Bu bölgeden 1 vekil · partinin toplamı 6".
+- Aynı parti ve bölgenin koltukları dolu kalır, diğerleri %18 opaklığa iner.
+- Bölge haritada 2,6 px mürekkep çizgiyle vurgulanır; varsa İstanbul ekinde de.
 
 ### Tablolar (`PartiTablosu`, `CogunlukTablosu`)
 Başlıklar `--t-12` ikincil gri ve sağa yaslı, alt çizgisi güçlü; satırlar ince çizgiyle ayrılır. Ana sayı Numeral stilinde. %90 aralık, 1 px rayın üzerinde partinin renginde %35 opak bant ve 4 × 10 px ortanca işaretiyle çizilir; 520 px altında ya da sıkışık modda metne düşer. Barajın altındaki parti soluk griyle yazılır. Artı fark mürekkep, diğer farklar ikincil gri; yeşil/kırmızı yön rengi kullanılmaz.

@@ -10,7 +10,27 @@
   import BolgeKarti from './BolgeKarti.svelte'
   import Harita from './Harita.svelte'
 
-  let { baslikli = true, detayli = true }: { baslikli?: boolean; detayli?: boolean } = $props()
+  let {
+    baslikli = true,
+    detayli = true,
+    doldur = false,
+    kartHaritada = $bindable(true),
+  }: {
+    baslikli?: boolean
+    detayli?: boolean
+    /** Sabit yükseklikli kapta: harita kalan yüksekliğe sığacak kadar büyür (en-boy 2:1) */
+    doldur?: boolean
+    /** Seçili bölgenin mini kartı haritanın üstünde mi (harita kısa kalınca kart dışarıda gösterilir) */
+    kartHaritada?: boolean
+  } = $props()
+
+  let yerG = $state(0)
+  let yerY = $state(0)
+  const haritaG = $derived(doldur && yerG && yerY ? Math.max(280, Math.min(yerG, yerY * 2)) : null)
+  // Kart yaklaşık 230 piksel; haritanın yarısından fazlasını kapatacaksa haritanın üstüne koyma
+  $effect(() => {
+    kartHaritada = !doldur || (haritaG ?? 0) / 2 >= 400
+  })
 
   const bolgeler = $derived(durum.veri?.bolgeler ?? [])
   const renk = $derived(bolgeRenkleri(durum.aktif, durum.aktifMerkez, bolgeler.length, tema.zemin))
@@ -25,7 +45,11 @@
   const secenekler = $derived(bolgeler.map((b, i) => ({ i, ad: b.ad, ilAd: b.ilAd, sandalye: b.sandalye })))
 </script>
 
-<section class="harita-bolumu" aria-labelledby="harita-baslik" data-harita-alani>
+{#snippet kartIcerik(i: number)}
+  <BolgeKarti {i} />
+{/snippet}
+
+<section class="harita-bolumu" class:doldur aria-labelledby="harita-baslik" data-harita-alani>
   {#if baslikli}
     <h2 id="harita-baslik" class="bolum-baslik">{t('harita.baslik')}</h2>
     <p class="bolum-aciklama">{t('harita.aciklama')}</p>
@@ -38,19 +62,21 @@
   </div>
 
   {#if durum.topo}
-    <div class="bayat-hedef" class:bayat={durum.bayat}>
+    <div class="harita-yer bayat-hedef" class:bayat={durum.bayat} bind:clientWidth={yerG} bind:clientHeight={yerY}>
+      <div class="harita-kap" style:width={haritaG ? `${haritaG}px` : null}>
       <Harita
+        yuzenKart={doldur}
+        kart={kartHaritada ? kartIcerik : undefined}
         topo={durum.topo}
         bolgeIdleri={bolgeler.map((b) => b.id)}
         bolgeAdlari={bolgeler.map((b) => b.ad)}
         renkler={renk.map((r) => r.renk)}
         secili={durum.secilenBolge}
+        isaretli={durum.vurguBolge}
         onsec={(i) => (durum.secilenBolge = i)}
       >
-        {#snippet kart(i)}
-          <BolgeKarti {i} />
-        {/snippet}
       </Harita>
+      </div>
     </div>
   {/if}
 
@@ -88,6 +114,25 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+  }
+
+  .doldur {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .doldur .harita-yer {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .harita-kap {
+    width: 100%;
   }
 
   .bayat-hedef {

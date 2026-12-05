@@ -138,3 +138,29 @@ export function ittifakGoster(ad: string, kisa = false): string {
   if (kisa) return ad.replace(/ İttifakı$/, '')
   return ceviri.dil === 'en' ? ad.replace(/ İttifakı$/, ' Alliance') : ad
 }
+
+/**
+ * Meclis sırasındaki her sandalyenin seçim bölgesi. Parti içinde aynı bölgenin sandalyeleri yan yana
+ * (en çok vekil çıkarılan bölge önce), böylece üstüne gelince bölgenin noktaları birlikte belirir.
+ */
+export function koltukBolgeleri(
+  dilimler: { id: string; sandalye: number }[],
+  bs: { partiler: string[]; v: ArrayLike<number> } | null,
+): (number | null)[] {
+  const out: (number | null)[] = []
+  if (!bs) return out
+  const K = bs.partiler.length
+  const I = bs.v.length / K
+  for (const d of dilimler) {
+    const k = bs.partiler.indexOf(d.id)
+    const liste: number[] = []
+    if (k >= 0) {
+      const bolgeler: number[] = []
+      for (let i = 0; i < I; i++) if (bs.v[i * K + k] > 0) bolgeler.push(i)
+      bolgeler.sort((a, b) => bs.v[b * K + k] - bs.v[a * K + k] || a - b)
+      for (const i of bolgeler) for (let n = 0; n < bs.v[i * K + k]; n++) liste.push(i)
+    }
+    for (let n = 0; n < d.sandalye; n++) out.push(liste[n] ?? null)
+  }
+  return out
+}

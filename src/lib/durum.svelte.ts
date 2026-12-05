@@ -199,6 +199,19 @@ class Durum {
         : null,
   )
   aktifSandalye = $derived(this.mod === 'projeksiyon' ? this.projeksiyonSandalye : this.simSandalye)
+  /**
+   * Meclis grafiğindeki sandalyelerin bölgelere dağılımı (I × K). aktifSandalye ile aynı kaynaktan:
+   * MC varsa tipik turun bölge sandalyeleri, yoksa merkez senaryonun.
+   */
+  aktifBolgeSandalye = $derived.by<{ partiler: string[]; v: ArrayLike<number> } | null>(() => {
+    const proj = this.mod === 'projeksiyon'
+    const oz = proj ? this.projeksiyon : this.simulasyon && !this.simHesaplaniyor ? this.simulasyon : null
+    if (oz) return { partiler: oz.mc.partiler, v: oz.mc.tipikBolgeSandalye }
+    const m = proj ? this.projeksiyonMerkez : this.simMerkez
+    return m ? { partiler: m.partiler, v: m.bolgeSandalye } : null
+  })
+  /** Meclis grafiğinde üstüne gelinen sandalyenin bölgesi (haritada vurgulanır) */
+  vurguBolge = $state<number | null>(null)
   /** Gösterilen olasılıklar eski mi (ilk yükleme ya da simülasyon yeniden hesaplanıyor) */
   bayat = $derived(!this.aktif || (this.mod === 'simulasyon' && this.simHesaplaniyor))
   /** Kullanıcı senaryosundaki oyların toplamı (yüzde) */

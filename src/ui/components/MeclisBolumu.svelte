@@ -1,7 +1,7 @@
 <script lang="ts">
   /** Meclis grafiği + parti lejantı (blok toplamları SonucSeridi'nde). */
   import { durum } from '../../lib/durum.svelte'
-  import { meclisDilimleri } from '../../lib/gorunum'
+  import { koltukBolgeleri, meclisDilimleri } from '../../lib/gorunum'
   import { t } from '../../lib/i18n.svelte'
   import Meclis from './Meclis.svelte'
   import PartiAdi from './PartiAdi.svelte'
@@ -11,6 +11,9 @@
   const dilimler = $derived(durum.aktifSandalye ? meclisDilimleri(durum.aktifSandalye, durum.aktifIttifaklar) : [])
 
   /** Parti lejantı: tipik simülasyondaki sandalyeler, meclisteki sırayla */
+  const bolgeler = $derived(koltukBolgeleri(dilimler, durum.aktifBolgeSandalye))
+  const bolgeAdi = (i: number) => durum.veri?.bolgeler[i]?.ad ?? ''
+
   const lejant = $derived(dilimler.filter((d) => d.sandalye > 0))
 </script>
 
@@ -20,7 +23,7 @@
   {:else}
     <h2 id="meclis-baslik" class="gorunmez">{t('meclis.baslik')}</h2>
   {/if}
-  <Meclis {dilimler} />
+  <Meclis {dilimler} {bolgeler} {bolgeAdi} onvurgu={(i) => (durum.vurguBolge = i)} />
   <ul class="lejant" aria-label={t('meclis.partiler')}>
     {#each lejant as d (d.id)}
       <li><i style:background={d.renk}></i><PartiAdi id={d.id} kisa /><b>{d.sandalye}</b></li>
