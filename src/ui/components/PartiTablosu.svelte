@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * Parti tablosu: oy, sandalye, %90 aralık çubuğu ve baraj olasılığı.
+   * Parti tablosu: oy, sandalye ve %90 aralık çubuğu. "Barajın altında" merkez senaryodan.
    * Simülasyon modunda projeksiyona göre sandalye farkı da gösterilir.
    * Her satır aynı künyeyi taşır; sıra sandalye ve oya göre, elle öne alma yok.
    */
@@ -31,7 +31,8 @@
           sandalye: s[id] ?? 0,
           alt: po?.sandalye.alt ?? NaN,
           ust: po?.sandalye.ust ?? NaN,
-          pGecti: po?.pGecti ?? NaN,
+          // Merkez senaryoda parti (ya da ittifakı) barajın altında
+          alti: !m.gecti[k] && partiHaritasi[id]?.taban.tur !== 'kalan',
           fark: 0,
           ittifak: partininIttifaki(id, durum.aktifIttifaklar),
           kalan: partiHaritasi[id]?.taban.tur === 'kalan',
@@ -59,13 +60,12 @@
         <th scope="col">{t('partiler.oy')}</th>
         <th scope="col">{t('partiler.sandalye')}</th>
         <th scope="col" class="aralik-baslik">{t('partiler.aralik')}</th>
-        <th scope="col">{t('partiler.baraj')}</th>
       </tr>
     </thead>
     <tbody>
       {#each satirlar as r (r.id)}
         {@const p = partiHaritasi[r.id]}
-        {@const alti = !r.kalan && r.pGecti < 0.5}
+        {@const alti = r.alti}
         <tr class:alti>
           <th scope="row" class="sol">
             <span class="ad"><i style:background={p?.renk}></i><span><PartiAdi id={r.id} /></span></span>
@@ -94,15 +94,6 @@
                 <span class="nokta" style:left={x(r.sandalye)} style:background={p?.renk}></span>
               </span>
               <span class="aralik-metin">{Math.round(r.alt)}–{Math.round(r.ust)}</span>
-            {/if}
-          </td>
-          <td class="baraj">
-            {#if r.kalan}
-              –
-            {:else if Number.isNaN(r.pGecti)}
-              …
-            {:else}
-              {ceviri.yuzdeEtiket(r.pGecti)}
             {/if}
           </td>
         </tr>

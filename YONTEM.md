@@ -8,7 +8,7 @@ Referanslar `dosya:satır` biçimindedir. Formüllerde yüzde değil oran kullan
 
 ## 1. Özet
 
-Uygulama iki ayrı hattan beslenir. Python hattı 2023 seçim sonuçlarını, seçmen tahminini, 2026 sandalye dağılımını ve bölge profilini tek bir dosyada (`public/data/bolgeler.json`) toplar. Anket hattı Vikipedi ve siyasetmarkt anketlerinden ev etkisi düzeltilmiş bir Kalman ortalaması çıkarır (`data/anketler/ozet.json`, `public/data/anketler.json`). Tarayıcıda motor, anket ortalamasını (yurt içi ulusal pay) 2023 bölge sonuçlarından bir "yapısal adım" ve bir "akış (geçiş) modeli" ile 87 bölgeye indirir. Bölge oylarını kayıtlı seçmen × katılım × geçerli oy oranıyla kurar, yurt dışı oylarını 298 sayılı Kanun md. 94/B'ye göre ekler, %7 barajı (ittifak kuralıyla) ve bölge bazında D'Hondt'u uygular. Aynı adımlar ulusal, bölgesel, seçim bölgesi ve katılım şoklarıyla 5.000 kez (simülasyon modunda 3.000) tekrarlanır. Olasılıklar ve aralıklar bütün turlardan, ekrandaki bütün sandalye sayıları ise tek bir "temsilî tur"dan okunur.
+Uygulama iki ayrı hattan beslenir. Python hattı 2023 seçim sonuçlarını, seçmen tahminini, 2026 sandalye dağılımını ve bölge profilini tek bir dosyada (`public/data/bolgeler.json`) toplar. Anket hattı Vikipedi ve siyasetmarkt anketlerinden ev etkisi düzeltilmiş bir Kalman ortalaması çıkarır (`data/anketler/ozet.json`, `public/data/anketler.json`). Tarayıcıda motor, anket ortalamasını (yurt içi ulusal pay) 2023 bölge sonuçlarından bir "yapısal adım" ve bir "akış (geçiş) modeli" ile 87 bölgeye indirir. Bölge oylarını kayıtlı seçmen × katılım × geçerli oy oranıyla kurar, yurt dışı oylarını 298 sayılı Kanun md. 94/B'ye göre ekler, %7 barajı (ittifak kuralıyla) ve bölge bazında D'Hondt'u uygular. Aynı adımlar ulusal, bölgesel, seçim bölgesi ve katılım şoklarıyla 5.000 kez (simülasyon modunda 3.000) tekrarlanır. Aralıklar bütün turlardan, ekrandaki bütün sandalye sayıları ise tek bir "temsilî tur"dan okunur. Arayüz olasılık yüzdesi göstermez (çoğunluk ve baraj olasılıkları motorda hesaplanır, testlerde kullanılır).
 
 Akış:
 
@@ -513,11 +513,11 @@ Bütün turlardan (`ozet.ts`):
 - Dağılım: ortalama, ortanca, %5 ve %95 yüzdelikleri; yüzdelik doğrusal aradeğerlemeyle (`ozet.ts:32–46`).
 - `pGecti`: barajı geçtiği turların oranı; `pSandalye`: en az bir sandalye aldığı turların oranı (`:54–71`).
 - Blok (ittifak ya da ittifaksız parti) toplamlarının dağılımı ve P(toplam ≥ 301 / 360 / 400) (`:74–88`).
-- Koşullu özet: parti barajı geçtiği ve geçemediği turlarda ayrı ayrı blok özeti (`:102–120`). Gösterilen partiler `0,05 < pGecti < 0,95` olanlar (`:123–127`).
+- Koşullu özet: parti barajı geçtiği ve geçemediği turlarda ayrı ayrı blok özeti (`:102–120`). Arayüzde gösterilmez; testlerde ve ileride ayrıntı görünümü için durur.
 - `bolgeOrtSandalye`: bölge × parti ortalama sandalye.
-- `bolgeBirincilik`: bölgede birinci olma oranı. Birincilik, adım 6 sonundaki yurt içi paya (yurt dışı eklenmeden, Diğer ve baraj altı partiler dahil) göre belirlenir; eşitlikte listede önce gelen (`:309–315`). Yalnızca harita rengi için kullanılır.
+- `bolgeBirincilik`: bölgede birinci olma oranı. Birincilik, adım 6 sonundaki yurt içi paya (yurt dışı eklenmeden, Diğer ve baraj altı partiler dahil) göre belirlenir; eşitlikte listede önce gelen (`:309–315`). Arayüzde artık kullanılmaz (harita rengi bölge oyu ortancasına bakar, §8).
 
-Uygulama katmanında (`ozetle`, `durum.svelte.ts:91–109`): bloklar = dolu ittifaklar + ittifaksız olup %95 yüzdeliği > 0 olan partiler, ortancaya göre sıralı. "Hiçbir ittifak çoğunluğa ulaşamıyor" olasılığı `max(0, 1 − Σ_blok P(≥ 301))`; bloklar ayrık olduğu ve bir turda en fazla bir blok 301'e ulaşabildiği için bu tam olasılıktır. Koşullu sonuçlar P(≥ 301)'i en yüksek bloğa göre hesaplanır ve geçme/geçmeme farkının büyüklüğüne göre sıralanır.
+Uygulama katmanında (`ozetle`, `durum.svelte.ts`): bloklar = dolu ittifaklar + ittifaksız olup %95 yüzdeliği > 0 olan partiler, ortancaya göre sıralı. Çoğunluk ve koşullu olasılıklar arayüze taşınmaz.
 
 ### 7.4 Temsilî tur ("Tek Meclis" kuralı)
 
@@ -557,26 +557,23 @@ Yalnızca simülasyonda, açılırsa: hükümet işareti olmayan, "kalan" olmaya
 
 ## 8. Ekranda ne nereden geliyor
 
-"Temsilî tur" = §7.4; "bütün turlar" = §7.3; "merkez" = §6.1. Monte Carlo henüz gelmediyse ya da simülasyon yeniden hesaplanırken, sandalye kaynakları merkeze düşer (`durum.svelte.ts:212–258`) ve olasılık bölümleri soluk (bayat) gösterilir (`:264`).
+"Temsilî tur" = §7.4; "bütün turlar" = §7.3; "merkez" = §6.1. Monte Carlo henüz gelmediyse ya da simülasyon yeniden hesaplanırken, sandalye kaynakları merkeze düşer (`durum.svelte.ts:212–258`) ve aralık bölümleri soluk (bayat) gösterilir.
 
 | Ekran öğesi | Bileşen | Kaynak |
 |---|---|---|
 | Sonuç şeridi (blok toplamları, 301 çizgisi) | `SonucSeridi.svelte:11` | Temsilî turun parti sandalyeleri, ittifaklara toplanmış (`gorunum.ts:23–34`). Simülasyonda fark: projeksiyonun temsilî turuna göre |
-| Meclis grafiği | `MeclisBolumu.svelte:11–14` | Temsilî turun parti sandalyeleri; sıra: bloklar sandalyeye göre, blok içinde partiler sandalyeye göre (`gorunum.ts:44–54`). Her koltuğun bölgesi temsilî turun bölge sandalyelerinden (`gorunum.ts:146–166`) |
-| Çoğunluk olasılıkları: 301/360/400 | `CogunlukTablosu.svelte` | Bütün turlar (`blokOzeti`) |
-| Çoğunluk tablosu: "tahminde X sandalye" | `CogunlukTablosu.svelte:23–26, 60` | Temsilî turdaki blok toplamı (MC yoksa ortanca) |
-| Çoğunluk tablosu: "10 simülasyondan 9'unda a–b" | aynı | Bütün turların blok toplamı, %5–95 |
-| Çoğunluk tablosu: hangi bloklar | `CogunlukTablosu.svelte:11` | %95 yüzdeliği > 0 ve (çok üyeli ya da P(≥ 301) ≥ %1) |
-| "Hiçbir ittifak çoğunluğa ulaşamıyor" | aynı | `pKimse` (§7.3) |
+| Meclis grafiği | `MeclisBolumu.svelte:11–14`, `Meclis.svelte` | Temsilî turun parti sandalyeleri; sıra: bloklar sandalyeye göre, blok içinde partiler sandalyeye göre (`gorunum.ts:44–54`). Koltuklar açıya göre dolar; 24 ve daha az sandalyeli parti kendi ışınının ortasında (uçtaki parti dış köşede) kümelenir. Her koltuğun bölgesi temsilî turun bölge sandalyelerinden (`gorunum.ts:146–166`) |
+| Çoğunluk: sandalye ve partilere bölünmüş çubuk | `CogunlukTablosu.svelte` | Temsilî turdaki parti sandalyeleri, bloğa toplanmış |
+| Çoğunluk: olası aralık (gri çizgi ve metin) | aynı | Bütün turların blok toplamı, %5–95 (`blokOzeti`) |
+| Çoğunluk: durum cümlesi ve özet | aynı | Temsilî turdaki blok toplamının 301/360/400'e uzaklığı; aralık 301'in iki yanındaysa "başa baş" |
+| Çoğunluk: hangi bloklar | aynı | Temsilî turda sandalyesi > 0 olan dolu ittifaklar ve ittifaksız partiler, sandalyeye göre |
 | Parti tablosu: Oy yüzdesi | `PartiTablosu.svelte:27` | Merkez `yurticiPay` = normalize edilmiş hedef T (yurt içi). Tarihsel sapma burada uygulanmaz |
 | Parti tablosu: oy sayısı | `PartiTablosu.svelte:29` | Merkez `toplamOy` = Σ_i v_ik (yurt içi + yurt dışı) |
 | Parti tablosu: Sandalye (kalın) | `PartiTablosu.svelte:31` | Temsilî tur |
 | Parti tablosu: Olası aralık ve çubuk | `PartiTablosu.svelte:32–33` | Bütün turlar, %5–95; çubuktaki nokta temsilî turun değeri |
-| Parti tablosu: Barajı geçme | `PartiTablosu.svelte:34` | Bütün turlar, `pGecti`; < 0,5 ise "barajın altında" |
+| Parti tablosu: "barajın altında" | `PartiTablosu.svelte` | Merkez senaryonun `gecti` dizisi (parti ya da ittifakı %7'nin altında) |
 | Parti tablosu: fark (simülasyon) | `PartiTablosu.svelte:41` | Simülasyon temsilî turu − projeksiyon temsilî turu |
-| Baraj belirsizliği (koşullu sonuç) | `KosulluSonuc.svelte:10–11` | Bütün turlar; ilk 2 parti; P(≥ 301)'i en yüksek blok için |
-| Dağılım histogramı | `Dagilim.svelte` | Bütün turlarda P(≥ 301)'i en yüksek bloğun toplamı, 4'lük kovalar |
-| Harita rengi | `HaritaBolumu.svelte:36`, `gorunum.ts:91–122` | Bütün turlarda birincilik oranı en yüksek parti; doygunluk `0,28 + 0,72 × clip((p − 0,35)/0,6, 0, 1)`. MC yoksa merkezde en yüksek yurt içi pay, p = 0,75 sabit |
+| Harita rengi | `HaritaBolumu.svelte`, `gorunum.ts` `bolgeRenkleri` | Bütün turlarda bölge oy payı ortancası (yurt dışı payı dahil) en yüksek parti; doygunluk `0,28 + 0,72 × min(1, fark / 0,10)`, fark = birinci ile ikinci ortanca pay arasındaki fark. MC yoksa merkezin yurt içi bölge payı |
 | Bölge kartı: noktalar ve sayılar | `BolgeKarti.svelte:32` | Temsilî turun bölge sandalyeleri |
 | Bölge kartı: oy yüzdesi | `BolgeKarti.svelte:34` | Temsilî turun bölge oyu / bölge toplamı (yurt dışı payı dahil) |
 | Bölge ayrıntısı: Oy (yüzde ve sayı) | `BolgeDetay.svelte` | Temsilî turun bölge oyları (yurt dışı payı dahil). MC yoksa merkezin yurt içi bölge payı. Satırlar buna göre sıralı |
@@ -590,7 +587,7 @@ Yalnızca simülasyonda, açılırsa: hükümet işareti olmayan, "kalan" olmaya
 | D'Hondt: "bir sandalye daha için" | `dhondtAnaliz.ts:58–68` | Diğerleri sabitken: diğer partilerin bölümleri içinde (S − s_k)'ıncı en büyük bölüm `q*`; gereken = ⌈q* × (s_k + 1) − v_k⌉ (tam eşitlikte toplam oy kuralına göre +1) |
 | Kıl payı listesi | `KilPayi.svelte:21` | Her bölgede en küçük "gereken"; artan sıra, ilk 8; oran = gereken / bölge toplam oyu |
 | Bölge profili | `BolgeProfili.svelte` | `bolgeler.json` `profil` (2025), Türkiye ortalaması, benzer üç bölge (§2.9) |
-| Anket eğilimi | `AnketEgilimi.svelte` | `anketler.json` `seri`: düzleştirilmiş günlük ortalama ± 1 SD. Noktalar: anketlerin ham değerleri (ev etkisi düzeltmesi ve 100'e ölçekleme uygulanmamış), x = saha ortası |
+| Anket eğilimi | `AnketEgilimi.svelte` | `anketler.json` `seri`: düzleştirilmiş günlük ortalama ± 1 SD; üst panel en az bir gün %15'i geçen partiler, alt panel öbürleri, bir puan iki panelde eşit boy. Noktalar: anketlerin ham değerleri (ev etkisi düzeltmesi ve 100'e ölçekleme uygulanmamış), x = saha ortası |
 | Son anketler | `SonAnketler.svelte` | `anketler.json` `anketler` (ortalamaya girenler), ortalamada en yüksek 6 parti |
 | Şirket ev etkileri | `EvEtkileri.svelte` | `anketler.json` `sirketler`: son yinelemenin ev etkileri, puan = kullanılan en büyük rw |
 | Yöntem notu, tarih ve tur sayısı | `Yontem.svelte` | `ozet.json` tarihi, projeksiyonun tur sayısı |
@@ -652,7 +649,7 @@ Build betiği ayrıca kendi içinde sınar (§2.2, §2.4): toplamlar, 87/87 böl
 
 1. **Tarihsel sapma açıkken merkez sapmasız kalır.** `hesapla` sapmayı uygulamaz; yalnızca `simuleEt` uygular. Simülasyonda sapma açıkken parti tablosunun Oy yüzdesi ve oy sayısı (`PartiTablosu.svelte:27–29`) sapmasız, sandalyeler sapmalıdır. Sürgü oynarken gösterilen yedek sandalyeler (`simMerkez`, `durum.svelte.ts:201–203`) de sapmasızdır.
 2. **Temsilî tur küçük partilerde ortancadan belirgin sapabilir.** Uzaklıkta her parti eşit ağırlıklı olduğu için büyük partiler ve bloklar ortancaya yakın tutulurken küçükler serbest kalır. 5 Aralık projeksiyonunda YRP 10 (ortanca 6), BBP 4 (ortanca 1), TİP 2 (ortanca 4); hepsi %5–95 içinde. Temsilî turda Cumhur 310, oysa P(≥ 301) = 0,52.
-3. **Harita rengi temsilî turla çelişebilir.** Renk bütün turlardaki birinciliktir ve yurt dışı eklenmeden yurt içi paya bakar; bölge kartı ve ayrıntısındaki oy yüzdeleri temsilî turdan ve yurt dışı dahildir. Bilinçli bir istisna, ama aynı bölgede kartta başka parti önde görünebilir.
+3. **Harita rengi temsilî turla çelişebilir.** Renk bütün turlardaki bölge oyu ortancasına bakar (bölge ayrıntısındaki "Tahmin" sütunu); bölge kartı ve ayrıntısındaki "Oy" temsilî turdandır. Tek simülasyonun bölge şoku yüzünden aynı bölgede kartta başka parti önde görünebilir.
 4. **(Düzeltildi)** Anket ağırlığı artık rapordaki formülle aynı: R = (v + σ²_ns) × √k / rw, hem eğilimde hem ev etkisinde; son eğilim son yinelemenin ev etkileriyle hesaplanır.
 5. —
 6. **URL ile Diğer bir ittifaka konabilir.** Arayüz Diğer için ittifak seçicisi göstermez, ama `simCoz` (`durum.svelte.ts:151`) `i` parametresinde `diger`i kabul eder; o zaman Diğer'in oyu ittifakın baraj toplamına girer, kendisi sandalye almaz (`sandalye.ts:59–60`).

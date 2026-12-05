@@ -3,15 +3,7 @@
  * URL ile paylaşım. Tek bir örnek (`durum`) tüm bileşenlerce paylaşılır.
  */
 import type { MCSonucu } from '../engine/montecarlo'
-import {
-  barajdakiPartiler,
-  blokOzeti,
-  kosulluOzet,
-  partiOzetleri,
-  type BlokOzeti,
-  type KosulluOzet,
-  type PartiOzeti,
-} from '../engine/ozet'
+import { blokOzeti, partiOzetleri, type BlokOzeti, type PartiOzeti } from '../engine/ozet'
 import { varsayilanKatilim } from '../engine/katilim'
 import { hesapla, type ProjeksiyonSonucu } from '../engine/projeksiyon'
 import { tabanHazirla, type Taban23 } from '../engine/taban'
@@ -43,10 +35,6 @@ export interface Ozet {
   partiler: PartiOzeti[]
   /** Çoğunluk için değerlendirilen bloklar (ittifaklar ve ittifaksız partiler), medyana göre sıralı */
   bloklar: (BlokOzeti & { id: string; ad: string })[]
-  /** Hiçbir bloğun 301'e ulaşamama olasılığı */
-  pKimse: number
-  /** Barajın eşiğindeki partiler için koşullu sonuç (öndeki bloğa göre) */
-  kosullar: KosulluOzet[]
 }
 
 export const PROJEKSIYON_TARIHI = ANKET_TARIHI
@@ -97,21 +85,8 @@ function ozetle(mc: MCSonucu, ittifaklar: IttifakTanimi[]): Ozet {
     ...po
       .filter((p) => !ittifakli.has(p.id) && p.sandalye.ust > 0)
       .map((p) => ({ id: p.id, ad: partiHaritasi[p.id]?.ad ?? p.id, ...blokOzeti(mc, [p.id]) })),
-  ].sort((a, b) => b.sandalye.medyan - a.sandalye.medyan || b.olasilik[301] - a.olasilik[301])
-  const pKimse = Math.max(0, 1 - bloklar.reduce((t, b) => t + b.olasilik[301], 0))
-  const onde = [...bloklar].sort((a, b) => b.olasilik[301] - a.olasilik[301])[0]
-  const kosullar = onde
-    ? barajdakiPartiler(mc)
-        .map((p) => kosulluOzet(mc, p, onde.partiler))
-        .sort((a, b) => etki(b) - etki(a))
-    : []
-  return { mc, partiler: po, bloklar, pKimse, kosullar }
-}
-
-/** Koşullu sonucun öndeki bloğun çoğunluk olasılığını ne kadar oynattığı */
-export function etki(k: KosulluOzet): number {
-  if (!k.gecerse || !k.gecmezse) return 0
-  return Math.abs(k.gecerse.olasilik[301] - k.gecmezse.olasilik[301])
+  ].sort((a, b) => b.sandalye.medyan - a.sandalye.medyan)
+  return { mc, partiler: po, bloklar }
 }
 
 // ---------- URL ----------

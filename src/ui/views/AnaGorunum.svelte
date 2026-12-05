@@ -11,12 +11,10 @@
   import BolgeKarti from '../components/BolgeKarti.svelte'
   import CogunlukTablosu from '../components/CogunlukTablosu.svelte'
   import HaritaBolumu from '../components/HaritaBolumu.svelte'
-  import KosulluSonuc from '../components/KosulluSonuc.svelte'
   import SonucSeridi from '../components/SonucSeridi.svelte'
   import MeclisBolumu from '../components/MeclisBolumu.svelte'
   import PartiTablosu from '../components/PartiTablosu.svelte'
   import SimKontrolleri from '../components/SimKontrolleri.svelte'
-  import Dagilim from '../components/Dagilim.svelte'
   import KilPayi from '../components/KilPayi.svelte'
   import Yontem from '../components/Yontem.svelte'
   import AnketEgilimi from '../components/AnketEgilimi.svelte'
@@ -63,8 +61,6 @@
     <div class="kutu"><MeclisBolumu /></div>
     <div class="kutu"><CogunlukTablosu /></div>
     <div class="kutu"><PartiTablosu sikisik /></div>
-    <div class="kutu"><KosulluSonuc /></div>
-    <div class="kutu"><Dagilim /></div>
     <div class="kutu"><KilPayi /></div>
     {#if durum.anketler}
       <div class="kutu"><AnketEgilimi /></div>

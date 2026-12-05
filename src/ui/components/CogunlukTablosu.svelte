@@ -1,31 +1,67 @@
 <script lang="ts">
-  /** Bloklar için 301 / 360 / 400 olasılıkları ve sandalye aralığı. */
+  /**
+   * Çoğunluk: her ittifakın (ya da ittifaksız partinin) meclis grafiğindeki sandalyesi, 0–600 çubukta
+   * 301 / 360 / 400 eşiklerine göre. Çubuk partilere bölünür; altındaki ince çizgi olası aralık
+   * (simülasyonların 10'da 9'u). Olasılık yüzdesi gösterilmez; eşiğe uzaklık ve aralık sözle söylenir.
+   */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { ittifakGoster, partiKisa } from '../../lib/gorunum'
 
   let { baslikli = true }: { baslikli?: boolean } = $props()
 
-  const oz = $derived(durum.aktif)
-  const bloklar = $derived(
-    oz ? oz.bloklar.filter((b) => b.sandalye.ust > 0 && (b.partiler.length > 1 || b.olasilik[301] >= 0.01)) : [],
-  )
-  const esikler = [301, 360, 400] as const
-  /** Simülasyonda aynı bloğun projeksiyondaki 301 ihtimaline göre fark (yüzde puan) */
-  function fark(id: string, p: number): number | null {
-    if (durum.mod !== 'simulasyon' || !durum.projeksiyon) return null
-    const b = durum.projeksiyon.bloklar.find((x) => x.id === id)
-    if (!b) return null
-    const d = Math.round((p - b.olasilik[301]) * 100)
-    return d === 0 ? null : d
-  }
-  /** Şerit ve meclis grafiğiyle aynı temsilî turdaki blok toplamı */
-  function gosterilen(partiler: string[], yedek: number): number {
+  const TOPLAM = 600
+  const ESIKLER = [301, 360, 400] as const
+
+  const satirlar = $derived.by(() => {
+    const oz = durum.aktif
     const s = durum.aktifSandalye
-    return s ? partiler.reduce((t, p) => t + (s[p] ?? 0), 0) : Math.round(yedek)
+    if (!oz || !s) return []
+    const proj = durum.mod === 'simulasyon' ? durum.projeksiyonSandalye : null
+    return oz.bloklar
+      .map((b) => {
+        const parcalar = b.partiler.map((p) => ({ id: p, n: s[p] ?? 0 })).filter((p) => p.n > 0)
+        const sandalye = parcalar.reduce((a, p) => a + p.n, 0)
+        const fark = proj ? sandalye - b.partiler.reduce((a, p) => a + (proj[p] ?? 0), 0) : 0
+        return {
+          id: b.id,
+          ad: b.partiler.length === 1 && b.id === b.partiler[0] ? partiKisa(b.id) : ittifakGoster(b.ad),
+          partiler: b.partiler,
+          parcalar,
+          sandalye,
+          alt: Math.round(b.sandalye.alt),
+          ust: Math.round(b.sandalye.ust),
+          fark,
+        }
+      })
+      .filter((b) => b.sandalye > 0)
+      .sort((a, b) => b.sandalye - a.sandalye)
+  })
+
+  /** Bloğun en yüksek geçtiği eşiğe göre durum cümlesi */
+  function durumMetni(s: number): string {
+    if (s === 301 || s === 360 || s === 400) return t('cogunluk.sinirda', { e: s })
+    if (s >= 400) return t('cogunluk.ustunde400', { d: s - 400 })
+    if (s >= 360) return t('cogunluk.ustunde360', { d: s - 360 })
+    if (s >= 301) return t('cogunluk.ustunde301', { d: s - 301 })
+    return t('cogunluk.eksik301', { d: 301 - s })
   }
-  const blokAdi = (b: { id: string; ad: string; partiler: string[] }) =>
-    b.partiler.length === 1 && b.id === b.partiler[0] ? partiKisa(b.id) : ittifakGoster(b.ad)
+
+  const ozet = $derived.by(() => {
+    const b = satirlar[0]
+    if (!b) return ''
+    const kaynak = t(durum.mod === 'simulasyon' ? 'cogunluk.kaynakSim' : 'cogunluk.kaynakProj')
+    const Kaynak = kaynak.charAt(0).toLocaleUpperCase(ceviri.dil === 'tr' ? 'tr-TR' : 'en-GB') + kaynak.slice(1)
+    const bas =
+      b.sandalye >= 301
+        ? t('cogunluk.ozetVar', { ad: b.ad, s: b.sandalye, kaynak })
+        : t('cogunluk.ozetYok', { ad: b.ad, s: b.sandalye, kaynak, Kaynak })
+    const kuyruk =
+      b.alt < 301 && b.ust >= 301 ? t('cogunluk.basaBas') : b.alt >= 301 ? t('cogunluk.araliktaUstte') : ''
+    return kuyruk ? `${bas} ${kuyruk}` : bas
+  })
+
+  const x = (v: number) => `${(Math.max(0, Math.min(TOPLAM, v)) / TOPLAM) * 100}%`
 </script>
 
 <section class="cogunluk" class:soluk={durum.bayat} aria-labelledby="cogunluk-baslik">
@@ -34,114 +70,124 @@
   {:else}
     <h2 id="cogunluk-baslik" class="gorunmez">{t('cogunluk.baslik')}</h2>
   {/if}
-  <table>
-    <thead>
-      <tr>
-        <th scope="col" class="sol"><span class="gorunmez">{t('sim.ittifaklar')}</span></th>
-        {#each esikler as e (e)}
-          <th scope="col">
-            <b>{e}+</b>
-            <span>{t(`cogunluk.${e}`)}</span>
-          </th>
-        {/each}
-      </tr>
-    </thead>
-    <tbody>
-      {#each bloklar as b (b.id)}
-        <tr>
-          <th scope="row" class="sol">
-            <span class="ad">
-              <span class="renkler" aria-hidden="true">
-                {#each b.partiler as p (p)}<i style:background={partiHaritasi[p]?.renk}></i>{/each}
-              </span>
-              {blokAdi(b)}
+  {#if ozet}<p class="ozet">{ozet}</p>{/if}
+
+  <div class="eksen" aria-hidden="true">
+    {#each ESIKLER as e (e)}
+      <span class="esik-etiket" class:ana={e === 301} class:saga={e === 400} style:left={x(e)}
+        >{e}</span
+      >
+    {/each}
+  </div>
+  <ol class="bloklar">
+    {#each satirlar as b (b.id)}
+      <li>
+        <div class="baslik">
+          <span class="ad">
+            <span class="renkler" aria-hidden="true">
+              {#each b.partiler as p (p)}<i style:background={partiHaritasi[p]?.renk}></i>{/each}
             </span>
-            <span class="alt">
-              {t('cogunluk.medyan', { s: gosterilen(b.partiler, b.sandalye.medyan) })}
-              <span class="aralik">· {t('cogunluk.aralik', { alt: Math.round(b.sandalye.alt), ust: Math.round(b.sandalye.ust) })}</span>
-            </span>
-          </th>
-          {#each esikler as e (e)}
-            {@const p = b.olasilik[e]}
-            <td class:guclu={e === 301}>
-              <span class="deger">{ceviri.yuzdeEtiket(p)}</span>
-              {#if e === 301}
-                {@const d = fark(b.id, p)}
-                {#if d !== null}
-                  <span class="fark">{d > 0 ? '+' : '−'}{Math.abs(d)} {ceviri.dil === 'tr' ? 'puan' : 'pts'}</span>
-                {/if}
-              {/if}
-            </td>
+            {b.ad}
+          </span>
+          <span class="sayi">
+            {#if b.fark !== 0}
+              <span class="fark">{b.fark > 0 ? '+' : '−'}{Math.abs(b.fark)}</span>
+            {/if}
+            <b>{b.sandalye}</b>
+          </span>
+        </div>
+        <div class="ray" role="img" aria-label={`${b.ad}: ${b.sandalye}; ${t('cogunluk.aralikKisa', { alt: b.alt, ust: b.ust })}`}>
+          <span class="cubuk">
+            {#each b.parcalar as p (p.id)}
+              <span class="parca" style:width={x(p.n)} style:background={partiHaritasi[p.id]?.renk}></span>
+            {/each}
+          </span>
+          {#each ESIKLER as e (e)}
+            <span class="esik" class:ana={e === 301} style:left={x(e)}></span>
           {/each}
-        </tr>
-      {/each}
-      {#if oz}
-        <tr class="kimse">
-          <th scope="row" class="sol" colspan="1">{t('ozet.cogunlukYok')}</th>
-          <td class="guclu"><span class="deger">{ceviri.yuzdeEtiket(oz.pKimse)}</span></td>
-          <td></td>
-          <td></td>
-        </tr>
-      {/if}
-    </tbody>
-  </table>
+          <span class="aralik" style:left={x(b.alt)} style:width={`calc(${x(b.ust)} - ${x(b.alt)})`}></span>
+        </div>
+        <p class="not">
+          {`${durumMetni(b.sandalye)} · ${t('cogunluk.aralikKisa', { alt: b.alt, ust: b.ust })}`}
+        </p>
+      </li>
+    {/each}
+  </ol>
+  <p class="bolum-aciklama">{t('cogunluk.aciklama', { tur: ceviri.sayi(durum.aktif?.mc.tur ?? 5000) })}</p>
 </section>
 
 <style>
   .cogunluk {
     display: grid;
     gap: 8px;
+    transition: opacity 250ms var(--ease);
   }
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
+  .cogunluk.soluk {
+    opacity: 0.6;
+  }
+
+  .ozet {
     font-size: var(--t-15);
+    line-height: 1.45;
+    color: var(--murekkep);
   }
 
-  thead th {
-    text-align: right;
-    vertical-align: bottom;
-    padding: 0 0 8px 8px;
-    border-bottom: 1px solid var(--cizgi-guclu);
-    width: 18%;
+  .eksen {
+    position: relative;
+    height: 18px;
+    margin-top: 6px;
   }
 
-  thead th b {
-    display: block;
-    font-size: var(--t-15);
+  .esik-etiket {
+    position: absolute;
+    bottom: 0;
+    transform: translateX(-50%);
+    font-size: var(--t-12);
+    font-weight: 600;
+    color: var(--ikincil);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 360 ile 400 birbirine yakın: 400 çizginin sağında başlar */
+  .esik-etiket.saga {
+    transform: translateX(3px);
+  }
+
+  .esik-etiket.ana {
+    color: var(--murekkep);
     font-weight: 750;
   }
 
-  thead th span {
-    display: block;
-    font-size: var(--t-12);
-    font-weight: 500;
-    color: var(--ikincil);
-    line-height: 1.25;
+  .bloklar {
+    list-style: none;
+    margin: 0;
+    padding: 0;
   }
 
-  .sol {
-    text-align: left;
-    padding-left: 0;
-    width: auto;
-  }
-
-  tbody th,
-  td {
+  li {
+    padding: 10px 0 12px;
     border-bottom: 1px solid var(--cizgi);
-    padding: 10px 0 10px 8px;
   }
 
-  tbody th {
-    padding-left: 0;
-    font-weight: 650;
+  li:first-child {
+    padding-top: 4px;
+  }
+
+  .baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
   }
 
   .ad {
     display: flex;
     align-items: center;
     gap: 8px;
+    font-size: var(--t-15);
+    font-weight: 650;
+    min-width: 0;
   }
 
   .renkler {
@@ -156,58 +202,81 @@
     border-radius: 2px;
   }
 
-  .alt {
-    display: block;
-    font-size: var(--t-12);
-    font-weight: 500;
-    color: var(--ikincil);
-    margin-top: 2px;
+  .sayi {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex: none;
   }
 
-  @media (max-width: 520px) {
-    .aralik {
-      display: none;
-    }
-
-    thead th {
-      width: 17%;
-    }
-  }
-
-  td {
-    text-align: right;
-    position: relative;
-    color: var(--ikincil);
-  }
-
-  td.guclu .deger {
-    color: var(--murekkep);
-    font-weight: 750;
+  .sayi b {
     font-size: var(--t-20);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
   }
 
   .fark {
-    display: block;
     font-size: var(--t-12);
     font-weight: 600;
     color: var(--ikincil);
-    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
-  .cogunluk {
-    transition: opacity 250ms var(--ease);
+  .ray {
+    position: relative;
+    height: 22px;
+    margin-top: 6px;
   }
 
-  .cogunluk.soluk {
-    opacity: 0.6;
+  .cubuk {
+    position: absolute;
+    inset: 0 0 8px 0;
+    display: flex;
+    border-radius: 0 4px 4px 0;
+    background: var(--cizgi);
+    overflow: hidden;
   }
 
-  .kimse th {
-    font-weight: 500;
+  /* Parçalar arası 2px ayraç genişliğin içinde: çubuğun ucu eşik çizgisine göre kaymaz */
+  .parca {
+    height: 100%;
+    flex: none;
+    box-shadow: inset -2px 0 0 var(--zemin);
+  }
+
+  .parca:last-child {
+    border-radius: 0 4px 4px 0;
+    box-shadow: none;
+  }
+
+  .esik {
+    position: absolute;
+    top: -3px;
+    bottom: 5px;
+    width: 0;
+    border-left: 1px dashed var(--murekkep);
+    opacity: 0.5;
+  }
+
+  .esik.ana {
+    border-left: 2px solid var(--murekkep);
+    margin-left: -1px;
+    opacity: 1;
+  }
+
+  .aralik {
+    position: absolute;
+    bottom: 0;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--ikincil);
+    opacity: 0.55;
+  }
+
+  .not {
+    margin-top: 4px;
+    font-size: var(--t-13);
     color: var(--ikincil);
-  }
-
-  .kimse td.guclu .deger {
-    font-size: var(--t-17);
+    line-height: 1.4;
   }
 </style>

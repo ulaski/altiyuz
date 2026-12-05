@@ -87,36 +87,37 @@ export function karistir(hex: string, oran: number, zemin = '#f5f5f2'): string {
   return `rgb(${m[0]} ${m[1]} ${m[2]})`
 }
 
-/** Haritada bölge rengi: birincilik olasılığı en yüksek parti, olasılığa göre doygunluk. */
+/**
+ * Haritada bölge rengi: tahminde bölgede oyu en yüksek parti. Tahmin, bütün simülasyonlarda bölge oy payının
+ * ortancası (MC gelmeden önce merkez senaryo). Doygunluk ikinci partiyle farka göre: fark 0'da soluk,
+ * 10 puan ve üstünde tam renk. `fark` oran cinsinden (0–1).
+ */
 export function bolgeRenkleri(ozet: Ozet | null, merkez: ProjeksiyonSonucu | null, I: number, zemin = '#f5f5f2') {
-  const out: { parti: string; p: number; renk: string }[] = []
+  const out: { parti: string; fark: number; renk: string }[] = []
+  const kaynak = ozet
+    ? { partiler: ozet.mc.partiler, pay: ozet.mc.bolgePayOrtanca }
+    : merkez
+      ? { partiler: merkez.partiler, pay: merkez.bolgePay }
+      : null
   for (let i = 0; i < I; i++) {
     let parti = ''
-    let p = 0
-    if (ozet) {
-      const K = ozet.mc.partiler.length
+    let fark = 0
+    if (kaynak) {
+      const K = kaynak.partiler.length
+      let bir = -1
+      let iki = -1
       for (let k = 0; k < K; k++) {
-        const v = ozet.mc.bolgeBirincilik[i * K + k]
-        if (v > p) {
-          p = v
-          parti = ozet.mc.partiler[k]
-        }
+        const v = kaynak.pay[i * K + k]
+        if (v > bir) {
+          iki = bir
+          bir = v
+          parti = kaynak.partiler[k]
+        } else if (v > iki) iki = v
       }
-    } else if (merkez) {
-      const K = merkez.partiler.length
-      let en = -1
-      for (let k = 0; k < K; k++) {
-        const v = merkez.bolgePay[i * K + k]
-        if (v > en) {
-          en = v
-          parti = merkez.partiler[k]
-        }
-      }
-      p = 0.75
+      fark = bir - Math.max(0, iki)
     }
-    // %40 altı birincilik bile en az %35 doygunlukla gösterilir; 1'e yaklaştıkça tam renk
-    const doygunluk = 0.28 + 0.72 * Math.min(1, Math.max(0, (p - 0.35) / 0.6))
-    out.push({ parti, p, renk: parti ? karistir(partiHaritasi[parti]?.renk ?? '#999999', doygunluk, zemin) : 'var(--cizgi)' })
+    const doygunluk = 0.28 + 0.72 * Math.min(1, fark / 0.1)
+    out.push({ parti, fark, renk: parti ? karistir(partiHaritasi[parti]?.renk ?? '#999999', doygunluk, zemin) : 'var(--cizgi)' })
   }
   return out
 }

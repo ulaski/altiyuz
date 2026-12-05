@@ -1,7 +1,9 @@
 <script lang="ts">
   /**
-   * Anket ortalamasının günlük seyri (yapısal kırılmadan bugüne). Her parti bir çizgi; bir parti seçilince
-   * ±1 standart sapma bandı ve o partinin ham anketleri görünür. İmleçle o günün değerleri okunur.
+   * Anket ortalamasının günlük seyri (yapısal kırılmadan bugüne), iki panelde: üstte büyük partiler (en az bir
+   * gün %15'i geçen), altta öbürleri ve %7 baraj çizgisi. İki panelde bir puan aynı yüksekliktir, eğimler
+   * karşılaştırılabilir. Sağdaki parti adına dokununca o partinin ±1 standart sapma bandı ve ham anketleri
+   * görünür. İmleçle o günün değerleri okunur.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
@@ -10,14 +12,18 @@
   const a = $derived(durum.anketler)
 
   const G = 600
-  const Y = 380
+  /** Büyük parti eşiği (puan) */
+  const BUYUK = 15
+  /** Bir puanın yüksekliği (SVG birimi), iki panelde aynı */
+  const BIRIM = 24
   let genislik = $state(G)
   /** SVG ölçeklense de yazılar ekranda sabit boyutta kalsın */
   const olcek = $derived(G / Math.max(200, genislik))
-  const UST = $derived(8 * olcek)
-  const SAG = $derived(98 * olcek)
+  const UST = $derived(10 * olcek)
+  const SAG = $derived(104 * olcek)
   const SOL = $derived(22 * olcek)
-  const ALT = $derived(8 + 14 * olcek)
+  const ARA = $derived(26 * olcek)
+  const EKSEN = $derived(8 + 14 * olcek)
   const GUN = 86_400_000
 
   let odak = $state<string | null>(null)
@@ -27,42 +33,83 @@
   const seriler = $derived(
     a
       ? Object.entries(a.seri.partiler)
-          .map(([id, v]) => ({ id, o: v.o, s: v.s, son: v.o[v.o.length - 1] }))
+          .map(([id, v]) => ({ id, o: v.o, s: v.s, son: v.o[v.o.length - 1], enCok: Math.max(...v.o) }))
           .sort((x, y) => y.son - x.son)
       : [],
   )
   const N = $derived(seriler[0]?.o.length ?? 0)
-  const ymax = $derived(
-    Math.max(10, Math.ceil((Math.max(0, ...seriler.flatMap((s) => s.o)) + 2) / 5) * 5),
-  )
   const cizimG = $derived(G - SAG)
   const cizimW = $derived(cizimG - SOL)
-
   const x = (i: number) => SOL + (N > 1 ? (i / (N - 1)) * cizimW : 0)
-  const y = (v: number) => UST + (1 - v / ymax) * (Y - UST)
 
-  const cizgi = (o: number[]) => o.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')
-  const bant = (o: number[], s: number[]) => {
-    const ust = o.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v + s[i]).toFixed(1)}`).join('')
+  interface Panel {
+    seriler: typeof seriler
+    alt: number
+    ust: number
+    /** Panelin üst kenarı ve yüksekliği (SVG birimi) */
+    y0: number
+    h: number
+    izgara: number[]
+    baraj: boolean
+  }
+
+  /** Paneller: büyükler (varsa) üstte dar bir aralıkta, öbürleri altta 0'dan; bir puan iki panelde eşit boy */
+  const paneller = $derived.by((): Panel[] => {
+    const buyuk = seriler.filter((q) => q.enCok >= BUYUK)
+    const kucuk = seriler.filter((q) => q.enCok < BUYUK)
+    const altUst = Math.max(10, Math.ceil((Math.max(0, ...kucuk.map((q) => q.enCok)) + 0.5) / 5) * 5)
+    const birim = BIRIM
+    const out: Panel[] = []
+    let y0 = UST
+    if (buyuk.length && kucuk.length) {
+      const degerler = buyuk.flatMap((q) => q.o)
+      const lo = Math.floor(Math.min(...degerler) - 1)
+      const hi = Math.ceil(Math.max(...degerler) + 1)
+      const h = (hi - lo) * birim
+      const izgara: number[] = []
+      for (let v = Math.ceil(lo / 5) * 5; v <= hi; v += 5) izgara.push(v)
+      out.push({ seriler: buyuk, alt: lo, ust: hi, y0, h, izgara, baraj: false })
+      y0 += h + ARA
+    }
+    const liste = out.length ? kucuk : seriler
+    const ust = out.length ? altUst : Math.max(10, Math.ceil((Math.max(0, ...seriler.map((q) => q.enCok)) + 2) / 5) * 5)
+    const h = out.length ? altUst * birim : Math.min(ust * birim, 400)
+    const izgara: number[] = []
+    for (let v = 0; v <= ust; v += ust > 20 ? 10 : 5) izgara.push(v)
+    out.push({ seriler: liste, alt: 0, ust, y0, h, izgara, baraj: true })
+    return out
+  })
+  const Y = $derived(paneller.length ? paneller[paneller.length - 1].y0 + paneller[paneller.length - 1].h : 300)
+  const panelOf = $derived(new Map(paneller.flatMap((p) => p.seriler.map((q) => [q.id, p] as const))))
+  const y = (p: Panel, v: number) => p.y0 + (1 - (Math.max(p.alt, Math.min(p.ust, v)) - p.alt) / (p.ust - p.alt)) * p.h
+
+  const cizgi = (p: Panel, o: number[]) =>
+    o.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p, v).toFixed(1)}`).join('')
+  const bant = (p: Panel, o: number[], s: number[]) => {
+    const ust = o.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p, v + s[i]).toFixed(1)}`).join('')
     const alt = o
       .map((v, i) => [i, v] as const)
       .reverse()
-      .map(([i, v]) => `L${x(i).toFixed(1)},${y(Math.max(0, v - s[i])).toFixed(1)}`)
+      .map(([i, v]) => `L${x(i).toFixed(1)},${y(p, Math.max(0, v - s[i])).toFixed(1)}`)
       .join('')
     return ust + alt + 'Z'
   }
 
-  /** Sağ uç etiketleri: çizginin bittiği yükseklikte, üst üste binmeyecek kadar aralıklı */
+  /** Sağ uç etiketleri: her panelde çizginin bittiği yükseklikte, üst üste binmeyecek kadar aralıklı */
   const etiketler = $derived.by(() => {
-    const ara = 13 * olcek
-    const e = seriler.map((s) => ({ id: s.id, son: s.son, y0: y(s.son), y: y(s.son) })).sort((p, q) => p.y0 - q.y0)
-    for (let k = 1; k < e.length; k++) e[k].y = Math.max(e[k].y, e[k - 1].y + ara)
-    const enAlt = Y - 2
-    if (e.length && e[e.length - 1].y > enAlt) {
-      e[e.length - 1].y = enAlt
-      for (let k = e.length - 2; k >= 0; k--) e[k].y = Math.min(e[k].y, e[k + 1].y - ara)
-    }
-    return e
+    const ara = 14 * olcek
+    return paneller.flatMap((p) => {
+      const e = p.seriler
+        .map((q) => ({ id: q.id, son: q.son, y0: y(p, q.son), y: y(p, q.son) }))
+        .sort((m, n) => m.y0 - n.y0)
+      for (let k = 1; k < e.length; k++) e[k].y = Math.max(e[k].y, e[k - 1].y + ara)
+      const enAlt = p.y0 + p.h - 2
+      if (e.length && e[e.length - 1].y > enAlt) {
+        e[e.length - 1].y = enAlt
+        for (let k = e.length - 2; k >= 0; k--) e[k].y = Math.min(e[k].y, e[k + 1].y - ara)
+      }
+      return e
+    })
   })
 
   /** Ham anketler, odaktaki parti için: x = saha çalışmasının orta günü */
@@ -90,8 +137,6 @@
     return out
   })
 
-  const izgara = $derived([0, 10, 20, 30, 40, 50].filter((v) => v < ymax))
-
   function gunTarihi(i: number) {
     return new Date(bas + i * GUN).toLocaleDateString(ceviri.dil === 'tr' ? 'tr-TR' : 'en-GB', {
       day: 'numeric',
@@ -104,8 +149,15 @@
     if (!N) return
     const r = e.currentTarget.getBoundingClientRect()
     const vx = ((e.clientX - r.left) / r.width) * G
+    // Sağdaki etiket sütununda imleç yok: etiketler dokunulabilir
+    if (vx > cizimG + 2) {
+      imlec = null
+      return
+    }
     imlec = Math.max(0, Math.min(N - 1, Math.round(((vx - SOL) / cizimW) * (N - 1))))
   }
+
+  const sec = (id: string) => (odak = odak === id ? null : id)
 
   const imlecDegerleri = $derived(
     imlec === null ? [] : seriler.map((s) => ({ id: s.id, v: s.o[imlec!] })).sort((p, q) => q.v - p.v),
@@ -126,36 +178,35 @@
       {t('anket.aciklama', { anket: a.anketSayisi, sirket: a.sirketSayisi, kirilma: ceviri.tarih(a.kirilma) })}
     </p>
 
-    <div class="lejant" role="group" aria-label={t('anket.odakla')}>
-      {#each seriler as s (s.id)}
-        <button
-          type="button"
-          aria-pressed={odak === s.id}
-          class:sonuk={odak !== null && odak !== s.id}
-          onclick={() => (odak = odak === s.id ? null : s.id)}
-        >
-          <i style:background={partiHaritasi[s.id]?.renk}></i>{partiKisa(s.id)}
-        </button>
-      {/each}
-    </div>
-
     <div class="cerceve">
       <svg
         bind:clientWidth={genislik}
         style:--olcek={olcek}
-        viewBox="0 0 {G} {Y + ALT}"
-        role="img"
+        viewBox="0 0 {G} {Y + EKSEN}"
+        role="group"
         aria-label={t('anket.ozet', { tarih: ceviri.tarih(a.tarih), degerler: aciklama })}
         onpointermove={imlecGuncelle}
         onpointerdown={imlecGuncelle}
         onpointerleave={() => (imlec = null)}
       >
-        {#each izgara as v (v)}
-          <line x1={SOL} x2={cizimG} y1={y(v)} y2={y(v)} class:taban={v === 0} class="izgara" />
-          <text x={SOL - 5 * olcek} y={y(v)} dy="0.35em" text-anchor="end" class="eksen">{v}</text>
+        {#each paneller as p, pi (pi)}
+          {#each p.izgara as v (v)}
+            <line x1={SOL} x2={cizimG} y1={y(p, v)} y2={y(p, v)} class:taban={v === 0} class="izgara" />
+            <text x={SOL - 5 * olcek} y={y(p, v)} dy="0.35em" text-anchor="end" class="eksen">{v}</text>
+          {/each}
+          {#if p.baraj}
+            <line x1={SOL} x2={cizimG} y1={y(p, 7)} y2={y(p, 7)} class="baraj" />
+            <!-- Baraj eksende "7" olarak; çizgiler 7 civarında yoğun olduğundan grafiğin içine yazı konmaz -->
+            <text x={SOL - 5 * olcek} y={y(p, 7)} dy="0.35em" text-anchor="end" class="eksen baraj-etiket">7</text>
+          {/if}
+          {#if p.alt > 0}
+            <!-- Eksen 0'dan başlamıyor: panelin alt kenarında kırık işareti -->
+            <path
+              d="M{SOL - 4 * olcek},{p.y0 + p.h + 2 * olcek} l{8 * olcek},{-4 * olcek} M{SOL - 4 * olcek},{p.y0 + p.h + 6 * olcek} l{8 * olcek},{-4 * olcek}"
+              class="kirik"
+            />
+          {/if}
         {/each}
-        <line x1={SOL} x2={cizimG} y1={y(7)} y2={y(7)} class="baraj" />
-        <text x={cizimG - 2} y={y(7) - 4 * olcek} text-anchor="end" class="eksen baraj-etiket">{t('anket.baraj')}</text>
 
         {#each aylar as m (m.i)}
           <line x1={x(m.i)} x2={x(m.i)} y1={Y} y2={Y + 4 * olcek} class="izgara" />
@@ -164,26 +215,63 @@
 
         {#if odak}
           {@const s = seriler.find((q) => q.id === odak)}
-          {#if s}
-            <path d={bant(s.o, s.s)} fill={partiHaritasi[s.id]?.renk} class="bant" />
+          {@const p = s ? panelOf.get(s.id) : undefined}
+          {#if s && p}
+            <path d={bant(p, s.o, s.s)} fill={partiHaritasi[s.id]?.renk} class="bant" />
+            {#each noktalar as q, k (k)}
+              {@const r = 3 * olcek}
+              {#if q.v > p.ust}
+                <!-- Panelin üstünde kalan anket: üst kenarda yukarı ok -->
+                <path
+                  d="M{x(q.i)},{p.y0 - r} l{r},{1.6 * r} h{-2 * r}Z"
+                  fill={partiHaritasi[odak]?.renk}
+                  class="nokta"
+                />
+              {:else if q.v < p.alt}
+                <path
+                  d="M{x(q.i)},{p.y0 + p.h + r} l{r},{-1.6 * r} h{-2 * r}Z"
+                  fill={partiHaritasi[odak]?.renk}
+                  class="nokta"
+                />
+              {:else}
+                <circle cx={x(q.i)} cy={y(p, q.v)} {r} fill={partiHaritasi[odak]?.renk} class="nokta" />
+              {/if}
+            {/each}
           {/if}
-          {#each noktalar as q, k (k)}
-            <circle cx={x(q.i)} cy={y(q.v)} r={3 * olcek} fill={partiHaritasi[odak]?.renk} class="nokta" />
-          {/each}
         {/if}
 
         {#each [...seriler].reverse() as s (s.id)}
-          <path
-            d={cizgi(s.o)}
-            stroke={partiHaritasi[s.id]?.renk}
-            class="cizgi"
-            class:sonuk={odak !== null && odak !== s.id}
-            class:odak={odak === s.id}
-          />
+          {@const p = panelOf.get(s.id)}
+          {#if p}
+            <path
+              d={cizgi(p, s.o)}
+              stroke={partiHaritasi[s.id]?.renk}
+              class="cizgi"
+              class:sonuk={odak !== null && odak !== s.id}
+              class:odak={odak === s.id}
+            />
+          {/if}
         {/each}
 
         {#each etiketler as e (e.id)}
-          <g class="etiket" class:sonuk={odak !== null && odak !== e.id}>
+          <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+          <g
+            class="etiket"
+            class:sonuk={odak !== null && odak !== e.id}
+            class:secili={odak === e.id}
+            role="button"
+            tabindex="0"
+            aria-pressed={odak === e.id}
+            aria-label={`${partiKisa(e.id)} ${yp(e.son)}`}
+            onclick={() => sec(e.id)}
+            onkeydown={(ev) => {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault()
+                sec(e.id)
+              }
+            }}
+          >
+            <rect x={cizimG + 3 * olcek} y={e.y - 8 * olcek} width={SAG - 3 * olcek} height={16 * olcek} class="hedef" />
             {#if Math.abs(e.y - e.y0) > 2}
               <line x1={cizimG + 1} x2={cizimG + 5 * olcek} y1={e.y0} y2={e.y} class="kilavuz" />
             {/if}
@@ -195,16 +283,21 @@
         {/each}
 
         {#if imlec !== null}
-          <line x1={x(imlec)} x2={x(imlec)} y1={UST} y2={Y} class="imlec" />
+          {#each paneller as p, pi (pi)}
+            <line x1={x(imlec)} x2={x(imlec)} y1={p.y0} y2={p.y0 + p.h} class="imlec" />
+          {/each}
           {#each seriler as s (s.id)}
-            <circle
-              cx={x(imlec)}
-              cy={y(s.o[imlec])}
-              r={3.5 * olcek}
-              fill={partiHaritasi[s.id]?.renk}
-              class="imlec-nokta"
-              class:sonuk={odak !== null && odak !== s.id}
-            />
+            {@const p = panelOf.get(s.id)}
+            {#if p}
+              <circle
+                cx={x(imlec)}
+                cy={y(p, s.o[imlec])}
+                r={3.5 * olcek}
+                fill={partiHaritasi[s.id]?.renk}
+                class="imlec-nokta"
+                class:sonuk={odak !== null && odak !== s.id}
+              />
+            {/if}
           {/each}
         {/if}
       </svg>
@@ -240,45 +333,6 @@
     gap: 6px;
   }
 
-  .lejant {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 6px;
-    margin-top: 6px;
-  }
-
-  .lejant button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 32px;
-    padding: 0 10px;
-    border: 1px solid var(--cizgi);
-    border-radius: 999px;
-    background: var(--yuzey);
-    color: var(--murekkep);
-    font: inherit;
-    font-size: var(--t-13);
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-      opacity 160ms var(--ease),
-      border-color 160ms var(--ease);
-  }
-
-  .lejant button:hover {
-    border-color: var(--cizgi-guclu);
-  }
-
-  .lejant button[aria-pressed='true'] {
-    border-color: var(--murekkep);
-  }
-
-  .lejant button.sonuk {
-    opacity: 0.55;
-  }
-
-  .lejant i,
   .ipucu i {
     display: inline-block;
     width: 10px;
@@ -320,11 +374,8 @@
   }
 
   .baraj-etiket {
-    font-weight: 600;
-    paint-order: stroke;
-    stroke: var(--zemin);
-    stroke-width: calc(4px * var(--olcek, 1));
-    stroke-linejoin: round;
+    font-weight: 700;
+    fill: var(--murekkep);
   }
 
   .cizgi {
@@ -370,8 +421,36 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .etiket {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .etiket .hedef {
+    fill: transparent;
+  }
+
+  .etiket:hover .ad,
+  .etiket:focus-visible .ad {
+    text-decoration: underline;
+  }
+
+  .etiket:focus-visible .hedef {
+    fill: var(--cizgi);
+  }
+
+  .etiket.secili .ad {
+    font-weight: 800;
+  }
+
   .etiket.sonuk {
     opacity: 0.35;
+  }
+
+  .kirik {
+    stroke: var(--ikincil);
+    fill: none;
+    vector-effect: non-scaling-stroke;
   }
 
   .kilavuz {

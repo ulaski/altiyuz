@@ -2,6 +2,9 @@
   /**
    * 600 sandalyelik yarım daire meclis grafiği. Sandalyeler açıya göre sıralanıp
    * verilen parti sırasıyla soldan sağa doldurulur; 301/360/400 eşikleri ışınsal çizgiyle gösterilir.
+   * Açı sırasında küçük bir partinin payı bir sandalyeden dar bir ışın olur ve sıralar arasında dağınık görünür;
+   * bu yüzden KUCUK ve altındaki partiler kendi ışınlarının ortasında toplu bir küme olarak yerleştirilir,
+   * kümenin aldığı yerler komşu partilere ışının kalanından verilir.
    * `bolgeler` verilirse noktanın üstüne gelince (dokununca) milletvekilinin seçim bölgesi gösterilir;
    * aynı parti ve bölgenin noktaları birlikte belirir, `onvurgu` ile haritada da vurgulanabilir.
    */
@@ -35,7 +38,7 @@
 
   let svg: SVGSVGElement
   let figur: HTMLElement
-  /** Üstüne gelinen sandalyenin sırası (açı sırasında) */
+  /** Üstüne gelinen sandalyenin meclis sırası */
   let aktif = $state<number | null>(null)
 
   const TOPLAM = 600
@@ -44,6 +47,8 @@
   const R_DIS = 200
   const CX = 210
   const CY = 206
+  /** Bu kadar ve daha az sandalyeli parti toplu kümeye alınır (iki sıra boyu) */
+  const KUCUK = 2 * SATIR
 
   // Sandalye konumları bir kez hesaplanır
   const konumlar = (() => {
@@ -61,6 +66,64 @@
     })
     return out.sort((p, q) => q.a - p.a || p.x - q.x)
   })()
+  const R_ORTA = (R_IC + R_DIS) / 2
+
+  /**
+   * Meclis sırasındaki k'ıncı sandalyenin konumu (konumlar içindeki indeks). Önce açı sırası; sonra küçük her
+   * parti, ışınının ortanca açısında orta yarıçaptaki noktaya (uçtaki parti dış köşeye) en yakın kendi ve komşu
+   * yerlerinden kümelenir.
+   * Kümenin komşudan aldığı her yer için komşuya ışının kalanından (soldaki komşuya açısı büyük olanlar) verilir.
+   */
+  const sira = $derived.by(() => {
+    const sahip = new Int16Array(TOPLAM).fill(-1)
+    let n = 0
+    dilimler.forEach((d, p) => {
+      for (let i = 0; i < d.sandalye && n < TOPLAM; i++) sahip[n++] = p
+    })
+    const uzaklik = (i: number, x: number, y: number) => (konumlar[i].x - x) ** 2 + (konumlar[i].y - y) ** 2
+    dilimler.forEach((d, p) => {
+      if (d.sandalye < 2 || d.sandalye > KUCUK) return
+      const bant: number[] = []
+      for (let i = 0; i < TOPLAM; i++) if (sahip[i] === p) bant.push(i)
+      if (bant.length < 2) return
+      const sol = bant[0] > 0 ? sahip[bant[0] - 1] : -1
+      const sag = bant[bant.length - 1] < TOPLAM - 1 ? sahip[bant[bant.length - 1] + 1] : -1
+      // Ortadaki parti ışınının ortasında; uçtaki parti (komşusu tek) yarım dairenin dış köşesinde
+      let mx: number
+      let my: number
+      if (sol < 0 || sag < 0) {
+        const dis = bant.reduce((e, i) => (Math.hypot(konumlar[i].x - CX, konumlar[i].y - CY) > Math.hypot(konumlar[e].x - CX, konumlar[e].y - CY) ? i : e))
+        ;({ x: mx, y: my } = konumlar[dis])
+      } else {
+        const a = konumlar[bant[bant.length >> 1]].a
+        mx = CX + R_ORTA * Math.cos(a)
+        my = CY - R_ORTA * Math.sin(a)
+      }
+      const aday: number[] = []
+      for (let i = 0; i < TOPLAM; i++) {
+        const o = sahip[i]
+        if (o === p || (o >= 0 && (o === sol || o === sag))) aday.push(i)
+      }
+      aday.sort((i, j) => uzaklik(i, mx, my) - uzaklik(j, mx, my))
+      const kume = new Set(aday.slice(0, bant.length))
+      const soldan = [...kume].filter((i) => sahip[i] === sol && sol >= 0).length
+      // Işının kümeye girmeyen yerleri komşulara: önce soldakine (açısı büyük olanlar)
+      bant.filter((i) => !kume.has(i)).forEach((i, m) => (sahip[i] = m < soldan ? sol : sag))
+      for (const i of kume) sahip[i] = p
+    })
+    const out: number[] = []
+    dilimler.forEach((_, p) => {
+      for (let i = 0; i < TOPLAM; i++) if (sahip[i] === p) out.push(i)
+    })
+    for (let i = 0; i < TOPLAM; i++) if (sahip[i] < 0) out.push(i)
+    return out
+  })
+  /** Konum indeksinden meclis sırasına */
+  const yer = $derived.by(() => {
+    const r = new Int16Array(TOPLAM)
+    sira.forEach((i, k) => (r[i] = k))
+    return r
+  })
 
   const sahipler = $derived.by(() => {
     const r: (string | null)[] = []
@@ -77,7 +140,7 @@
     let n = 0
     for (let i = 0; i < TOPLAM; i++) if (sahipler[i] === parti && bolgeler[i] === bolge) n++
     const toplam = dilimler.find((d) => d.id === parti)?.sandalye ?? 0
-    const k = konumlar[aktif]
+    const k = konumlar[sira[aktif]]
     return { parti, bolge, n, toplam, x: k.x / 420, y: k.y / 216 }
   })
 
@@ -103,7 +166,9 @@
         enIyi = i
       }
     }
-    return enIyi >= 0 && bolgeler[enIyi] != null ? enIyi : null
+    if (enIyi < 0) return null
+    const k = yer[enIyi]
+    return bolgeler[k] != null ? k : null
   }
 
   onMount(() => {
@@ -152,7 +217,8 @@
       if (e.pointerType !== 'mouse' && bolgeler.length) vurgula(enYakin(e))
     }}
   >
-    {#each konumlar as k, i (i)}
+    {#each sira as j, i (i)}
+      {@const k = konumlar[j]}
       <circle
         cx={k.x}
         cy={k.y}

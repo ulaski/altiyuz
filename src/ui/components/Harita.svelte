@@ -52,9 +52,8 @@
   } = $props()
 
   const G = 1000
-  const Y = 500
-  const UST = 64
   const K_MAKS = 10
+  const SERIT = 100
   const DAR = 600
 
   let kap: HTMLDivElement
@@ -69,6 +68,13 @@
 
   const yakin = $derived(donusum.k > 1.02)
   const dar = $derived(genislik < DAR)
+  /**
+   * Dar ekranda haritanın üstüne İstanbul eki için deniz şeridi eklenir: harita aynı ölçekte, SERIT kadar aşağıda.
+   * Geniş ekranda ek, Karadeniz'deki boşluğa sığar.
+   */
+  const serit = $derived(dar ? SERIT : 0)
+  const Y = $derived(500 + serit)
+  const UST = $derived(64 + serit)
   /** Ekrandaki 1 piksel kaç SVG birimi: metinler ekranda sabit boyutta kalsın */
   const olcek = $derived(G / Math.max(1, genislik))
 
@@ -95,24 +101,26 @@
     return { ana, yol, ozellik, fc, indeks }
   })
 
-  /** İstanbul eki: dar ekranda daha büyük */
+  /**
+   * İstanbul eki: İstanbul'un hemen üstünde, Karadeniz'de; kutu İstanbul'un en-boy oranına yakın. Geniş ekranda
+   * x 146–332 aralığında kıyı y ≥ 105, kutu 100'de biter. Dar ekranda kıyı SERIT kadar aşağıda (x 146–566 aralığında
+   * y ≥ 170), kutu 164'te biter ve İstanbul yaklaşık iki kat büyük çizilir.
+   */
   const ekCizim = $derived.by(() => {
     const ist = cizim.fc.features.filter((f) => String(f.id).startsWith('istanbul'))
     const istFc = { type: 'FeatureCollection', features: ist } as FeatureCollection<Geometry>
-    const ek = dar ? { x: 190, y: 2, g: 290, y2: 150 } : { x: 250, y: 4, g: 200, y2: 116 }
-    const ust = ek.y + 16 * olcek * 0.9
+    const ek = dar ? { x: 146, y: 6, g: 420, y2: 158 } : { x: 146, y: 4, g: 186, y2: 96 }
     const yi = geoPath(
       geoMercator().fitExtent(
         [
-          [ek.x + 10, ust + 4],
-          [ek.x + ek.g - 10, ek.y + ek.y2 - 8],
+          [ek.x + 8, ek.y + 8],
+          [ek.x + ek.g - 8, ek.y + ek.y2 - 8],
         ],
         istFc,
       ),
     )
     const yollar = ist.map((f) => ({ i: cizim.indeks.get(String(f.id)) ?? -1, d: yi(f) ?? '' }))
-    const [[, y0], [x1]] = cizim.yol.bounds(istFc)
-    return { ek, yollar, kutu: { y0, x1 } }
+    return { ek, yollar }
   })
 
   const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -172,6 +180,14 @@
       document.removeEventListener('pointerdown', disari)
       window.removeEventListener('keydown', esc)
     }
+  })
+
+  // Dar/geniş geçişinde çizim yüksekliği değişir
+  $effect(() => {
+    davranis?.translateExtent([
+      [0, 0],
+      [G, Y],
+    ])
   })
 
   // Yakın değilken sayfa dikey kaydırılabilsin; yakınken tüm hareket haritaya
@@ -303,16 +319,13 @@
         {/if}
       </g>
       <g class="ek" class:gizli={yakin}>
-        <line
-          x1={ekCizim.kutu.x1}
-          y1={ekCizim.kutu.y0}
-          x2={ekCizim.ek.x}
-          y2={ekCizim.ek.y + ekCizim.ek.y2}
-          class="bag"
-        />
-        <rect x={ekCizim.ek.x} y={ekCizim.ek.y} width={ekCizim.ek.g} height={ekCizim.ek.y2} rx={8 * olcek * 0.6} />
-        <text x={ekCizim.ek.x + 8 * olcek * 0.6} y={ekCizim.ek.y + 13 * olcek * 0.9} font-size={11 * olcek * 0.9}
-          >İstanbul</text
+        <rect x={ekCizim.ek.x} y={ekCizim.ek.y} width={ekCizim.ek.g} height={ekCizim.ek.y2} rx={4 * olcek} />
+        <!-- Ad sağ üst köşede: Anadolu yakasının kuzeyi boş -->
+        <text
+          x={ekCizim.ek.x + ekCizim.ek.g - 6 * olcek}
+          y={ekCizim.ek.y + 15 * olcek}
+          font-size={12 * olcek}
+          text-anchor="end">İstanbul</text
         >
         {#each ekCizim.yollar as b (b.i)}
           <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (klavye için arama kutusu var) -->
@@ -503,13 +516,6 @@
   .ek text {
     font-weight: 700;
     fill: var(--ikincil);
-  }
-
-  .bag {
-    stroke: var(--cizgi-guclu);
-    stroke-width: 1;
-    stroke-dasharray: 3 3;
-    vector-effect: non-scaling-stroke;
   }
 
   .kontroller {
