@@ -10,3 +10,19 @@ Bilinen sorunlar (bkz. `docs/arastirma/oy-modeli-raporu.md`):
 - Hakkari Derecik'in 2018 verisi yok.
 - 2018'deki EYÜP, 2023'te EYÜPSULTAN olarak geçiyor.
 - 2023'te CHP'nin İYİ listesinden girdiği 7 il var: Aksaray, Bayburt, Bitlis, Çankırı, Gümüşhane, Muş, Yozgat.
+
+## Vikipedi (`wiki/`)
+`pipeline/scripts/fetch_wiki.py` ile indirilen wikitext anlık görüntüleri; revizyon numaraları `wiki/meta.json` dosyasında. İçerik CC BY-SA 4.0.
+- `tr_2023_genel_secim.wiki`: "2023 Türkiye genel seçimleri". Bölge bazlı YSK kesin sonuçları ("İllere göre sonuçlar") ve parti bazlı yurt içi/yurt dışı toplamlar ("Tüm sonuçlar").
+- `tr_2023_yurt_disi.wiki`, `tr_2023_gumruk.wiki`: Yurt dışı ve gümrük sonuçları, ülke kırılımıyla. Şu an kullanılmıyor.
+
+## Harita (`geo/`, git'e eklenmez)
+`pipeline/scripts/fetch_geo.sh` ile indirilir.
+- `tur_adm2.geojson`: geoBoundaries TUR ADM2 (ilçe), 2021. Kaynağı OpenStreetMap, lisansı **ODbL 1.0**.
+- `tur_adm1.geojson`: geoBoundaries TUR ADM1 (il), 2021. Kaynağı OpenStreetMap, lisansı **CC BY-SA 2.0**.
+- Uygulamada OSM lisansı gereği "© OpenStreetMap katkıda bulunanlar" ibaresi gösterilmelidir.
+
+## Yurt dışı oyları hakkında doğrulanmış kural
+YSK, her partinin yurt dışı ve gümrük oylarını o partinin yurt içi bölge oylarıyla orantılı olarak seçim bölgelerine ekler. Sandalyeler bu toplam üzerinden dağıtılır. Vikipedi'deki bölge tablosunun toplamı genel toplama (54.442.588) eşittir. Bu kuralla 2023 sonucu 87/87 bölgede ve 600/600 sandalyede birebir yeniden üretiliyor. Bkz. `pipeline/scripts/build_bolgeler.py` ve `src/lib/veri.test.ts`.
+
+Not: `docs/arastirma/oy-modeli-raporu.md` yurt dışını "sandalye seçmeyen, yalnızca barajda sayılan birim" olarak modelliyor. Bu yaklaşım yanlış; yukarıdaki kural geçerli.

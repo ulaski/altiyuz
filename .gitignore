@@ -30,3 +30,6 @@ __pycache__/
 
 # Cloudflare
 .wrangler/
+
+# Büyük ham harita dosyaları (pipeline/scripts/fetch_geo.sh ile indirilir)
+data/raw/geo/

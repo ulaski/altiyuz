@@ -1,0 +1,287 @@
+{
+  "$aciklama": "Seçim bölgesi tanımları (YSK 2023). Büyükşehirlerin ilçe → seçim bölgesi eşlemesi ve NUTS-1 (İBBS-1) bölgeleri.",
+  "bolunmus": {
+    "istanbul": {
+      "1": [
+        "Adalar",
+        "Ataşehir",
+        "Beykoz",
+        "Çekmeköy",
+        "Kadıköy",
+        "Kartal",
+        "Maltepe",
+        "Pendik",
+        "Sancaktepe",
+        "Sultanbeyli",
+        "Şile",
+        "Tuzla",
+        "Ümraniye",
+        "Üsküdar"
+      ],
+      "2": [
+        "Bayrampaşa",
+        "Beşiktaş",
+        "Beyoğlu",
+        "Esenler",
+        "Eyüpsultan",
+        "Fatih",
+        "Gaziosmanpaşa",
+        "Kağıthane",
+        "Sarıyer",
+        "Sultangazi",
+        "Şişli",
+        "Zeytinburnu"
+      ],
+      "3": [
+        "Arnavutköy",
+        "Avcılar",
+        "Bağcılar",
+        "Bahçelievler",
+        "Bakırköy",
+        "Başakşehir",
+        "Beylikdüzü",
+        "Büyükçekmece",
+        "Çatalca",
+        "Esenyurt",
+        "Güngören",
+        "Küçükçekmece",
+        "Silivri"
+      ]
+    },
+    "ankara": {
+      "1": [
+        "Bala",
+        "Çankaya",
+        "Elmadağ",
+        "Evren",
+        "Gölbaşı",
+        "Haymana",
+        "Mamak",
+        "Polatlı",
+        "Şereflikoçhisar"
+      ],
+      "2": [
+        "Akyurt",
+        "Altındağ",
+        "Çamlıdere",
+        "Çubuk",
+        "Güdül",
+        "Kahramankazan",
+        "Kalecik",
+        "Keçiören",
+        "Kızılcahamam",
+        "Pursaklar"
+      ],
+      "3": [
+        "Ayaş",
+        "Beypazarı",
+        "Etimesgut",
+        "Nallıhan",
+        "Sincan",
+        "Yenimahalle"
+      ]
+    },
+    "izmir": {
+      "1": [
+        "Balçova",
+        "Buca",
+        "Çeşme",
+        "Gaziemir",
+        "Güzelbahçe",
+        "Karabağlar",
+        "Karaburun",
+        "Konak",
+        "Menderes",
+        "Narlıdere",
+        "Seferihisar",
+        "Selçuk",
+        "Torbalı",
+        "Urla"
+      ],
+      "2": [
+        "Aliağa",
+        "Bayındır",
+        "Bayraklı",
+        "Bergama",
+        "Beydağ",
+        "Bornova",
+        "Çiğli",
+        "Dikili",
+        "Foça",
+        "Karşıyaka",
+        "Kemalpaşa",
+        "Kınık",
+        "Kiraz",
+        "Menemen",
+        "Ödemiş",
+        "Tire"
+      ]
+    },
+    "bursa": {
+      "1": [
+        "Osmangazi",
+        "Nilüfer",
+        "Karacabey",
+        "Mustafakemalpaşa",
+        "Büyükorhan",
+        "Orhaneli"
+      ],
+      "2": [
+        "Gemlik",
+        "Gürsu",
+        "Harmancık",
+        "İnegöl",
+        "İznik",
+        "Keles",
+        "Kestel",
+        "Mudanya",
+        "Orhangazi",
+        "Yenişehir",
+        "Yıldırım"
+      ]
+    }
+  },
+  "nuts1": {
+    "TR1": {
+      "ad": "İstanbul",
+      "iller": [
+        "istanbul"
+      ]
+    },
+    "TR2": {
+      "ad": "Batı Marmara",
+      "iller": [
+        "tekirdag",
+        "edirne",
+        "kirklareli",
+        "balikesir",
+        "canakkale"
+      ]
+    },
+    "TR3": {
+      "ad": "Ege",
+      "iller": [
+        "izmir",
+        "aydin",
+        "denizli",
+        "mugla",
+        "manisa",
+        "afyonkarahisar",
+        "kutahya",
+        "usak"
+      ]
+    },
+    "TR4": {
+      "ad": "Doğu Marmara",
+      "iller": [
+        "bursa",
+        "eskisehir",
+        "bilecik",
+        "kocaeli",
+        "sakarya",
+        "duzce",
+        "bolu",
+        "yalova"
+      ]
+    },
+    "TR5": {
+      "ad": "Batı Anadolu",
+      "iller": [
+        "ankara",
+        "konya",
+        "karaman"
+      ]
+    },
+    "TR6": {
+      "ad": "Akdeniz",
+      "iller": [
+        "antalya",
+        "isparta",
+        "burdur",
+        "adana",
+        "mersin",
+        "hatay",
+        "kahramanmaras",
+        "osmaniye"
+      ]
+    },
+    "TR7": {
+      "ad": "Orta Anadolu",
+      "iller": [
+        "kirikkale",
+        "aksaray",
+        "nigde",
+        "nevsehir",
+        "kirsehir",
+        "kayseri",
+        "sivas",
+        "yozgat"
+      ]
+    },
+    "TR8": {
+      "ad": "Batı Karadeniz",
+      "iller": [
+        "zonguldak",
+        "karabuk",
+        "bartin",
+        "kastamonu",
+        "cankiri",
+        "sinop",
+        "samsun",
+        "tokat",
+        "corum",
+        "amasya"
+      ]
+    },
+    "TR9": {
+      "ad": "Doğu Karadeniz",
+      "iller": [
+        "trabzon",
+        "ordu",
+        "giresun",
+        "rize",
+        "artvin",
+        "gumushane"
+      ]
+    },
+    "TRA": {
+      "ad": "Kuzeydoğu Anadolu",
+      "iller": [
+        "erzurum",
+        "erzincan",
+        "bayburt",
+        "agri",
+        "kars",
+        "igdir",
+        "ardahan"
+      ]
+    },
+    "TRB": {
+      "ad": "Ortadoğu Anadolu",
+      "iller": [
+        "malatya",
+        "elazig",
+        "bingol",
+        "tunceli",
+        "van",
+        "mus",
+        "bitlis",
+        "hakkari"
+      ]
+    },
+    "TRC": {
+      "ad": "Güneydoğu Anadolu",
+      "iller": [
+        "gaziantep",
+        "adiyaman",
+        "kilis",
+        "sanliurfa",
+        "diyarbakir",
+        "mardin",
+        "batman",
+        "sirnak",
+        "siirt"
+      ]
+    }
+  }
+}

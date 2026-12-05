@@ -1,0 +1,20 @@
+{
+  "tr_2023_genel_secim": {
+    "lang": "tr",
+    "title": "2023 Türkiye genel seçimleri",
+    "revid": 38747993,
+    "chars": 133989
+  },
+  "tr_2023_yurt_disi": {
+    "lang": "tr",
+    "title": "2023 Türkiye cumhurbaşkanlığı ve genel seçimlerinde yurt dışı oyları",
+    "revid": 37958747,
+    "chars": 647572
+  },
+  "tr_2023_gumruk": {
+    "lang": "tr",
+    "title": "2023 Türkiye cumhurbaşkanlığı ve genel seçimlerinde gümrük oyları",
+    "revid": 37958746,
+    "chars": 364032
+  }
+}
