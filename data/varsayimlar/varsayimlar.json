@@ -264,6 +264,32 @@
       "$not": "Sol; 2023'te Yeşil Sol Parti listesinden girdi."
     }
   ],
+  "girmedigiBolgeler": [
+    {
+      "parti": "tip",
+      "benzer": [
+        "chp"
+      ],
+      "kaynak": [
+        "ysp"
+      ],
+      "tavan": 0.5,
+      "$not": "2023'te TİP 33 bölgede (Ankara I, İzmir I, Aydın, Kocaeli, doğu illeri…) ittifak ortağı YSP lehine aday göstermedi; seçmeni YSP'ye oy verdi. Gizli TİP oyu = bölgedeki CHP oyu × aynı NUTS-1 bölgesinde TİP'in girdiği yerlerdeki TİP/CHP oranı; YSP oyundan alınır, YSP oyunun en fazla yarısı."
+    },
+    {
+      "parti": "zafer",
+      "benzer": [
+        "mhp",
+        "iyi"
+      ],
+      "kaynak": [
+        "mhp",
+        "iyi"
+      ],
+      "tavan": 0.25,
+      "$not": "2023'te Zafer 12 doğu ilinde aday göstermedi. Gizli Zafer oyu = MHP + İYİ oyu × aynı NUTS-1 bölgesindeki Zafer/(MHP + İYİ) oranı; MHP ve İYİ'den oranlı alınır."
+    }
+  ],
   "ittifaklar": [
     {
       "id": "cumhur",
@@ -316,6 +342,7 @@
     "hukumet: Monte Carlo'daki ortak 'hükümet bloğu' anket hatası faktörü için işaret. İttifaktan bağımsızdır.",
     "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
     "İttifaklar varsayımdır (2023 yapısı, CHP yerine YEP). Gelişmelere göre güncellenecek.",
-    "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Yalnızca simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok."
+    "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Yalnızca simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok.",
+    "girmedigiBolgeler: 2023'te bir partinin bazı bölgelerde aday göstermemesi (ittifak ortağına bırakması) o bölgede tabanını sıfır gösterir. Bu kurallar o bölgelerdeki gizli oyu, partinin aynı NUTS-1 bölgesinde girdiği yerlerdeki 'benzer' partilere oranından tahmin eder ve 'kaynak' partilerin oyundan alır (en fazla 'tavan' kadarı). Bölgede partinin girdiği 2'den az yer varsa ülke oranı kullanılır."
   ]
 }

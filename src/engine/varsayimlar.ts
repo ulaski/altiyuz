@@ -56,7 +56,15 @@ export function dogrula(partiler: PartiTanimi[], ittifaklar: IttifakTanimi[]): s
 function yukle(): Varsayimlar {
   const v = ham as unknown as Varsayimlar
   v.ekPartiler ??= []
+  v.girmedigiBolgeler ??= []
   const hatalar = dogrula([...v.partiler, ...v.ekPartiler], v.ittifaklar)
+  const tabanMi = (k: string) => (TABAN_PARTILERI as readonly string[]).includes(k)
+  for (const k of v.girmedigiBolgeler) {
+    for (const x of [k.parti, ...k.benzer, ...k.kaynak]) if (!tabanMi(x)) hatalar.push(`girmedigiBolgeler: bilinmeyen 2023 kolonu ${x}`)
+    if (!k.benzer.length || !k.kaynak.length) hatalar.push(`girmedigiBolgeler ${k.parti}: benzer ve kaynak boş olamaz`)
+    if (k.kaynak.includes(k.parti) || k.benzer.includes(k.parti)) hatalar.push(`girmedigiBolgeler ${k.parti}: parti kendi kaynağı olamaz`)
+    if (!(k.tavan > 0 && k.tavan <= 1)) hatalar.push(`girmedigiBolgeler ${k.parti}: tavan 0–1 arasında olmalı`)
+  }
   for (const p of v.ekPartiler) {
     if (p.taban.tur !== 'yeni') hatalar.push(`${p.id}: ek parti yalnızca 'yeni' tabanlı olabilir`)
     if (!(p.baslangic >= 0 && p.baslangic <= 50)) hatalar.push(`${p.id}: geçersiz başlangıç oyu`)

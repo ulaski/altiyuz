@@ -28,7 +28,10 @@ def ev_onsel_sd(m: float) -> float:
 
 
 def gunluk_sd(m: float) -> float:
-    return 0.10 * math.sqrt(max(m, 1.0) / 25.0)
+    # Eğilimin günlük oynama payı. Katsayı 0,20: kırılma sonrası anketlerde bir sonraki anketi en iyi öngören
+    # değer (öngörü olabilirliği 0,5–6 aralığında en yüksek 2 katta). Araştırmadaki 0,10, CHP'nin
+    # Temmuz–Ekim 2026 düşüşünü 1–1,5 ay geriden izliyordu.
+    return 0.20 * math.sqrt(max(m, 1.0) / 25.0)
 
 
 def hazirla(anketler: list[dict], puanlar: dict[str, float], partiler: list[str], bugun: dt.date, kirilma: dt.date):

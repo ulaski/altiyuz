@@ -35,7 +35,7 @@ describe('rastgele sayı üreteci', () => {
 
 describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karşılaştırma)', () => {
   // Rapor: girdi = 2023 gerçek yurt içi payları; AKP medyan 266 (224–300), P(Cumhur ≥ 301) = 0,80
-  const taban = tabanHazirla(veri, { ortakListeDuzelt: false })
+  const taban = tabanHazirla(veri, { ortakListeDuzelt: false, girmedigiBolgeler: [] })
   const hedef = Object.fromEntries(veri.partiler.map((p, k) => [p, taban.B23[k]]))
   const partiler = partiler2023.map((p) => (['akp', 'mhp', 'yrp', 'bbp'].includes(p.id) ? { ...p, hukumet: true } : p))
   const senaryo: Senaryo = { partiler, ittifaklar: ittifaklar2023, baraj: 7, hedef }

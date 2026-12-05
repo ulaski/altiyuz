@@ -22,12 +22,11 @@
 
   const satirlar = $derived(a ? (tumu ? a.anketler : a.anketler.slice(0, ILK)) : [])
 
-  /** Yalnızca http(s) bağlantıları; derleyici sitelere bağlantı verilmez */
+  /** Yalnızca geçerli http(s) bağlantıları (kaynak verisi dışarıdan gelir) */
   function guvenliUrl(u: string | null): string | null {
     if (!u || !/^https?:\/\//i.test(u)) return null
     try {
-      const h = new URL(u).hostname
-      if (h.endsWith('siyasetmarkt.com')) return null
+      new URL(u)
     } catch {
       return null
     }

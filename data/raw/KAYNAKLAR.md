@@ -19,7 +19,7 @@ Bilinen sorunlar (bkz. `docs/arastirma/oy-modeli-raporu.md`):
 ## Anketler (`anketler/`)
 `pipeline/scripts/anket/cek.py` ile indirilen anlık görüntüler; zamanlanmış iş akışı günde iki kez yeniler.
 - `wikipedia.wiki`, `wikipedia.json`: Türkçe Vikipedi "Bir sonraki Türkiye genel seçimleri için yapılan anketler" sayfası ve kullanılan revizyon. Vandalizme karşı en az 24 saat önceki revizyon alınır. İçerik CC BY-SA 4.0; yalnızca sayısal veriler kullanılır.
-- `siyasetmarkt.json`: siyasetmarkt.com herkese açık `/api/polls` ucu. Vikipedi'de olmayan anketleri tamamlar; aynı anket iki kaynakta varsa Vikipedi kaydı kullanılır. Arayüzde atıf ve bağlantı verilmez.
+- `siyasetmarkt.json`: siyasetmarkt.com herkese açık `/api/polls` ucu. Vikipedi'de olmayan anketleri tamamlar; aynı anket iki kaynakta varsa Vikipedi kaydı kullanılır. Buradan gelen anketler de arayüzde kayıttaki bağlantıya (yayın ya da siyasetmarkt sayfası) gider; ayrıca genel bir atıf konmaz.
 
 ## Harita (`geo/`, git'e eklenmez)
 `pipeline/scripts/fetch_geo.sh` ile indirilir.

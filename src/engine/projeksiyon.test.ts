@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { hesapla } from './projeksiyon'
-import { tabanHazirla } from './taban'
+import { tabanHazirla, type Taban23 } from './taban'
 import { anket20261205, ittifaklar2023, partiler2023, veri } from './yardimci.test-util'
 import type { Senaryo } from './tipler'
 import { dogrula, varsayimlar } from './varsayimlar'
@@ -8,7 +8,7 @@ import { dogrula, varsayimlar } from './varsayimlar'
 const toplam = (a: ArrayLike<number>) => Array.from(a).reduce((s, v) => s + v, 0)
 
 describe('2023 yeniden üretimi (motor üzerinden)', () => {
-  const taban = tabanHazirla(veri, { ortakListeDuzelt: false })
+  const taban = tabanHazirla(veri, { ortakListeDuzelt: false, girmedigiBolgeler: [] })
   const hedef = Object.fromEntries(veri.partiler.map((p, k) => [p, taban.B23[k]]))
   const senaryo: Senaryo = { partiler: partiler2023, ittifaklar: ittifaklar2023, baraj: 7, hedef }
   const s = hesapla(senaryo, taban)
@@ -182,5 +182,41 @@ describe('ek partiler (simülasyonda "Parti ekle")', () => {
     }
     const k = r.partiler.indexOf('hudapar')
     expect(r.bolgePay[bolge('diyarbakir') * K + k]).toBeGreaterThan(r.bolgePay[bolge('izmir1') * K + k] * 2)
+  })
+})
+
+describe('2023\'te aday gösterilmeyen bölgeler', () => {
+  const ham = tabanHazirla(veri, { girmedigiBolgeler: [] })
+  const t = tabanHazirla(veri)
+  const K = t.K23
+  const ix = (p: string) => t.partiler23.indexOf(p)
+  const i = (ad: string) => veri.bolgeler.findIndex((b) => b.ad === ad)
+
+  it('bölge payları 1 etmeye devam eder, toplam oy değişmez', () => {
+    for (let r = 0; r < t.I; r++) {
+      let s = 0
+      for (let k = 0; k < K; k++) s += t.q[r * K + k]
+      expect(s).toBeCloseTo(1, 9)
+      expect(t.w[r]).toBeCloseTo(ham.w[r], 6)
+    }
+  })
+
+  it('TİP girmediği bölgelerde gizli oy alır; YSP en fazla yarısını verir; Kürt illerinde küçük kalır', () => {
+    for (const ad of ['Ankara I', 'İzmir I', 'Aydın']) {
+      expect(ham.q[i(ad) * K + ix('tip')]).toBe(0)
+      expect(t.q[i(ad) * K + ix('tip')]).toBeGreaterThan(0.015)
+      expect(t.q[i(ad) * K + ix('ysp')]).toBeGreaterThanOrEqual(ham.q[i(ad) * K + ix('ysp')] * 0.5 - 1e-12)
+    }
+    for (const ad of ['Diyarbakır', 'Hakkâri', 'Şırnak', 'Van']) expect(t.q[i(ad) * K + ix('tip')]).toBeLessThan(0.015)
+    // TİP'in girdiği bölgeler değişmez
+    expect(t.q[i('Hatay') * K + ix('tip')]).toBeCloseTo(ham.q[i('Hatay') * K + ix('tip')], 12)
+  })
+
+  it('Zafer girmediği doğu illerinde sıfır olmaz, MHP + İYİ\'den alır', () => {
+    const r = i('Kars')
+    expect(ham.q[r * K + ix('zafer')]).toBe(0)
+    expect(t.q[r * K + ix('zafer')]).toBeGreaterThan(0.005)
+    const mi = (x: Taban23) => x.q[r * K + ix('mhp')] + x.q[r * K + ix('iyi')]
+    expect(mi(ham) - mi(t)).toBeCloseTo(t.q[r * K + ix('zafer')], 9)
   })
 })

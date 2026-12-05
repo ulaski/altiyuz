@@ -1,5 +1,6 @@
 import type { Bolge, BolgeVerisi } from '../lib/veri'
-import type { PartiTanimi } from './tipler'
+import type { GirmedigiBolgeKurali, PartiTanimi } from './tipler'
+import { varsayimlar } from './varsayimlar'
 
 /**
  * 2023 tabanı, hesaplamaya hazır düz dizilerde.
@@ -33,10 +34,60 @@ export interface TabanSecenekleri {
    * yalnızca 2023'ü birebir yeniden üretme testinde kapatılır.
    */
   ortakListeDuzelt?: boolean
+  /**
+   * 2023'te aday göstermediği bölgelerde partinin gizli oyunu tahmin eden kurallar
+   * (varsayılan: varsayimlar.json `girmedigiBolgeler`). 2023'ü birebir yeniden üretme testinde boş verilir.
+   */
+  girmedigiBolgeler?: GirmedigiBolgeKurali[]
+}
+
+/**
+ * Bir partinin 2023'te aday göstermediği bölgelerdeki gizli oyunu tahmin eder ve `oy` matrisini yerinde günceller.
+ * Oran ρ = Σ parti oyu / Σ benzer partilerin oyu, partinin girdiği bölgelerde; aynı NUTS-1 bölgesinde en az iki
+ * böyle yer varsa bölge oranı, yoksa ülke oranı. Gizli oy = ρ × benzer oyu, en fazla tavan × kaynak oyu;
+ * kaynak partilerden oranlı alınır. Toplam oy değişmez.
+ */
+export function girmedigiBolgeleriDoldur(
+  oy: number[][],
+  partiler23: string[],
+  nuts: string[],
+  kurallar: GirmedigiBolgeKurali[],
+): void {
+  for (const kural of kurallar) {
+    const p = partiler23.indexOf(kural.parti)
+    const B = kural.benzer.map((x) => partiler23.indexOf(x)).filter((k) => k >= 0)
+    const S = kural.kaynak.map((x) => partiler23.indexOf(x)).filter((k) => k >= 0)
+    if (p < 0 || !B.length || !S.length) continue
+    const benzer = (i: number) => B.reduce((t, k) => t + oy[i][k], 0)
+    const bolge = new Map<string, { pay: number; payda: number; n: number }>()
+    let ulkePay = 0
+    let ulkePayda = 0
+    oy.forEach((o, i) => {
+      if (o[p] <= 0) return
+      const g = bolge.get(nuts[i]) ?? { pay: 0, payda: 0, n: 0 }
+      g.pay += o[p]
+      g.payda += benzer(i)
+      g.n++
+      bolge.set(nuts[i], g)
+      ulkePay += o[p]
+      ulkePayda += benzer(i)
+    })
+    if (!(ulkePayda > 0)) continue
+    oy.forEach((o, i) => {
+      if (o[p] > 0) return
+      const g = bolge.get(nuts[i])
+      const rho = g && g.n >= 2 && g.payda > 0 ? g.pay / g.payda : ulkePay / ulkePayda
+      const kaynak = S.reduce((t, k) => t + o[k], 0)
+      if (!(kaynak > 0)) return
+      const tasinan = Math.min(rho * benzer(i), kural.tavan * kaynak)
+      for (const k of S) o[k] -= (o[k] / kaynak) * tasinan
+      o[p] += tasinan
+    })
+  }
 }
 
 export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}): Taban23 {
-  const { ortakListeDuzelt = true } = secenek
+  const { ortakListeDuzelt = true, girmedigiBolgeler = varsayimlar.girmedigiBolgeler } = secenek
   const I = veri.bolgeler.length
   const K23 = veri.partiler.length
   const iChp = veri.partiler.indexOf('chp')
@@ -47,13 +98,23 @@ export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}):
   const q = new Float64Array((I + 1) * K23)
   const sandalye = new Int32Array(I)
   const nuts = new Int32Array(I)
-  veri.bolgeler.forEach((b, i) => {
+  const oylar = veri.bolgeler.map((b) => {
     const oy = b.oy.slice()
     if (ortakListeDuzelt && b.ortakListeChpOrani !== undefined) {
       const tasinan = oy[iIyi] * b.ortakListeChpOrani
       oy[iIyi] -= tasinan
       oy[iChp] += tasinan
     }
+    return oy
+  })
+  girmedigiBolgeleriDoldur(
+    oylar,
+    veri.partiler,
+    veri.bolgeler.map((b) => b.nuts1),
+    girmedigiBolgeler,
+  )
+  veri.bolgeler.forEach((b, i) => {
+    const oy = oylar[i]
     const toplam = oy.reduce((a, v) => a + v, 0)
     w[i] = toplam
     for (let k = 0; k < K23; k++) q[i * K23 + k] = oy[k] / toplam

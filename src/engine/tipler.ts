@@ -29,6 +29,18 @@ export interface EkParti extends PartiTanimi {
   baslangic: number
 }
 
+/**
+ * 2023'te bir partinin aday göstermediği bölgelerdeki gizli oyunun tahmini (bkz. varsayimlar.json).
+ * Oran, partinin aynı NUTS-1 bölgesinde girdiği yerlerde `benzer` partilerin oyuna oranıdır;
+ * tahmin edilen oy `kaynak` partilerden oranlı alınır, en fazla kaynak oyunun `tavan` kadarı.
+ */
+export interface GirmedigiBolgeKurali {
+  parti: TabanParti
+  benzer: TabanParti[]
+  kaynak: TabanParti[]
+  tavan: number
+}
+
 export interface IttifakTanimi {
   id: string
   ad: string
@@ -49,6 +61,8 @@ export interface Varsayimlar {
   partiler: PartiTanimi[]
   /** Simülasyonda "Parti ekle" listesindeki partiler */
   ekPartiler: EkParti[]
+  /** 2023'te aday göstermediği bölgelerde partinin gizli oyunu tahmin eden kurallar */
+  girmedigiBolgeler: GirmedigiBolgeKurali[]
   ittifaklar: IttifakTanimi[]
   olaylar: Olay[]
 }

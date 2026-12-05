@@ -3,7 +3,7 @@ import { akis } from './akis'
 import { tabanHazirla, yapisal } from './taban'
 import { partiler2023, veri } from './yardimci.test-util'
 
-const taban = tabanHazirla(veri, { ortakListeDuzelt: false })
+const taban = tabanHazirla(veri, { ortakListeDuzelt: false, girmedigiBolgeler: [] })
 const K = partiler2023.length
 const I = taban.I
 const R = I + 1

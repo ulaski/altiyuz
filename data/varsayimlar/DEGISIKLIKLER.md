@@ -2,6 +2,19 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-05 — Aday gösterilmeyen bölgeler ve daha çevik anket ortalaması
+- **Aday gösterilmeyen bölgeler (`girmedigiBolgeler`).**
+  - TİP 2023'te 33 bölgede ittifak ortağı YSP lehine aday göstermedi; bunlardan bazıları Ankara I, İzmir I, Aydın, Kocaeli ve doğu illeri. Model bu bölgelerde TİP tabanını sıfır sayıyordu, o yüzden TİP'in oyu ne kadar artırılırsa artırılsın orada büyümüyordu.
+  - Artık gizli TİP oyu şöyle tahmin ediliyor: bölgedeki CHP oyu × aynı NUTS-1 bölgesinde TİP'in girdiği yerlerdeki TİP/CHP oranı. Tahmin edilen oy YSP'nin oyundan alınıyor, en fazla yarısı.
+  - Örnek değerler (2023 tabanı): Ankara I %0 → %2,1, İzmir I %0 → %4,2, Aydın %0 → %3,6, Diyarbakır %0 → %0,8. Ülke geneli TİP tabanı %1,7 → %2,2.
+  - Aynı kural Zafer'in aday göstermediği 12 doğu ilinde de uygulanıyor; gizli oy MHP + İYİ'den alınıyor.
+  - Etki: TİP %6 senaryosunda Ankara I'den milletvekili çıkıyor (önce çıkmıyordu). Varsayılan projeksiyonda TİP'in sandalyesi azalıyor, çünkü oyu artık daha fazla bölgeye yayılıyor.
+  - 2023'ü birebir yeniden üretme testleri bu düzeltme kapalıyken çalışıyor.
+- **Anket ortalaması eğilim parametresi.**
+  - Kalman süzgecinin günlük oynama payı 0,10 × √(oy/25) idi, 0,20 × √(oy/25) oldu. Katsayı, kırılma sonrası anketlerde her bir sonraki anketi en iyi öngören değer olarak seçildi (öngörü olabilirliği; 0,5–6 aralığı denendi, en iyisi 2 kat).
+  - Eski değer CHP'nin düşüşünü 1–1,5 ay geriden izliyordu: aylık ortancalar Temmuz %8,7 → Ekim %5,3 iken ortalama %6,4'te kalıyordu.
+  - Yeni ortalama: AK Parti 29,9 → 29,2; CHP 6,4 → 5,9; İYİ 7,6 → 7,8; Diğer 2,2 → 3,0; öteki partilerde ±0,1.
+
 ## 2026-12-05 — Simülasyona eklenebilir partiler
 - `ekPartiler` listesi eklendi. Bu partiler anketlerde ayrı ölçülmüyor (son dört ayda Saadet 19, DEVA 3 ankette; diğerleri hiç). Projeksiyonda "Diğer" içinde kalıyorlar. Simülasyonda "Parti ekle" ile etkinleşiyorlar ve başlangıç oyları Diğer'den alınıyor.
 - Hiçbiri 2023'te kendi listesiyle girmediği için bölge sonucu yok. Coğrafi profiller tahmini: oyun bir kısmı her yere eşit dağılıyor, kalanı yakın partilerin 2023 coğrafyasını izliyor.
