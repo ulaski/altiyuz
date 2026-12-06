@@ -1,0 +1,4 @@
+{
+  "$aciklama": "Sitenin yayımlanacağı tam adres. Paylaşım önizleme etiketleri (og:url, og:image) bunu kullanır; Twitter göreli adres okumaz. Derlemede SITE_URL ortam değişkeniyle geçersiz kılınabilir.",
+  "url": "https://altiyuz.app"
+}

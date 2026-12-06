@@ -12,7 +12,7 @@ Tüm betikler `/private/tmp/claude-501/s/833665972157/scratchpad/polls/scripts/`
 - **Veri.** tr.wikipedia'daki "Bir sonraki ... anketler" sayfasından 286 ulusal anket ayrıştırıldı (Haziran 2023 – Ekim 2026). Sonuç: `data/polls_next.csv`. Wikipedia **güncel değil**: sayfada en son anketin saha bitişi 10 Ekim 2026, oysa sayfa 30 Kasım'da düzenlenmiş. siyasetmarkt.com'un **herkese açık, salt-okunur JSON/CSV API'si** var (`/api/polls`). Buradan 56 ek anket alındı (çoğu Ekim–Kasım 2026). Birleşik dosya: `data/polls_merged.csv`.
 - **2023'te yarışmamış partiler.** **Yeni Parti (YEP, 24 Temmuz 2026'da Özgür Özel kurdu)**, kuruluştan sonraki 67 ankette ortalama %23,6 alıyor (aralık 13,8–34,8). **Anahtar Parti** ortalama %3,2 (1,2–6,2). Saadet, BBP, DEVA ve BTP yalnızca siyasetmarkt'ta ayrı listeleniyor, her biri yaklaşık %1–1,7. Gelecek Partisi hiçbir kaynakta ayrı sütun olarak yok.
 - **Şirket puanları.** 2023 sonucu yurt içi oylarla karşılaştırıldı (seçimden önceki son 21 gün, 30 şirket, 45 anket). Son anketlerin ortalama mutlak hatası (MAE) 2,29 puan. Sektör genelinde CHP +3,4 fazla, MHP −2,5 eksik ölçülmüş. AKP–CHP farkı ortalama 2,0 puan dar gösterilmiş. Ham puanlar ampirik Bayes ile ortalamaya büzüldü. Sıralamanın başında TÜSİAR, TEAM, GENAR, ASAL, İEA ve Yöneylem var. Sonunda İvem, MetroPOLL, Sosyo Politik, AR-G ve SAROS var. Ağırlık çarpanı aralığı 0,70–1,59. Puanı olmayan şirketler için varsayılan çarpan 0,79.
-- **Önemli uyarı.** 2023'te AKP lehine sapan şirketler daha isabetli göründü (korelasyon −0,46), çünkü sektör hatası muhalefet lehineydi. Bu kısmen şans. Ayrıca 2023 ile 2026 ev etkileri arasında **kalıcılık yok** (AKP için r = 0,01, MHP için 0,09, n = 15). Bu yüzden ev etkileri (house effect) 2023'ten taşınmamalı, güncel verilerden tahmin edilmeli.
+- **Uyarı.** 2023'te AKP lehine sapan şirketler daha isabetli göründü (korelasyon −0,46), çünkü sektör hatası muhalefet lehineydi. Bu kısmen şans. Ayrıca 2023 ile 2026 ev etkileri arasında **kalıcılık yok** (AKP için r = 0,01, MHP için 0,09, n = 15). Bu yüzden ev etkileri (house effect) 2023'ten taşınmamalı, güncel verilerden tahmin edilmeli.
 - **Algoritma önerisi.** Ağırlık = (puan) × √(örneklem) × (aynı şirket cezası 1/√k). Ev etkileri yinelemeli olarak tahmin edilip büzülüyor. Eğilim, olay bazlı kırılmaları (yapısal kırılma) destekleyen bir yerel düzey Kalman filtresi ve RTS düzleştiricisiyle çıkarılıyor. Basit yedek yöntem: yarı ömrü 21 gün olan üstel ağırlıklı ortalama.
 - **Bugünkü ortalama (5 Aralık 2026, Kalman, ±1 SD şimdi-tahmin belirsizliği):** AKP 29,9 ±0,7 · YEP 23,5 ±0,9 · DEM 9,2 ±0,4 · MHP 7,6 ±0,4 · İYİ 7,6 ±0,4 · CHP 6,4 ±0,5 · ZP 3,9 ±0,3 · Anahtar 3,4 ±0,3 · YRP 2,9 ±0,2 · TİP 1,6 ±0,2 · Diğer 4,2. Bu SD yalnızca ortalamanın belirsizliği. Sektör hatası ve seçime kadarki kayma Monte Carlo modelinde eklenmeli. Geçmişe göre sektör hatası büyük partilerde parti başına SD 2–3 puan.
 - **Hat önerisi.** Repoda statik `polls.json` tutulsun. Zamanlanmış bir GitHub Action (a) Wikipedia'yı MediaWiki API'siyle çeksin, (b) siyasetmarkt API'sini atıf vererek çeksin, (c) değişiklikleri doğrudan yazmak yerine **Pull Request** açsın. Ayrıca manuel giriş formu (GitHub Issue şablonu) olsun. Veri katmanında ham kaynağı ve işlenmiş veriyi ayrı tutun.
@@ -21,7 +21,7 @@ Tüm betikler `/private/tmp/claude-501/s/833665972157/scratchpad/polls/scripts/`
 
 ## 1. Veri seti
 
-### 1.1 Wikipedia (tr) — birincil kaynak
+### 1.1 Wikipedia (tr): birincil kaynak
 
 - Kaynak sayfa: https://tr.wikipedia.org/wiki/Bir_sonraki_Türkiye_genel_seçimleri_için_yapılan_anketler
 - Erişim yöntemi: MediaWiki API'si (`action=parse&prop=wikitext`), UA "SecimSim/0.1 (research script)". Ham dosya: `data/next_tr.wiki`.
@@ -83,7 +83,7 @@ Tüm betikler `/private/tmp/claude-501/s/833665972157/scratchpad/polls/scripts/`
 | Değişiklik takibi | Revizyon geçmişi, diff alınabilir | Yok |
 | Riskler | Vandalizm, format değişikliği | Kapanma veya şart değişikliği, kendi anketleri |
 
-Tutarlılık: 43 anket her iki kaynakta da var (aynı şirket, tarih farkı en fazla 10 gün). AKP değerlerinde 0,25 puandan büyük fark çıkmadı. Pratik sonuç: iki kaynak birbirini tamamlıyor. **Wikipedia tarih ve kararsız bilgisi için, siyasetmarkt güncellik için** kullanılmalı.
+Tutarlılık: 43 anket her iki kaynakta da var (aynı şirket, tarih farkı en fazla 10 gün). AKP değerlerinde 0,25 puandan büyük fark çıkmadı. İki kaynak birbirini tamamlıyor: **Wikipedia tarih ve kararsız bilgisi için, siyasetmarkt güncellik için** kullanılmalı.
 
 ### 1.4 2023'te yarışmamış partiler
 
@@ -214,7 +214,7 @@ Sütunlar: Sıra | Şirket | 2023 pencerede anket sayısı | 2023 son anket MAE 
 | Kas 2015 (siyasetmarkt) | 17 / 15 | 3,14 | **−8,0** | AKP **−6,5** · CHP +1,4 · MHP +2,2 · HDP +2,4 |
 | Haz 2015 (siyasetmarkt) | 16 / 14 | 1,92 | −0,3 | AKP +1,2 · CHP +1,5 · MHP +0,3 · HDP −2,5 |
 
-Bağımsız hesaplanan sonuçlar siyasetmarkt'ın analiziyle 0,1–0,3 puan içinde örtüşüyor. Bu, yöntemin ve verinin sağlam olduğunu gösteriyor.
+Bağımsız hesaplanan sonuçlar siyasetmarkt'ın analiziyle 0,1–0,3 puan içinde örtüşüyor; bu da yöntemi ve veriyi doğruluyor.
 
 1. **Ana muhalefet partisi (CHP) dört seçimin dördünde de fazla ölçülmüş** (+1,4 ile +3,7). MHP'nin işareti değişken: 2018 ve 2023'te ciddi eksik ölçülmüş, Kasım 2015'te fazla. AKP Kasım 2015'te 6,5 puan eksik ölçülmüş. Sonuç: sektör hatası seçimden seçime işaret değiştiriyor ve **sistematik bir düzeltme olarak eklenmemeli**. Monte Carlo'da parti başına SD yaklaşık 2–3 puan olan ortak bir rastgele terim olarak modellenmeli. Opsiyon olarak "ana muhalefet fazla ölçülür" senaryo düğmesi konabilir (varsayılan kapalı).
 2. **Şans ile beceri:** 2023'te ham PM ile fark hatası arasındaki korelasyon −0,46. AKP lehine sapan şirketler (GENAR, ADA, Özdemir, Areda, BETİMAR) iyi skor aldı, çünkü sektör muhalefet lehine yanılmıştı. Şirketin "konsensüse uzaklığı" ile PM arasındaki korelasyon +0,42. Tek seçimle bu ikisini ayırmak mümkün değil. Bu yüzden büzme güçlü tutuldu ve ağırlık aralığı dar (0,7–1,6). Önerim, uygulamada `[0,6; 1,5]` ile kırpmak.
@@ -327,7 +327,7 @@ K = P/(P+R); μ ← μ + K(y' − μ); P ← (1−K)P
 
 - Geçmiş eğri için RTS düzleştiricisi uygulanır. Ev etkisi kalıntıları düzleştirilmiş eğriye göre hesaplanır.
 - **Bugünkü tahmin** = son gündeki filtrelenmiş değer `μ_p(T)` ve SD = `√P_p(T)`. Çapa belirsizliği de eklenir: `sd_anchor = SD(h_f,p)/√F`. Sonuç: `SD_nowcast = √(P + sd_anchor²)`.
-- Neden Kalman?
+- Kalman'ı seçme nedenleri:
   - Düzensiz örnekleme (ayda 10–25 anket) doğal olarak ele alınıyor.
   - Anket varyansı doğrudan ağırlık oluyor.
   - Belirsizlik bedavaya geliyor.
@@ -438,7 +438,7 @@ Girdi: saha orta noktası 25 Temmuz 2026 ile 5 Aralık 2026 arasında olan 72 an
 **Yorum (barajla ilgili):**
 - 7 puan barajını AKP, YEP, DEM, MHP ve İYİ ortalamada geçiyor.
 - **MHP (7,6) ve İYİ (7,6) barajın çok yakınında.** Şimdi-tahmin SD'si yaklaşık 0,4 ama sektör hatası (MHP için geçmişte ±2,5–4) eklendiğinde baraj altında kalma olasılığı ciddi.
-- CHP (6,4) ittifaksız giderse barajın altında. Simülatörde ittifak senaryoları kritik: Cumhur ittifakı MHP'yi, olası bir muhalefet ittifakı CHP'yi barajdan bağımsız kılar.
+- CHP (6,4) ittifaksız giderse barajın altında. İttifak senaryoları burada sonucu değiştirir: Cumhur ittifakı MHP'yi, olası bir muhalefet ittifakı CHP'yi barajdan bağımsız kılar.
 
 ### 6.2 Duyarlılık
 

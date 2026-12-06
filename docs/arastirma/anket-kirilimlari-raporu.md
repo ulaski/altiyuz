@@ -391,7 +391,7 @@ Bu konuda asıl toplama başka bir çalışmada yapılıyor. Burada yalnızca ka
 
 ## 11. Modelde kullanım için değerlendirme
 
-Bu bölüm siyasi bir yorum değil; verinin elverişliliği üzerine yöntemsel notlar içeriyor.
+Bu bölüm verinin elverişliliği üzerine yöntemsel notlar içeriyor, siyasi yorum içermiyor.
 
 1. **Geçiş matrisi (2023 → bugün)** en çok kaynağı olan bölünme sonrası kırılım.
    - Ulusal düzeyde "2023 CHP oyunun ne kadarı YENİ, ne kadarı CHP" sorusu için bir aralık veriyor: YENİ 47–79, CHP 5–49.
@@ -401,7 +401,7 @@ Bu bölüm siyasi bir yorum değil; verinin elverişliliği üzerine yöntemsel 
 2. **Yaş:** YENİ'nin ileri yaşta yoğunlaştığını iki şirket (Özdemir, BETİMAR) ve ANK-AR'ın nitel açıklaması gösteriyor. CHP'nin yaş profili tek kaynaklı (Özdemir).
    - Yaş profilini coğrafyaya taşımak için il ya da bölge yaş yapısı (TÜİK ADNKS) gerekir. Bu veri bu çalışmada toplanmadı.
 3. **Eğitim:** tek kaynak. Kararsızlar dağıtılmamış ve bazı hücreler eksik. Model girdisi olarak zayıf.
-4. **Bölge ve il:** bölünme sonrası yalnızca beş il ya da seçim bölgesi değeri var (İzmir, Diyarbakır ×2, İstanbul 2. ve 3. bölge). Bunların üçünde CHP verilmemiş. NUTS-1 tabloları bulunamadı. `oy-modeli-raporu.md` §5.3'teki "bölgesel kırılım yok" tespiti geçerliliğini koruyor.
+4. **Bölge ve il:** bölünme sonrası yalnızca beş il ya da seçim bölgesi değeri var (İzmir, Diyarbakır ×2, İstanbul 2. ve 3. bölge). Bunların üçünde CHP verilmemiş. NUTS-1 tabloları bulunamadı. `oy-modeli-raporu.md` §5.3'teki "bölgesel kırılım yok" tespiti hâlâ geçerli.
 5. **Kalan CHP'nin coğrafi yoğunlaşması** konusunda doğrudan kanıt yok.
    - Mevcut tek sayılar CHP'nin İzmir'de (%4) ve Diyarbakır'da (%5,4) düşük olduğunu gösteriyor. İzmir CHP'nin 2023'teki en güçlü illerinden biri.
    - Bunlar yalnızca iki il ve iki farklı kaynak. Genelleme yapmaya yetmez.

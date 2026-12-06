@@ -1,6 +1,6 @@
 # Yükselen partinin kazancı bölgelere nasıl dağılır? Geri test ve Zafer kararı
 
-Tarih: 6 Aralık 2026. Sonuç: Zafer'e akış modelinde θ = 1 (model v2.1). Betikler ve çıktılar: `docs/arastirma/scripts-kazanc/`.
+Tarih: 6 Aralık 2026. Sonuç: Zafer'e akış modelinde θ = 1 (model v2.1); öbür kazananlara (YENİ, CHP, YRP, BBP) θ = 0,5 (model v2.2, aşağıda ek). Betikler ve çıktılar: `docs/arastirma/scripts-kazanc/`.
 
 ## Sorun
 
@@ -67,3 +67,20 @@ Odak partinin oy ağırlıklı ortalama mutlak hatası, geçiş modelinin hatas�
 | 1 | 0,486 | 0,93 |
 
 0,5 ile 0,75 arasındaki fark gürültü düzeyinde; YSP-yoğun alt küme yalnız 3 bölge (Mardin, Şırnak, Van). Kürt illerinde 2023 Zafer oyu 2024 yerel oyunun iki katı da olabiliyor (Mardin 0,48 / 0,23), yarısı da (Şırnak 1,14 / 1,84). Değişiklik yapılmadı.
+
+## Ek 2: Öbür kazananlara θ = 0,5 (model v2.2)
+
+**87 bölge, 2018 → 2023** (`theta_87bolge.py`, `geri_test.py` E1 bağlamı, bugünkü yöntem). Bu testte yeni partiler tabanlarından başladığı için θ yalnız CHP (+3,3 puan), İYİ (+0,6) ve Diğer'de etkili.
+
+| Varyant | CHP | YSP | AK Parti | Ort. MAE | Yanlış sandalye |
+|---|---:|---:|---:|---:|---:|
+| θ = 0 (hepsi) / uygulama ayarı | 2,10 | 1,83 | 2,79 | 1,504 | 37 |
+| Bütün kazananlar 0,5 | 1,96 | 1,44 | 3,05 | 1,478 | 35 |
+| Küçükler 0,5 (CHP, AKP hariç) | 2,10 | 1,79 | 2,81 | 1,501 | 37 |
+| Bütün kazananlar 1 | 2,24 | 1,19 | 3,30 | 1,507 | 34 |
+
+**Büyük kazananlar, geri test örnekleri** (odak partinin hatası, θ = 0 → 0,5, κ = 0,02): AKP 2002→07 3,53 → 3,73; CHP 2007→11 2,78 → 2,26; AKP 2015 Haziran→Kasım 2,59 → 1,85; MHP+İYİ 2015 Kasım→18 1,83 → 1,78; CHP 2023→2024 yerel 6,78 → 5,99.
+
+**Bugüne etkisi** (`theta_bugun.mjs`, çıktı `cikti/theta_bugun.txt`): YENİ'nin kazancı batıda toplanıyor (İzmir II %37,4 → %38,5, Şanlıurfa %8,2 → %6,4); YRP ve BBP'de sandalye değişmiyor. Sayfadaki meclis: A'da YENİ 172 → 171, AK Parti 243 → 244; B'de Cumhur 306 → 307.
+
+Karar: dört partiye θ = 0,5. Kanıt zayıf ama tutarlı; etki ±1 sandalye.

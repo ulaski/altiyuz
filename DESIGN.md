@@ -180,7 +180,7 @@ Altıyüz'ün arayüzü bir veri gazetesinin sayfası gibi davranır: kâğıt t
 
 Yoğunluk orta-yüksektir: harita ana yüzeydir, sonuçlar (meclis yarım dairesi, çoğunluk çubukları, parti tablosu) onun yanında ya da altında sıkı tablolar halinde dizilir. Sayılar tablo hizalı (`tnum`) ve kalın ağırlıktadır; açıklamalar küçük ve ikincil gri tondadır. Belirsizlik olasılık yüzdesiyle değil aralık ve farkla söylenir: haritada ikinci partiyle farkı az olan bölgeler soldurulur, olası aralıklar (%90) bant ya da ince çizgi olarak çizilir, hesap sürerken sonuçlar yarı saydam bekler. Sayfada "%52 ihtimal" gibi olasılık yüzdesi yoktur; sayılar tahminin kendisidir.
 
-Hareket kısa ve yumuşaktır (tek bir `--ease` eğrisi, 160–650 ms), her yerde `prefers-reduced-motion` ile susturulur. Açık ve koyu tema eşdeğerdir; koyu tema yalnızca renkleri ters çevirmez, parti renklerinin soldurulma mantığını da değiştirir.
+Hareket kısa ve yumuşaktır (tek bir `--ease` eğrisi, 160–650 ms), her yerde `prefers-reduced-motion` ile susturulur. Açık ve koyu tema eşdeğerdir; koyu temada renklerle birlikte parti renklerinin soldurulma mantığı da değişir.
 
 **Key Characteristics:**
 - Tek mürekkep tonunda monokrom arayüz; renk yalnızca partilere ait.
@@ -235,7 +235,7 @@ Değerler `data/varsayimlar/varsayimlar.json` dosyasından gelir ve PRODUCT.md'y
 **Display Font:** Public Sans Variable (yedek: Public Sans, system-ui, sans-serif)
 **Body Font:** Public Sans Variable (aynı aile)
 
-**Character:** Tek bir kamusal, nötr grotesk; hiyerarşi aile değişimiyle değil, değişken ağırlıkla (500–850) ve sıkı harf aralığıyla kurulur. Tüm sayfada `font-feature-settings: 'tnum' 1` açıktır, sayılar sütunlarda alt alta hizalanır.
+**Character:** Tek bir kamusal, nötr grotesk; hiyerarşi aynı aile içinde değişken ağırlıkla (500–850) ve sıkı harf aralığıyla kurulur. Tüm sayfada `font-feature-settings: 'tnum' 1` açıktır, sayılar sütunlarda alt alta hizalanır.
 
 ### Hierarchy
 Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), `--t-15` (0.9375rem), `--t-17` (1.0625rem), `--t-20` (1.25rem), `--t-24`, `--t-32`, `--t-40`. Yeni boyut icat edilmez.
@@ -275,7 +275,7 @@ Sistem düzdür: derinlik tonla (zemin / yüzey / yüzey-2) ve 1 px çizgilerle 
 - **Denetim Kabartısı** (`0 1px 3px rgb(22 24 29 / 0.2)` sürgü topuzu; `0 1px 2px rgb(22 24 29 / 0.25)` anahtar topuzu): Yalnızca tutulan form parçaları.
 
 ### Named Rules
-**The Kâğıt Düzlüğü Rule.** Paneller ve kutular dinlenirken gölgesizdir; gölge bir öğenin içeriğin üzerinde yüzdüğünü söyler, süs değildir.
+**The Kâğıt Düzlüğü Rule.** Paneller ve kutular dinlenirken gölgesizdir; gölge yalnızca bir öğenin içeriğin üzerinde yüzdüğünü göstermek için kullanılır.
 
 ## Shapes
 

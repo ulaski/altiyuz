@@ -119,11 +119,15 @@ describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () =
   })
 
   it('YEP, CHP-İYİ ortak listesi olan illerde de anlamlı oy alır (taban temizliği)', () => {
+    const chp23 = taban.partiler23.indexOf('chp')
     for (const id of ['aksaray', 'yozgat', 'mus']) {
       const i = veri.bolgeler.findIndex((b) => b.id === id)
       // CHP'nin bu illerdeki 2023 oyu (YSK kesin sonuçlarında 0) İYİ listesinden ayrıştırılmasa YEP ~%0 kalırdı.
-      // η = −1 (v2): CHP'nin zayıf olduğu bu illerde kalan CHP payı büyük, YEP %3–5
-      expect(s.bolgePay[i * K + k('yep')], id).toBeGreaterThan(0.03)
+      // Ayrıştırılmış 2023 CHP tabanının en az yarısı kadar: Aksaray ve Yozgat %12–14, Muş %1,8 (θ = 0,5, v2.2:
+      // kazanç tabana yöneldiği için CHP'nin zayıf olduğu Muş'ta YEP ≈ 2023 CHP oyu)
+      const taban23 = taban.q[i * taban.K23 + chp23]
+      expect(taban23, id).toBeGreaterThan(0.01)
+      expect(s.bolgePay[i * K + k('yep')], id).toBeGreaterThan(0.5 * taban23)
     }
   })
 

@@ -2,6 +2,11 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-06 — Model v2.2 (öbür kazananlara θ = 0,5)
+- **YENİ, CHP, YRP ve BBP'ye akış modelinde θ = 0,5** (DEM ve TİP zaten 0,5, Zafer 1). Bugün kaybeden ya da sabit partilerde (AK Parti, MHP, İYİ, Anahtar) θ etkisiz.
+- **Kanıt:** 2018 → 2023, 87 bölge (`docs/arastirma/scripts-kazanc/theta_87bolge.py`): bütün kazananlara 0,5 ortalama bölge hatasını 1,504 → 1,478 puan, yanlış sandalyeyi 37 → 35 indiriyor (θ = 1: 1,507 / 34). Bu testte büyüyen tek büyük parti CHP; CHP hatası 2,10 → 1,96, YSP 1,83 → 1,44, AK Parti 2,79 → 3,05. Geri test örneklerinde büyük kazananlarda θ = 0,5 beşin dördünde daha iyi (CHP 2023 → 2024 yerel 6,78 → 5,99; tek kötüleşen AKP 2002 → 07 3,53 → 3,73). Küçük kazananlarda (YRP, BBP) iyileşme küçük. Kanıt zayıf ama aynı yönde.
+- **Etki:** YENİ'nin kazancı batıda toplanıyor (İzmir II %37,4 → %38,5, Ankara I %36,9 → %38,0; Konya %14,2 → %12,8, Şanlıurfa %8,2 → %6,4); BBP Sivas %10,7 → %11,5. Merkez: YENİ A'da 179 → 175, AK Parti 247 → 251. Sayfadaki meclis: A'da YENİ 172 → 171, AK Parti 243 → 244 (Cumhur 307 → 308); B'de Cumhur 306 → 307, Emek ve Özgürlük 71 → 70 (CHP +1, DEM −1). Ölçüm: `scripts-kazanc/theta_bugun.mjs`.
+
 ## 2026-12-06 — Model v2.1 (Zafer'in kazancı kendi coğrafyasına)
 - **Zafer'e akış modelinde θ = 1.** Geçiş modeli kazanan partinin kazancını her bölgede kaybedenlerin payıyla orantılı dağıtır; Zafer'in +1,75 puanının %19'u her yerde AK Parti, MHP ve İYİ kaybından geliyordu. AK Parti'nin güçlü olduğu illerde Zafer tabanının 3–4 katına çıkıyordu (Muş %0,52 → %1,89, Adıyaman %0,61 → %2,41; ülke geneli 1,8 kat).
 - **Kanıt:** 1995–2024 arasında 13 yükselen parti örneğinde (il ve bölge düzeyi) saf geçiş modeli partinin zayıf olduğu yerlerde oyu ortalama 1,87 kat fazla, tam oranlı büyüme ise eksik tahmin ediyor. Zafer'in büyüklüğünde θ = 1 (κ = 0,02) kazancın yaklaşık yarısını tabanla orantılı dağıtır; hata geçiş modelinin 0,86–0,88'i, 13 örneğin 11–12'sinde daha iyi. Büyük partilerde zarar verdiği için YENİ ve CHP'ye uygulanmadı. Rapor: `docs/arastirma/kazanc-dagilimi-raporu.md`.
@@ -31,8 +36,8 @@ Etkiler 6 Aralık 2026 anket ortalamasıyla, her madde bir öncekinin üstüne a
 ## 2026-12-06 — İttifak senaryoları
 - **Tek ittifak yapısı yerine iki senaryo** (`senaryolar`; projeksiyonda seçiciyle değişir, A varsayılan). Eski yapı (Cumhur: AKP, MHP, YRP, BBP; Millet: YENİ, İYİ; Emek; Ata: Zafer tek başına) kaldırıldı.
 - **Ortak varsayım:** CHP (mutlak butlan sonrası yönetim; anketlerde %5,9), Zafer (%3,9) ve Anahtar Parti (%3,6) tek başına baraj riskine girmez, ittifakla meclise girer. CHP iki senaryoda da Cumhur İttifakı'nda.
-- **A — YENİ ve İYİ ayrı:** YENİ tek başına; İYİ, Zafer ve Anahtar ittifak kurar. DEVA ve Saadet Diğer içinde kalır (ayrı modellenmez).
-- **B — YENİ ve İYİ birlikte:** Millet İttifakı (YENİ, İYİ); Zafer, Anahtar, DEVA ve Saadet ayrı ittifak (toplam ≈ %9,8, baraj üstü). DEVA (%1,1) ve Saadet (%1,2) projeksiyona katılır, oyları Diğer'den alınır (Diğer 3,2 → 0,9). Anketlerde yalnız siyasetmarkt ölçtüğü için belirsizlikleri `sd` 0,5 puan.
+- **A (YENİ ve İYİ ayrı):** YENİ tek başına; İYİ, Zafer ve Anahtar ittifak kurar. DEVA ve Saadet Diğer içinde kalır (ayrı modellenmez).
+- **B (YENİ ve İYİ birlikte):** Millet İttifakı (YENİ, İYİ); Zafer, Anahtar, DEVA ve Saadet ayrı ittifak (toplam ≈ %9,8, baraj üstü). DEVA (%1,1) ve Saadet (%1,2) projeksiyona katılır, oyları Diğer'den alınır (Diğer 3,2 → 0,9). Anketlerde yalnız siyasetmarkt ölçtüğü için belirsizlikleri `sd` 0,5 puan.
 - **İttifak oy etkisi yok:** ittifak yalnızca barajı etkiler; ittifaka giren partinin oyu değişmez ("oyum boşa gider" kaygısının kalkması ya da ortağı sevmeyen seçmenin kaçması varsayılmaz; kanıtı zayıf).
 - **Sonuç (5 Aralık verisi, 5.000 tur):** iki senaryoda parti sandalyeleri neredeyse aynı (Cumhur ortancası A 307, B 306; olası aralık ≈ 256–357), çünkü ilgili bütün partiler iki senaryoda da barajı geçiyor ve sandalyeler partinin kendi oyuyla dağıtılıyor. Eski yapıya göre CHP 0 → ≈ 17, Zafer 0 → ≈ 5–8, Anahtar 0 → ≈ 3–6 sandalye; AK Parti ve YENİ'den gidiyor. DEVA ve Saadet çoğu turda sandalye kazanamıyor (0–5).
 

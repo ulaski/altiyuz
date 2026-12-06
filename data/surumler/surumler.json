@@ -56,7 +56,7 @@
       "tarih": "2026-12-06",
       "baslik": "Zafer'in kazancı kendi coğrafyasına yöneliyor",
       "ne": [
-        "Zafer'in anketlerdeki yükselişi bölgelere artık partinin güçlü olduğu yerlere yönelerek dağılıyor; Kürt ve doğu illerinde Zafer'in oyu tabanının 3–4 katına çıkmıyor (Muş %1,9 yerine %1,3)."
+        "Zafer'in anketlerdeki yükselişi artık daha çok partinin güçlü olduğu bölgelere dağılıyor; Kürt ve doğu illerinde Zafer'in oyu tabanının 3–4 katına çıkmıyor (Muş %1,9 yerine %1,3)."
       ],
       "neden": "Model, yükselen bir partinin kazancını her bölgede kaybeden partilerin payıyla orantılı dağıtıyordu; AK Parti'nin güçlü olduğu illerde Zafer bu yüzden fazla görünüyordu. 1995–2024 arasındaki 13 yükselen parti örneğinde bu yöntem partinin zayıf olduğu yerlerde oyu ortalama 1,9 kat fazla tahmin ediyor; kazancın yaklaşık yarısını partinin kendi tabanına göre dağıtmak hatayı azaltıyor.",
       "en": {
@@ -65,6 +65,22 @@
           "Zafer's rise in the polls is now spread towards districts where the party is already strong; in Kurdish and eastern provinces its vote no longer grows to 3–4 times its base (Muş 1.3% instead of 1.9%)."
         ],
         "neden": "The model spread a rising party's gains in proportion to the losing parties' local shares, so Zafer looked too strong where AK Parti is strong. In 13 cases of rising parties between 1995 and 2024 this overestimates the party by about 1.9 times where it is weak; spreading roughly half of the gain by the party's own base reduces the error."
+      }
+    },
+    {
+      "id": "v2.2",
+      "tarih": "2026-12-06",
+      "baslik": "Yükselen partilerin kazancı kendi coğrafyalarına yöneliyor",
+      "ne": [
+        "Anketlerde oyu artan öbür partilerin (YENİ, CHP, YRP, BBP) kazancı da artık kısmen partinin güçlü olduğu bölgelere yöneliyor. En belirgin etki YENİ'de: kazancı batıda toplanıyor, iç ve doğu bölgelerde azalıyor."
+      ],
+      "neden": "Zafer için yapılan geri test öbür kazananlarda da aynı sonucu verdi. Model kazancı her yere eşit puan olarak dağıtıyordu; geçmiş seçimlerde büyüyen partilerin kazancı ise kısmen zaten güçlü oldukları yerlere gitti. 2018 → 2023 bölge testinde de bölge hatası ve yanlış sandalye sayısı azalıyor.",
+      "en": {
+        "baslik": "Rising parties' gains follow their own geography",
+        "ne": [
+          "The gains of the other parties rising in the polls (YENİ, CHP, YRP, BBP) now also lean partly towards districts where the party is already strong. The clearest effect is on YENİ: its gains concentrate in the west and shrink in central and eastern districts."
+        ],
+        "neden": "The backtest done for Zafer gave the same result for the other rising parties. The model spread gains as an equal number of points everywhere; in past elections, growing parties gained partly where they were already strong. The 2018 → 2023 district backtest also shows lower district errors and fewer wrong seats."
       }
     }
   ]

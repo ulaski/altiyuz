@@ -1,6 +1,6 @@
 # TBMM sandalye simülatörü: ulusal oy senaryosunu 87 seçim bölgesine indirme yöntemleri
 
-*Araştırma ve geri test raporu, 5 Aralık 2026. Kapsam simülatörün kendisi değil; yöntem seçimi, formüller ve Monte Carlo parametreleri.*
+*Araştırma ve geri test raporu, 5 Aralık 2026. Kapsam: yöntem seçimi, formüller ve Monte Carlo parametreleri. Simülatörün kendisi kapsam dışı.*
 
 ---
 
@@ -91,7 +91,7 @@ Kemalpaşa'yı İzmir II'ye koymak dışlama yoluyla verilmiş bir karar. Sandal
 - Anket doğruluğu: [Aydaş 2020, Sabancı Ü. tezi](https://research.sabanciuniv.edu/id/eprint/41396/) 2011–2019 arası 374 anketi inceliyor. Hataların sık sık beyan edilen marjları aştığını ve ağırlıklı toplulaştırmanın yardımcı olduğunu buluyor.
 - Uluslararası referans: [Jennings & Wlezien 2018](https://eprints.soton.ac.uk/421260/1/JenningsWlezien_PollingErrors.pdf), 45 ülke, 351 seçim, anket hatası zamanla artmıyor.
 
-**Not (bağlam).** tr.wikipedia "TBMM 28. dönem milletvekilleri listesi" sayfasında 2026 itibarıyla bazı değişiklikler görünüyor: "Yeni Parti (2026)" 90 milletvekiliyle ana muhalefet, CHP 43, "Yeni Yol" 20. Koordinatör de mutlak butlan kararı sonrası YEP'in kurulduğunu bildirdi. Simülatörün *2023'te hiç olmayan büyük partilerle* çalışması gerekiyor. Yeni parti ve bölünme mekanizması (§5.2–5.3, §7) bu yüzden kritik. Bu gelişmeleri bağımsız olarak doğrulamadım.
+**Not (bağlam).** tr.wikipedia "TBMM 28. dönem milletvekilleri listesi" sayfasında 2026 itibarıyla bazı değişiklikler görünüyor: "Yeni Parti (2026)" 90 milletvekiliyle ana muhalefet, CHP 43, "Yeni Yol" 20. Koordinatör de mutlak butlan kararı sonrası YEP'in kurulduğunu bildirdi. Simülatörün *2023'te hiç olmayan büyük partilerle* çalışması gerekiyor. Yeni parti ve bölünme mekanizması (§5.2–5.3, §7) bu yüzden gerekli. Bu gelişmeleri bağımsız olarak doğrulamadım.
 
 ---
 
@@ -304,7 +304,7 @@ En büyük bölgesel sapmalar (ALR yöntemi, logit; artı = parti beklenenden iy
 - Batı Karadeniz (TR8): HDP −0,76.
 - Batı Anadolu (TR5): DİĞER +0,62 (YRP).
 
-Yani **bölgesel şoklar gerçek ve parti bazında farklı.** Bu da 12 bölgelik ortak bir etkiyi haklı çıkarıyor.
+Bölgesel şoklar gerçek ve parti bazında farklı. Bu da 12 bölgelik ortak bir etkiyi haklı çıkarıyor.
 
 ### 6.3 Önerilen parametreler (log-odds ölçeği)
 
@@ -437,11 +437,11 @@ function runOnce(T, base, rng, P) {             // base: {w, p[i*K+k], B[k], reg
 
 ### 7.6 Neden bu hibrit?
 
-1. **Ampirik olarak en iyi:** Türk 2018→2023 parti ve CB testlerinde en düşük hata.
-2. **Gerçekçi yapı:** "Kaybeden orantılı kaybeder, kazanan kaybedenin olduğu yerden alır" yapısı, Türk siyasetinde oyların büyük bloklar arası değil yakın partiler arası akmasıyla uyumlu.
-3. **Tek çerçeve:** Yeni parti, bölünme ve birleşme aynı çerçevede çözülüyor.
-4. **EI ile uyumlu:** Çilekağacı'nın EI geçiş matrisleri doğrudan girdi olabilir.
-5. **Matematiksel garanti:** Pozitiflik ve tam ulusal tutarlılık; iterasyon gerekmiyor (θ=0'da tamamen kapalı form).
+1. Türk 2018→2023 parti ve CB testlerinde en düşük hatayı verdi.
+2. "Kaybeden orantılı kaybeder, kazanan kaybedenin olduğu yerden alır" yapısı, Türk siyasetinde oyların büyük bloklar arası değil yakın partiler arası akmasıyla uyumlu.
+3. Yeni parti, bölünme ve birleşme aynı çerçevede çözülüyor.
+4. Çilekağacı'nın EI geçiş matrisleri doğrudan girdi olabilir.
+5. Pozitiflik ve tam ulusal tutarlılık matematiksel olarak garanti; iterasyon gerekmiyor (θ=0'da tamamen kapalı form).
 
 ---
 

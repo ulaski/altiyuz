@@ -1,7 +1,7 @@
 # Anket ortalamasını günde iki kez (06:00 ve 18:00 TSİ) yeniden hesaplar.
 # Yeni ya da değişen anket varsa `anket-guncelleme` dalına yazar ve bir PR açar (açıksa günceller).
 # Birleştirme elle yapılır: PR açıklamasındaki "Gözden geçir" bölümüne bakın.
-# Yeni ortalamayla tahminin günlük kaydı da (public/data/gecmis.json) aynı PR'a girer.
+# Yeni ortalamayla tahminin günlük kaydı (public/data/gecmis.json) ve paylaşım önizleme görseli (public/og.png) de aynı PR'a girer.
 #
 # Gerekli depo ayarı: Settings → Actions → General → Workflow permissions →
 # "Allow GitHub Actions to create and approve pull requests" açık olmalı.
@@ -72,6 +72,11 @@ jobs:
             echo '```'
           } >> "$RUNNER_TEMP/ozet.md"
 
+      # Paylaşım önizleme görseli (public/og.png) yeni kayıtla; Chrome GitHub'ın Ubuntu sunucularında kurulu
+      - name: Önizleme görseli
+        if: steps.fark.outputs.var == '1'
+        run: npm run -s og
+
       - name: Uygulama testleri ve tip denetimi
         if: steps.fark.outputs.var == '1'
         run: |
@@ -88,7 +93,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$DAL"
-          git add public/data/anketler.json data/anketler/ozet.json data/raw/anketler public/data/gecmis.json data/surumler/SURUMLER.md
+          git add public/data/anketler.json data/anketler/ozet.json data/raw/anketler public/data/gecmis.json data/surumler/SURUMLER.md public/og.png
           git commit -m "$baslik"
           # Dal yalnızca bu iş akışına ait; her çalıştırma main üzerinden yeniden kurulur
           git push --force origin "$DAL"

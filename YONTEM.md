@@ -277,16 +277,16 @@ merkezleme: ω_f = max rw_f × min(şirketin bu partide anket sayısı, 3)
 | Parti | Taban kuralı | θ | Hükümet işareti |
 |---|---|---:|---|
 | AK Parti | mevcut: `akp` | 0 | evet |
-| YENİ Parti | bölünme: kaynak `chp`, eğim yok | 0 | |
-| CHP | bölünme: kaynak `chp`, η = −1 (MC'de σ 0,5), demografi `chp_yep` güç 0,25 | 0 | |
+| YENİ Parti | bölünme: kaynak `chp`, eğim yok | 0,5 (v2.2) | |
+| CHP | bölünme: kaynak `chp`, η = −1 (MC'de σ 0,5), demografi `chp_yep` güç 0,25 | 0,5 (v2.2) | |
 | DEM | mevcut: `ysp`; 2024 meclis eğimi λ = 0,3 (§5.2) | 0,5 | |
 | MHP | mevcut: `mhp` | 0 | evet |
 | İYİ | mevcut: `iyi` | 0 | |
 | Zafer | mevcut: `zafer` | 1 (v2.1) | |
 | Anahtar | yeni: düz 0,5 × (1 − bölgenin 2023 YSP payı); donör İYİ 0,3, Zafer 0,1, MHP 0,1; demografi `anahtar_yas` güç 0,5 | 0 | |
-| YRP | mevcut: `yrp` | 0 | evet |
+| YRP | mevcut: `yrp` | 0,5 (v2.2) | evet |
 | TİP | mevcut: `tip` | 0,5 | |
-| BBP | mevcut: `bbp` | 0 | evet |
+| BBP | mevcut: `bbp` | 0,5 (v2.2) | evet |
 | Diğer | kalan (atanmamış 2023 kolonları: `memleket`, `diger`) | 0 | |
 
 "Hükümet işareti" yalnızca Monte Carlo'daki ortak blok şoku içindir; ittifaktan bağımsızdır.
@@ -422,7 +422,7 @@ bölge akışı f_rjk = F_jk × p_rj × a_rk / D_jk
 p'_rk = p_rk + Σ_j f_rjk − Σ_m f_rkm
 ```
 
-Kaybeden parti her bölgede oyunun aynı oranını kaybeder (θ = 0'da tam olarak T_j/B_j oranında küçülür). Kayıp, kazananlara ulusal kazançları oranında gider. θ > 0 ise kazanç partinin güçlü olduğu bölgelere yönelir (bugün DEM ve TİP için 0,5, Zafer için 1). Zafer (v2.1): θ = 0'da kazancı her bölgede kaybedenlerin payıyla orantılı geliyor, AK Parti'nin güçlü olduğu Kürt ve doğu illerinde tabanının 3–4 katına çıkıyordu. 1995–2024 arasındaki 13 yükselen parti örneğinde saf geçiş modeli zayıf olunan yerlerde 1,87 kat fazla, tam oranlı büyüme eksik tahmin ediyor; Zafer'in büyüklüğünde θ = 1 (κ = 0,02 ≈ taban) kazancın yaklaşık yarısını tabanla orantılı dağıtır ve hatayı geçiş modelinin 0,86–0,88'ine indirir (`docs/arastirma/kazanc-dagilimi-raporu.md`). Büyük partilerde θ = 1 geri testte zarar verdi. Ulusal toplam tam tutar ve pay negatif olmaz.
+Kaybeden parti her bölgede oyunun aynı oranını kaybeder (θ = 0'da tam olarak T_j/B_j oranında küçülür). Kayıp, kazananlara ulusal kazançları oranında gider. θ > 0 ise kazanç partinin güçlü olduğu bölgelere yönelir (bugün Zafer için 1, DEM, TİP, YENİ, CHP, YRP ve BBP için 0,5; MHP, İYİ, AK Parti ve Anahtar bugün kaybeden ya da sabit olduğundan etkisiz). Zafer (v2.1): θ = 0'da kazancı her bölgede kaybedenlerin payıyla orantılı geliyor, AK Parti'nin güçlü olduğu Kürt ve doğu illerinde tabanının 3–4 katına çıkıyordu. 1995–2024 arasındaki 13 yükselen parti örneğinde saf geçiş modeli zayıf olunan yerlerde 1,87 kat fazla, tam oranlı büyüme eksik tahmin ediyor; Zafer'in büyüklüğünde θ = 1 (κ = 0,02 ≈ taban) kazancın yaklaşık yarısını tabanla orantılı dağıtır ve hatayı geçiş modelinin 0,86–0,88'ine indirir (`docs/arastirma/kazanc-dagilimi-raporu.md`). Büyük partilerde θ = 1 geri testte zarar verdi. Öbür kazananlar (v2.2) 0,5: büyük kazananlarda θ = 0,5 geri test örneklerinin beşinin dördünde daha iyi (CHP 2007→11 2,78 → 2,26; AKP 2015 Haziran→Kasım 2,59 → 1,85; CHP 2023→2024 yerel 6,78 → 5,99; tek kötüleşen AKP 2002→07 3,53 → 3,73); 2018 → 2023 87 bölge testinde bütün kazananlara 0,5 ortalama bölge hatasını 1,504'ten 1,478 puana, yanlış sandalyeyi 37'den 35'e indiriyor (`scripts-kazanc/theta_87bolge.py`). Bu test yalnız CHP'nin büyümesini sınıyor; küçük kazananlar (YRP, BBP) için kanıt genel → yerel örneklerdeki küçük iyileşmeler. Etki bugün küçük: YENİ'nin kazancı batıda toplanır (İzmir II %37,4 → %38,5, Şanlıurfa %8,2 → %6,4), sayfadaki mecliste YENİ −1, AK Parti +1. Ulusal toplam tam tutar ve pay negatif olmaz.
 
 Kırpma (`:87–91`): bir bölgede j'nin toplam çıkışı 0,98 × p_rj'yi aşarsa o bölgedeki bütün çıkışları orantılı küçültülür. Bir yurt içi satırda kırpma olduysa `yenidenMerkezle` 5 tur uygulanır (`:103`):
 
@@ -561,33 +561,33 @@ Ekrandaki bütün sandalye sayıları tek bir meclisten okunur: toplam hep 600'd
 
 **3. Bölge oyları** (`durum.svelte.ts` `aktifOylar`): bölge kartı, bölge ayrıntısı ve D'Hondt tablosu, bütün turlardaki bölge payı ortancasını (`bolgePayOrtanca`, satır 1'e normalize) merkez hesabın bölge toplam oyuyla çarparak gösterir. Barajı geçenler: uzlaşı mecliste sandalyesi olan ya da merkez hesapta barajı geçen partiler.
 
-**Ölçümler (6 Aralık 2026, v2 modeli).** Uzlaşı sayısı ile ortanca arasındaki fark partilerde en çok 3 (AK Parti 243 / 240), ittifaklarda en çok 1. 12 tohumda gösterilen sayıların oynaması 0–2 sandalye (temsilî turda 18–19). Bölge tablosunda hücre ile ortalama arasındaki fark en çok 1 sandalye.
+**Ölçümler (6 Aralık 2026, v2 modeli).** Uzlaşı sayısı ile ortanca arasındaki fark partilerde en çok 3 (AK Parti 244 / 241), ittifaklarda en çok 1. 12 tohumda gösterilen sayıların oynaması 0–2 sandalye (temsilî turda 18–19). Bölge tablosunda hücre ile ortalama arasındaki fark en çok 1 sandalye.
 
 **Kaynaklar.** Europe Elects'in AB Parlamentosu projeksiyonu ortancaları alıp toplamı meclis büyüklüğüne eşitliyor; Electoral Calculus bölge bazında en olası sonuçların toplanmasının büyük partiyi şişirdiğini gösteriyor. Tamsayı tablonun satır ve sütun toplamlarını koruyarak yuvarlanması kontrollü yuvarlama (Cox ve Ernst 1982) ve çift oranlı dağıtım (Balinski ve Demange 1989) yazınındaki probleme karşılık gelir. Alternatif olarak bakılan iki aşamalı tur seçimi (önce desene uyan turlar, sonra ortancalara en yakını) AK Parti ve YENİ'yi 4–7 sandalye kaydırıyordu.
 
 **Sınır.** Uzlaşı meclisi gerçekleşmiş tek bir seçim sonucu değildir. Gösterilen bölge oyları (ortanca paylar) D'Hondt'a sokulduğunda 87 bölgenin yaklaşık 20'sinde son sandalye başka partiye düşer (A 20, B 19 bölge); D'Hondt tablosu bu bölgelerde "son sandalye başa baş" notu gösterir. Ortanca paylar tek bir turun payları olmadığı için böyle bölgeler kaçınılmazdır; meclis sayıları bütün turları özetler, bölge oyu tablosu ise bölgedeki tipik oyu.
 
-### 7.5 6 Aralık 2026 projeksiyonu, model v2.1 (motorla hesaplandı; tohum 20261205, 5.000 tur)
+### 7.5 6 Aralık 2026 projeksiyonu, model v2.2 (motorla hesaplandı; tohum 20261205, 5.000 tur)
 
 A senaryosu:
 
 | Parti | Uzlaşı meclisi | Ortanca | %5–95 | P(baraj) |
 |---|---:|---:|---|---:|
-| AK Parti | 243 | 240 | 199–282 | 1,000 |
-| YENİ | 172 | 171 | 128–211 | 1,000 |
+| AK Parti | 244 | 241 | 201–282 | 1,000 |
+| YENİ | 171 | 170 | 128–210 | 1,000 |
 | DEM | 67 | 66 | 51–85 | 0,995 |
-| MHP | 38 | 36 | 17–61 | 1,000 |
+| MHP | 38 | 36 | 18–61 | 1,000 |
 | İYİ | 33 | 32 | 17–54 | 1,000 |
-| CHP | 18 | 16 | 2–48 | 1,000 |
+| CHP | 18 | 16 | 2–47 | 1,000 |
 | Zafer | 10 | 9 | 3–21 | 1,000 |
 | Anahtar | 7 | 7 | 1–17 | 1,000 |
 | YRP | 7 | 6 | 1–16 | 1,000 |
 | TİP | 4 | 4 | 0–10 | 0,995 |
 | BBP | 1 | 1 | 0–6 | 1,000 |
 
-Cumhur (CHP dahil): uzlaşı 307, ortanca 306 (%5–95: 253–361); CHP hariç 289. İYİ–Zafer–Anahtar 50 (ortanca 50, 31–77), Emek ve Özgürlük 71 (71, 55–91). CHP'nin aralığı v1'de 7–35 iken oran şokuyla 2–48 oldu.
+Cumhur (CHP dahil): uzlaşı 308, ortanca 307 (%5–95: 254–361); CHP hariç 290. İYİ–Zafer–Anahtar 50 (ortanca 50, 31–77), Emek ve Özgürlük 71 (70, 55–91). CHP'nin aralığı v1'de 7–35 iken oran şokuyla 2–47 oldu.
 
-B senaryosunda ortancalar 1 sandalye içinde aynı: Cumhur uzlaşı 306, ortanca 305 (252–360); Millet 205 (205, 155–250); Emek ve Özgürlük 71 (70, 54–90); Zafer–Anahtar–DEVA–Saadet 18 (18, 8–38); DEVA ve Saadet 0 (0–4).
+B senaryosunda ortancalar 1 sandalye içinde aynı: Cumhur uzlaşı 307, ortanca 306 (253–361); Millet 205 (204, 155–248); Emek ve Özgürlük 70 (70, 55–90); Zafer–Anahtar–DEVA–Saadet 18 (18, 8–38); DEVA ve Saadet 0 (0–4).
 
 ### 7.6 Tarihsel sapma (`sapmaUygula`, `montecarlo.ts:134–148`)
 
@@ -745,3 +745,5 @@ Model zamanla değişir: yeni anketler ortalamayı, siyasi gelişmeler varsayım
 **Katı sürüm koruması** (`src/lib/gecmis.test.ts`). Test, güncel anket tarihi ve güncel sürüm için kayıt olmasını ve projeksiyonun yeniden hesabının bu kayda birebir eşit olmasını ister. Model kodu, varsayımlar ya da veri sonucu değiştirip yeni sürüm açılmazsa test düşer. Yeni sürüm: `surumler.json`'a kaydı ekle, `npm run gecmis:kaydet` çalıştır. Sonucu değiştirmeyen değişiklik (yuvarlamadan sonra aynı sayılar) sürüm istemez.
 
 **Ekranda.** "Tahminin geçmişi" (`TahminGecmisi.svelte`): seçili senaryonun blok sandalyeleri anket tarihine göre (her tarih için en yeni sürümün kaydı), seçili bloğun %90 bandı, 301 çizgisi, sürüm değişiminde kesikli dikey çizgi. Bir güne gelince, dokununca ya da ok tuşlarıyla o günün özeti; tablo görünümü; sürüm listesi (ne, neden, etki). Kayıt ikiden azken çizelge yerine not ve tek günün özeti. Damga satırı ve yöntem notu güncel sürümü yazar.
+
+**Paylaşım önizleme görseli** (`public/og.png`, `npm run og`, `pipeline/scripts/og.mjs`). En yeni günlük kaydın varsayılan senaryosu: sandalyesi olan partiler (sandalyeye göre, %90 aralığıyla), sayfadakiyle aynı meclis grafiği ve sitenin adresi; tarih ve senaryo satırı yok (`src/og/OgKart.svelte`, Svelte'in sunucu tarafı çizimiyle; tasarım belirteçleri `src/app.css`'ten), başsız Chrome ile 1200 × 630 PNG. Anket iş akışı yeni kayıtla birlikte yeniden çizer. `index.html`'deki og ve Twitter etiketleri tam adresi `site.json`'dan (ya da `SITE_URL`) alır; görsel adresine en yeni kaydın anket tarihi ve sürümü eklenir (`?v=`), böylece paylaşım siteleri eski görseli önbellekten göstermez. Bütün bağlantılar (senaryo ve simülasyon dahil) aynı görseli kullanır.

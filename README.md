@@ -90,6 +90,7 @@ Uygulama gerekli bütün veriyi depodan okur (`public/data/`, `data/anketler/oze
 | `npm run data:fetch` | Vikipedi anlık görüntüleri ve harita sınırlarını indirir (yalnızca güncellerken) |
 | `npm run data:build` | `public/data/bolgeler.json` ve `harita.topo.json` dosyalarını yeniden üretir |
 | `npm run gecmis:kaydet` | Güncel anket ortalaması ve model sürümüyle tahminin günlük kaydını ekler (`public/data/gecmis.json`, `data/surumler/SURUMLER.md`) |
+| `npm run og` | Paylaşım önizleme görselini (`public/og.png`, 1200 × 630) tahminin en yeni kaydından üretir; başsız Chrome gerekir (yolu `CHROME` ile verilebilir). Sitenin tam adresi `site.json`'da |
 | `npm run docs:varsayimlar` | `data/varsayimlar/VARSAYIMLAR.md` belgesini `varsayimlar.json`'dan yeniden üretir |
 
 Veri hattının ayrıntıları: [`pipeline/README.md`](pipeline/README.md).
@@ -151,7 +152,7 @@ Simülasyonun bütün durumu URL'de tutulur:
 
 - **Tarafsızlık:** Arayüz tek renklidir; renk yalnızca partileri gösterir. Hiçbir parti elle öne alınmaz; sıralar veriden gelir.
 - **Kaynak gösterme:** Her sayı bir kaynağa ya da yazılı bir varsayıma dayanır. Varsayımların değişiklikleri tarihleriyle kayıt altındadır.
-- **İndirilen veri:** İndirilen dosyalar yalnızca ayrıştırılır, çalıştırılmaz. Python betikleri izole modda (`python3 -I`) çalışır. Biçimi beklenenden farklı bir kaynak hiçbir dosyanın yazılmamasına yol açar.
+- **İndirilen veri:** İndirilen dosyalar yalnızca ayrıştırılır, çalıştırılmaz. Python betikleri izole modda (`python3 -I`) çalışır. Bir kaynağın biçimi beklenenden farklıysa hiçbir dosya yazılmaz.
 
 ## Lisans
 

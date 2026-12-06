@@ -19,6 +19,7 @@
       "ad": "YENİ Parti",
       "kisa": "YENİ",
       "renk": "#E3262E",
+      "theta": 0.5,
       "taban": {
         "tur": "bolunme",
         "kaynak": "chp"
@@ -29,6 +30,7 @@
       "ad": "Cumhuriyet Halk Partisi",
       "kisa": "CHP",
       "renk": "#F2727C",
+      "theta": 0.5,
       "taban": {
         "tur": "bolunme",
         "kaynak": "chp",
@@ -117,6 +119,7 @@
       "ad": "Yeniden Refah Partisi",
       "kisa": "YRP",
       "renk": "#2E8B45",
+      "theta": 0.5,
       "taban": {
         "tur": "mevcut",
         "kolon": "yrp"
@@ -139,6 +142,7 @@
       "ad": "Büyük Birlik Partisi",
       "kisa": "BBP",
       "renk": "#A0702A",
+      "theta": 0.5,
       "taban": {
         "tur": "mevcut",
         "kolon": "bbp"
@@ -468,12 +472,12 @@
       "id": "zafer-anahtar",
       "grup": "ittifak",
       "baslik": "Zafer ve Anahtar Parti ittifakla girer; iki senaryo",
-      "ne": "Zafer ve Anahtar Parti tek başına değil ittifakla girer. YENİ ile İYİ ayrı kalırsa İYİ ile (senaryo A), birlikte olurlarsa DEVA ve Saadet ile (senaryo B).",
+      "ne": "Zafer ve Anahtar Parti seçime ittifakla girer: YENİ ile İYİ ayrı kalırsa İYİ ile (senaryo A), birlikte olurlarsa DEVA ve Saadet ile (senaryo B).",
       "neden": "İkisi de anketlerde %3–4 ile tek başına barajın altında; meclise ittifakla gireceklerini düşünüyoruz. YENİ–İYİ ilişkisi henüz belli olmadığı için iki senaryo ayrı hesaplanır.",
       "etki": "İttifaksız girseler ikisi de sandalyesiz kalır. A ile B'de parti sandalyeleri 1–2 içinde aynı; değişen blok yapısı (B'de YENİ + İYİ tek blok).",
       "en": {
         "baslik": "Zafer and Anahtar enter through alliances; two scenarios",
-        "ne": "Zafer and Anahtar Parti run in alliances, not alone: with İYİ if YENİ and İYİ stay apart (scenario A), with DEVA and Saadet if they join (scenario B).",
+        "ne": "Zafer and Anahtar Parti run in alliances: with İYİ if YENİ and İYİ stay apart (scenario A), with DEVA and Saadet if they join (scenario B).",
         "neden": "Both poll 3–4%, below the threshold on their own; we think they will enter parliament through an alliance. The YENİ–İYİ relationship is still open, so both scenarios are computed.",
         "etki": "Running alone, both would win no seats. Party seats in A and B are within 1–2 of each other; what changes is the bloc structure (YENİ + İYİ as one bloc in B)."
       }
@@ -526,12 +530,12 @@
       "baslik": "Anahtar Parti'nin coğrafyası",
       "ne": "Anahtar Parti'nin oyu yarı yarıya ülkeye eşit dağılır ve İYİ, Zafer ve MHP'nin 2023 coğrafyasını izler; genç nüfusu fazla bölgelerde görece güçlüdür. Eşit dağılan yarı, DEM'in güçlü olduğu bölgelerde o oranda küçülür.",
       "neden": "2023'te seçime girmediği için kendi sonucu yok. Anketler seçmeninin büyük kısmının bu partilerden geldiğini ve genç seçmende güçlü olduğunu gösteriyor. Milliyetçi bir partinin DEM'in %60 aldığı Hakkâri ya da Batman'da ülke ortalaması kadar oy alması beklenmez.",
-      "etki": "Toplam sandalyesini değil, sandalyelerin hangi bölgelerden geldiğini etkiler.",
+      "etki": "Sandalyelerin hangi bölgelerden geldiğini etkiler; toplamı değiştirmez.",
       "en": {
         "baslik": "Anahtar Parti's geography",
         "ne": "Half of Anahtar Parti's vote is spread evenly, half follows the 2023 geography of İYİ, Zafer and MHP; it is relatively stronger where the population is young. The evenly spread half shrinks in proportion to DEM's strength in a district.",
         "neden": "It did not run in 2023, so it has no results of its own. Polls show most of its voters come from these parties and that it is strong among young voters. A nationalist party is not expected to poll its national average in Hakkâri or Batman, where DEM wins 60%.",
-        "etki": "Affects where its seats come from, not how many."
+        "etki": "Changes where its seats come from; the total stays the same."
       }
     },
     {
@@ -618,7 +622,7 @@
   ],
   "$notlar": [
     "taban.tur: 'mevcut' = 2023 bölge verisindeki parti (kolon: akp, chp, mhp, iyi, ysp, yrp, zafer, tip, bbp, memleket, diger); 'bolunme' = kaynak partinin 2023 coğrafyasını hedef oyları oranında paylaşan partiler; 'yeni' = duz oranında her yere eşit + donör partilerin coğrafi profili ve 'yerelDonorler' ile 2024 yerel meclis profili (ağırlıklar toplamı 1); 'kalan' = hiçbir partiye atanmamış 2023 oyları.",
-    "theta: bölgesel olarak yoğun partilerde oy kazancının partinin zaten güçlü olduğu yerlere yönelme derecesi (0 = saf geçiş modeli). Araştırma önerisi: DEM ve TİP için 0,5.",
+    "theta: oy kazancının partinin zaten güçlü olduğu yerlere yönelme derecesi (0 = saf geçiş modeli; yalnız kazanan partilerde etkili). DEM ve TİP 0,5 (bölgesel yoğun partiler, ilk araştırma); v2.2'den beri YENİ, CHP, YRP ve BBP de 0,5, Zafer 1 (v2.1). Gerekçe: 1995–2024 arasındaki yükselen parti örneklerinde saf geçiş modeli kazancı partinin zayıf olduğu yerlere fazla dağıtıyor; θ = 0,5 büyük kazananlarda beş örneğin dördünde, 2018 → 2023 87 bölge testinde de (ortalama bölge hatası 1,504 → 1,478 puan, yanlış sandalye 37 → 35) daha iyi (docs/arastirma/kazanc-dagilimi-raporu.md).",
     "hukumet: Monte Carlo'daki ortak 'hükümet bloğu' anket hatası faktörü için işaret. İttifaktan bağımsızdır.",
     "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
     "senaryolar: projeksiyonun ittifak senaryoları; ilki varsayılan, arayüzde seçiciyle değişir. Her senaryo kendi Monte Carlo'sunu çalıştırır, sayfadaki sandalyeler seçili senaryonun uzlaşı meclisindendir (YONTEM §7.4). 'ekli': senaryoda projeksiyona katılan ek partiler; 'baslangic' kadar oy Diğer'den alınır, 'sd' (puan) anket ortalamasının belirsizliği yerine kullanılır. İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (2026-12-06 kararı). Gelişmelere göre güncellenecek.",

@@ -8,7 +8,7 @@ Soru: Bir yerel seçimin **meclis** (parti listesi) oyu, iki genel seçim arası
 
 - **Veri.** 31 Mart 2019 ve 30 Mart 2014 yerel seçimleri YSK API'sinden ilçe düzeyinde, dört seçim türüyle indirildi.
   - 2019'da 973 ilçenin tamamı 2023 tanımıyla 87 bölgeye eşlendi.
-  - 2019 belediye meclisi ve il genel meclisi Türkiye toplamları, Resmî Gazete'deki YSK kesin sonuç kararıyla geçerli oyda ve 14 kalemin her birinde **birebir** tuttu.
+  - 2019 belediye meclisi ve il genel meclisi Türkiye toplamları, Resmî Gazete'deki YSK kesin sonuç kararıyla geçerli oyda ve 14 kalemin her birinde birebir tuttu.
 - **Ana sonuç: hayır.** Genel bir "meclis oyuna doğru eğ" düzeltmesi işe yaramıyor.
   - Bütün ana partilere ortak bir β ile ortalama hata en iyi durumda 1,50'den 1,49'a iniyor. Bu, gürültü düzeyinde.
   - CHP ve İYİ'de her varyant hatayı büyütüyor. AKP'de küçük kazanç 2014 testinde zarara dönüyor. MHP'nin kazancı kapsama yapaylığı.
@@ -63,7 +63,7 @@ Resmî Gazete ekleri taranmış görüntü olduğundan Türkiye geneli sayılar 
 - **Σ parti oyu = geçerli oy:** 5.836 ilçe × tür satırının hepsinde tutuyor.
 - **İlçe kümesi:** 973 ilçe. Küme, 2024 YSK ilçe kümesiyle (2023 tanımı) aynı; takma adlar Eyüp → Eyüpsultan, Kazan → Kahramankazan. 87 bölgenin tamamı kapsanıyor, eşlenemeyen ilçe yok.
 - **Kesin sonuçla karşılaştırma:**
-  - Belediye meclisi (geçerli oy 42.998.754) ve il genel meclisi (10.505.314): geçerli oy, oy kullanan ve 14 kalemin (13 parti ve bağımsız) hepsi **sıfır farkla** aynı.
+  - Belediye meclisi (geçerli oy 42.998.754) ve il genel meclisi (10.505.314): geçerli oy, oy kullanan ve 14 kalemin (13 parti ve bağımsız) hepsi sıfır farkla aynı.
   - Belediye başkanlığında API kesin sonuçtan 29.544 geçerli oy fazla. Kararın notuna göre seçimi iptal edilen birimler (Keskin, Yusufeli, Honaz ve başkaları) kesin sonuca dahil edilmemiş. Bu testte başkanlık oyu kullanılmıyor.
 - **2018 genel seçim CSV'siyle eşleşme:** 2018 CSV'sinde il merkezleri "MERKEZ" diye geçiyor; eşlemede düzeltildi. Eşleşmeyen yalnız Derecik (2018 verisi yok) ve Samsun 19 Mayıs (2018 satırı bozuk) kaldı.
 
@@ -279,7 +279,7 @@ Ortak parametreyle en iyi durum V3 λ=0,5 (4 parti): Ort. MAE 3,44'ten 3,27'ye i
 
 B → A satırlarında β'lar birlikte uygulandı. Bu yüzden β'sı 0 olan AKP'nin de MAE'si değişiyor.
 
-İki testte de **tutarlı biçimde** kazanan tek uygulama, HDP için orta düzey λ'lı (0,3–0,5) V3. MHP için küçük β (0,1) A testinin basit kipinde ve B'de kazanç veriyor. Ama A'nın eşleşik kipinde kazanç yok ve B'den taşınan büyük β A'yı bozuyor. AKP'nin A'daki kazancı B'de zarara dönüyor. CHP ve İYİ için kazanç yok.
+İki testte de tutarlı biçimde kazanan tek uygulama, HDP için orta düzey λ'lı (0,3–0,5) V3. MHP için küçük β (0,1) A testinin basit kipinde ve B'de kazanç veriyor, ama A'nın eşleşik kipinde kazanç yok ve B'den taşınan büyük β A'yı bozuyor. AKP'nin A'daki kazancı B'de zarara dönüyor. CHP ve İYİ için kazanç yok.
 
 ## 5. Değerlendirme ve öneri
 

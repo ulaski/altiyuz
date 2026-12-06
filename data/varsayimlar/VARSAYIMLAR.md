@@ -44,7 +44,7 @@ YENİ Parti ile İYİ Parti ittifak kurar; Zafer, Anahtar Parti, DEVA ve Saadet 
 
 <a id="zafer-anahtar"></a>
 
-Zafer ve Anahtar Parti tek başına değil ittifakla girer. YENİ ile İYİ ayrı kalırsa İYİ ile (senaryo A), birlikte olurlarsa DEVA ve Saadet ile (senaryo B).
+Zafer ve Anahtar Parti seçime ittifakla girer: YENİ ile İYİ ayrı kalırsa İYİ ile (senaryo A), birlikte olurlarsa DEVA ve Saadet ile (senaryo B).
 
 **Neden:** İkisi de anketlerde %3–4 ile tek başına barajın altında; meclise ittifakla gireceklerini düşünüyoruz. YENİ–İYİ ilişkisi henüz belli olmadığı için iki senaryo ayrı hesaplanır.
 
@@ -90,7 +90,7 @@ Anahtar Parti'nin oyu yarı yarıya ülkeye eşit dağılır ve İYİ, Zafer ve 
 
 **Neden:** 2023'te seçime girmediği için kendi sonucu yok. Anketler seçmeninin büyük kısmının bu partilerden geldiğini ve genç seçmende güçlü olduğunu gösteriyor. Milliyetçi bir partinin DEM'in %60 aldığı Hakkâri ya da Batman'da ülke ortalaması kadar oy alması beklenmez.
 
-**Değişirse:** Toplam sandalyesini değil, sandalyelerin hangi bölgelerden geldiğini etkiler.
+**Değişirse:** Sandalyelerin hangi bölgelerden geldiğini etkiler; toplamı değiştirmez.
 
 ### DEM'in tabanı 2024 yerel seçimine eğilir
 

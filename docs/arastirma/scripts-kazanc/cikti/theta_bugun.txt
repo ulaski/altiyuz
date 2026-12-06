@@ -1,0 +1,56 @@
+
+== Senaryo A
+
+v2.1 (bugün)
+  merkez: akp 247 yep 179 chp 17 dem 67 mhp 39 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 243 yep 172 chp 18 dem 67 mhp 38 iyi 33 zafer 10 anahtar 7 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 307 (253–361) | YENİ 172 (128–211) | Emek ve Özgürlük 71 (55–91) | İYİ–Zafer–Anahtar 50 (31–77)
+  yep: İzmir II 37.4 | Muğla 35.4 | Ankara I 36.9 | Konya 14.2 | Şanlıurfa 8.2 | Diyarbakır 5.5
+  bbp: Sivas 10.7 | Yozgat 2.5 | İzmir I 1.0
+  chp: Tunceli 5.7 | İzmir II 6.2 | Diyarbakır 3.4
+
+YENİ, CHP, YRP, BBP 0,5
+  merkez: akp 251 yep 175 chp 17 dem 66 mhp 40 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 244 yep 171 chp 18 dem 67 mhp 38 iyi 33 zafer 10 anahtar 7 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 308 (254–361) | YENİ 171 (128–210) | Emek ve Özgürlük 71 (55–91) | İYİ–Zafer–Anahtar 50 (31–77)
+  yep: İzmir II 38.5 | Muğla 36.4 | Ankara I 38.0 | Konya 12.8 | Şanlıurfa 6.4 | Diyarbakır 4.8
+  bbp: Sivas 11.5 | Yozgat 2.6 | İzmir I 0.9
+  chp: Tunceli 5.7 | İzmir II 6.2 | Diyarbakır 3.4
+
+Yalnız YRP, BBP 0,5
+  merkez: akp 247 yep 179 chp 17 dem 67 mhp 39 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 243 yep 172 chp 18 dem 67 mhp 38 iyi 33 zafer 10 anahtar 7 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 307 (253–361) | YENİ 172 (127–211) | Emek ve Özgürlük 71 (55–91) | İYİ–Zafer–Anahtar 50 (31–77)
+  yep: İzmir II 37.4 | Muğla 35.4 | Ankara I 36.9 | Konya 14.2 | Şanlıurfa 8.2 | Diyarbakır 5.5
+  bbp: Sivas 11.5 | Yozgat 2.6 | İzmir I 0.9
+  chp: Tunceli 5.7 | İzmir II 6.2 | Diyarbakır 3.4
+
+YENİ 0,5
+  merkez: akp 251 yep 175 chp 17 dem 66 mhp 40 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 244 yep 171 chp 18 dem 67 mhp 38 iyi 33 zafer 10 anahtar 7 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 308 (253–361) | YENİ 171 (128–211) | Emek ve Özgürlük 71 (55–91) | İYİ–Zafer–Anahtar 50 (31–77)
+  yep: İzmir II 38.5 | Muğla 36.4 | Ankara I 38.0 | Konya 12.8 | Şanlıurfa 6.4 | Diyarbakır 4.8
+  bbp: Sivas 10.7 | Yozgat 2.5 | İzmir I 1.0
+  chp: Tunceli 5.7 | İzmir II 6.2 | Diyarbakır 3.4
+
+== Senaryo B
+
+v2.1 (bugün)
+  merkez: akp 248 yep 178 chp 16 dem 67 mhp 40 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 243 yep 172 chp 17 dem 67 mhp 38 iyi 33 zafer 10 anahtar 8 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 306 (252–360) | Millet 205 (155–250) | Emek ve Özgürlük 71 (54–90) | Zafer–Anahtar–DEVA–Saadet 18 (8–38)
+
+YENİ, CHP, YRP, BBP 0,5
+  merkez: akp 252 yep 174 chp 16 dem 67 mhp 40 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 243 yep 172 chp 18 dem 66 mhp 38 iyi 33 zafer 10 anahtar 8 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 307 (253–361) | Millet 205 (155–248) | Emek ve Özgürlük 70 (55–90) | Zafer–Anahtar–DEVA–Saadet 18 (8–38)
+
+Yalnız YRP, BBP 0,5
+  merkez: akp 247 yep 178 chp 17 dem 67 mhp 40 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 243 yep 172 chp 17 dem 67 mhp 38 iyi 33 zafer 10 anahtar 8 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 306 (252–360) | Millet 205 (155–250) | Emek ve Özgürlük 71 (54–90) | Zafer–Anahtar–DEVA–Saadet 18 (8–38)
+
+YENİ 0,5
+  merkez: akp 252 yep 174 chp 16 dem 67 mhp 40 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3
+  uzlaşı: akp 244 yep 171 chp 17 dem 67 mhp 38 iyi 33 zafer 10 anahtar 8 yrp 7 tip 4 bbp 1
+  bloklar: Cumhur 307 (253–361) | Millet 204 (155–248) | Emek ve Özgürlük 71 (55–90) | Zafer–Anahtar–DEVA–Saadet 18 (8–38)

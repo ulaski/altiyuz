@@ -4,9 +4,20 @@
 
 Modelin her sürümü: ne değişti, neden ve sonuca etkisi. Etki, aynı anket ortalamasıyla önceki sürümün ve yeni sürümün gösterilen sandalyeleri karşılaştırılarak hesaplanır (v2 ve sonrasında uzlaşı meclisi, v1 içinde temsilî simülasyon). Varsayım değişikliklerinin ayrıntısı: [DEGISIKLIKLER.md](../varsayimlar/DEGISIKLIKLER.md).
 
+## v2.2: Yükselen partilerin kazancı kendi coğrafyalarına yöneliyor (2026-12-06)
+
+- Anketlerde oyu artan öbür partilerin (YENİ, CHP, YRP, BBP) kazancı da artık kısmen partinin güçlü olduğu bölgelere yöneliyor. En belirgin etki YENİ'de: kazancı batıda toplanıyor, iç ve doğu bölgelerde azalıyor.
+
+**Neden:** Zafer için yapılan geri test öbür kazananlarda da aynı sonucu verdi. Model kazancı her yere eşit puan olarak dağıtıyordu; geçmiş seçimlerde büyüyen partilerin kazancı ise kısmen zaten güçlü oldukları yerlere gitti. 2018 → 2023 bölge testinde de bölge hatası ve yanlış sandalye sayısı azalıyor.
+
+**Etki** (2026-12-06 anket ortalamasıyla):
+
+- A (YENİ ve İYİ ayrı): Cumhur İttifakı 307 → 308, YENİ 172 → 171
+- B (YENİ ve İYİ birlikte): Cumhur İttifakı 306 → 307, Emek ve Özgürlük İttifakı 71 → 70
+
 ## v2.1: Zafer'in kazancı kendi coğrafyasına yöneliyor (2026-12-06)
 
-- Zafer'in anketlerdeki yükselişi bölgelere artık partinin güçlü olduğu yerlere yönelerek dağılıyor; Kürt ve doğu illerinde Zafer'in oyu tabanının 3–4 katına çıkmıyor (Muş %1,9 yerine %1,3).
+- Zafer'in anketlerdeki yükselişi artık daha çok partinin güçlü olduğu bölgelere dağılıyor; Kürt ve doğu illerinde Zafer'in oyu tabanının 3–4 katına çıkmıyor (Muş %1,9 yerine %1,3).
 
 **Neden:** Model, yükselen bir partinin kazancını her bölgede kaybeden partilerin payıyla orantılı dağıtıyordu; AK Parti'nin güçlü olduğu illerde Zafer bu yüzden fazla görünüyordu. 1995–2024 arasındaki 13 yükselen parti örneğinde bu yöntem partinin zayıf olduğu yerlerde oyu ortalama 1,9 kat fazla tahmin ediyor; kazancın yaklaşık yarısını partinin kendi tabanına göre dağıtmak hatayı azaltıyor.
 

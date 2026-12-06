@@ -124,7 +124,7 @@ const tr = {
   'profil.kaynak': 'Kaynak: {k}. Yıl {y}; oranlar 18 yaş üstü nüfusa göre (eğitim 25 yaş üstü).',
 
   'kilpayi.baslik': 'Kıl payı bölgeler',
-  'kilpayi.aciklama': "Sandalyeleri simülasyonlarda partiler arasında en çok gidip gelen bölgeler. Rakamlar, partinin bütün simülasyonlarda bu bölgede aldığı ortalama sandalye: 1,5 gibi tam sayıdan uzak bir ortalama, o partinin son sandalyesinin bazı simülasyonlarda gelip bazılarında gitmediğini gösterir. Tek simülasyonun D'Hondt hesabı bölge ayrıntısında.",
+  'kilpayi.aciklama': "Sandalyeleri simülasyonlarda partiler arasında en çok gidip gelen bölgeler. Rakamlar, partinin bütün simülasyonlarda bu bölgede aldığı ortalama sandalye: 1,5 gibi tam sayıdan uzak bir ortalama, o partinin son sandalyeyi bazı simülasyonlarda kazanıp bazılarında kaybettiğini gösterir. Ortanca oylarla yapılan D'Hondt hesabı bölge ayrıntısında.",
   'kilpayi.sandalye': 'sandalye',
   'kilpayi.tumu': 'Tümünü göster ({n})',
   'kilpayi.daha': 'Daha az göster',
@@ -341,7 +341,7 @@ const en: Record<Anahtar, string> = {
   'profil.kaynak': 'Source: {k}. Year {y}; shares of the population aged 18+ (education 25+).',
 
   'kilpayi.baslik': 'Closest seats',
-  'kilpayi.aciklama': 'Districts whose seats swing most between parties across simulations. Numbers are each party\'s average seats in the district across all simulations: an average far from a whole number, such as 1.5, means the last seat can go either way. The D\'Hondt calculation of the single simulation is in the district details.',
+  'kilpayi.aciklama': 'Districts whose seats swing most between parties across simulations. Numbers are each party\'s average seats in the district across all simulations: an average far from a whole number, such as 1.5, means the last seat can go either way. The D\'Hondt calculation on median votes is in the district details.',
   'kilpayi.sandalye': 'seats',
   'kilpayi.tumu': 'Show all ({n})',
   'kilpayi.daha': 'Show fewer',
