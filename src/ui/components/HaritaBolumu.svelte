@@ -58,7 +58,7 @@
   {/if}
 
   <div class="arac-satiri">
-    <AramaKutusu {secenekler} secili={durum.secilenBolge} onsec={(i) => (durum.secilenBolge = i)} />
+    <AramaKutusu {secenekler} secili={durum.secilenBolge} onsec={(i) => durum.bolgeSec(i, 'arama')} />
   </div>
 
   {#if durum.topo}
@@ -73,7 +73,7 @@
         renkler={renk.map((r) => r.renk)}
         secili={durum.secilenBolge}
         isaretli={durum.vurguBolge}
-        onsec={(i) => (durum.secilenBolge = i)}
+        onsec={(i) => durum.bolgeSec(i, 'harita')}
       >
       </Harita>
       </div>

@@ -33,7 +33,7 @@
     <ol>
       {#each gosterilen as r (r.i)}
         <li>
-          <button type="button" onclick={() => (durum.secilenBolge = r.i)}>
+          <button type="button" onclick={() => durum.bolgeSec(r.i, 'kilpayi')}>
             <span class="ad">{r.ad}</span>
             <span class="kim">
               {#each r.partiler as p, j (p.id)}

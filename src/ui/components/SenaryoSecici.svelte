@@ -25,13 +25,13 @@
     <span class="etiket" id="senaryo-etiket">{t('senaryo.baslik')}</span>
     <div class="dugmeler" role="group" aria-labelledby="senaryo-etiket">
       {#each SENARYOLAR as sn (sn.id)}
-        <button aria-pressed={durum.senaryoId === sn.id} onclick={() => durum.senaryoSec(sn.id)}>{metin(sn).ad}</button>
+        <button aria-pressed={durum.senaryoId === sn.id} onclick={() => durum.senaryoSec(sn.id)} data-umami-event="senaryo" data-umami-event-senaryo={sn.id}>{metin(sn).ad}</button>
       {/each}
     </div>
   </div>
   <p class="aciklama" aria-live="polite">
     {metin(durum.senaryo).aciklama}
-    <a href="#varsayimlar" onclick={varsayimaGit}>{t('senaryo.varsayim')}</a>
+    <a href="#varsayimlar" onclick={varsayimaGit} data-umami-event="varsayim" data-umami-event-id="senaryo-linki">{t('senaryo.varsayim')}</a>
   </p>
 </div>
 

@@ -7,6 +7,7 @@
    * başlıkta kıl payı cümlesi yerine "son sandalye başa baş" yazar; kıl payı bu oyların D'Hondt'una göredir ve
    * meclis grafiğiyle çelişir (ör. grafikte sandalyesi olan partiye "bir sandalye kazanır" demek).
    */
+  import { acilinca } from '../../lib/analitik'
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { dhondtAnaliz } from '../../lib/dhondtAnaliz'
   import { ceviri, t } from '../../lib/i18n.svelte'
@@ -49,7 +50,7 @@
 {#if analiz && analiz.satirlar.length}
   {@const { a, satirlar, sutun } = analiz}
   <details class="dhondt">
-    <summary>
+    <summary onclick={acilinca('ayrinti', { bolum: 'dhondt' })}>
       <h4>{t('dhondt.baslik')}</h4>
       {#if analiz.farkli.length}
         <span class="ozet">

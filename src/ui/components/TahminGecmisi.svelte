@@ -6,6 +6,7 @@
    * değişimi. Bir güne gelince ya da dokununca (klavyede ok tuşları) o günün özeti açılır. Olasılık yüzdesi yok.
    */
   import { onMount } from 'svelte'
+  import { acilinca, birKez } from '../../lib/analitik'
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { blokFarklari, GUNCEL_SURUM, SURUMLER, surumEtkisi, type GecmisDosyasi, type GecmisKaydi } from '../../lib/gecmis'
   import { ittifakGoster, partiKisa } from '../../lib/gorunum'
@@ -154,7 +155,7 @@
           <button
             aria-pressed={bant === b.id}
             aria-label={t('gecmis.bantSec', { ad: blokAd(b) })}
-            onclick={() => (bantId = b.id)}
+            onclick={() => ((bantId = b.id), birKez('gecmis:bant', 'gecmis', { bolum: 'bant' }))}
           >
             <i style:background={renk(b)}></i>{blokAd(b)}
           </button>
@@ -238,7 +239,7 @@
 
     {#if N >= 2}
       <details class="tablo">
-        <summary>{t('gecmis.tablo')}</summary>
+        <summary onclick={acilinca('gecmis', { bolum: 'tablo' })}>{t('gecmis.tablo')}</summary>
         <div class="kaydir">
           <table>
             <thead>
@@ -273,7 +274,7 @@
       {@const e = dosya ? surumEtkisi(dosya.kayitlar, s.id) : null}
       <li>
         <details open={s.id === GUNCEL_SURUM.id && SURUMLER.length > 1}>
-          <summary>
+          <summary onclick={acilinca('gecmis', { bolum: 'surum', surum: s.id })}>
             <span><b>{s.id}</b> · {m.baslik}</span>
             <span class="tarih">{ceviri.tarih(s.tarih)}{s.id === GUNCEL_SURUM.id ? ` · ${t('gecmis.guncel')}` : ''}</span>
           </summary>

@@ -5,6 +5,7 @@
    */
   import { varsayimlar } from '../../engine/varsayimlar'
   import type { YaziliVarsayim } from '../../engine/tipler'
+  import { acilinca } from '../../lib/analitik'
   import { ceviri, t } from '../../lib/i18n.svelte'
 
   const GRUPLAR = ['ittifak', 'cografya', 'belirsizlik', 'kural'] as const
@@ -24,7 +25,7 @@
         {@const m = metin(v)}
         <li>
           <details data-grup={v.grup} id={`varsayim-${v.id}`}>
-            <summary>{m.baslik}</summary>
+            <summary onclick={acilinca('varsayim', { id: v.id })}>{m.baslik}</summary>
             <div class="govde">
               <p>{m.ne}</p>
               <p><b>{t('varsayim.neden')}</b> {m.neden}</p>

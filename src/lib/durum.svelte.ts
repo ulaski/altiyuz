@@ -8,6 +8,7 @@ import { hesapla, type ProjeksiyonSonucu } from '../engine/projeksiyon'
 import { tabanHazirla, type Taban23 } from '../engine/taban'
 import type { IttifakTanimi, Senaryo } from '../engine/tipler'
 import { dogrula, varsayimlar } from '../engine/varsayimlar'
+import { olay } from './analitik'
 import { merkezSandalye, uzlasiSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
@@ -297,6 +298,9 @@ class Durum {
     this.sim = s ?? varsayilanSim(this.senaryoId)
     if (p.has('o') && !s) this.linkGecersiz = true
     if (p.get('mod') === 'sim' || s) this.mod = 'simulasyon'
+    // Paylaşılan linkle gelişler (Umami sorgu dizesini kaydetmediği için ayrıca sayılır)
+    const gelis = s ? 'simulasyon' : p.has('o') ? 'gecersiz' : p.get('ref') === 'paylas' || sn ? 'projeksiyon' : null
+    if (gelis) olay('paylasim-acildi', { tur: gelis })
 
     anketlerYukle()
       .then((a) => (this.anketler = a))
@@ -494,13 +498,19 @@ class Durum {
     if (hedef) hedef.partiler.push(parti)
   }
 
-  /** Projeksiyonun paylaşım linki: seçili senaryo ve dil */
+  /** Bölge seçimi; kaynak (harita, arama, kıl payı listesi, benzer bölgeler) analitik için */
+  bolgeSec(i: number | null, kaynak: 'harita' | 'arama' | 'kilpayi' | 'benzer') {
+    this.secilenBolge = i
+    if (i !== null) olay('bolge', { kaynak, bolge: this.veri?.bolgeler[i]?.ad ?? String(i) })
+  }
+
+  /** Projeksiyonun paylaşım linki: seçili senaryo ve dil. ref=paylas: açılışta paylaşımla geliş sayılır, adres
+   *  çubuğunda kalmaz (URL durumla eşitlenir) */
   projeksiyonLinki(): string {
-    const q = new URLSearchParams()
+    const q = new URLSearchParams({ ref: 'paylas' })
     if (this.senaryoId !== VARSAYILAN_SENARYO) q.set('senaryo', this.senaryoId)
     if (ceviri.dil !== 'tr') q.set('dil', ceviri.dil)
-    const k = q.toString()
-    return `${location.origin}${location.pathname}${k ? `?${k}` : ''}`
+    return `${location.origin}${location.pathname}?${q}`
   }
 
   paylasimLinki(): string {

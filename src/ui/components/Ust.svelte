@@ -1,5 +1,6 @@
 <script lang="ts">
   /** Üst çubuk: ürün adı, mod seçimi, dil ve paylaş. */
+  import { olay } from '../../lib/analitik'
   import { durum, type Mod } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { tema } from '../../lib/tema.svelte'
@@ -34,21 +35,29 @@
 
   async function paylas() {
     const url = durum.mod === 'simulasyon' ? durum.paylasimLinki() : durum.projeksiyonLinki()
+    const say = (yontem: 'menu' | 'iptal' | 'kopya' | 'elle') => olay('paylas', { mod: durum.mod, yontem })
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       try {
         await navigator.share({ title: t('urun.baslik'), url })
+        say('menu')
         return
       } catch (e) {
         // Kullanıcı paylaşım menüsünü kapattıysa bir şey yapma; başka hatada kopyalamaya geç
-        if (e instanceof DOMException && e.name === 'AbortError') return
+        if (e instanceof DOMException && e.name === 'AbortError') return say('iptal')
       }
     }
     try {
       await navigator.clipboard.writeText(url)
       goster(t('paylas.kopyalandi'))
+      say('kopya')
     } catch {
-      if (yedekKopyala(url)) goster(t('paylas.kopyalandi'))
-      else window.prompt(t('paylas.elle'), url)
+      if (yedekKopyala(url)) {
+        goster(t('paylas.kopyalandi'))
+        say('kopya')
+      } else {
+        window.prompt(t('paylas.elle'), url)
+        say('elle')
+      }
     }
   }
 
@@ -83,7 +92,7 @@
       <button class="metin" onclick={() => (ceviri.dil = ceviri.dil === 'tr' ? 'en' : 'tr')} lang={ceviri.dil === 'tr' ? 'en' : 'tr'}>
         {t('dil.degistir')}
       </button>
-      <button class="paylas" onclick={paylas} data-umami-event="paylas" data-umami-event-mod={durum.mod}>
+      <button class="paylas" onclick={paylas}>
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <path d="M10 13V3M6 7l4-4 4 4M4 11v5h12v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>

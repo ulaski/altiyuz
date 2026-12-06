@@ -3,6 +3,7 @@
    * Kullanıcı senaryosu: oy sürgüleri, ittifak seçimi, baraj, tarihsel sapma.
    * Her parti satırında sürgü + sayı kutusu + ittifak seçici aynı düzende.
    */
+  import { birKez } from '../../lib/analitik'
   import { durum } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { ittifakGoster, partiAd, partiKisa } from '../../lib/gorunum'
@@ -27,12 +28,17 @@
   })
   const ekMi = (id: string) => durum.sim.ekli.includes(id)
 
+  /** Analitik: her ayar türünün ilk kullanımı (sürgü her kıpırdadığında değil) */
+  const degisti = (ayar: 'oy' | 'ittifak' | 'parti' | 'tamamla' | 'baraj' | 'katilim' | 'sapma' | 'sifirla') =>
+    birKez(`sim:${ayar}`, 'sim-degisti', { ayar })
+
   function ittifakId(parti: string): string {
     return durum.sim.ittifaklar.find((i) => i.partiler.includes(parti))?.id ?? ''
   }
 
   function oyAyarla(id: string, v: number) {
     if (!Number.isFinite(v)) return
+    degisti('oy')
     durum.sim.hedef[id] = Math.round(Math.max(0, Math.min(50, v)) * 10) / 10
   }
 
@@ -56,7 +62,7 @@
 <section class="sim" aria-labelledby="sim-baslik">
   <div class="ust">
     <h2 id="sim-baslik" class="bolum-baslik">{t('sim.baslik')}</h2>
-    <button class="ikincil" onclick={() => durum.simSifirla()}>{t('sim.sifirla')}</button>
+    <button class="ikincil" onclick={() => (degisti('sifirla'), durum.simSifirla())}>{t('sim.sifirla')}</button>
   </div>
   <p class="bolum-aciklama">{t('sim.anlik')}</p>
 
@@ -76,7 +82,7 @@
                 class="cikar"
                 aria-label={t('sim.partiCikar', { parti: partiAd(p.id) })}
                 title={t('sim.partiCikar', { parti: partiAd(p.id) })}
-                onclick={() => durum.partiCikar(p.id)}
+                onclick={() => (degisti('parti'), durum.partiCikar(p.id))}
               >
                 <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" /></svg>
               </button>
@@ -113,6 +119,7 @@
               onchange={(e) => {
                 const val = (e.currentTarget as HTMLSelectElement).value
                 durum.ittifakAta(p.id, val === '' ? null : val)
+                degisti('ittifak')
               }}
             >
               <option value="">{t('sim.ittifaksiz')}</option>
@@ -134,7 +141,10 @@
           value=""
           onchange={(e) => {
             const el = e.currentTarget as HTMLSelectElement
-            if (el.value) durum.partiEkle(el.value)
+            if (el.value) {
+              durum.partiEkle(el.value)
+              degisti('parti')
+            }
             el.value = ''
           }}
         >
@@ -152,7 +162,7 @@
         {#if Math.abs(toplam - 100) > 0.05}<span>{t('sim.olceklendi')}</span>{/if}
       </p>
       {#if Math.abs(toplam - 100) > 0.05}
-        <button class="ikincil" onclick={() => durum.simNormalize()}>{t('sim.tamamla')}</button>
+        <button class="ikincil" onclick={() => (degisti('tamamla'), durum.simNormalize())}>{t('sim.tamamla')}</button>
       {/if}
     </div>
   </fieldset>
@@ -170,7 +180,10 @@
         aria-label={t('sim.baraj')}
         style:--dolu={`${(durum.sim.baraj / 10) * 100}%`}
         style:--renk="var(--murekkep)"
-        oninput={(e) => (durum.sim.baraj = +(e.currentTarget as HTMLInputElement).value)}
+        oninput={(e) => {
+          durum.sim.baraj = +(e.currentTarget as HTMLInputElement).value
+          degisti('baraj')
+        }}
       />
       <output>{t('sim.barajDeger', { b: ceviri.sayi(durum.sim.baraj, durum.sim.baraj % 1 ? 1 : 0) })}</output>
     </div>
@@ -189,20 +202,23 @@
         aria-label={t('sim.katilim')}
         style:--dolu={`${((katilim - 70) / 25) * 100}%`}
         style:--renk="var(--murekkep)"
-        oninput={(e) => (durum.sim.katilim = +(e.currentTarget as HTMLInputElement).value)}
+        oninput={(e) => {
+          durum.sim.katilim = +(e.currentTarget as HTMLInputElement).value
+          degisti('katilim')
+        }}
       />
       <output>{ceviri.yuzdeEtiket(katilim / 100, 1)}</output>
     </div>
     <p class="not">
       {t('sim.katilimAciklama', { s: ceviri.oy(secmenToplam), tarih: ceviri.tarih(durum.veri?.secim.tarih ?? '2028-05-07') })}
       {#if durum.sim.katilim !== null}
-        <button type="button" class="metin-dugme" onclick={() => (durum.sim.katilim = null)}>{t('sim.katilim2023')}</button>
+        <button type="button" class="metin-dugme" onclick={() => ((durum.sim.katilim = null), degisti('katilim'))}>{t('sim.katilim2023')}</button>
       {/if}
     </p>
   </fieldset>
 
   <label class="anahtar">
-    <input type="checkbox" bind:checked={durum.sim.sapma} />
+    <input type="checkbox" bind:checked={durum.sim.sapma} onchange={() => degisti('sapma')} />
     <span class="dugme" aria-hidden="true"></span>
     <span>
       <b>{t('sim.sapma')}</b>

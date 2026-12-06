@@ -13,8 +13,8 @@
   <p class="tarih">
     {t('ozet.tarih', { tarih: ceviri.tarih(PROJEKSIYON_TARIHI), tur: ceviri.sayi(durum.projeksiyon?.mc.tur ?? 5000) })}
   </p>
-  <p class="tarih"><a href="#gecmis">{t('yontem.surum', { surum: GUNCEL_SURUM.id })}</a></p>
-  <p class="tarih"><a href={KAYNAK_KODU} rel="noopener">{t('yontem.kaynak')}</a> · {t('yontem.lisans')}</p>
+  <p class="tarih"><a href="#gecmis" data-umami-event="gecmis" data-umami-event-bolum="link">{t('yontem.surum', { surum: GUNCEL_SURUM.id })}</a></p>
+  <p class="tarih"><a href={KAYNAK_KODU} rel="noopener" data-umami-event="dis-link" data-umami-event-hedef="kaynak-kodu">{t('yontem.kaynak')}</a> · {t('yontem.lisans')}</p>
 </footer>
 
 <style>

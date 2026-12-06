@@ -68,7 +68,7 @@
             <tr>
               <th scope="row" class="sirket">
                 {#if url}
-                  <a href={url} target="_blank" rel="noopener noreferrer nofollow">{a.sirketler[q.sirket]?.ad ?? q.sirket}</a>
+                  <a href={url} target="_blank" rel="noopener noreferrer nofollow" data-umami-event="dis-link" data-umami-event-hedef="anket">{a.sirketler[q.sirket]?.ad ?? q.sirket}</a>
                 {:else}
                   {a.sirketler[q.sirket]?.ad ?? q.sirket}
                 {/if}

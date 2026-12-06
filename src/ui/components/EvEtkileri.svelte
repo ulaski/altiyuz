@@ -3,6 +3,7 @@
    * Şirket ev etkileri: her şirketin bir partiyi, tüm şirketlerin ağırlıklı ortalamasına göre sistematik olarak
    * ne kadar yüksek (+) ya da düşük (−) ölçtüğü. Ortalama hesaplanırken anketler bu farka göre düzeltilir.
    */
+  import { acilinca } from '../../lib/analitik'
   import { durum } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { partiKisa } from '../../lib/gorunum'
@@ -36,7 +37,7 @@
 
 {#if a && sirketler.length}
   <details class="ev">
-    <summary>
+    <summary onclick={acilinca('ayrinti', { bolum: 'ev-etkileri' })}>
       <h2 class="bolum-baslik">{t('ev.baslik')}</h2>
       <span class="ozet">{t('ev.ozet', { n: sirketler.length })}</span>
     </summary>

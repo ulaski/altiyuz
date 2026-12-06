@@ -3,6 +3,7 @@
    * Seçili bölgenin profili: yaş ve eğitim yapısı (Türkiye ortalamasıyla), öğrenci, emekli, göç, gelişmişlik
    * ve en çok benzeyen bölgeler. Projeksiyonun demografik eğilimleri bu verilerle hesaplanır.
    */
+  import { acilinca } from '../../lib/analitik'
   import { durum } from '../../lib/durum.svelte'
   import { ceviri, t, type Anahtar } from '../../lib/i18n.svelte'
 
@@ -29,7 +30,7 @@
 </script>
 
 <details class="profil">
-  <summary>
+  <summary onclick={acilinca('ayrinti', { bolum: 'bolge-profili' })}>
     <h4>{t('profil.baslik')}</h4>
     <span class="ozet">
       {t('profil.ozet', { u: y(p.egitim[3]), ut: y(ort.egitim[3]), y: y(p.yas[4]), yt: y(ort.yas[4]), s: p.segeSira })}
@@ -87,7 +88,7 @@
       <h5>{t('profil.benzer')}</h5>
       <ul>
         {#each benzerler as b (b.j)}
-          <li><button type="button" onclick={() => (durum.secilenBolge = b.j)}>{b.ad}</button></li>
+          <li><button type="button" onclick={() => durum.bolgeSec(b.j, 'benzer')}>{b.ad}</button></li>
         {/each}
       </ul>
     </div>

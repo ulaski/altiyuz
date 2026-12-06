@@ -108,7 +108,20 @@ Her yeni anket ortalamasıyla resmî tahminin özeti `public/data/gecmis.json`'a
 Site https://altiyuz.app adresinde, Cloudflare Workers'ta statik dosya olarak durur (`wrangler.jsonc`, sunucu kodu yok; alan adı da orada tanımlı). Cloudflare'in GitHub bağlantısı main'e her push'ta `npm run build` ve `npx wrangler deploy` çalıştırır; öbür dallar (anket PR'ları dahil) için ayrı bir önizleme adresi açılır, PR birleştirilmeden önce sonuç tarayıcıda görülebilir. Node sürümü `.node-version`'da.
 
 - `public/_headers`: güvenlik başlıkları (CSP) ve önbellek kuralları. Satır içi tema betiğinin CSP özeti derlemede kendiliğinden yazılır (`vite.config.ts`).
-- Ziyaretçi sayımı çerezsiz: Umami (analitik.geribesleme.com, yalnız üretim derlemesinde ve yalnız `site.json`'daki adreste sayar; sorgu dizesi kaydedilmez) ve Cloudflare Web Analytics (betiği yine derlemede eklenir, çünkü Cloudflare'in otomatik eklemesi Workers yanıtlarında çalışmıyor). Olay olarak yalnız "Paylaş" ve mod değişimi sayılır.
+- Ziyaretçi sayımı çerezsiz: Umami (analitik.geribesleme.com, yalnız üretim derlemesinde ve yalnız `site.json`'daki adreste sayar; sorgu dizesi kaydedilmez) ve Cloudflare Web Analytics (betiği yine derlemede eklenir, çünkü Cloudflare'in otomatik eklemesi Workers yanıtlarında çalışmıyor). Umami'ye yalnız hangi etkileşimin olduğu gider; simülasyonun içeriği (oy oranları, ittifaklar) gönderilmez (`src/lib/analitik.ts`). Olaylar:
+
+  | Olay | Ne zaman | Ek bilgi |
+  |---|---|---|
+  | `paylasim-acildi` | Sayfa paylaşılmış bir linkle açılınca (projeksiyon linkleri bunun için `ref=paylas` taşır; adres çubuğunda kalmaz) | `tur`: simulasyon, projeksiyon, gecersiz |
+  | `paylas` | Paylaş düğmesi | `mod`; `yontem`: menu, kopya, elle, iptal |
+  | `mod` | Mod değişimi | `mod` |
+  | `sim-degisti` | Simülasyonda her ayar türünün sayfa başına ilk kullanımı | `ayar`: oy, ittifak, parti, tamamla, baraj, katilim, sapma, sifirla |
+  | `senaryo` | İttifak senaryosu seçimi | `senaryo` |
+  | `bolge` | Bölge seçimi | `kaynak`: harita, arama, kilpayi, benzer; `bolge` |
+  | `varsayim`, `ayrinti`, `gecmis` | Varsayımlar, D'Hondt / ev etkileri / bölge profili, tahmin geçmişi bölümleri ilk açılınca | `id` ya da `bolum` |
+  | `dis-link` | Anket kaynağı ve kaynak kodu linkleri | `hedef` |
+
+  Umami panelinde bu olaylar için hedefler (paylaşım, simülasyon kullanımı, paylaşımla geliş, bölge) ve iki huni (ziyaretten paylaşıma, paylaşım döngüsü) tanımlı.
 - `public/404.html`: bilinmeyen adresler için.
 
 ## Paylaşım linki
