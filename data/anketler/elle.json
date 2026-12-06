@@ -22,26 +22,6 @@
         "tip": 2.5,
         "diger": 3.3
       }
-    },
-    {
-      "sirketAd": "Net-Ar",
-      "baslangic": "2026-12-01",
-      "bitis": "2026-12-03",
-      "orneklem": 4191,
-      "url": "https://www.birgun.net/haber/son-anket-aciklandi-birinci-sira-dikkat-cekti-750224",
-      "oylar": {
-        "yep": 18.6,
-        "akp": 18.3,
-        "dem": 6.8,
-        "iyi": 4.6,
-        "mhp": 3.6,
-        "anahtar": 3.0,
-        "yrp": 2.9,
-        "chp": 2.5,
-        "zafer": 2.5,
-        "tip": 2.1,
-        "diger": 5.0
-      }
     }
   ]
 }
