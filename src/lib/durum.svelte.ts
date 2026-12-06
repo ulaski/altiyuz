@@ -3,7 +3,6 @@
  * URL ile paylaşım. Tek bir örnek (`durum`) tüm bileşenlerce paylaşılır.
  */
 import type { MCSonucu } from '../engine/montecarlo'
-import { blokOzeti, partiOzetleri, type BlokOzeti, type PartiOzeti } from '../engine/ozet'
 import { varsayilanKatilim } from '../engine/katilim'
 import { hesapla, type ProjeksiyonSonucu } from '../engine/projeksiyon'
 import { tabanHazirla, type Taban23 } from '../engine/taban'
@@ -12,20 +11,15 @@ import { dogrula, varsayimlar } from '../engine/varsayimlar'
 import { merkezSandalye, uzlasiSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
+import { onHesapAc, ozetle, type OnHesapDosyasi, type Ozet } from './ozetle'
 import { ekPartiler, partiHaritasi, partiler } from './partiler'
 import { ANKET_SD, ANKET_TARIHI, SENARYOLAR, VARSAYILAN_SENARYO, senaryoBul } from './varsayilanSenaryo'
 import { projeksiyonGirdisi, senaryoOlustur, simPartileri, varsayilanSim, type SimDurumu } from './projeksiyonKur'
-import { anketlerYukle, bolgeVerisiYukle, haritaYukle, type AnketVerisi, type BolgeVerisi } from './veri'
+import { anketlerYukle, bolgeVerisiYukle, haritaYukle, onHesapYukle, type AnketVerisi, type BolgeVerisi } from './veri'
 
 export type Mod = 'projeksiyon' | 'simulasyon'
 
-/** Bir senaryonun Monte Carlo'dan türetilmiş, bileşenlere hazır özeti. */
-export interface Ozet {
-  mc: MCSonucu
-  partiler: PartiOzeti[]
-  /** Çoğunluk için değerlendirilen bloklar (ittifaklar ve ittifaksız partiler), medyana göre sıralı */
-  bloklar: (BlokOzeti & { id: string; ad: string })[]
-}
+export type { Ozet }
 
 export const PROJEKSIYON_TARIHI = ANKET_TARIHI
 const SIM_TUR = 3000
@@ -35,19 +29,6 @@ export { ekPartiler, partiler, partiHaritasi, SENARYOLAR, simPartileri, type Sim
 /** İttifak adı: varsayımlardaki ittifaklar kendi adıyla, kullanıcınınkiler numarayla. */
 export function ittifakAdi(i: IttifakTanimi): string {
   return i.ad
-}
-
-function ozetle(mc: MCSonucu, ittifaklar: IttifakTanimi[]): Ozet {
-  const po = partiOzetleri(mc)
-  const dolu = ittifaklar.filter((i) => i.partiler.length > 0)
-  const ittifakli = new Set(dolu.flatMap((i) => i.partiler))
-  const bloklar = [
-    ...dolu.map((i) => ({ id: i.id, ad: i.ad, ...blokOzeti(mc, i.partiler) })),
-    ...po
-      .filter((p) => !ittifakli.has(p.id) && p.sandalye.ust > 0)
-      .map((p) => ({ id: p.id, ad: partiHaritasi[p.id]?.ad ?? p.id, ...blokOzeti(mc, [p.id]) })),
-  ].sort((a, b) => b.sandalye.medyan - a.sandalye.medyan)
-  return { mc, partiler: po, bloklar }
 }
 
 // ---------- URL ----------
@@ -144,13 +125,30 @@ class Durum {
 
   /** Projeksiyonun seçili ittifak senaryosu */
   senaryoId = $state(VARSAYILAN_SENARYO)
-  /** Projeksiyon: her senaryonun Monte Carlo sonucu */
-  projeksiyonMCler = $state.raw<Record<string, MCSonucu>>({})
-  projeksiyonMC = $derived<MCSonucu | null>(this.projeksiyonMCler[this.senaryoId] ?? null)
+  /**
+   * Projeksiyon: her senaryonun özeti. Üretimde derlemede önceden hesaplanmış dosyadan gelir (bkz. ozetle.ts);
+   * dosya yoksa ya da girdisi tutmuyorsa tarayıcıda Monte Carlo ile hesaplanır.
+   */
+  projeksiyonOzetleri = $state.raw<Record<string, Ozet>>({})
   projeksiyonHata = $state('')
+  /**
+   * Projeksiyon tarayıcıda mı hesaplanıyor? Yalnız o zaman, MC bitene kadar merkez hesap gösterilir; önceden
+   * hesaplanmış dosya beklenirken gösterilmez (sayı önce merkezi, sonra uzlaşıyı gösterip zıplamasın).
+   */
+  private projeksiyonTarayicida = $state(false)
   /** Kullanıcı senaryosu */
   sim = $state<SimDurumu>(varsayilanSim())
   simMC = $state.raw<MCSonucu | null>(null)
+  /** Senaryo projeksiyonun aynısıysa simülasyon projeksiyonun özetini kullanır */
+  private simHazir = $state.raw<Ozet | null>(null)
+  /**
+   * Paylaşılan simülasyon linkiyle açılışta ilk Monte Carlo bekleniyor. Bu sırada anlık merkez hesap gösterilmez:
+   * linki açan, paylaşanın gördüğü sayıyı ilk anda görsün (önce merkezi görüp sonra zıplamasın).
+   */
+  private simIlkBekleme = $state(false)
+  /** Son başlatılan ve son biten simülasyonun girdisi (simKodla); aynı girdi yeniden hesaplanmaz */
+  private simAnahtar = ''
+  private simBitenAnahtar = ''
   simHesaplaniyor = $state(false)
   simHata = $state('')
 
@@ -162,11 +160,11 @@ class Durum {
   projeksiyonSenaryo = $derived<Senaryo>(senaryoOlustur(varsayilanSim(this.senaryoId)))
 
   /** Projeksiyonun Monte Carlo özeti */
-  projeksiyon = $derived<Ozet | null>(
-    this.projeksiyonMC ? ozetle(this.projeksiyonMC, this.projeksiyonSenaryo.ittifaklar) : null,
-  )
+  projeksiyon = $derived<Ozet | null>(this.projeksiyonOzetleri[this.senaryoId] ?? null)
   /** Simülasyonun Monte Carlo özeti (sim senaryosunun ittifaklarıyla) */
-  simulasyon = $derived<Ozet | null>(this.simMC ? ozetle(this.simMC, $state.snapshot(this.sim.ittifaklar)) : null)
+  simulasyon = $derived<Ozet | null>(
+    this.simMC ? ozetle(this.simMC, $state.snapshot(this.sim.ittifaklar)) : this.simHazir,
+  )
 
   /** Kullanıcı senaryosunun anlık (gürültüsüz) sonucu: sürgü oynarken meclis bununla güncellenir */
   simMerkez = $derived<ProjeksiyonSonucu | null>(
@@ -175,24 +173,44 @@ class Durum {
   projeksiyonMerkez = $derived<ProjeksiyonSonucu | null>(
     this.taban ? guvenliHesapla(this.projeksiyonSenaryo, this.taban) : null,
   )
+  /** Projeksiyon modunda merkez hesap (MC öncesi) gösterilebilir mi */
+  private projMerkez = $derived(this.projeksiyonTarayicida ? this.projeksiyonMerkez : null)
+
+  /** Kullanıcı senaryosu projeksiyonun aynısı mı (hiç dokunulmamış) */
+  simDokunulmamis = $derived(
+    !this.sim.sapma && simKodla(this.sim as SimDurumu).toString() === simKodla(varsayilanSim(this.senaryoId)).toString(),
+  )
+  /**
+   * Simülasyonun şu anki girdiye ait özeti: dokunulmamışsa projeksiyonunki (beklemeden), değilse hesap bittiyse
+   * Monte Carlo özeti; hesap sürüyorsa null.
+   */
+  private simGecerli = $derived<Ozet | null>(
+    this.simDokunulmamis && this.projeksiyon
+      ? this.projeksiyon
+      : this.simulasyon && !this.simHesaplaniyor
+        ? this.simulasyon
+        : null,
+  )
+  /** Simülasyonda merkez hesap (sürgü oynarken anlık geri bildirim); paylaşılan linkin ilk hesabında gösterilmez */
+  private simMerkezGoster = $derived(this.simIlkBekleme ? null : this.simMerkez)
 
   /** Ekranda gösterilen özet: moda göre */
-  aktif = $derived(this.mod === 'projeksiyon' ? this.projeksiyon : this.simulasyon)
+  aktif = $derived(this.mod === 'projeksiyon' ? this.projeksiyon : (this.simGecerli ?? this.simulasyon))
   aktifMerkez = $derived(this.mod === 'projeksiyon' ? this.projeksiyonMerkez : this.simMerkez)
   /** Projeksiyonun sandalyeleri: uzlaşı meclisi (tam 600), MC yoksa merkez senaryo */
   projeksiyonSandalye = $derived<Record<string, number> | null>(
     this.projeksiyon
       ? uzlasiSandalye(this.projeksiyon.mc)
-      : this.projeksiyonMerkez
-        ? merkezSandalye(this.projeksiyonMerkez)
+      : this.projMerkez
+        ? merkezSandalye(this.projMerkez)
         : null,
   )
   /** Simülasyon sandalyeleri: sürgü oynarken anlık merkez, MC gelince uzlaşı meclisi */
   simSandalye = $derived<Record<string, number> | null>(
-    this.simulasyon && !this.simHesaplaniyor
-      ? uzlasiSandalye(this.simulasyon.mc)
-      : this.simMerkez
-        ? merkezSandalye(this.simMerkez)
+    this.simGecerli
+      ? uzlasiSandalye(this.simGecerli.mc)
+      : this.simMerkezGoster
+        ? merkezSandalye(this.simMerkezGoster)
         : null,
   )
   aktifSandalye = $derived(this.mod === 'projeksiyon' ? this.projeksiyonSandalye : this.simSandalye)
@@ -202,9 +220,9 @@ class Durum {
    */
   aktifBolgeSandalye = $derived.by<{ partiler: string[]; v: ArrayLike<number> } | null>(() => {
     const proj = this.mod === 'projeksiyon'
-    const oz = proj ? this.projeksiyon : this.simulasyon && !this.simHesaplaniyor ? this.simulasyon : null
+    const oz = proj ? this.projeksiyon : this.simGecerli
     if (oz) return { partiler: oz.mc.partiler, v: oz.mc.uzlasiBolgeSandalye }
-    const m = proj ? this.projeksiyonMerkez : this.simMerkez
+    const m = proj ? this.projMerkez : this.simMerkezGoster
     return m ? { partiler: m.partiler, v: m.bolgeSandalye } : null
   })
   /**
@@ -216,9 +234,10 @@ class Durum {
    */
   aktifOylar = $derived.by<{ partiler: string[]; bolgeOy: Float64Array; gecti: Uint8Array } | null>(() => {
     const proj = this.mod === 'projeksiyon'
-    const oz = proj ? this.projeksiyon : this.simulasyon && !this.simHesaplaniyor ? this.simulasyon : null
+    const oz = proj ? this.projeksiyon : this.simGecerli
+    // Bölge oylarının toplamı her zaman merkez hesaptan; MC yokken merkez oyların kendisi yalnız izin varsa
     const m = proj ? this.projeksiyonMerkez : this.simMerkez
-    if (!m) return null
+    if (!m || (!oz && !(proj ? this.projMerkez : this.simMerkezGoster))) return null
     if (!oz) return { partiler: m.partiler, bolgeOy: m.bolgeOy, gecti: m.gecti }
     const mc = oz.mc
     const K = mc.partiler.length
@@ -240,8 +259,18 @@ class Durum {
   varsayilanKatilim = $derived(this.taban ? varsayilanKatilim(this.taban) * 100 : 88.8)
   /** Meclis grafiğinde üstüne gelinen sandalyenin bölgesi (haritada vurgulanır) */
   vurguBolge = $state<number | null>(null)
+  /**
+   * İlk ekran gösterilebilir mi: veri yüklendi ve projeksiyon modunda özet hazır (ya da tarayıcıda hesaplanıyor,
+   * ya da hata). Önceden hesaplanmış dosya bölge verisiyle birlikte gelir; ekran parça parça dolup kaymasın.
+   */
+  ilkEkranHazir = $derived(
+    !!this.veri &&
+      (this.mod === 'simulasyon'
+        ? !this.simIlkBekleme || !!this.simHata
+        : !!this.projeksiyon || this.projeksiyonTarayicida || !!this.projeksiyonHata),
+  )
   /** Gösterilen olasılıklar eski mi (ilk yükleme ya da simülasyon yeniden hesaplanıyor) */
-  bayat = $derived(!this.aktif || (this.mod === 'simulasyon' && this.simHesaplaniyor))
+  bayat = $derived(!this.aktif || (this.mod === 'simulasyon' && !this.simGecerli))
   /** Kullanıcı senaryosundaki oyların toplamı (yüzde) */
   /** Simülasyondaki partiler (eklenen ek partiler dahil) */
   simPartiler = $derived(simPartileri(this.sim))
@@ -272,6 +301,15 @@ class Durum {
     anketlerYukle()
       .then((a) => (this.anketler = a))
       .catch(() => {})
+    // Önceden hesaplanmış projeksiyon bölge verisini beklemez; ikisi aynı anda iner
+    this.projeksiyonYukle()
+    // Simülasyonla açılış (paylaşılan link): hesap hemen, bölge verisini beklemeden başlar (worker veriyi kendisi
+    // yükler); ilk ekran sonuç gelince gösterilir
+    if (this.mod === 'simulasyon') {
+      this.simIlkBekleme = true
+      this.simHesaplaniyor = true
+      void this.simCalistir($state.snapshot(this.sim) as SimDurumu)
+    }
 
     try {
       const [veri, topo] = await Promise.all([bolgeVerisiYukle(), haritaYukle()])
@@ -282,14 +320,21 @@ class Durum {
       this.yuklemeHatasi = e instanceof Error ? e.message : String(e)
       return
     }
-    this.projeksiyonCalistir()
 
     $effect.root(() => {
       let zamanlayici: ReturnType<typeof setTimeout> | undefined
       $effect(() => {
         const anlik = $state.snapshot(this.sim) as SimDurumu
         if (this.mod !== 'simulasyon') return
+        // Sürgü oynatılmadan önce worker hazırlansın (bölge verisini yükleyip tabanı kursun)
+        this.simIstemci.isit()
         clearTimeout(zamanlayici)
+        const anahtar = simKodla(anlik).toString()
+        // Bu girdi zaten hesaplanıyor ya da hesaplandı (ör. açılışta başlatılan ilk hesap)
+        if (anahtar === this.simAnahtar) {
+          if (anahtar === this.simBitenAnahtar) this.simHesaplaniyor = false
+          return
+        }
         this.simHesaplaniyor = true
         zamanlayici = setTimeout(() => this.simCalistir(anlik), 180)
       })
@@ -314,20 +359,35 @@ class Durum {
     })
   }
 
-  /** Bütün senaryoların projeksiyonu; her senaryo kendi worker'ında, seçili olan önce başlar */
-  projeksiyonCalistir() {
+  /**
+   * Bütün senaryoların projeksiyonu, seçili olan önce. Üretimde önceden hesaplanmış dosyalar; yoksa (geliştirme
+   * sunucusu) ya da girdisi tutmuyorsa senaryo kendi worker'ında hesaplanır.
+   */
+  projeksiyonYukle() {
     this.projeksiyonHata = ''
     const sira = [this.senaryoId, ...SENARYOLAR.map((x) => x.id).filter((id) => id !== this.senaryoId)]
     for (const id of sira) {
-      let istemci = this.projIstemciler.get(id)
-      if (!istemci) this.projIstemciler.set(id, (istemci = new MCIstemci()))
-      istemci
-        .calistir(projeksiyonGirdisi(id).senaryo, projeksiyonGirdisi(id).secenek)
-        .then((mc) => (this.projeksiyonMCler = { ...this.projeksiyonMCler, [id]: mc }))
-        .catch((e) => {
-          if (!(e instanceof IptalEdildi)) this.projeksiyonHata = e instanceof Error ? e.message : String(e)
-        })
+      const girdi = JSON.stringify(projeksiyonGirdisi(id))
+      const dosya: Promise<OnHesapDosyasi | null> = import.meta.env.PROD ? onHesapYukle(id).catch(() => null) : Promise.resolve(null)
+      dosya.then((d) => {
+        const oz = d ? onHesapAc(d, girdi) : null
+        if (oz) this.projeksiyonOzetleri = { ...this.projeksiyonOzetleri, [id]: oz }
+        else this.projeksiyonHesapla(id)
+      })
     }
+  }
+
+  private projeksiyonHesapla(id: string) {
+    this.projeksiyonTarayicida = true
+    let istemci = this.projIstemciler.get(id)
+    if (!istemci) this.projIstemciler.set(id, (istemci = new MCIstemci()))
+    const g = projeksiyonGirdisi(id)
+    istemci
+      .calistir(g.senaryo, g.secenek)
+      .then((mc) => (this.projeksiyonOzetleri = { ...this.projeksiyonOzetleri, [id]: ozetle(mc, g.senaryo.ittifaklar) }))
+      .catch((e) => {
+        if (!(e instanceof IptalEdildi)) this.projeksiyonHata = e instanceof Error ? e.message : String(e)
+      })
   }
 
   /**
@@ -342,36 +402,46 @@ class Durum {
   }
 
   private async simCalistir(s: SimDurumu) {
+    const anahtar = simKodla(s).toString()
+    this.simAnahtar = anahtar
     this.simHata = ''
+    const bitti = () => {
+      this.simHesaplaniyor = false
+      this.simIlkBekleme = false
+      this.simBitenAnahtar = anahtar
+    }
     if (!(simPartileri(s).reduce((a, x) => a + (s.hedef[x.id] ?? 0), 0) > 0)) {
       this.simHata = ceviri.t('sim.oyYok')
-      this.simHesaplaniyor = false
+      bitti()
       return
     }
     // Senaryo projeksiyonun aynısıysa projeksiyonun (daha çok turlu) sonucunu kullan
     const id = this.senaryoId
     if (!s.sapma && simKodla(s).toString() === simKodla(varsayilanSim(id)).toString()) {
-      const proj = this.projeksiyonMCler[id] ?? (await this.projeksiyonBekle(id))
+      const proj = this.projeksiyonOzetleri[id] ?? (await this.projeksiyonBekle(id))
       if (proj) {
-        this.simMC = proj
-        this.simHesaplaniyor = false
+        if (this.simAnahtar !== anahtar) return
+        this.simMC = null
+        this.simHazir = proj
+        bitti()
         return
       }
     }
     try {
       const mc = await this.simIstemci.calistir(senaryoOlustur(s), { tur: SIM_TUR, tarihselSapma: s.sapma, anketSd: ANKET_SD })
+      this.simHazir = null
       this.simMC = mc
-      this.simHesaplaniyor = false
+      bitti()
     } catch (e) {
       if (e instanceof IptalEdildi) return
       this.simHata = e instanceof Error ? e.message : String(e)
-      this.simHesaplaniyor = false
+      bitti()
     }
   }
 
-  private async projeksiyonBekle(id: string): Promise<MCSonucu | null> {
-    for (let i = 0; i < 100 && !this.projeksiyonMCler[id] && !this.projeksiyonHata; i++) await new Promise((r) => setTimeout(r, 100))
-    return this.projeksiyonMCler[id] ?? null
+  private async projeksiyonBekle(id: string): Promise<Ozet | null> {
+    for (let i = 0; i < 100 && !this.projeksiyonOzetleri[id] && !this.projeksiyonHata; i++) await new Promise((r) => setTimeout(r, 100))
+    return this.projeksiyonOzetleri[id] ?? null
   }
 
   /** Oyları oranları koruyarak toplam 100'e ölçekler */

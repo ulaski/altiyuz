@@ -4,7 +4,7 @@
 import type { MCSonucu } from '../engine/montecarlo'
 import type { ProjeksiyonSonucu } from '../engine/projeksiyon'
 import type { IttifakTanimi } from '../engine/tipler'
-import type { Ozet } from './durum.svelte'
+import type { Ozet } from './ozetle'
 import { ceviri } from './i18n.svelte'
 import { partiHaritasi } from './partiler'
 
@@ -12,7 +12,7 @@ import { partiHaritasi } from './partiler'
  * Gösterilen meclis: uzlaşı meclisinin parti sandalyeleri (bkz. engine/uzlasi.ts). Toplamı tam 600; her sayı
  * bütün simülasyonların ortancasına birkaç sandalye yakın, turların yarısından azında sandalye alan parti 0.
  */
-export function uzlasiSandalye(mc: MCSonucu): Record<string, number> {
+export function uzlasiSandalye(mc: Pick<MCSonucu, 'partiler' | 'uzlasiSandalye'>): Record<string, number> {
   return Object.fromEntries(mc.partiler.map((id, k) => [id, mc.uzlasiSandalye[k]]))
 }
 

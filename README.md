@@ -82,7 +82,7 @@ Uygulama gerekli bütün veriyi depodan okur (`public/data/`, `data/anketler/oze
 | Komut | Ne yapar |
 |---|---|
 | `npm run dev` | Geliştirme sunucusu |
-| `npm run build` / `npm run preview` | Üretim derlemesi (`dist/`) ve önizlemesi |
+| `npm run build` / `npm run preview` | Üretim derlemesi (`dist/`) ve önizlemesi. Derleme projeksiyonu önceden hesaplar (`dist/data/projeksiyon-<senaryo>.json`), sayfa sonucu tarayıcıda yeniden hesaplamadan gösterir |
 | `npm run check` | Svelte ve TypeScript tip denetimi |
 | `npm test` | Motor ve veri testleri (Vitest) |
 | `npm run anket` | Anketleri indirip ortalamayı yeniden hesaplar |

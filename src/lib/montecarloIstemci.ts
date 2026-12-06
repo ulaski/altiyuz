@@ -1,6 +1,6 @@
 import type { MCSecenekleri, MCSonucu } from '../engine/montecarlo'
 import type { Senaryo } from '../engine/tipler'
-import type { MCIstek } from '../workers/montecarlo.worker'
+import type { MCHazirla, MCIstek } from '../workers/montecarlo.worker'
 import { t } from './i18n.svelte'
 
 /** Bir çalıştırmanın en uzun süresi; aşılırsa worker sonlandırılır */
@@ -82,6 +82,13 @@ export class MCIstemci {
       const istek: MCIstek = { id, senaryo: JSON.parse(JSON.stringify(senaryo)), secenek }
       worker.postMessage(istek)
     })
+  }
+
+  /** Worker'ı önceden aç ve bölge verisini yükletip tabanı kurdur; ilk hesap beklemeden başlasın */
+  isit(): void {
+    if (this.worker) return
+    this.worker = this.yeniWorker()
+    this.worker.postMessage({ tip: 'hazirla' } satisfies MCHazirla)
   }
 
   kapat(): void {

@@ -1,4 +1,5 @@
 import type { GecmisDosyasi } from './gecmis'
+import type { OnHesapDosyasi } from './ozetle'
 /**
  * public/data/*.json dosyalarının tipleri ve yükleyicileri.
  * Dosyalar pipeline/ betikleriyle üretilir (bkz. pipeline/README.md).
@@ -168,6 +169,13 @@ export interface AnketVerisi {
     string,
     { ad: string; anket: number; puan: number; puanli: boolean; ev: Record<string, number> }
   >
+}
+
+/** Önceden hesaplanmış projeksiyon (yalnız üretim derlemesinde var; bkz. ozetle.ts) */
+export async function onHesapYukle(senaryoId: string): Promise<OnHesapDosyasi> {
+  const r = await fetch(`${taban}data/projeksiyon-${senaryoId}.json`)
+  if (!r.ok) throw new Error(`projeksiyon-${senaryoId}.json yüklenemedi (${r.status})`)
+  return r.json()
 }
 
 export async function anketlerYukle(): Promise<AnketVerisi> {

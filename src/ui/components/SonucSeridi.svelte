@@ -22,6 +22,11 @@
     new Map((durum.aktif?.bloklar ?? []).map((b) => [b.id, { alt: Math.round(b.sandalye.alt), ust: Math.round(b.sandalye.ust) }])),
   )
   const senaryoAd = $derived(ceviri.dil === 'en' && durum.senaryo.en ? durum.senaryo.en.ad : durum.senaryo.ad)
+  const damga = $derived(
+    durum.mod === 'projeksiyon'
+      ? t('serit.damgaProj', { tarih: ceviri.tarih(PROJEKSIYON_TARIHI), senaryo: senaryoAd, surum: GUNCEL_SURUM.id })
+      : t('serit.damgaSim'),
+  )
   const sira = $derived(s ? meclisSirasi(s, durum.aktifIttifaklar).filter((p) => (s[p] ?? 0) > 0) : [])
 
   function fark(id: string, v: number): number | null {
@@ -56,13 +61,19 @@
       </ul>
       <span class="esik-not">{t('serit.cogunluk')}</span>
     </div>
-    {#if damgali}
-      <p class="damga">
-        {durum.mod === 'projeksiyon'
-          ? t('serit.damgaProj', { tarih: ceviri.tarih(PROJEKSIYON_TARIHI), senaryo: senaryoAd, surum: GUNCEL_SURUM.id })
-          : t('serit.damgaSim')}
-      </p>
-    {/if}
+    {#if damgali}<p class="damga">{damga}</p>{/if}
+  </div>
+{:else}
+  <!-- Veri gelene kadar şeridin yeri: aynı yapı ve yükseklik, harita veri gelince aşağı kaymasın -->
+  <div class="serit bos" aria-hidden="true">
+    <div class="cubuk"></div>
+    <div class="alt">
+      <ul>
+        {#each [0, 1, 2, 3] as i (i)}<li>&nbsp;</li>{/each}
+      </ul>
+      <span class="esik-not">{t('serit.cogunluk')}</span>
+    </div>
+    {#if damgali}<p class="damga">{damga}</p>{/if}
   </div>
 {/if}
 
@@ -162,6 +173,14 @@
   .damga {
     font-size: var(--t-12);
     color: var(--ikincil);
+  }
+
+  /* Yer tutucu satırlar gerçek blok satırları kadar geniş: dar ekranda her biri ayrı satıra düşer */
+  .bos li {
+    width: 11em;
+    border-radius: 4px;
+    background: var(--cizgi);
+    opacity: 0.5;
   }
 
   .esik-not {

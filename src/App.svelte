@@ -33,7 +33,7 @@
     </div>
   {/if}
 
-  {#if durum.veri}
+  {#if durum.ilkEkranHazir}
     <!-- Bir bileşen hata verirse sayfa boş kalmasın -->
     <svelte:boundary onerror={(e) => console.error(e)}>
       <AnaGorunum />
