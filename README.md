@@ -141,3 +141,11 @@ Simülasyonun bütün durumu URL'de tutulur:
 - **Tarafsızlık:** Arayüz tek renklidir; renk yalnızca partileri gösterir. Hiçbir parti elle öne alınmaz; sıralar veriden gelir.
 - **Kaynak gösterme:** Her sayı bir kaynağa ya da yazılı bir varsayıma dayanır. Varsayımların değişiklikleri tarihleriyle kayıt altındadır.
 - **İndirilen veri:** İndirilen dosyalar yalnızca ayrıştırılır, çalıştırılmaz. Python betikleri izole modda (`python3 -I`) çalışır. Biçimi beklenenden farklı bir kaynak hiçbir dosyanın yazılmamasına yol açar.
+
+## Lisans
+
+Kod [GNU Affero Genel Kamu Lisansı, sürüm 3 ya da sonrası](LICENSE) (AGPL-3.0-or-later) ile lisanslanmıştır. Değiştirilmiş bir sürümü dağıtan ya da ağ üzerinden kullanıcılara sunan, değiştirilmiş kaynak kodu da aynı lisansla açmak zorundadır.
+
+Copyright (C) 2026 ulaski
+
+Lisans yalnızca kodu kapsar. Veri dosyaları kendi lisanslarıyla dağıtılır: harita verisi ODbL 1.0 ve CC BY-SA 2.0 (© OpenStreetMap katkıda bulunanlar), Vikipedi'den alınan veriler CC BY-SA 4.0; YSK ve TÜİK verileri resmî belgedir. Ayrıntı: [`data/raw/KAYNAKLAR.md`](data/raw/KAYNAKLAR.md).
