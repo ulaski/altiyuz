@@ -40,3 +40,6 @@ data/raw/geo/
 # Yerel seçim ham indirmeleri ve tüm partili ilçe tablosu (docs/arastirma/scripts-yerel20xx/ ile yeniden üretilir)
 data/raw/yerel*/ham/
 data/raw/yerel*/ilce_tam.csv
+
+# Vikipedi seçmen kitleleri derlemesi (docs/arastirma/scripts-kirilim/calistir.sh ile yeniden üretilir)
+docs/arastirma/scripts-kirilim/cikti/ham/wiki_secmen_kitleleri.csv
