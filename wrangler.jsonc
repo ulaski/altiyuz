@@ -12,5 +12,7 @@
   // Özel alan adı: DNS kaydı ve sertifika deploy sırasında kendiliğinden kurulur
   "routes": [{ "pattern": "altiyuz.app", "custom_domain": true }],
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // Dal önizlemeleri (Cloudflare Previews) bu bloğu ister; bağlama yok, boş kalabilir
+  "previews": {}
 }
