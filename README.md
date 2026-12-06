@@ -105,10 +105,10 @@ Her yeni anket ortalamasıyla resmî tahminin özeti `public/data/gecmis.json`'a
 
 ### Yayın
 
-Site Cloudflare Workers'ta statik dosya olarak durur (`wrangler.jsonc`, sunucu kodu yok). Cloudflare'in GitHub bağlantısı main'e her push'ta `npm run build` ve `npx wrangler deploy` çalıştırır; öbür dallar (anket PR'ları dahil) için ayrı bir önizleme adresi açılır, PR birleştirilmeden önce sonuç tarayıcıda görülebilir. Node sürümü `.node-version`'da.
+Site https://altiyuz.app adresinde, Cloudflare Workers'ta statik dosya olarak durur (`wrangler.jsonc`, sunucu kodu yok; alan adı da orada tanımlı). Cloudflare'in GitHub bağlantısı main'e her push'ta `npm run build` ve `npx wrangler deploy` çalıştırır; öbür dallar (anket PR'ları dahil) için ayrı bir önizleme adresi açılır, PR birleştirilmeden önce sonuç tarayıcıda görülebilir. Node sürümü `.node-version`'da.
 
 - `public/_headers`: güvenlik başlıkları (CSP) ve önbellek kuralları. Satır içi tema betiğinin CSP özeti derlemede kendiliğinden yazılır (`vite.config.ts`).
-- Ziyaretçi sayımı çerezsiz: Umami (analitik.geribesleme.com, yalnız üretim derlemesinde ve yalnız `site.json`'daki adreste sayar; sorgu dizesi kaydedilmez) ve Cloudflare Web Analytics. Olay olarak yalnız "Paylaş" ve mod değişimi sayılır.
+- Ziyaretçi sayımı çerezsiz: Umami (analitik.geribesleme.com, yalnız üretim derlemesinde ve yalnız `site.json`'daki adreste sayar; sorgu dizesi kaydedilmez) ve Cloudflare Web Analytics (betiği yine derlemede eklenir, çünkü Cloudflare'in otomatik eklemesi Workers yanıtlarında çalışmıyor). Olay olarak yalnız "Paylaş" ve mod değişimi sayılır.
 - `public/404.html`: bilinmeyen adresler için.
 
 ## Paylaşım linki

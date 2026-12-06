@@ -9,8 +9,8 @@
     // Bilinmeyen adresler public/404.html'i 404 koduyla gösterir
     "not_found_handling": "404-page"
   },
-  // Özel alan adı (altiyuz.app) yayın öncesi denetimden sonra eklenecek:
-  // "routes": [{ "pattern": "altiyuz.app", "custom_domain": true }],
+  // Özel alan adı: DNS kaydı ve sertifika deploy sırasında kendiliğinden kurulur
+  "routes": [{ "pattern": "altiyuz.app", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true
 }

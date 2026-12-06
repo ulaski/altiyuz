@@ -30,6 +30,11 @@ const UMAMI = {
   betik: 'https://analitik.geribesleme.com/script.js',
   site: '8c632adb-b91f-44c7-a6e1-5db563aabc30',
 }
+/**
+ * Cloudflare Web Analytics (çerezsiz). Otomatik ekleme Workers yanıtlarında çalışmadığı için betik elle eklenir;
+ * anahtar herkese açıktır. spa: false: senaryo linki sürgüyle değiştikçe sayfa görüntülemesi sayılmasın.
+ */
+const CF_ANALITIK = { betik: 'https://static.cloudflareinsights.com/beacon.min.js', anahtar: '790c694c85ef432f9d1c6e9948052429' }
 
 function analitik(): Plugin {
   return {
@@ -47,6 +52,15 @@ function analitik(): Plugin {
             'data-domains': host,
             // Sorgu dizesi (senaryo linki) her sürgü oynadığında değişir; sayfa görüntülemesi saymasın
             'data-exclude-search': 'true',
+          },
+          injectTo: 'head',
+        },
+        {
+          tag: 'script',
+          attrs: {
+            defer: true,
+            src: CF_ANALITIK.betik,
+            'data-cf-beacon': JSON.stringify({ token: CF_ANALITIK.anahtar, spa: false }),
           },
           injectTo: 'head',
         },
