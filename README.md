@@ -1,38 +1,143 @@
 # Altıyüz
 
-TBMM milletvekili genel seçimi için sandalye projeksiyonu ve simülatörü.
+TBMM milletvekili genel seçimi için sandalye projeksiyonu ve simülatörü. Ulusal anket ortalamasını 87 seçim bölgesine indirir, seçim kanunundaki kurallarla (bölge bazında D'Hondt, %7 ülke barajı, ittifak kuralı, yurt dışı oylarının dağıtımı) 600 sandalyeye çevirir ve sonucun belirsizliğini Monte Carlo ile hesaplar.
 
-- **Altıyüz Projeksiyonu:** Anket ortalaması (şirket isabetine göre ağırlıklı, ev etkisi düzeltilmiş Kalman) ve Monte Carlo ile güncel sandalye tahmini.
-- **Kendi Simülasyonun:** Oy oranlarını, ittifakları ve barajı değiştirerek kendi senaryonu kur, projeksiyonla karşılaştır, linkle paylaş.
+Statik bir web uygulamasıdır: bütün hesap tarayıcıda yapılır, sunucu yoktur. Henüz yayında değil; Cloudflare'de yayınlanacak.
 
-## Model özeti
-- 600 sandalye, 87 seçim bölgesi, bölge bazında D'Hondt.
-- %7 ülke barajı. İttifak yalnızca barajda sayılır; sandalyeler partilerin kendi oyuna göre dağıtılır (7393 sayılı Kanun, 2022).
-- Ulusal oyların bölgelere yansıtılması: geçiş (akış) modeli, 2023 tabanı.
-- Belirsizlik: katmanlı log-odds Monte Carlo (ulusal, hükümet bloğu, NUTS-1, seçim bölgesi).
+## Ne yapar
 
-Ayrıntılar: `docs/arastirma/`.
+İki mod var:
 
-## Klasörler
-| Klasör | İçerik |
+- **Projeksiyon:** Güncel anket ortalamasıyla hesaplanan, kullanıcının değiştiremediği tahmin. İttifaklar henüz belli olmadığı için iki ittifak senaryosu ayrı ayrı hesaplanır, haritanın üstündeki seçiciyle değişir:
+  - **A, YENİ ve İYİ ayrı (varsayılan):** Cumhur (AK Parti, MHP, YRP, BBP, CHP); İYİ–Zafer–Anahtar; YENİ tek başına; Emek ve Özgürlük (DEM, TİP).
+  - **B, YENİ ve İYİ birlikte:** Cumhur aynı; Millet (YENİ, İYİ); Zafer–Anahtar–DEVA–Saadet; Emek ve Özgürlük.
+- **Kendi simülasyonun:** Seçili senaryodan başlayıp oy oranlarını, ittifakları, barajı ve katılımı değiştirerek kendi senaryonu kurarsın. Anketlerde ayrı ölçülmeyen partileri (Saadet, DEVA, Gelecek, HÜDA PAR, DP, TKP, SOL, EMEP) ekleyebilir, "tarihsel sapma" seçeneğini açabilirsin: son dört seçimde anketler hükümet bloğunu düşük ölçtüğü için en büyük muhalefet partisinden 2 puan hükümet partilerine aktarılır. Sonuç projeksiyonla karşılaştırılır, bütün senaryo linke yazılır.
+
+Ekranda:
+
+| Bölüm | İçerik |
 |---|---|
-| `src/engine/` | Hesap motoru (TypeScript): D'Hondt, baraj, geçiş modeli, Monte Carlo |
-| `src/workers/` | Web Worker'lar (Monte Carlo) |
-| `src/ui/` | Svelte arayüzü |
-| `pipeline/` | Veri hazırlama (Python): ham veriden `public/data/*.json` üretir |
-| `data/raw/` | Ham veri kaynakları |
-| `data/anketler/` | Anket ortalaması girdileri: şirket puanları, elle düzeltmeler, güncel özet |
-| `data/varsayimlar/` | Partiler, ittifaklar, olaylar. Siyasi gelişmelerde güncellenen dosya |
-| `public/data/` | Uygulamanın okuduğu üretilmiş veri |
-| `docs/arastirma/` | Model ve anket araştırma raporları |
+| Sonuç şeridi | 600 sandalyelik çubuk, blok toplamları, 301 çizgisi |
+| Harita | 87 bölge; tahminde önde olan partinin rengi, ikinciyle fark azaldıkça soluk. Bölgeye dokununca kart ve ayrıntı: tahmini oylar ve olası aralık, sandalyeler, D'Hondt tablosu, bölge profili, benzer bölgeler |
+| Meclis dağılımı | Yarım daire, her nokta bir sandalye; üstüne gelince milletvekilinin seçim bölgesi |
+| Çoğunluk | Her ittifakın sandalyesi, 301 / 360 / 400 eşiklerine uzaklığı ve olası aralığı |
+| Partiler | Oy oranı, tahmini oy sayısı, sandalye ve olası aralık |
+| Kıl payı | Son sandalyenin en az ek oyla el değiştireceği bölgeler ve gereken oy |
+| Anket eğilimi | Kırılmadan (24 Temmuz 2026, YENİ Parti'nin kuruluşu) bu yana günlük ortalama, son anketler, şirketlerin ev etkileri |
 
-## Geliştirme
+Arayüz Türkçe ve İngilizce, açık ve koyu temalı, öncelikle telefon için tasarlandı.
+
+### Sayılar nasıl okunur
+
+- **Tek Meclis kuralı:** Sayfadaki bütün sandalye sayıları tek bir "temsilî" simülasyondan gelir. Bu, bütün simülasyonların ortasına en yakın olandır. Toplam her zaman 600'dür; parti, ittifak ve bölge sayıları birbiriyle tutarlıdır.
+- **Olası aralık:** Anket hatası, bölgesel farklar ve katılım hesaba katılınca simülasyonların 10'da 9'unun düştüğü aralık (projeksiyonda 5.000, simülasyonda 3.000 tur).
+- Olasılık yüzdesi gösterilmez. Belirsizlik aralıklarla ve haritadaki soluklukla anlatılır.
+
+## Model
+
+Ayrıntılı ve kod referanslı anlatım için: [YONTEM.md](YONTEM.md).
+
+1. **Anket ortalaması** (`pipeline/scripts/anket/`): Vikipedi ve siyasetmarkt anketleri birleştirilir. Her anket şirketin 2023 isabetine ve örneklem büyüklüğüne göre ağırlıklandırılır, şirketlerin sistematik sapması (ev etkisi) düzeltilir, Kalman süzgeci ve RTS düzleştirici uygulanır.
+2. **Taban:** YSK 2023 kesin sonuçları (87 bölge). 2023'te ortak liste ya da aday çıkarmama yüzünden görünmeyen oylar (CHP–İYİ ortak listesi olan 7 il, TİP'in girmediği bölgeler…) tahminle ayrıştırılır.
+3. **Bölgelere indirme:** Önce 2023 partilerinden bugünkü parti listesine bir "yapısal adım" yapılır. YENİ ile CHP'nin bölünmesi bölgenin yaş ve eğitim yapısına göre eğilir. Yeni partilere donör partilerin coğrafyası verilir; DEM'in tabanı 2024 yerel meclis oyuna göre eğilir. Ardından bir geçiş (akış) modeli bölge paylarını ulusal hedefe taşır. Bu yöntem geçmiş seçimlerle yapılan geri testlerle seçildi.
+4. **Oylar:** Bölge oyu = kayıtlı seçmen (7 Mayıs 2028 tahmini) × katılım × geçerli oy oranı. Yurt dışı oyları 298 sayılı Kanun md. 94/B'ye göre bölgelere eklenir.
+5. **Sandalye:** %7 ülke barajı uygulanır; ittifak yalnızca barajda sayılır. Her bölgede barajı geçen partilerin kendi oylarına D'Hondt uygulanır. Sandalye sayıları YSK'nın 2026/109 sayılı kararındaki dağılıma göredir.
+6. **Belirsizlik:** Ulusal, hükümet bloğu, NUTS-1 bölgesi, seçim bölgesi ve katılım şoklarıyla log-odds ölçeğinde Monte Carlo. Hesap Web Worker'da çalışır, arayüzü kilitlemez.
+
+**Doğrulama:** Motor, 2023 sonucunu 87/87 bölgede ve 600/600 sandalyede birebir yeniden üretir. Bu, testlerle sürekli denetlenir (`src/lib/veri.test.ts`, `src/engine/projeksiyon.test.ts`).
+
+### Varsayımlar
+
+Değiştirilebilir bütün siyasi varsayımlar tek bir dosyadadır: [`data/varsayimlar/varsayimlar.json`](data/varsayimlar/varsayimlar.json). Bu dosya partileri, taban kurallarını, ek partileri, ittifak senaryolarını ve olayları içerir. Siyasi bir gelişmede yalnızca bu dosya güncellenir, değişiklik gerekçesiyle birlikte [`data/varsayimlar/DEGISIKLIKLER.md`](data/varsayimlar/DEGISIKLIKLER.md)'ye yazılır. Dosya yüklenirken doğrulanır; tutarsızlık varsa uygulama açılmaz.
+
+## Veri kaynakları
+
+| Veri | Kaynak | Lisans |
+|---|---|---|
+| 2023 seçim sonuçları, bölge düzeyi | YSK 2023/1255 kesin sonuç kararı (Resmî Gazete, 30.05.2023) | Resmî belge |
+| 2026 sandalye dağılımı | YSK 2026/109 | Resmî belge |
+| Seçmen tahmini (2028) | YSK seçmen kütüğü serisinden hesap | Türetilmiş |
+| 2014, 2019, 2024 yerel seçimler | YSK Sonuç Bilgi Sistemi | Resmî veri |
+| Bölge profili | TÜİK, SGK, YÖK, SEGE, Eurostat ve diğerleri | Resmî istatistik, türetilmiş |
+| Anketler | Türkçe Vikipedi anket sayfası, siyasetmarkt.com | CC BY-SA 4.0 (yalnız sayısal veri) |
+| Harita | geoBoundaries (OpenStreetMap) | ODbL 1.0, CC BY-SA 2.0 |
+
+Harita © OpenStreetMap katkıda bulunanlar. Kaynakların tam listesi, sürümleri ve bilinen sorunlar: [`data/raw/KAYNAKLAR.md`](data/raw/KAYNAKLAR.md).
+
+## Kurulum
+
+Gerekenler: Node.js (24 ile denendi) ve Python 3 (3.14 ile denendi; yalnızca standart kütüphane, ek paket yok).
+
 ```sh
 npm install
-npm run dev     # yerel sunucu
-npm test        # testler
-npm run build   # üretim derlemesi
-npm run anket   # anket ortalamasını yeniden hesapla (bkz. pipeline/README.md)
+npm run dev        # http://localhost:5173
 ```
 
-Anket ortalaması GitHub Actions ile günde iki kez güncellenir ve PR olarak gelir.
+Uygulama gerekli bütün veriyi depodan okur (`public/data/`, `data/anketler/ozet.json`); veri hattını çalıştırmak gerekmez.
+
+## Komutlar
+
+| Komut | Ne yapar |
+|---|---|
+| `npm run dev` | Geliştirme sunucusu |
+| `npm run build` / `npm run preview` | Üretim derlemesi (`dist/`) ve önizlemesi |
+| `npm run check` | Svelte ve TypeScript tip denetimi |
+| `npm test` | Motor ve veri testleri (Vitest) |
+| `npm run anket` | Anketleri indirip ortalamayı yeniden hesaplar |
+| `npm run test:pipeline` | Anket ayrıştırıcı ve ortalama testleri |
+| `npm run data:fetch` | Vikipedi anlık görüntüleri ve harita sınırlarını indirir (yalnızca güncellerken) |
+| `npm run data:build` | `public/data/bolgeler.json` ve `harita.topo.json` dosyalarını yeniden üretir |
+
+Veri hattının ayrıntıları: [`pipeline/README.md`](pipeline/README.md).
+
+### Anket güncellemesi
+
+`.github/workflows/anketler.yml` günde iki kez (06:00 ve 18:00 TSİ) çalışır. Anket listesi değiştiyse testleri çalıştırır, sonucu `anket-guncelleme` dalına yazar ve bir PR açar. PR açıklamasında yeni anketler, ortalamadaki farklar ve gözden geçirilmesi gereken durumlar (kaybolan anket, 1 puandan büyük oynama, bilinmeyen şirket) listelenir. Birleştirme elle yapılır. Tek tek anketlerin düzeltilmesi ya da dışlanması `data/anketler/elle.json` ile yapılır.
+
+## Paylaşım linki
+
+Simülasyonun bütün durumu URL'de tutulur:
+
+| Parametre | Anlamı | Örnek |
+|---|---|---|
+| `mod=sim` | Kendi simülasyonun | |
+| `o` | Oy oranları, `parti_oy` | `akp_29.2-yep_23.5-…` |
+| `i` | İttifaklar, `ittifak_parti.parti` | `cumhur_akp.mhp.yrp.bbp.chp-…` |
+| `b` | Baraj (%) | `7` |
+| `k` | Ulusal katılım (%) | `85` |
+| `s=1` | Tarihsel sapma açık | |
+| `senaryo` | Projeksiyon senaryosu (varsayılan dışında) | `b` |
+| `dil=en` | İngilizce arayüz | |
+
+## Klasörler
+
+| Klasör | İçerik |
+|---|---|
+| `src/engine/` | Hesap motoru (TypeScript, arayüzden bağımsız): taban, yapısal adım, akış modeli, katılım, baraj ve D'Hondt, Monte Carlo, özetler; testleri yanında |
+| `src/workers/` | Monte Carlo Web Worker'ı |
+| `src/lib/` | Uygulama durumu (`durum.svelte.ts`), senaryolar, görünüm hesapları, çeviriler, veri yükleme |
+| `src/ui/` | Svelte 5 bileşenleri |
+| `pipeline/` | Veri hattı (Python ve Node): ham veriden `public/data/*.json` ve anket ortalaması |
+| `data/raw/` | Ham veri; büyük indirmeler git'e eklenmez, betiklerle yeniden üretilir |
+| `data/anketler/` | Şirket puanları, elle düzeltmeler, güncel ortalama (`ozet.json`, derlemeye gömülür) |
+| `data/varsayimlar/` | Siyasi varsayımlar ve değişiklik günlüğü |
+| `public/data/` | Uygulamanın okuduğu üretilmiş veri |
+| `docs/arastirma/` | Araştırma raporları ve onları üreten betikler |
+
+## Belgeler
+
+| Belge | Konu |
+|---|---|
+| [YONTEM.md](YONTEM.md) | Ham veriden ekrandaki her sayıya kadar hesap, kod referanslarıyla; bilinen sınırlamalar |
+| [DESIGN.md](DESIGN.md) | Tasarım sistemi: renkler, tipografi, bileşenler, yerleşim |
+| [PRODUCT.md](PRODUCT.md) | Kullanıcılar, amaç, konumlandırma |
+| [pipeline/README.md](pipeline/README.md) | Veri hattı ve anket ortalaması |
+| [data/raw/KAYNAKLAR.md](data/raw/KAYNAKLAR.md) | Ham veri kaynakları, lisanslar, doğrulanmış kurallar |
+| [data/varsayimlar/DEGISIKLIKLER.md](data/varsayimlar/DEGISIKLIKLER.md) | Varsayım değişiklikleri ve gerekçeleri |
+| `docs/arastirma/` | Anket ortalaması, oy modeli, seçmen verisi, bölge profili, demografik model, anket kırılımları, yerel seçim geri testi |
+
+## İlkeler
+
+- **Tarafsızlık:** Arayüz tek renklidir; renk yalnızca partileri gösterir. Hiçbir parti elle öne alınmaz; sıralar veriden gelir.
+- **Kaynak gösterme:** Her sayı bir kaynağa ya da yazılı bir varsayıma dayanır. Varsayımların değişiklikleri tarihleriyle kayıt altındadır.
+- **İndirilen veri:** İndirilen dosyalar yalnızca ayrıştırılır, çalıştırılmaz. Python betikleri izole modda (`python3 -I`) çalışır. Biçimi beklenenden farklı bir kaynak hiçbir dosyanın yazılmamasına yol açar.
