@@ -2,6 +2,9 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-06 — Sonuç şeridi sadeleşti (sonuca etkisi yok)
+- Projeksiyondaki damga satırı ("Seçim bugün yapılsa · … anket ortalaması · senaryo · model") ve blok yanındaki "başa baş" etiketi kaldırıldı. Varsayım değişmedi: aralıkların "seçim bugün yapılsa" anlamı (varsayım `bugun`) Varsayımlarımız bölümünde, anket tarihi ve model sürümü altbilgide yazıyor. Çoğunluk bölümünün özet cümlesi aralık 301'in iki yanındaysa "başa baş" demeye devam ediyor.
+
 ## 2026-12-06 — Model v2.2 (öbür kazananlara θ = 0,5)
 - **YENİ, CHP, YRP ve BBP'ye akış modelinde θ = 0,5** (DEM ve TİP zaten 0,5, Zafer 1). Bugün kaybeden ya da sabit partilerde (AK Parti, MHP, İYİ, Anahtar) θ etkisiz.
 - **Kanıt:** 2018 → 2023, 87 bölge (`docs/arastirma/scripts-kazanc/theta_87bolge.py`): bütün kazananlara 0,5 ortalama bölge hatasını 1,504 → 1,478 puan, yanlış sandalyeyi 37 → 35 indiriyor (θ = 1: 1,507 / 34). Bu testte büyüyen tek büyük parti CHP; CHP hatası 2,10 → 1,96, YSP 1,83 → 1,44, AK Parti 2,79 → 3,05. Geri test örneklerinde büyük kazananlarda θ = 0,5 beşin dördünde daha iyi (CHP 2023 → 2024 yerel 6,78 → 5,99; tek kötüleşen AKP 2002 → 07 3,53 → 3,73). Küçük kazananlarda (YRP, BBP) iyileşme küçük. Kanıt zayıf ama aynı yönde.

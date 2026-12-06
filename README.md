@@ -2,13 +2,13 @@
 
 TBMM milletvekili genel seçimi için sandalye projeksiyonu ve simülatörü. Ulusal anket ortalamasını 87 seçim bölgesine indirir, seçim kanunundaki kurallarla (bölge bazında D'Hondt, %7 ülke barajı, ittifak kuralı, yurt dışı oylarının dağıtımı) 600 sandalyeye çevirir ve sonucun belirsizliğini Monte Carlo ile hesaplar.
 
-Statik bir web uygulamasıdır: bütün hesap tarayıcıda yapılır, sunucu yoktur. Henüz yayında değil; Cloudflare'de yayınlanacak (bkz. [Yayın](#yayın)).
+https://altiyuz.app adresinde yayında. Statik bir web uygulamasıdır, sunucu kodu yoktur: projeksiyon derleme sırasında önceden hesaplanır, kendi simülasyonun tarayıcıda (Web Worker'da) hesaplanır (bkz. [Yayın](#yayın)).
 
 ## Ne yapar
 
 İki mod var:
 
-- **Projeksiyon:** Güncel anket ortalamasıyla hesaplanan, kullanıcının değiştiremediği tahmin. İttifaklar henüz belli olmadığı için iki ittifak senaryosu ayrı ayrı hesaplanır, haritanın üstündeki seçiciyle değişir:
+- **Projeksiyon:** Güncel anket ortalamasıyla hesaplanan, kullanıcının değiştiremediği tahmin. İttifaklar henüz belli olmadığı için iki ittifak senaryosu ayrı ayrı hesaplanır, sayfanın başındaki seçiciyle değişir:
   - **A, YENİ ve İYİ ayrı (varsayılan):** Cumhur (AK Parti, MHP, YRP, BBP, CHP); İYİ–Zafer–Anahtar; YENİ tek başına; Emek ve Özgürlük (DEM, TİP).
   - **B, YENİ ve İYİ birlikte:** Cumhur aynı; Millet (YENİ, İYİ); Zafer–Anahtar–DEVA–Saadet; Emek ve Özgürlük.
 - **Kendi simülasyonun:** Seçili senaryodan başlayıp oy oranlarını, ittifakları, barajı ve katılımı değiştirerek kendi senaryonu kurarsın. Anketlerde ayrı ölçülmeyen partileri (Saadet, DEVA, Gelecek, HÜDA PAR, DP, TKP, SOL, EMEP) ekleyebilir, "tarihsel sapma" seçeneğini açabilirsin: son dört seçimde anketler hükümet bloğunu düşük ölçtüğü için en büyük muhalefet partisinden 2 puan hükümet partilerine aktarılır. Sonuç projeksiyonla karşılaştırılır, bütün senaryo linke yazılır.
@@ -17,20 +17,25 @@ Ekranda:
 
 | Bölüm | İçerik |
 |---|---|
-| Sonuç şeridi | 600 sandalyelik çubuk, blok toplamları, 301 çizgisi |
+| Senaryo seçici | Projeksiyonun ittifak senaryosu (A/B) ve açıklaması |
+| Sonuç şeridi | 600 sandalyelik çubuk, blok toplamları ve olası aralıkları, 301 çizgisi |
+| Simülasyon (yalnız kendi simülasyonunda) | Oy sürgüleri ve kutuları, ittifak seçiciler, parti ekleme, baraj, katılım, tarihsel sapma |
 | Harita | 87 bölge; tahminde önde olan partinin rengi, ikinciyle fark azaldıkça soluk. Bölgeye dokununca kart ve ayrıntı: tahmini oylar ve olası aralık, sandalyeler, D'Hondt tablosu, bölge profili, benzer bölgeler |
 | Meclis dağılımı | Yarım daire, her nokta bir sandalye; üstüne gelince milletvekilinin seçim bölgesi |
 | Çoğunluk | Her ittifakın sandalyesi, 301 / 360 / 400 eşiklerine uzaklığı ve olası aralığı |
 | Partiler | Oy oranı, tahmini oy sayısı, sandalye ve olası aralık |
-| Kıl payı | Son sandalyenin en az ek oyla el değiştireceği bölgeler ve gereken oy |
+| Kıl payı | Son sandalyesi simülasyonlarda partiler arasında en çok gidip gelen bölgeler ve çekişen partilerin ortalama sandalyeleri. Tek hesabın "bir sandalye daha için gereken oy" bilgisi bölge ayrıntısındaki D'Hondt tablosunda |
 | Anket eğilimi | Kırılmadan (24 Temmuz 2026, YENİ Parti'nin kuruluşu) bu yana günlük ortalama, son anketler, şirketlerin ev etkileri |
+| Tahminin geçmişi | Blok sandalyelerinin anket tarihine göre seyri ve model sürüm notları |
+| Varsayımlarımız | Modelin dayandığı varsayımlar: ne, neden, değişirse etkisi |
+| Yöntem | Kısa yöntem özeti, anket tarihi, model sürümü, kaynak kodu linki |
 
 Arayüz Türkçe ve İngilizce, açık ve koyu temalı, öncelikle telefon için tasarlandı.
 
 ### Sayılar nasıl okunur
 
 - **Tek Meclis kuralı:** Sayfadaki bütün sandalye sayıları tek bir "uzlaşı meclisinden" gelir: her parti ve ittifakın sayısı bütün simülasyonların ortancasından alınır ve toplam 600'e tamamlanır; bölge sandalyeleri bütün simülasyonların ortalamasına en yakın biçimde dağıtılır. Toplam her zaman 600'dür; parti, ittifak ve bölge sayıları birbiriyle tutarlıdır.
-- **Olası aralık:** Anket hatası, bölgesel farklar ve katılım hesaba katılınca simülasyonların 10'da 9'unun düştüğü aralık (projeksiyonda 5.000, simülasyonda 3.000 tur).
+- **Olası aralık:** Anket hatası, bölgesel farklar ve katılım hesaba katılınca simülasyonların 10'da 9'unun düştüğü aralık (projeksiyonda 5.000, simülasyonda 3.000 tur). Aralıklar "seçim bugün yapılsa" belirsizliğidir; seçime kalan süre için genişletilmez.
 - Olasılık yüzdesi gösterilmez. Belirsizlik aralıklarla ve haritadaki soluklukla anlatılır.
 
 ## Model
@@ -82,9 +87,10 @@ Uygulama gerekli bütün veriyi depodan okur (`public/data/`, `data/anketler/oze
 | Komut | Ne yapar |
 |---|---|
 | `npm run dev` | Geliştirme sunucusu |
-| `npm run build` / `npm run preview` | Üretim derlemesi (`dist/`) ve önizlemesi. Derleme projeksiyonu önceden hesaplar (`dist/data/projeksiyon-<senaryo>.json`), sayfa sonucu tarayıcıda yeniden hesaplamadan gösterir |
+| `npm run build` / `npm run preview` | Üretim derlemesi (`dist/`) ve önizlemesi. Derleme projeksiyonu önceden hesaplar (`dist/data/projeksiyon-<senaryo>.json`), sayfa sonucu tarayıcıda yeniden hesaplamadan gösterir. Varsayılan senaryonun sonucu ayrıca `index.html`'e düz HTML özet olarak yazılır (aşağıda, Yayın) |
 | `npm run check` | Svelte ve TypeScript tip denetimi |
-| `npm test` | Motor ve veri testleri (Vitest) |
+| `npm test` / `npm run test:watch` | Motor ve veri testleri (Vitest) |
+| `npm run olcum` | Modelin bugünkü sonucunu senaryo başına özetler (merkez hesap, Monte Carlo, %90 aralık); model değişikliğinin etkisini ölçmek için, dosya yazmaz |
 | `npm run anket` | Anketleri indirip ortalamayı yeniden hesaplar |
 | `npm run test:pipeline` | Anket ayrıştırıcı ve ortalama testleri |
 | `npm run data:fetch` | Vikipedi anlık görüntüleri ve harita sınırlarını indirir (yalnızca güncellerken) |
@@ -107,7 +113,10 @@ Her yeni anket ortalamasıyla resmî tahminin özeti `public/data/gecmis.json`'a
 
 Site https://altiyuz.app adresinde, Cloudflare Workers'ta statik dosya olarak durur (`wrangler.jsonc`, sunucu kodu yok; alan adı da orada tanımlı). Cloudflare'in GitHub bağlantısı main'e her push'ta `npm run build` ve `npx wrangler deploy` çalıştırır; öbür dallar (anket PR'ları dahil) için ayrı bir önizleme adresi açılır, PR birleştirilmeden önce sonuç tarayıcıda görülebilir. Node sürümü `.node-version`'da.
 
-- `public/_headers`: güvenlik başlıkları (CSP) ve önbellek kuralları. Satır içi tema betiğinin CSP özeti derlemede kendiliğinden yazılır (`vite.config.ts`).
+- `public/_headers`: güvenlik başlıkları (CSP, HSTS) ve önbellek kuralları. Satır içi tema betiğinin CSP özeti derlemede kendiliğinden yazılır (`vite.config.ts`).
+- Cloudflare alan ayarları (kodda değil, panelde): http istekleri https'e, `www.altiyuz.app` istekleri `altiyuz.app`'e 301 ile yönlenir ("Always Use HTTPS" ve bir Redirect Rule); en düşük TLS 1.2.
+- `index.html`'deki `#statik` bloğu: JavaScript çalıştırmayan tarayıcı ve botlar (bazı arama motorları, SEO araçları, link önizleyiciler) boş sayfa yerine başlık, kısa yöntem açıklaması ve varsayılan senaryonun sandalye tablosunu görür. Derlemede `pipeline/scripts/projeksiyon.mjs` doldurur; JavaScript açıkken hiç görünmez ve uygulama açılınca silinir (`src/main.ts`).
+- Google Search Console'da `altiyuz.app` alan adı mülkü DNS'teki `google-site-verification` TXT kaydıyla doğrulanır; kayıt silinirse doğrulama düşer.
 - Ziyaretçi sayımı çerezsiz: Umami (analitik.geribesleme.com, yalnız üretim derlemesinde ve yalnız `site.json`'daki adreste sayar; sorgu dizesi kaydedilmez) ve Cloudflare Web Analytics (betiği yine derlemede eklenir, çünkü Cloudflare'in otomatik eklemesi Workers yanıtlarında çalışmıyor). Umami'ye yalnız hangi etkileşimin olduğu gider; simülasyonun içeriği (oy oranları, ittifaklar) gönderilmez (`src/lib/analitik.ts`). Olaylar:
 
   | Olay | Ne zaman | Ek bilgi |
@@ -126,7 +135,7 @@ Site https://altiyuz.app adresinde, Cloudflare Workers'ta statik dosya olarak du
 
 ## Paylaşım linki
 
-Simülasyonun bütün durumu URL'de tutulur:
+Simülasyonun bütün durumu URL'de tutulur (eklenen partiler `o` içinde yer alır):
 
 | Parametre | Anlamı | Örnek |
 |---|---|---|
@@ -138,6 +147,7 @@ Simülasyonun bütün durumu URL'de tutulur:
 | `s=1` | Tarihsel sapma açık | |
 | `senaryo` | Projeksiyon senaryosu (varsayılan dışında) | `b` |
 | `dil=en` | İngilizce arayüz | |
+| `ref=paylas` | Projeksiyonun paylaşım linki; açılışta paylaşımla geliş olarak sayılır, sonra adres çubuğundan silinir | |
 
 ## Klasörler
 
@@ -147,6 +157,7 @@ Simülasyonun bütün durumu URL'de tutulur:
 | `src/workers/` | Monte Carlo Web Worker'ı |
 | `src/lib/` | Uygulama durumu (`durum.svelte.ts`), senaryolar, görünüm hesapları, çeviriler, veri yükleme |
 | `src/ui/` | Svelte 5 bileşenleri |
+| `src/og/` | Paylaşım önizleme görselinin bileşeni ve çizimi (`npm run og`) |
 | `pipeline/` | Veri hattı (Python ve Node): ham veriden `public/data/*.json` ve anket ortalaması |
 | `data/raw/` | Ham veri; büyük indirmeler git'e eklenmez, betiklerle yeniden üretilir |
 | `data/anketler/` | Şirket puanları, elle düzeltmeler, güncel ortalama (`ozet.json`, derlemeye gömülür) |
@@ -154,6 +165,7 @@ Simülasyonun bütün durumu URL'de tutulur:
 | `data/surumler/` | Model sürümleri (`surumler.json`) ve sürüm notları |
 | `public/data/` | Uygulamanın okuduğu üretilmiş veri |
 | `docs/arastirma/` | Araştırma raporları ve onları üreten betikler |
+| `.github/workflows/` | Anket güncelleme iş akışı |
 
 ## Belgeler
 
