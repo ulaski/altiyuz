@@ -282,7 +282,7 @@ merkezleme: ω_f = max rw_f × min(şirketin bu partide anket sayısı, 3)
 | DEM | mevcut: `ysp`; 2024 meclis eğimi λ = 0,3 (§5.2) | 0,5 | |
 | MHP | mevcut: `mhp` | 0 | evet |
 | İYİ | mevcut: `iyi` | 0 | |
-| Zafer | mevcut: `zafer` | 0 | |
+| Zafer | mevcut: `zafer` | 1 (v2.1) | |
 | Anahtar | yeni: düz 0,5 × (1 − bölgenin 2023 YSP payı); donör İYİ 0,3, Zafer 0,1, MHP 0,1; demografi `anahtar_yas` güç 0,5 | 0 | |
 | YRP | mevcut: `yrp` | 0 | evet |
 | TİP | mevcut: `tip` | 0,5 | |
@@ -422,7 +422,7 @@ bölge akışı f_rjk = F_jk × p_rj × a_rk / D_jk
 p'_rk = p_rk + Σ_j f_rjk − Σ_m f_rkm
 ```
 
-Kaybeden parti her bölgede oyunun aynı oranını kaybeder (θ = 0'da tam olarak T_j/B_j oranında küçülür). Kayıp, kazananlara ulusal kazançları oranında gider. θ > 0 ise kazanç partinin güçlü olduğu bölgelere yönelir (bugün DEM ve TİP için 0,5). Ulusal toplam tam tutar ve pay negatif olmaz.
+Kaybeden parti her bölgede oyunun aynı oranını kaybeder (θ = 0'da tam olarak T_j/B_j oranında küçülür). Kayıp, kazananlara ulusal kazançları oranında gider. θ > 0 ise kazanç partinin güçlü olduğu bölgelere yönelir (bugün DEM ve TİP için 0,5, Zafer için 1). Zafer (v2.1): θ = 0'da kazancı her bölgede kaybedenlerin payıyla orantılı geliyor, AK Parti'nin güçlü olduğu Kürt ve doğu illerinde tabanının 3–4 katına çıkıyordu. 1995–2024 arasındaki 13 yükselen parti örneğinde saf geçiş modeli zayıf olunan yerlerde 1,87 kat fazla, tam oranlı büyüme eksik tahmin ediyor; Zafer'in büyüklüğünde θ = 1 (κ = 0,02 ≈ taban) kazancın yaklaşık yarısını tabanla orantılı dağıtır ve hatayı geçiş modelinin 0,86–0,88'ine indirir (`docs/arastirma/kazanc-dagilimi-raporu.md`). Büyük partilerde θ = 1 geri testte zarar verdi. Ulusal toplam tam tutar ve pay negatif olmaz.
 
 Kırpma (`:87–91`): bir bölgede j'nin toplam çıkışı 0,98 × p_rj'yi aşarsa o bölgedeki bütün çıkışları orantılı küçültülür. Bir yurt içi satırda kırpma olduysa `yenidenMerkezle` 5 tur uygulanır (`:103`):
 
@@ -567,27 +567,27 @@ Ekrandaki bütün sandalye sayıları tek bir meclisten okunur: toplam hep 600'd
 
 **Sınır.** Uzlaşı meclisi gerçekleşmiş tek bir seçim sonucu değildir. Gösterilen bölge oyları (ortanca paylar) D'Hondt'a sokulduğunda 87 bölgenin yaklaşık 20'sinde son sandalye başka partiye düşer (A 20, B 19 bölge); D'Hondt tablosu bu bölgelerde "son sandalye başa baş" notu gösterir. Ortanca paylar tek bir turun payları olmadığı için böyle bölgeler kaçınılmazdır; meclis sayıları bütün turları özetler, bölge oyu tablosu ise bölgedeki tipik oyu.
 
-### 7.5 6 Aralık 2026 projeksiyonu, model v2 (motorla hesaplandı; tohum 20261205, 5.000 tur)
+### 7.5 6 Aralık 2026 projeksiyonu, model v2.1 (motorla hesaplandı; tohum 20261205, 5.000 tur)
 
 A senaryosu:
 
 | Parti | Uzlaşı meclisi | Ortanca | %5–95 | P(baraj) |
 |---|---:|---:|---|---:|
-| AK Parti | 243 | 240 | 199–283 | 1,000 |
-| YENİ | 172 | 171 | 128–212 | 1,000 |
-| DEM | 67 | 67 | 51–85 | 0,995 |
+| AK Parti | 243 | 240 | 199–282 | 1,000 |
+| YENİ | 172 | 171 | 128–211 | 1,000 |
+| DEM | 67 | 66 | 51–85 | 0,995 |
 | MHP | 38 | 36 | 17–61 | 1,000 |
-| İYİ | 34 | 32 | 17–54 | 1,000 |
+| İYİ | 33 | 32 | 17–54 | 1,000 |
 | CHP | 18 | 16 | 2–48 | 1,000 |
-| Zafer | 9 | 9 | 3–20 | 1,000 |
+| Zafer | 10 | 9 | 3–21 | 1,000 |
 | Anahtar | 7 | 7 | 1–17 | 1,000 |
 | YRP | 7 | 6 | 1–16 | 1,000 |
 | TİP | 4 | 4 | 0–10 | 0,995 |
 | BBP | 1 | 1 | 0–6 | 1,000 |
 
-Cumhur (CHP dahil): uzlaşı 307, ortanca 306 (%5–95: 252–360); CHP hariç 289. İYİ–Zafer–Anahtar 50 (ortanca 50, 31–77), Emek ve Özgürlük 71 (71, 55–92). CHP'nin aralığı v1'de 7–35 iken oran şokuyla 2–48 oldu.
+Cumhur (CHP dahil): uzlaşı 307, ortanca 306 (%5–95: 253–361); CHP hariç 289. İYİ–Zafer–Anahtar 50 (ortanca 50, 31–77), Emek ve Özgürlük 71 (71, 55–91). CHP'nin aralığı v1'de 7–35 iken oran şokuyla 2–48 oldu.
 
-B senaryosunda ortancalar 1 sandalye içinde aynı: Cumhur uzlaşı 306, ortanca 305 (251–361); Millet 205 (205, 155–250); Emek ve Özgürlük 71 (70, 54–91); Zafer–Anahtar–DEVA–Saadet 18 (18, 8–38); DEVA ve Saadet 0 (0–4).
+B senaryosunda ortancalar 1 sandalye içinde aynı: Cumhur uzlaşı 306, ortanca 305 (252–360); Millet 205 (205, 155–250); Emek ve Özgürlük 71 (70, 54–90); Zafer–Anahtar–DEVA–Saadet 18 (18, 8–38); DEVA ve Saadet 0 (0–4).
 
 ### 7.6 Tarihsel sapma (`sapmaUygula`, `montecarlo.ts:134–148`)
 

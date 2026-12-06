@@ -4,6 +4,17 @@
 
 Modelin her sürümü: ne değişti, neden ve sonuca etkisi. Etki, aynı anket ortalamasıyla önceki sürümün ve yeni sürümün gösterilen sandalyeleri karşılaştırılarak hesaplanır (v2 ve sonrasında uzlaşı meclisi, v1 içinde temsilî simülasyon). Varsayım değişikliklerinin ayrıntısı: [DEGISIKLIKLER.md](../varsayimlar/DEGISIKLIKLER.md).
 
+## v2.1: Zafer'in kazancı kendi coğrafyasına yöneliyor (2026-12-06)
+
+- Zafer'in anketlerdeki yükselişi bölgelere artık partinin güçlü olduğu yerlere yönelerek dağılıyor; Kürt ve doğu illerinde Zafer'in oyu tabanının 3–4 katına çıkmıyor (Muş %1,9 yerine %1,3).
+
+**Neden:** Model, yükselen bir partinin kazancını her bölgede kaybeden partilerin payıyla orantılı dağıtıyordu; AK Parti'nin güçlü olduğu illerde Zafer bu yüzden fazla görünüyordu. 1995–2024 arasındaki 13 yükselen parti örneğinde bu yöntem partinin zayıf olduğu yerlerde oyu ortalama 1,9 kat fazla tahmin ediyor; kazancın yaklaşık yarısını partinin kendi tabanına göre dağıtmak hatayı azaltıyor.
+
+**Etki** (2026-12-06 anket ortalamasıyla):
+
+- A (YENİ ve İYİ ayrı): blok sandalyeleri değişmedi
+- B (YENİ ve İYİ birlikte): blok sandalyeleri değişmedi
+
 ## v2: Model incelemesi düzeltmeleri (2026-12-06)
 
 - CHP ile YENİ'nin toplamı ve aralarındaki oran ayrı ayrı belirsiz sayılıyor; CHP'nin olası aralığı genişledi.

@@ -2,6 +2,12 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-06 — Model v2.1 (Zafer'in kazancı kendi coğrafyasına)
+- **Zafer'e akış modelinde θ = 1.** Geçiş modeli kazanan partinin kazancını her bölgede kaybedenlerin payıyla orantılı dağıtır; Zafer'in +1,75 puanının %19'u her yerde AK Parti, MHP ve İYİ kaybından geliyordu. AK Parti'nin güçlü olduğu illerde Zafer tabanının 3–4 katına çıkıyordu (Muş %0,52 → %1,89, Adıyaman %0,61 → %2,41; ülke geneli 1,8 kat).
+- **Kanıt:** 1995–2024 arasında 13 yükselen parti örneğinde (il ve bölge düzeyi) saf geçiş modeli partinin zayıf olduğu yerlerde oyu ortalama 1,87 kat fazla, tam oranlı büyüme ise eksik tahmin ediyor. Zafer'in büyüklüğünde θ = 1 (κ = 0,02) kazancın yaklaşık yarısını tabanla orantılı dağıtır; hata geçiş modelinin 0,86–0,88'i, 13 örneğin 11–12'sinde daha iyi. Büyük partilerde zarar verdiği için YENİ ve CHP'ye uygulanmadı. Rapor: `docs/arastirma/kazanc-dagilimi-raporu.md`.
+- **Etki:** Kürt ve doğu illerinde Zafer: Muş %1,89 → %1,34, Adıyaman %2,41 → %1,71, Diyarbakır %1,27 → %1,00; Ankara I %4,50 → %4,73. Merkez hesapta Zafer A'da 6 → 8, B'de 5 → 8. Sayfadaki meclis: A'da Zafer 9 → 10, İYİ 34 → 33; B'de değişmez; ittifak toplamları aynı.
+- **Zafer'in aday göstermediği illerdeki taban** (2024 yerel payının yaklaşık iki katı) ayrıca sınandı: yerel ağırlık 0,5 ile 0,75 arasındaki fark gürültü düzeyinde, değiştirilmedi.
+
 ## 2026-12-06 — Model v2 (model incelemesi düzeltmeleri)
 Etkiler 6 Aralık 2026 anket ortalamasıyla, her madde bir öncekinin üstüne ayrı ölçüldü (o: bütün turların ortancası, m: merkez hesap; A senaryosu, B ayrıca belirtildi).
 - **CHP–YENİ toplamı ve oranı ayrı belirsizlik.** Monte Carlo'da iki parti artık bağımsız şoklanmıyor: toplamları tek parti gibi, aralarındaki oran ayrıca logit σ = 0,45 ile şoklanıyor. Gerekçe: 15 Ekim'den beri 19 ankette CHP / (CHP + YENİ) 0,06–0,34 (logit SD 0,61); v1 bunu dolaylı olarak ≈ 0,28 veriyordu. Etki: CHP aralığı 7–33 → 3–48, YENİ 140–208 → 128–211; ortancalar Cumhur +2, YENİ −2.

@@ -87,7 +87,9 @@
       "taban": {
         "tur": "mevcut",
         "kolon": "zafer"
-      }
+      },
+      "theta": 1,
+      "$not": "θ = 1 (v2.1): kazancın bölgelere dağılımı kendi tabanına yönelir. θ = 0'da Zafer'in +1,75 puanlık kazancı her bölgede kaybeden partilerin payıyla orantılı geliyordu; AK Parti'nin güçlü olduğu Kürt ve doğu illerinde Zafer tabanının 3–4 katına çıkıyordu (Muş %0,5 → %1,9). Geri test (1995–2024, 13 yükselen parti örneği, il ve bölge düzeyi): saf geçiş modeli zayıf olunan birimlerde oyu ortalama 1,87 kat fazla tahmin ediyor; Zafer'in bugünkü büyüklüğünde θ = 1 (κ = 0,02) kazancın yaklaşık yarısını tabanla orantılı dağıtır, hata geçiş modelinin 0,86–0,88'i. Tam oranlı büyüme zayıf illeri eksik tahmin ediyor."
     },
     {
       "id": "anahtar",

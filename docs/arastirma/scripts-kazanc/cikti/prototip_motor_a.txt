@@ -1,0 +1,75 @@
+Senaryo a; kazananlar: yep, chp, dem, zafer, anahtar, yrp, bbp, diger; kaybedenler: akp, mhp, iyi, tip; Γ=9.22
+Zafer tabanı (yapısal sonrası) ulusal %2.25 → hedef %4.00
+denetim: kopya akış − motor en büyük fark 2.78e-17
+
+## 0 bugün (θ=0)
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.82 (2.45×)
+  Muş 1.89 (3.6×) | Bingöl 2.27 (3.7×) | Adıyaman 2.41 (3.9×) | Elazığ 2.19 (4.1×) | Diyarbakır 1.27 (2.2×) | Şanlıurfa 2.61 (2.7×) | Van 1.70 (2.3×) | Hakkâri 1.49 (1.9×) | Ankara I 4.50 (1.5×) | İzmir I 3.67 (1.6×) | İstanbul III 4.42 (1.6×) | Antalya 4.46 (1.6×) | Osmaniye 4.15 (2.5×)
+  sandalye: akp 247 yep 179 chp 17 dem 68 mhp 39 iyi 33 zafer 6 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 308 iza 42 emek 71 | bugüne göre el değiştiren sandalye: 0
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.748 puan, ort. |log oran| 0.410 | diğer partilerde en büyük bölge farkı: 
+
+## Zafer θ=0,5 κ=0,02
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.62 (2.18×)
+  Muş 1.58 (3.0×) | Bingöl 1.92 (3.1×) | Adıyaman 2.03 (3.3×) | Elazığ 1.82 (3.4×) | Diyarbakır 1.12 (1.9×) | Şanlıurfa 2.34 (2.4×) | Van 1.51 (2.0×) | Hakkâri 1.36 (1.7×) | Ankara I 4.62 (1.6×) | İzmir I 3.67 (1.6×) | İstanbul III 4.52 (1.6×) | Antalya 4.56 (1.7×) | Osmaniye 3.97 (2.4×)
+  sandalye: akp 248 yep 179 chp 17 dem 67 mhp 39 iyi 32 zafer 7 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 309 iza 42 emek 70 | bugüne göre el değiştiren sandalye: 2
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.688 puan, ort. |log oran| 0.379 | diğer partilerde en büyük bölge farkı: akp@Adıyaman 0.30
+
+## Zafer θ=1 κ=0,02
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.44 (1.94×)
+  Muş 1.34 (2.6×) | Bingöl 1.63 (2.7×) | Adıyaman 1.71 (2.8×) | Elazığ 1.52 (2.8×) | Diyarbakır 1.00 (1.7×) | Şanlıurfa 2.11 (2.2×) | Van 1.36 (1.8×) | Hakkâri 1.25 (1.6×) | Ankara I 4.73 (1.6×) | İzmir I 3.66 (1.6×) | İstanbul III 4.62 (1.6×) | Antalya 4.65 (1.7×) | Osmaniye 3.79 (2.3×)
+  sandalye: akp 247 yep 179 chp 17 dem 67 mhp 39 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 308 iza 43 emek 70 | bugüne göre el değiştiren sandalye: 6
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.635 puan, ort. |log oran| 0.353 | diğer partilerde en büyük bölge farkı: akp@Adıyaman 0.54
+
+## Zafer θ=1 κ=0,01
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.33 (1.79×)
+  Muş 1.17 (2.2×) | Bingöl 1.44 (2.4×) | Adıyaman 1.50 (2.5×) | Elazığ 1.32 (2.5×) | Diyarbakır 0.91 (1.6×) | Şanlıurfa 1.96 (2.0×) | Van 1.25 (1.7×) | Hakkâri 1.18 (1.5×) | Ankara I 4.80 (1.6×) | İzmir I 3.66 (1.6×) | İstanbul III 4.68 (1.7×) | Antalya 4.70 (1.7×) | Osmaniye 3.68 (2.2×)
+  sandalye: akp 247 yep 179 chp 16 dem 67 mhp 39 iyi 32 zafer 9 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 307 iza 44 emek 70 | bugüne göre el değiştiren sandalye: 7
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.604 puan, ort. |log oran| 0.336 | diğer partilerde en büyük bölge farkı: akp@Adıyaman 0.70
+
+## Zafer θ=1 κ=0
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.11 (1.50×)
+  Muş 0.84 (1.6×) | Bingöl 1.06 (1.7×) | Adıyaman 1.10 (1.8×) | Elazığ 0.93 (1.7×) | Diyarbakır 0.76 (1.3×) | Şanlıurfa 1.67 (1.7×) | Van 1.05 (1.4×) | Hakkâri 1.05 (1.3×) | Ankara I 4.93 (1.7×) | İzmir I 3.66 (1.6×) | İstanbul III 4.79 (1.7×) | Antalya 4.81 (1.7×) | Osmaniye 3.47 (2.1×)
+  sandalye: akp 249 yep 177 chp 16 dem 66 mhp 39 iyi 32 zafer 10 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 309 iza 45 emek 69 | bugüne göre el değiştiren sandalye: 10
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.561 puan, ort. |log oran| 0.309 | diğer partilerde en büyük bölge farkı: akp@Adıyaman 1.01
+
+## Zafer karma m=0,5
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.57 (2.12×)
+  Muş 1.43 (2.7×) | Bingöl 1.69 (2.8×) | Adıyaman 1.75 (2.9×) | Elazığ 1.58 (3.0×) | Diyarbakır 1.15 (2.0×) | Şanlıurfa 2.17 (2.2×) | Van 1.51 (2.0×) | Hakkâri 1.46 (1.8×) | Ankara I 4.83 (1.7×) | İzmir I 3.85 (1.7×) | İstanbul III 4.71 (1.7×) | Antalya 4.68 (1.7×) | Osmaniye 3.56 (2.2×)
+  sandalye: akp 247 yep 179 chp 17 dem 67 mhp 39 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 308 iza 43 emek 70 | bugüne göre el değiştiren sandalye: 6
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.616 puan, ort. |log oran| 0.348 | diğer partilerde en büyük bölge farkı: akp@Adıyaman 0.51
+
+## Zafer karma m=0,75
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.45 (1.95×)
+  Muş 1.19 (2.3×) | Bingöl 1.40 (2.3×) | Adıyaman 1.42 (2.3×) | Elazığ 1.27 (2.4×) | Diyarbakır 1.09 (1.9×) | Şanlıurfa 1.96 (2.0×) | Van 1.41 (1.9×) | Hakkâri 1.45 (1.8×) | Ankara I 5.00 (1.7×) | İzmir I 3.93 (1.7×) | İstanbul III 4.86 (1.7×) | Antalya 4.78 (1.7×) | Osmaniye 3.27 (2.0×)
+  sandalye: akp 248 yep 177 chp 17 dem 67 mhp 40 iyi 32 zafer 8 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 310 iza 43 emek 70 | bugüne göre el değiştiren sandalye: 8
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.555 puan, ort. |log oran| 0.319 | diğer partilerde en büyük bölge farkı: akp@Adıyaman 0.76
+
+## Zafer oranlı m=1
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.33 (1.79×)
+  Muş 0.95 (1.8×) | Bingöl 1.10 (1.8×) | Adıyaman 1.09 (1.8×) | Elazığ 0.96 (1.8×) | Diyarbakır 1.03 (1.8×) | Şanlıurfa 1.74 (1.8×) | Van 1.32 (1.8×) | Hakkâri 1.43 (1.8×) | Ankara I 5.16 (1.8×) | İzmir I 4.02 (1.8×) | İstanbul III 5.01 (1.8×) | Antalya 4.89 (1.8×) | Osmaniye 2.96 (1.8×)
+  sandalye: akp 248 yep 177 chp 16 dem 67 mhp 39 iyi 32 zafer 10 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 308 iza 45 emek 70 | bugüne göre el değiştiren sandalye: 10
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.503 puan, ort. |log oran| 0.292 | diğer partilerde en büyük bölge farkı: akp@Adıyaman 1.02
+
+## mevcut kazananlar θ=0,5 κ=0,02 (zafer,yrp,bbp)
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.62 (2.18×)
+  Muş 1.58 (3.0×) | Bingöl 1.92 (3.1×) | Adıyaman 2.03 (3.3×) | Elazığ 1.82 (3.4×) | Diyarbakır 1.12 (1.9×) | Şanlıurfa 2.34 (2.4×) | Van 1.51 (2.0×) | Hakkâri 1.36 (1.7×) | Ankara I 4.62 (1.6×) | İzmir I 3.67 (1.6×) | İstanbul III 4.52 (1.6×) | Antalya 4.56 (1.7×) | Osmaniye 3.97 (2.4×)
+  sandalye: akp 247 yep 179 chp 17 dem 67 mhp 40 iyi 32 zafer 7 anahtar 3 yrp 5 tip 3 | ittifak: cumhur 309 iza 42 emek 70 | bugüne göre el değiştiren sandalye: 3
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.688 puan, ort. |log oran| 0.379 | diğer partilerde en büyük bölge farkı: bbp@Sivas 0.77
+
+## mevcut kazananlar θ=1 κ=0,02
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.44 (1.94×)
+  Muş 1.34 (2.6×) | Bingöl 1.63 (2.7×) | Adıyaman 1.71 (2.8×) | Elazığ 1.52 (2.8×) | Diyarbakır 1.00 (1.7×) | Şanlıurfa 2.11 (2.2×) | Van 1.36 (1.8×) | Hakkâri 1.25 (1.6×) | Ankara I 4.73 (1.6×) | İzmir I 3.66 (1.6×) | İstanbul III 4.62 (1.6×) | Antalya 4.65 (1.7×) | Osmaniye 3.79 (2.3×)
+  sandalye: akp 247 yep 179 chp 17 dem 66 mhp 38 iyi 32 zafer 8 anahtar 3 yrp 6 tip 3 bbp 1 | ittifak: cumhur 309 iza 43 emek 69 | bugüne göre el değiştiren sandalye: 7
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.635 puan, ort. |log oran| 0.353 | diğer partilerde en büyük bölge farkı: bbp@Sivas 2.25
+
+## mevcut kazananlar karma m=0,5
+  Zafer ulusal 4.00 | 15 HDP/DEM-yoğun il: taban 0.74 → 1.57 (2.12×)
+  Muş 1.43 (2.7×) | Bingöl 1.69 (2.8×) | Adıyaman 1.75 (2.9×) | Elazığ 1.58 (3.0×) | Diyarbakır 1.15 (2.0×) | Şanlıurfa 2.17 (2.2×) | Van 1.51 (2.0×) | Hakkâri 1.46 (1.8×) | Ankara I 4.83 (1.7×) | İzmir I 3.85 (1.7×) | İstanbul III 4.71 (1.7×) | Antalya 4.68 (1.7×) | Osmaniye 3.56 (2.2×)
+  sandalye: akp 246 yep 178 chp 17 dem 67 mhp 39 iyi 32 zafer 8 anahtar 3 yrp 6 tip 3 bbp 1 | ittifak: cumhur 309 iza 43 emek 70 | bugüne göre el değiştiren sandalye: 9
+  2024 yerel Zafer coğrafyasıyla biçim farkı (düzey eşitlenmiş): wMAE 0.616 puan, ort. |log oran| 0.348 | diğer partilerde en büyük bölge farkı: bbp@Sivas 2.97
+
+taban (yapısal sonrası) Zafer %: Muş 0.52 | Bingöl 0.61 | Adıyaman 0.61 | Elazığ 0.54 | Diyarbakır 0.58 | Şanlıurfa 0.97 | Van 0.74 | Hakkâri 0.80 | Ankara I 2.91 | İzmir I 2.27 | İstanbul III 2.82 | Antalya 2.75 | Osmaniye 1.65
+2024 yerel meclis Zafer %: Muş 0.26 | Bingöl 0.43 | Adıyaman 0.14 | Elazığ 1.03 | Diyarbakır 0.26 | Şanlıurfa 0.00 | Van 0.71 | Hakkâri 0.88 | Ankara I 3.95 | İzmir I 3.49 | İstanbul III 3.56 | Antalya 2.47 | Osmaniye 1.91
+MC Zafer θ=0: akp 243 yep 172 chp 18 dem 67 mhp 38 iyi 34 zafer 9 anahtar 7 yrp 7 tip 4 bbp 1 | Cumhur İttifak 307, YENİ 172, Emek ve Özgürl 71, İYİ–Zafer–Anah 50 | zafer ortanca 9 (3–20)
+MC Zafer θ=0.5: akp 243 yep 172 chp 18 dem 67 mhp 38 iyi 33 zafer 10 anahtar 7 yrp 7 tip 4 bbp 1 | Cumhur İttifak 307, YENİ 172, Emek ve Özgürl 71, İYİ–Zafer–Anah 50 | zafer ortanca 9 (3–20)
+MC Zafer θ=1: akp 243 yep 172 chp 18 dem 67 mhp 38 iyi 33 zafer 10 anahtar 7 yrp 7 tip 4 bbp 1 | Cumhur İttifak 307, YENİ 172, Emek ve Özgürl 71, İYİ–Zafer–Anah 50 | zafer ortanca 9 (3–21)

@@ -1,0 +1,18 @@
+G1995→G1999 (il)               rpfp    21.4→15.4  düşen parti wMAE: TM(oranlı kayıp) 2.19  UNS 2.95
+G1995→G1999 (il)               anap    19.6→13.2  düşen parti wMAE: TM(oranlı kayıp) 2.40  UNS 2.62
+G1995→G1999 (il)               dyp     19.1→12.0  düşen parti wMAE: TM(oranlı kayıp) 3.28  UNS 4.16
+G2002→G2007 (il)               dyp     9.5→5.4  düşen parti wMAE: TM(oranlı kayıp) 1.39  UNS 2.68
+G2007→G2011 (il)               mhp     14.0→13.0  düşen parti wMAE: TM(oranlı kayıp) 1.62  UNS 1.65
+G2011→G2015H (il)              akp     49.6→40.9  düşen parti wMAE: TM(oranlı kayıp) 2.75  UNS 2.56
+G2015H→G2015K (il)             mhp     16.2→12.0  düşen parti wMAE: TM(oranlı kayıp) 1.19  UNS 1.91
+G2015H→G2015K (il)             hdp     12.9→10.9  düşen parti wMAE: TM(oranlı kayıp) 0.86  UNS 1.30
+G2015K→G2015H (il, ZAMAN TERSİ akp     50.0→40.9  düşen parti wMAE: TM(oranlı kayıp) 1.59  UNS 2.58
+G2015K→G2018 (il; MHP→MHP+İYİ) akp     50.2→42.6  düşen parti wMAE: TM(oranlı kayıp) 2.21  UNS 3.62
+G2015K→G2018 (il; MHP→MHP+İYİ) chp     25.5→22.6  düşen parti wMAE: TM(oranlı kayıp) 0.98  UNS 1.97
+G2018→Y2019 meclis (bölge)     cumhur  53.8→52.7  düşen parti wMAE: TM(oranlı kayıp) 3.41  UNS 3.50
+G2018→Y2019 meclis (bölge)     hdp     11.5→5.8  düşen parti wMAE: TM(oranlı kayıp) 3.22  UNS 2.91
+Y2019→Y2024 meclis (bölge; Saa cumhur  52.6→40.3  düşen parti wMAE: TM(oranlı kayıp) 3.68  UNS 4.41
+G2023→Y2024 meclis (bölge)     cumhur  45.4→39.0  düşen parti wMAE: TM(oranlı kayıp) 4.99  UNS 5.54
+G2023→Y2024 meclis (bölge)     iyi     9.9→4.6  düşen parti wMAE: TM(oranlı kayıp) 2.12  UNS 2.79
+G2023→Y2024 meclis (bölge)     dem     8.7→5.8  düşen parti wMAE: TM(oranlı kayıp) 2.38  UNS 2.11
+G2023→Y2024 meclis (bölge)     tip     1.7→0.6  düşen parti wMAE: TM(oranlı kayıp) 0.46  UNS 1.49

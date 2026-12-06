@@ -163,10 +163,11 @@
     select(svg).call(davranis)
 
     // Harita alanının dışına tıklanınca seçimi kapat
+    // Olayın yolu tıklama anında saptanır: arama listesindeki öğe seçimden sonra DOM'dan kalksa da
+    // (Svelte güncellemesi dinleyiciler arasında çalışır) harita alanının içinde sayılır.
     const disari = (e: PointerEvent) => {
       if (secili === null) return
-      const hedef = e.target as Element | null
-      if (hedef?.closest('[data-harita-alani]')) return
+      if (e.composedPath().some((n) => n instanceof Element && n.hasAttribute('data-harita-alani'))) return
       onsec?.(null)
     }
     const esc = (e: KeyboardEvent) => {
