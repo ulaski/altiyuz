@@ -12,6 +12,7 @@
   import CogunlukTablosu from '../components/CogunlukTablosu.svelte'
   import HaritaBolumu from '../components/HaritaBolumu.svelte'
   import SonucSeridi from '../components/SonucSeridi.svelte'
+  import SenaryoSecici from '../components/SenaryoSecici.svelte'
   import MeclisBolumu from '../components/MeclisBolumu.svelte'
   import PartiTablosu from '../components/PartiTablosu.svelte'
   import SimKontrolleri from '../components/SimKontrolleri.svelte'
@@ -43,6 +44,7 @@
 <h1 class="gorunmez">{t('urun.baslik')}</h1>
 <div class="harita-once" aria-busy={durum.bayat}>
   <div class="sahne">
+    {#if durum.mod === 'projeksiyon'}<SenaryoSecici />{/if}
     <SonucSeridi />
     <div class="sahne-harita"><HaritaBolumu baslikli={false} detayli={!genis} doldur={genis} bind:kartHaritada /></div>
   </div>

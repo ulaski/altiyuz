@@ -2,6 +2,14 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-06 — İttifak senaryoları
+- **Tek ittifak yapısı yerine iki senaryo** (`senaryolar`; projeksiyonda seçiciyle değişir, A varsayılan). Eski yapı (Cumhur: AKP, MHP, YRP, BBP; Millet: YENİ, İYİ; Emek; Ata: Zafer tek başına) kaldırıldı.
+- **Ortak varsayım:** CHP (mutlak butlan sonrası yönetim; anketlerde %5,9), Zafer (%3,9) ve Anahtar Parti (%3,6) tek başına baraj riskine girmez, ittifakla meclise girer. CHP iki senaryoda da Cumhur İttifakı'nda.
+- **A — YENİ ve İYİ ayrı:** YENİ tek başına; İYİ, Zafer ve Anahtar ittifak kurar. DEVA ve Saadet Diğer içinde kalır (ayrı modellenmez).
+- **B — YENİ ve İYİ birlikte:** Millet İttifakı (YENİ, İYİ); Zafer, Anahtar, DEVA ve Saadet ayrı ittifak (toplam ≈ %9,8, baraj üstü). DEVA (%1,1) ve Saadet (%1,2) projeksiyona katılır, oyları Diğer'den alınır (Diğer 3,2 → 0,9). Anketlerde yalnız siyasetmarkt ölçtüğü için belirsizlikleri `sd` 0,5 puan.
+- **İttifak oy etkisi yok:** ittifak yalnızca barajı etkiler; ittifaka giren partinin oyu değişmez ("oyum boşa gider" kaygısının kalkması ya da ortağı sevmeyen seçmenin kaçması varsayılmaz; kanıtı zayıf).
+- **Sonuç (5 Aralık verisi, 5.000 tur):** iki senaryoda parti sandalyeleri neredeyse aynı (Cumhur ortancası A 307, B 306; olası aralık ≈ 256–357), çünkü ilgili bütün partiler iki senaryoda da barajı geçiyor ve sandalyeler partinin kendi oyuyla dağıtılıyor. Eski yapıya göre CHP 0 → ≈ 17, Zafer 0 → ≈ 5–8, Anahtar 0 → ≈ 3–6 sandalye; AK Parti ve YENİ'den gidiyor. DEVA ve Saadet çoğu turda sandalye kazanamıyor (0–5).
+
 ## 2026-12-05 — 2024 yerel meclis oyu: DEM tabanı ve ek parti profilleri
 - **Geri test.** 2024 meclis oyunun tabanın genelinde kullanılıp kullanılmayacağı 2019 ve 2014 meclis oyuyla sınandı (`docs/arastirma/yerel-geri-test-raporu.md`; veri `data/raw/yerel2019/`, `data/raw/yerel2014/`, YSK Sonuç Bilgi Sistemi; 2019 Türkiye toplamları Resmî Gazete'deki kesin sonuçla birebir).
   - 2018 genel + 2019 meclis → 2023, 87 bölge: bütün partilere ortak bir eğim ortalama bölge hatasını 1,50'den en iyi 1,49 puana indiriyor (gürültü düzeyi). CHP ve İYİ'de her varyant hatayı büyütüyor; AKP'nin küçük kazancı 2014 testinde zarara dönüyor; MHP'nin kazancı büyükşehirlerde liste vermemesinden doğan ölçüm yapaylığı.

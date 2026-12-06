@@ -13,7 +13,7 @@ import { merkezSandalye, tipikSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
 import { ekPartiler, partiHaritasi, partiler } from './partiler'
-import { ANKET_ORTALAMASI, ANKET_SD, ANKET_TARIHI } from './varsayilanSenaryo'
+import { ANKET_SD, ANKET_TARIHI, SENARYOLAR, VARSAYILAN_SENARYO, senaryoBul, senaryoHedefi } from './varsayilanSenaryo'
 import { anketlerYukle, bolgeVerisiYukle, haritaYukle, type AnketVerisi, type BolgeVerisi } from './veri'
 
 export type Mod = 'projeksiyon' | 'simulasyon'
@@ -41,13 +41,15 @@ export const PROJEKSIYON_TARIHI = ANKET_TARIHI
 const PROJEKSIYON_TUR = 5000
 const SIM_TUR = 3000
 
-export { ekPartiler, partiler, partiHaritasi }
+export { ekPartiler, partiler, partiHaritasi, SENARYOLAR }
 
-function varsayilanSim(): SimDurumu {
+/** Senaryonun simülasyon karşılığı: kullanıcı simülasyonu bununla başlar, projeksiyon bununla hesaplanır */
+function varsayilanSim(senaryoId: string = VARSAYILAN_SENARYO): SimDurumu {
+  const sn = senaryoBul(senaryoId)
   return {
-    hedef: { ...ANKET_ORTALAMASI },
-    ekli: [],
-    ittifaklar: varsayimlar.ittifaklar.map((i) => ({ ...i, partiler: [...i.partiler] })),
+    hedef: senaryoHedefi(sn),
+    ekli: [...sn.ekli],
+    ittifaklar: sn.ittifaklar.map((i) => ({ ...i, partiler: [...i.partiler] })),
     baraj: varsayimlar.baraj,
     sapma: false,
     katilim: null,
@@ -101,17 +103,25 @@ function simKodla(s: SimDurumu): URLSearchParams {
   return p
 }
 
-function simCoz(p: URLSearchParams): SimDurumu | null {
+/** Bütün senaryolardaki ittifakların adları (URL'deki ittifak kimliğinden ad bulmak için) */
+const BILINEN_ITTIFAKLAR: Record<string, string> = Object.fromEntries(
+  SENARYOLAR.flatMap((sn) => sn.ittifaklar.map((i) => [i.id, i.ad])),
+)
+
+function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null {
   if (!p.has('o')) return null
-  const s = varsayilanSim()
+  const s = varsayilanSim(senaryoId)
+  const tabanEkli = s.ekli
+  s.ekli = []
   for (const parca of p.get('o')!.split('-')) {
     const [id, v] = parca.split('_')
     if (!(id in partiHaritasi) || !Number.isFinite(+v)) continue
     s.hedef[id] = Math.max(0, Math.min(100, +v))
     if (ekPartiler.some((e) => e.id === id) && !s.ekli.includes(id)) s.ekli.push(id)
   }
+  for (const id of tabanEkli) if (!s.ekli.includes(id)) delete s.hedef[id]
   if (p.has('i') && /^[a-z0-9]+_[a-z.]+(-[a-z0-9]+_[a-z.]+)*$/.test(p.get('i')!)) {
-    const bilinen = Object.fromEntries(varsayimlar.ittifaklar.map((i) => [i.id, i.ad]))
+    const bilinen = BILINEN_ITTIFAKLAR
     let n = 0
     s.ittifaklar = p
       .get('i')!
@@ -126,8 +136,8 @@ function simCoz(p: URLSearchParams): SimDurumu | null {
           partiler: (liste ?? '').split('.').filter((x) => partiler.some((p) => p.id === x) || s.ekli.includes(x)),
         }
       })
-    // Bilinen ama URL'de olmayan ittifakları boş olarak geri ekle ki seçicide görünsünler
-    for (const i of varsayimlar.ittifaklar)
+    // Senaryonun URL'de olmayan ittifaklarını boş olarak geri ekle ki seçicide görünsünler
+    for (const i of senaryoBul(senaryoId).ittifaklar)
       if (!s.ittifaklar.some((x) => x.id === i.id)) s.ittifaklar.push({ ...i, partiler: [] })
   }
   const b = Number(p.get('b'))
@@ -151,8 +161,11 @@ class Durum {
   mod = $state<Mod>('projeksiyon')
   secilenBolge = $state<number | null>(null)
 
-  /** Projeksiyon */
-  projeksiyonMC = $state.raw<MCSonucu | null>(null)
+  /** Projeksiyonun seçili ittifak senaryosu */
+  senaryoId = $state(VARSAYILAN_SENARYO)
+  /** Projeksiyon: her senaryonun Monte Carlo sonucu */
+  projeksiyonMCler = $state.raw<Record<string, MCSonucu>>({})
+  projeksiyonMC = $derived<MCSonucu | null>(this.projeksiyonMCler[this.senaryoId] ?? null)
   projeksiyonHata = $state('')
   /** Kullanıcı senaryosu */
   sim = $state<SimDurumu>(varsayilanSim())
@@ -160,10 +173,12 @@ class Durum {
   simHesaplaniyor = $state(false)
   simHata = $state('')
 
-  private projIstemci = new MCIstemci()
+  private projIstemciler = new Map<string, MCIstemci>()
   private simIstemci = new MCIstemci()
 
-  projeksiyonSenaryo = senaryoOlustur(varsayilanSim())
+  /** Seçili senaryonun tanımı (ad, açıklama, ittifaklar) */
+  senaryo = $derived(senaryoBul(this.senaryoId))
+  projeksiyonSenaryo = $derived<Senaryo>(senaryoOlustur(varsayilanSim(this.senaryoId)))
 
   /** Projeksiyonun Monte Carlo özeti */
   projeksiyon = $derived<Ozet | null>(
@@ -257,8 +272,10 @@ class Durum {
     const p = new URLSearchParams(location.search)
     const dil = p.get('dil')
     if (dil === 'en' || dil === 'tr') ceviri.dil = dil as Dil
-    const s = simCoz(p)
-    if (s) this.sim = s
+    const sn = p.get('senaryo')
+    if (sn && SENARYOLAR.some((x) => x.id === sn)) this.senaryoId = sn
+    const s = simCoz(p, this.senaryoId)
+    this.sim = s ?? varsayilanSim(this.senaryoId)
     if (p.get('mod') === 'sim' || s) this.mod = 'simulasyon'
 
     anketlerYukle()
@@ -289,6 +306,7 @@ class Durum {
         // URL'yi durumla eşitle
         const q = this.mod === 'simulasyon' ? simKodla($state.snapshot(this.sim) as SimDurumu) : new URLSearchParams()
         if (this.mod === 'simulasyon') q.set('mod', 'sim')
+        if (this.senaryoId !== VARSAYILAN_SENARYO) q.set('senaryo', this.senaryoId)
         if (ceviri.dil !== 'tr') q.set('dil', ceviri.dil)
         const yeni = q.toString()
         history.replaceState(null, '', yeni ? `?${yeni}` : location.pathname)
@@ -296,20 +314,39 @@ class Durum {
     })
   }
 
-  async projeksiyonCalistir() {
+  /** Bütün senaryoların projeksiyonu; her senaryo kendi worker'ında, seçili olan önce başlar */
+  projeksiyonCalistir() {
     this.projeksiyonHata = ''
-    try {
-      this.projeksiyonMC = await this.projIstemci.calistir(this.projeksiyonSenaryo, { tur: PROJEKSIYON_TUR, anketSd: ANKET_SD })
-    } catch (e) {
-      if (!(e instanceof IptalEdildi)) this.projeksiyonHata = e instanceof Error ? e.message : String(e)
+    const sira = [this.senaryoId, ...SENARYOLAR.map((x) => x.id).filter((id) => id !== this.senaryoId)]
+    for (const id of sira) {
+      let istemci = this.projIstemciler.get(id)
+      if (!istemci) this.projIstemciler.set(id, (istemci = new MCIstemci()))
+      istemci
+        .calistir(senaryoOlustur(varsayilanSim(id)), { tur: PROJEKSIYON_TUR, anketSd: ANKET_SD })
+        .then((mc) => (this.projeksiyonMCler = { ...this.projeksiyonMCler, [id]: mc }))
+        .catch((e) => {
+          if (!(e instanceof IptalEdildi)) this.projeksiyonHata = e instanceof Error ? e.message : String(e)
+        })
     }
+  }
+
+  /**
+   * Projeksiyon senaryosunu değiştirir. Kullanıcı simülasyonu önceki senaryonun aynısıysa (hiç
+   * dokunulmamışsa) yeni senaryodan yeniden başlar.
+   */
+  senaryoSec(id: string) {
+    if (id === this.senaryoId || !SENARYOLAR.some((x) => x.id === id)) return
+    const dokunulmamis = simKodla($state.snapshot(this.sim) as SimDurumu).toString() === simKodla(varsayilanSim(this.senaryoId)).toString()
+    this.senaryoId = id
+    if (dokunulmamis && !this.sim.sapma) this.sim = varsayilanSim(id)
   }
 
   private async simCalistir(s: SimDurumu) {
     this.simHata = ''
     // Senaryo projeksiyonun aynısıysa projeksiyonun (daha çok turlu) sonucunu kullan
-    if (!s.sapma && JSON.stringify(simKodla(s).toString()) === JSON.stringify(simKodla(varsayilanSim()).toString())) {
-      const proj = this.projeksiyonMC ?? (await this.projeksiyonBekle())
+    const id = this.senaryoId
+    if (!s.sapma && simKodla(s).toString() === simKodla(varsayilanSim(id)).toString()) {
+      const proj = this.projeksiyonMCler[id] ?? (await this.projeksiyonBekle(id))
       if (proj) {
         this.simMC = proj
         this.simHesaplaniyor = false
@@ -327,9 +364,9 @@ class Durum {
     }
   }
 
-  private async projeksiyonBekle(): Promise<MCSonucu | null> {
-    for (let i = 0; i < 100 && !this.projeksiyonMC && !this.projeksiyonHata; i++) await new Promise((r) => setTimeout(r, 100))
-    return this.projeksiyonMC
+  private async projeksiyonBekle(id: string): Promise<MCSonucu | null> {
+    for (let i = 0; i < 100 && !this.projeksiyonMCler[id] && !this.projeksiyonHata; i++) await new Promise((r) => setTimeout(r, 100))
+    return this.projeksiyonMCler[id] ?? null
   }
 
   /** Oyları oranları koruyarak toplam 100'e ölçekler */
@@ -344,7 +381,7 @@ class Durum {
   }
 
   simSifirla() {
-    this.sim = varsayilanSim()
+    this.sim = varsayilanSim(this.senaryoId)
   }
 
   /** Ek partiyi simülasyona katar; başlangıç oyu Diğer'den alınır (yetmezse toplam 100'e ölçeklenir) */
@@ -385,6 +422,7 @@ class Durum {
   paylasimLinki(): string {
     const q = simKodla($state.snapshot(this.sim) as SimDurumu)
     q.set('mod', 'sim')
+    if (this.senaryoId !== VARSAYILAN_SENARYO) q.set('senaryo', this.senaryoId)
     if (ceviri.dil !== 'tr') q.set('dil', ceviri.dil)
     return `${location.origin}${location.pathname}?${q}`
   }

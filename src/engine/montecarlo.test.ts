@@ -130,7 +130,8 @@ describe('Monte Carlo — 2026 senaryosu', () => {
   const taban = tabanHazirla(veri)
   const senaryo: Senaryo = {
     partiler: varsayimlar.partiler,
-    ittifaklar: varsayimlar.ittifaklar,
+    // A senaryosu (DEVA/Saadet yok, CHP Cumhur'da)
+    ittifaklar: varsayimlar.senaryolar[0].ittifaklar,
     baraj: varsayimlar.baraj,
     hedef: anket20261205,
   }

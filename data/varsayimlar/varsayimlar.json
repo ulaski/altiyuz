@@ -1,6 +1,6 @@
 {
   "$aciklama": "Altıyüz projeksiyonunun değiştirilebilir varsayımları. Kod bu dosyayı okur; siyasi gelişmelerde yalnızca bu dosya ve DEGISIKLIKLER.md güncellenir.",
-  "surum": "2026-12-05",
+  "surum": "2026-12-06",
   "baraj": 7,
   "partiler": [
     {
@@ -165,7 +165,8 @@
           "saadet": 0.5
         }
       },
-      "$not": "Milli Görüş çizgisi; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,2). Profil: yarısı düz, yarısı 2024 Saadet meclis coğrafyası (87 bölgede listeli). Geri testte BBP'nin kendi 2019 meclis coğrafyası 2023 hatasını 0,57 → 0,43 puana indirdi (docs/arastirma/yerel-geri-test-raporu.md §3.4)."
+      "$not": "Milli Görüş çizgisi; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,2). Profil: yarısı düz, yarısı 2024 Saadet meclis coğrafyası (87 bölgede listeli). Geri testte BBP'nin kendi 2019 meclis coğrafyası 2023 hatasını 0,57 → 0,43 puana indirdi (docs/arastirma/yerel-geri-test-raporu.md §3.4).",
+      "sd": 0.5
     },
     {
       "id": "deva",
@@ -181,7 +182,8 @@
           "deva": 0.5
         }
       },
-      "$not": "Merkez sağ, eski AK Parti kadroları; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,1). Profil: yarısı düz, yarısı 2024 DEVA meclis coğrafyası (86 bölgede listeli; bkz. Saadet notu)."
+      "$not": "Merkez sağ, eski AK Parti kadroları; 2023'te CHP listesinden girdi. Başlangıç: son anketlerin ortancası (%1,1). Profil: yarısı düz, yarısı 2024 DEVA meclis coğrafyası (86 bölgede listeli; bkz. Saadet notu).",
+      "sd": 0.5
     },
     {
       "id": "gelecek",
@@ -347,38 +349,97 @@
       "kaynak": "Özdemir Araştırma, Temmuz 2026 yaş kırılımı (docs/arastirma/anket-kirilimlari-raporu.md). https://www.gazetepencere.com/siyaset/son-anket-yeni-partinin-oy-orani-belli-oldu-iki-parti-baraj-sinirinda-710537h"
     }
   },
-  "ittifaklar": [
+  "senaryolar": [
     {
-      "id": "cumhur",
-      "ad": "Cumhur İttifakı",
-      "partiler": [
-        "akp",
-        "mhp",
-        "yrp",
-        "bbp"
+      "id": "a",
+      "ad": "YENİ ve İYİ ayrı",
+      "aciklama": "YENİ Parti tek başına girer; İYİ, Zafer ve Anahtar Parti ittifak kurar; CHP Cumhur İttifakı'nda.",
+      "en": {
+        "ad": "YENİ and İYİ apart",
+        "aciklama": "YENİ Parti runs alone; İYİ, Zafer and Anahtar Parti form an alliance; CHP joins the Cumhur Alliance."
+      },
+      "ekli": [],
+      "ittifaklar": [
+        {
+          "id": "cumhur",
+          "ad": "Cumhur İttifakı",
+          "partiler": [
+            "akp",
+            "mhp",
+            "yrp",
+            "bbp",
+            "chp"
+          ]
+        },
+        {
+          "id": "iza",
+          "ad": "İYİ–Zafer–Anahtar İttifakı",
+          "partiler": [
+            "iyi",
+            "zafer",
+            "anahtar"
+          ]
+        },
+        {
+          "id": "emek",
+          "ad": "Emek ve Özgürlük İttifakı",
+          "partiler": [
+            "dem",
+            "tip"
+          ]
+        }
       ]
     },
     {
-      "id": "millet",
-      "ad": "Millet İttifakı",
-      "partiler": [
-        "yep",
-        "iyi"
-      ]
-    },
-    {
-      "id": "emek",
-      "ad": "Emek ve Özgürlük İttifakı",
-      "partiler": [
-        "dem",
-        "tip"
-      ]
-    },
-    {
-      "id": "ata",
-      "ad": "Ata İttifakı",
-      "partiler": [
-        "zafer"
+      "id": "b",
+      "ad": "YENİ ve İYİ birlikte",
+      "aciklama": "YENİ Parti ile İYİ Parti ittifak kurar; Zafer, Anahtar Parti, DEVA ve Saadet ayrı bir ittifakta; CHP Cumhur İttifakı'nda.",
+      "en": {
+        "ad": "YENİ and İYİ together",
+        "aciklama": "YENİ Parti and İYİ Parti form an alliance; Zafer, Anahtar Parti, DEVA and Saadet form another; CHP joins the Cumhur Alliance."
+      },
+      "ekli": [
+        "deva",
+        "sp"
+      ],
+      "ittifaklar": [
+        {
+          "id": "cumhur",
+          "ad": "Cumhur İttifakı",
+          "partiler": [
+            "akp",
+            "mhp",
+            "yrp",
+            "bbp",
+            "chp"
+          ]
+        },
+        {
+          "id": "millet",
+          "ad": "Millet İttifakı",
+          "partiler": [
+            "yep",
+            "iyi"
+          ]
+        },
+        {
+          "id": "zads",
+          "ad": "Zafer–Anahtar–DEVA–Saadet İttifakı",
+          "partiler": [
+            "zafer",
+            "anahtar",
+            "deva",
+            "sp"
+          ]
+        },
+        {
+          "id": "emek",
+          "ad": "Emek ve Özgürlük İttifakı",
+          "partiler": [
+            "dem",
+            "tip"
+          ]
+        }
       ]
     }
   ],
@@ -398,8 +459,8 @@
     "theta: bölgesel olarak yoğun partilerde oy kazancının partinin zaten güçlü olduğu yerlere yönelme derecesi (0 = saf geçiş modeli). Araştırma önerisi: DEM ve TİP için 0,5.",
     "hukumet: Monte Carlo'daki ortak 'hükümet bloğu' anket hatası faktörü için işaret. İttifaktan bağımsızdır.",
     "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
-    "İttifaklar varsayımdır (2023 yapısı, CHP yerine YEP). Gelişmelere göre güncellenecek.",
-    "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Yalnızca simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok.",
+    "senaryolar: projeksiyonun ittifak senaryoları; ilki varsayılan, arayüzde seçiciyle değişir. Her senaryo kendi Monte Carlo'sunu çalıştırır, sayfadaki sandalyeler seçili senaryonun temsilî turundandır. 'ekli': senaryoda projeksiyona katılan ek partiler; 'baslangic' kadar oy Diğer'den alınır, 'sd' (puan) anket ortalamasının belirsizliği yerine kullanılır. İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (2026-12-06 kararı). Gelişmelere göre güncellenecek.",
+    "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Bir senaryonun 'ekli' listesinde ya da simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok.",
     "girmedigiBolgeler: 2023'te bir partinin bazı bölgelerde aday göstermemesi (ittifak ortağına bırakması) o bölgede tabanını sıfır gösterir. Bu kurallar o bölgelerdeki gizli oyu iki tahminle bulur: partinin aynı NUTS-1 bölgesinde girdiği yerlerdeki 'benzer' partilere oranı (bölgede 2'den az yer varsa ülke oranı) ve bölge profili modeli (bolgeler.json gizliOy); 'profilAgirligi' ikincinin ağırlığıdır. Gizli oy 'kaynak' partilerin oyundan alınır, en fazla 'tavan' kadarı.",
     "bolunme.egim (η): bölünen partinin kaynaktaki payı φ_i ∝ ((q_i + 0,02)/(B + 0,02))^η; negatif η kaynağın zayıf olduğu yerlerde daha büyük pay. Ulusal pay hedef oyları oranında kalır. Monte Carlo'da η ~ N(egim; 0,25).",
     "mevcut.yerel: 2024 yerel meclis oyuyla taban eğimi. Bölgede q' = (1 − λ)·q + λ·ρ·q·r; r partinin 2024'te listesi olan ilçelerde 2024 meclis payının 2023 genel seçim payına oranı (bolgeler.json yerelOran; bu ilçeler bölge oyunun yarısından azını kapsıyorsa eğim yok), ρ ulusal düzeyi korur. Monte Carlo'da λ ~ U(0; enFazla). Geri testte yalnız DEM'de tutarlı kazanç verdi; AKP, CHP, MHP ve İYİ'de vermedi.",

@@ -75,10 +75,15 @@ export interface PartiTanimi {
   hukumet?: boolean
 }
 
-/** Yalnızca simülasyonda eklenebilen parti (anketlerde ayrı ölçülmez; projeksiyonda "Diğer" içinde). */
+/**
+ * Anketlerde ayrı ölçülmeyen parti: bir senaryonun `ekli` listesinde ya da simülasyonda "Parti ekle" ile
+ * etkinleşir; aksi halde "Diğer" içinde kalır.
+ */
 export interface EkParti extends PartiTanimi {
   /** Eklendiğinde verilen başlangıç oyu (yüzde); Diğer'den alınır */
   baslangic: number
+  /** Başlangıç oyunun belirsizliği (SD, puan); Monte Carlo'da anket ortalamasının belirsizliği yerine */
+  sd?: number
 }
 
 /**
@@ -116,6 +121,17 @@ export interface IttifakTanimi {
   partiler: string[]
 }
 
+/** Projeksiyonun bir ittifak senaryosu */
+export interface IttifakSenaryosu {
+  id: string
+  ad: string
+  aciklama: string
+  en?: { ad: string; aciklama: string }
+  /** Projeksiyona katılan ek partiler (ekPartiler kimlikleri) */
+  ekli: string[]
+  ittifaklar: IttifakTanimi[]
+}
+
 export interface Olay {
   tarih: string
   tur: string
@@ -134,7 +150,8 @@ export interface Varsayimlar {
   girmedigiBolgeler: GirmedigiBolgeKurali[]
   /** Demografik eğilimler için anket kırılımları */
   demografi: Record<string, DemografiKirilimi>
-  ittifaklar: IttifakTanimi[]
+  /** İttifak senaryoları; ilki varsayılan */
+  senaryolar: IttifakSenaryosu[]
   olaylar: Olay[]
 }
 

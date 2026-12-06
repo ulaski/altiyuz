@@ -64,7 +64,22 @@ function yukle(): Varsayimlar {
   v.ekPartiler ??= []
   v.girmedigiBolgeler ??= []
   v.demografi ??= {}
-  const hatalar = dogrula([...v.partiler, ...v.ekPartiler], v.ittifaklar)
+  const hatalar: string[] = []
+  if (!v.senaryolar?.length) hatalar.push('En az bir senaryo olmalı')
+  const senaryoIds = new Set<string>()
+  for (const sn of v.senaryolar ?? []) {
+    if (senaryoIds.has(sn.id)) hatalar.push(`Tekrarlanan senaryo kimliği: ${sn.id}`)
+    senaryoIds.add(sn.id)
+    if (!/^[a-z0-9]+$/.test(sn.id)) hatalar.push(`Senaryo kimliği küçük harf ve rakam olmalı: ${sn.id}`)
+    const ek = sn.ekli.map((id) => v.ekPartiler.find((p) => p.id === id))
+    sn.ekli.forEach((id, j) => {
+      if (!ek[j]) hatalar.push(`senaryo ${sn.id}: bilinmeyen ek parti ${id}`)
+    })
+    const partiler = [...v.partiler, ...ek.filter((p) => p !== undefined)]
+    for (const h of dogrula(partiler, sn.ittifaklar)) hatalar.push(`senaryo ${sn.id}: ${h}`)
+    for (const i of sn.ittifaklar) if (!/^[a-z0-9]+$/.test(i.id)) hatalar.push(`senaryo ${sn.id}: ittifak kimliği küçük harf ve rakam olmalı: ${i.id}`)
+  }
+  hatalar.push(...dogrula([...v.partiler, ...v.ekPartiler], []))
   const tabanMi = (k: string) => (TABAN_PARTILERI as readonly string[]).includes(k)
   for (const k of v.girmedigiBolgeler) {
     for (const x of [k.parti, ...k.benzer, ...k.kaynak]) if (!tabanMi(x)) hatalar.push(`girmedigiBolgeler: bilinmeyen 2023 kolonu ${x}`)
@@ -94,6 +109,7 @@ function yukle(): Varsayimlar {
   for (const p of v.ekPartiler) {
     if (p.taban.tur !== 'yeni') hatalar.push(`${p.id}: ek parti yalnızca 'yeni' tabanlı olabilir`)
     if (!(p.baslangic >= 0 && p.baslangic <= 50)) hatalar.push(`${p.id}: geçersiz başlangıç oyu`)
+    if (p.sd !== undefined && !(p.sd >= 0 && p.sd <= 10)) hatalar.push(`${p.id}: geçersiz sd`)
   }
   if (hatalar.length) throw new Error(`varsayimlar.json geçersiz:\n${hatalar.join('\n')}`)
   return v

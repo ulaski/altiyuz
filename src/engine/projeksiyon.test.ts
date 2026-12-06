@@ -5,6 +5,7 @@ import { demografiCarpani, tabanHazirla, yapisal, yerelEgimliTaban, type Taban23
 import { anket20261205, ittifaklar2023, partiler2023, veri } from './yardimci.test-util'
 import type { Senaryo } from './tipler'
 import { dogrula, varsayimlar } from './varsayimlar'
+import { senaryoBul, senaryoHedefi } from '../lib/varsayilanSenaryo'
 
 const toplam = (a: ArrayLike<number>) => Array.from(a).reduce((s, v) => s + v, 0)
 
@@ -41,11 +42,18 @@ describe('2023 yeniden üretimi (motor üzerinden)', () => {
   })
 })
 
+/** Mekanik testler için sabit ittifak yapısı (varsayımlardaki senaryolardan bağımsız) */
+const ITTIFAKLAR_SABIT = [
+  { id: 'cumhur', ad: 'Cumhur İttifakı', partiler: ['akp', 'mhp', 'yrp', 'bbp'] },
+  { id: 'millet', ad: 'Millet İttifakı', partiler: ['yep', 'iyi'] },
+  { id: 'emek', ad: 'Emek ve Özgürlük İttifakı', partiler: ['dem', 'tip'] },
+]
+
 describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () => {
   const taban = tabanHazirla(veri)
   const senaryo: Senaryo = {
     partiler: varsayimlar.partiler,
-    ittifaklar: varsayimlar.ittifaklar,
+    ittifaklar: ITTIFAKLAR_SABIT,
     baraj: varsayimlar.baraj,
     hedef: anket20261205,
   }
@@ -53,8 +61,13 @@ describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () =
   const K = s.partiler.length
   const k = (id: string) => s.partiler.indexOf(id)
 
-  it('varsayımlar dosyası geçerli', () => {
-    expect(dogrula(varsayimlar.partiler, varsayimlar.ittifaklar)).toEqual([])
+  it('varsayımlar dosyası geçerli: her senaryonun ittifakları, ek partileriyle birlikte', () => {
+    expect(varsayimlar.senaryolar.length).toBeGreaterThanOrEqual(1)
+    for (const sn of varsayimlar.senaryolar) {
+      const ek = varsayimlar.ekPartiler.filter((p) => sn.ekli.includes(p.id))
+      expect(ek.length, sn.id).toBe(sn.ekli.length)
+      expect(dogrula([...varsayimlar.partiler, ...ek], sn.ittifaklar), sn.id).toEqual([])
+    }
   })
 
   it('600 sandalyenin tamamı dağıtılır', () => {
@@ -132,7 +145,7 @@ describe('ittifak barajı', () => {
   const taban = tabanHazirla(veri)
   const temel: Senaryo = {
     partiler: varsayimlar.partiler,
-    ittifaklar: varsayimlar.ittifaklar,
+    ittifaklar: ITTIFAKLAR_SABIT,
     baraj: 7,
     hedef: anket20261205,
   }
@@ -163,6 +176,42 @@ describe('ittifak barajı', () => {
   })
 })
 
+describe('ittifak senaryoları (varsayimlar.json senaryolar)', () => {
+  const taban = tabanHazirla(veri)
+  const kur = (id: string) => {
+    const sn = senaryoBul(id)
+    const ek = varsayimlar.ekPartiler.filter((p) => sn.ekli.includes(p.id))
+    const kalan = varsayimlar.partiler.filter((p) => p.taban.tur === 'kalan')
+    const partiler = [...varsayimlar.partiler.filter((p) => p.taban.tur !== 'kalan'), ...ek, ...kalan]
+    const hedef = senaryoHedefi(sn)
+    const r = hesapla({ partiler, ittifaklar: sn.ittifaklar, baraj: varsayimlar.baraj, hedef }, taban)
+    const k = (p: string) => r.partiler.indexOf(p)
+    return { sn, hedef, r, k }
+  }
+
+  it('A: CHP Cumhur İttifakı sayesinde, Zafer ve Anahtar İYİ ile ittifak sayesinde sandalye alır', () => {
+    const { r, k, sn } = kur('a')
+    expect(sn.ittifaklar.find((i) => i.id === 'cumhur')!.partiler).toContain('chp')
+    for (const p of ['chp', 'zafer', 'anahtar', 'iyi']) {
+      expect(r.gecti[k(p)], p).toBe(1)
+      expect(r.sandalye[k(p)], p).toBeGreaterThan(0)
+    }
+    expect(r.gecti[k('yep')]).toBe(1)
+    expect(k('deva')).toBe(-1)
+    expect(toplam(r.sandalye)).toBe(600)
+  })
+
+  it('B: DEVA ve Saadet projeksiyona katılır, oyları Diğer\'den alınır; dörtlü ittifak barajı geçer', () => {
+    const { r, k, hedef } = kur('b')
+    const t = Object.values(hedef).reduce((a, v) => a + v, 0)
+    expect(t).toBeCloseTo(100, 0)
+    expect(hedef.diger).toBeLessThan(senaryoHedefi(senaryoBul('a')).diger)
+    for (const p of ['zafer', 'anahtar', 'deva', 'sp', 'chp', 'iyi']) expect(r.gecti[k(p)], p).toBe(1)
+    expect(r.sandalye[k('zafer')] + r.sandalye[k('anahtar')]).toBeGreaterThan(0)
+    expect(toplam(r.sandalye)).toBe(600)
+  })
+})
+
 describe('doğrulama', () => {
   it('hatalı tanımları yakalar', () => {
     const h = dogrula(
@@ -184,14 +233,14 @@ describe('ek partiler (simülasyonda "Parti ekle")', () => {
   const partiler = [...varsayimlar.partiler.filter((p) => p.taban.tur !== 'kalan'), ...ek, ...kalan]
   const hedef: Record<string, number> = { ...anket20261205 }
   for (const p of ek) hedef[p.id] = p.baslangic
-  const s: Senaryo = { partiler, ittifaklar: varsayimlar.ittifaklar, baraj: 7, hedef }
+  const s: Senaryo = { partiler, ittifaklar: ITTIFAKLAR_SABIT, baraj: 7, hedef }
   const r = hesapla(s, taban)
   const K = r.partiler.length
   const bolge = (id: string) => veri.bolgeler.findIndex((b) => b.id === id)
 
   it('tanımlar geçerli ve projeksiyon partileriyle çakışmıyor', () => {
     expect(ek.length).toBeGreaterThanOrEqual(6)
-    expect(dogrula(partiler, varsayimlar.ittifaklar)).toEqual([])
+    expect(dogrula(partiler, ITTIFAKLAR_SABIT)).toEqual([])
   })
 
   it('her bölgede paylar 1 eder, sandalyeler 600', () => {

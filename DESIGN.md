@@ -255,9 +255,9 @@ Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), 
 ## Layout
 
 Harita önde düzen (`AnaGorunum`):
-- **Telefon (< 1024 px):** Tek sütun. Üstte beyaz harita sahnesi (sonuç şeridi, arama, harita), altında sonuç kutuları 20 px × 16 px iç boşlukla ve aralarında ince çizgiyle dizilir. Simülasyon modunda sonuç şeridi alttan yapışkan, %94 yüzey + 10 px bulanıklıkla tekrar görünür (sürgüleri oynarken sonuç gözden kaybolmasın diye).
+- **Telefon (< 1024 px):** Tek sütun. Üstte beyaz harita sahnesi (projeksiyonda senaryo seçici, sonuç şeridi, arama, harita), altında sonuç kutuları 20 px × 16 px iç boşlukla ve aralarında ince çizgiyle dizilir. Simülasyon modunda sonuç şeridi alttan yapışkan, %94 yüzey + 10 px bulanıklıkla tekrar görünür (sürgüleri oynarken sonuç gözden kaybolmasın diye).
 - **Geniş ekran (≥ 1024 px), sabit kabuk:** Sayfa kaymaz. İki pano `minmax(0, 1fr) 440px`, yükseklik `100dvh − --ust-y`.
-  - Sol pano (harita sahnesi) yerinde durur. Sonuç şeridi üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
+  - Sol pano (harita sahnesi) yerinde durur. Senaryo seçici ve sonuç şeridi üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
   - Sağ panel kendi içinde kayar (`overflow-y: auto`, `overscroll-behavior: contain`, `position: relative`; görünmez başlıklar taşmasın diye).
   - Bölge seçilince ayrıntı tablosu sağ panelin başında açılır ve panel başa kayar. Harita 400 px'ten kısaysa nokta kartı haritanın üstüne değil bu panele konur.
 - **Üst çubuk:** Telefonda 52 px satır + altında tam genişlik mod seçici, yapışkan değil. ≥ 720 px'te 64 px yapışkan, üç sütun (marka · 380 px mod seçici · araçlar), `--ust-y: 65px`.
@@ -327,6 +327,9 @@ Bölge ayrıntısının en altında, D'Hondt hesabı gibi kapalı `details`; öz
 
 ### Kıl payı bölgeler (`KilPayi`)
 Parti tablosunun altında. Temsilî simülasyonda son sandalyenin en az ek oyla el değiştireceği bölgeler, ek oya göre artan. Satır: bölge adı, altında "X kazanır, Y kaybeder" (iki parti karesi; kaybedenin karesi %55 opak), sağda ek oy ve bölge geçerli oyuna oranı. Satıra basınca bölge seçilir. İlk 8, "Tümünü göster" ile hepsi.
+
+### Senaryo Seçici (`SenaryoSecici`)
+Yalnız projeksiyon modunda, harita sahnesinin en üstünde, sonuç şeridinin üstünde. `--t-12` ikincil "İttifak senaryosu" etiketi; yanında (≥ 560 px kapta) ya da altında mod seçiciyle aynı dilde ama daha küçük segmented control: taş yüzey rayı, 3 px iç boşluk, 11 px köşe, parçalar en az 40 px yüksek, `--t-13` 650. Altında seçili senaryonun tek cümlelik açıklaması `--t-13` ikincil (`aria-live="polite"`). Senaryo adları ve açıklamaları `varsayimlar.json` `senaryolar`dan (İngilizcesi `en`).
 
 ### Sonuç Şeridi (`SonucSeridi`)
 12 px yüksek, 4 px köşeli, partiler arasında 1 px boşluklu 600 sandalyelik yatay çubuk; 301'de 2 px mürekkep eşik çizgisi. Altında blok toplamları; çoğunluğu alan blok 2 px alt çizgiyle işaretlenir (renkle değil).

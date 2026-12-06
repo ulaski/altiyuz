@@ -41,7 +41,7 @@ Akış:
 | `data/raw/geo/*.geojson` (git'te yok) | geoBoundaries ilçe/il sınırları (OSM) | Yalnızca harita geometrisi (`harita.topo.json`) |
 | `data/anketler/sirket_puanlari.csv` | 32 şirketin 2023 (ve 2018) isabetinden puan ağırlığı (`rating_weight`, 0,70–1,59) | Anket ağırlığı |
 | `data/anketler/elle.json` | Elle dışlama/düzeltme/ekleme (şu an üçü de boş) | Anket birleştirme |
-| `data/varsayimlar/varsayimlar.json` | Partiler, taban kuralları, ek partiler, gizli oy kuralları, demografik kırılımlar, ittifaklar, olaylar | Motorun bütün varsayımları |
+| `data/varsayimlar/varsayimlar.json` | Partiler, taban kuralları, ek partiler, gizli oy kuralları, demografik kırılımlar, ittifak senaryoları, olaylar | Motorun bütün varsayımları |
 
 `data/raw/yerel2024/` ve `tr_2023_yurt_disi.wiki`, `tr_2023_gumruk.wiki` hiçbir betik ya da motor tarafından okunmuyor.
 
@@ -284,7 +284,7 @@ merkezleme: ω_f = max rw_f × min(şirketin bu partide anket sayısı, 3)
 
 "Hükümet işareti" yalnızca Monte Carlo'daki ortak blok şoku içindir; ittifaktan bağımsızdır.
 
-Ek partiler (yalnızca simülasyonda "Parti ekle" ile; hepsi `yeni` tabanlı, demografisiz): SP, DEVA, GP, HÜDA PAR, DP, TKP, SOL, EMEP. Başlangıç oyları ve donörleri `varsayimlar.json` `ekPartiler`. SP ve DEVA'nın profili yarı düz, yarı kendi 2024 meclis coğrafyası; GP'ninki düz 0,4, AKP 0,25, YRP 0,1, 2024 meclis 0,25 (yalnız 51 bölgede listeliydi). Eklenince başlangıç oyu Diğer'den alınır; Diğer yetmezse toplam 100'e ölçeklenir (`durum.svelte.ts:376–386`).
+Ek partiler (bir senaryonun `ekli` listesiyle ya da simülasyonda "Parti ekle" ile; hepsi `yeni` tabanlı, demografisiz): SP, DEVA, GP, HÜDA PAR, DP, TKP, SOL, EMEP. Başlangıç oyları ve donörleri `varsayimlar.json` `ekPartiler`. SP ve DEVA'nın profili yarı düz, yarı kendi 2024 meclis coğrafyası; GP'ninki düz 0,4, AKP 0,25, YRP 0,1, 2024 meclis 0,25 (yalnız 51 bölgede listeliydi). Eklenince başlangıç oyu Diğer'den alınır; Diğer yetmezse toplam 100'e ölçeklenir (`senaryoHedefi`, `varsayilanSenaryo.ts`; simülasyonda `partiEkle`). Anketlerde ölçülmedikleri için Monte Carlo'daki ortalama belirsizliği yerine `sd` kullanılır (SP ve DEVA 0,5 puan, yalnız siyasetmarkt ölçüyor).
 
 Dosya yüklenirken `dogrula` (`varsayimlar.ts:13–54`) ve ek kontroller (`:56–89`) tanımları sınar: tekrarlanan kimlik, aynı 2023 kolonunu iki `mevcut` partinin kullanması, bir kolonun hem `mevcut` hem `bolunme` kaynağı olması, birden fazla `kalan`, bir partinin iki ittifakta olması, demografi kırılımının 5 yaş ve 4 eğitim grubu olması vb. Hata varsa uygulama açılmaz.
 
@@ -296,18 +296,33 @@ T yurt içi ulusal paydır, çünkü anketler yurt içi örneklemle yapılır. `
 
 | | Projeksiyon | Simülasyon |
 |---|---|---|
-| Hedef | `ozet.json` ortalaması (derlemeye gömülü, `varsayilanSenaryo.ts:9`) | Kullanıcının sürgüleri (0–50, adım 0,1) |
-| Partiler | `varsayimlar.partiler` | Aynı + eklenen ek partiler (Diğer en sonda, `durum.svelte.ts:70–74`) |
-| İttifaklar | `varsayimlar.ittifaklar`: Cumhur (AKP, MHP, YRP, BBP), Millet (YENİ, İYİ), Emek ve Özgürlük (DEM, TİP), Ata (Zafer) | Kullanıcı değiştirebilir; boş ittifaklar düşer |
+| Hedef | `ozet.json` ortalaması (derlemeye gömülü, `varsayilanSenaryo.ts`); senaryonun ek partileri başlangıç oyuyla, Diğer'den | Kullanıcının sürgüleri (0–50, adım 0,1); başlangıç seçili senaryo |
+| Partiler | `varsayimlar.partiler` + senaryonun `ekli` partileri | Aynı + eklenen ek partiler (Diğer en sonda) |
+| İttifaklar | Seçili senaryonun ittifakları (§4.4) | Kullanıcı değiştirebilir; boş ittifaklar düşer |
 | Baraj | %7 | Sürgü 0–10, adım 0,5 (URL 0–15 kabul eder) |
 | Katılım | Her bölgenin 2023 katılımı | Sürgü %70–95 (URL 50–99) ya da 2023 düzeyi |
 | Tarihsel sapma | Kapalı | İsteğe bağlı (§7.6) |
-| Monte Carlo turu | 5.000 (`durum.svelte.ts:53`) | 3.000 (`:54`); senaryo projeksiyonla aynıysa projeksiyonun 5.000 turu kullanılır (`:336–343`) |
+| Monte Carlo turu | Her senaryo için 5.000, her biri ayrı worker'da, seçili olan önce başlar | 3.000; senaryo seçili projeksiyon senaryosuyla aynıysa onun 5.000 turu kullanılır |
 | Tohum | 20261205 (sabit) | 20261205 (sabit) |
 
 Simülasyon her değişiklikten 180 ms sonra yeniden çalışır (`durum.svelte.ts:311`); yeni çağrı eskisini iptal eder (`montecarloIstemci.ts:35–39`). Tohum hep aynı olduğu için iki senaryo aynı rastgele sayılarla karşılaştırılır. `belirsizlik` çarpanı arayüzde ayarlanamaz, hep 1'dir.
 
-URL parametreleri (`durum.svelte.ts:119–164`): `o` = `parti_oy-…`, `i` = `ittifak_parti.parti-…`, `b` = baraj, `s=1` = sapma, `k` = katılım, `mod=sim`, `dil=en`.
+URL parametreleri (`simKodla`, `simCoz`): `o` = `parti_oy-…`, `i` = `ittifak_parti.parti-…`, `b` = baraj, `s=1` = sapma, `k` = katılım, `mod=sim`, `senaryo=b` (varsayılan dışındaki projeksiyon senaryosu), `dil=en`.
+
+### 4.4 İttifak senaryoları
+
+İttifaklar kesin olmadığı için projeksiyon `varsayimlar.json` `senaryolar` listesindeki her senaryoyu ayrı hesaplar; arayüzde haritanın üstündeki seçiciyle değişir, ilki varsayılandır. Sayfadaki bütün sayılar (Tek Meclis kuralı) seçili senaryonun temsilî turundandır. Senaryoya geçmek kullanıcı simülasyonunu da, simülasyona dokunulmamışsa, o senaryodan yeniden başlatır.
+
+| | A: YENİ ve İYİ ayrı (varsayılan) | B: YENİ ve İYİ birlikte |
+|---|---|---|
+| Cumhur | AKP, MHP, YRP, BBP, CHP | Aynı |
+| Muhalefet | YENİ tek başına; İYİ–Zafer–Anahtar | Millet (YENİ, İYİ); Zafer–Anahtar–DEVA–Saadet |
+| Emek ve Özgürlük | DEM, TİP | Aynı |
+| Ek parti | Yok | DEVA %1,1, Saadet %1,2 (Diğer'den) |
+
+Gerekçe (2026-12-06, `DEGISIKLIKLER.md`): CHP (mutlak butlan sonrası yönetim), Zafer ve Anahtar'ın tek başına baraj riskine girmeyip ittifakla meclise gireceği varsayılır. İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (stratejik oy ya da ortaktan kaçan seçmen etkisi varsayılmaz).
+
+5 Aralık verisiyle (5.000 tur) iki senaryoda parti sandalyeleri neredeyse aynıdır, çünkü ilgili bütün partiler iki senaryoda da barajı geçer ve sandalyeler partinin kendi oyuyla dağıtılır: Cumhur ortancası A'da 307, B'de 306 (olası aralık 256–357). Fark blok yapısındadır (B'de YENİ + İYİ ≈ 205 tek blok). Zafer (%3,9) ve Anahtar (%3,6) bölge D'Hondt'unda ortanca 6–8 sandalye alır; DEVA ve Saadet (%1,1–1,2) çoğu turda hiç sandalye kazanamaz (olası aralık 0–5). Küçük partilerin daha çok sandalye almasının yolu ortak listedir (adaylarının büyük ortağın listesinden girmesi); model bunu henüz içermez.
 
 ---
 
@@ -447,7 +462,7 @@ geçer_k ⇔ (k "kalan" değil ve toplamPay_k ≥ baraj)
        veya (k bir ittifakın üyesi, "kalan" değil ve Σ_{m∈ittifak} toplamPay_m ≥ baraj)
 ```
 
-İttifak yalnızca barajda sayılır (2839 s.K., 7393 ile değişik). Diğer hiçbir zaman sandalye almaz. Tek üyeli ittifak (Ata) tek başına partiyle aynı davranır.
+İttifak yalnızca barajda sayılır (2839 s.K., 7393 ile değişik). Diğer hiçbir zaman sandalye almaz. Tek üyeli ittifak tek başına partiyle aynı davranır.
 
 **Bölge oyları (94/B):**
 
@@ -463,7 +478,7 @@ Bölge oyları `bolgeOy` (I × K, bütün partiler, yurt dışı payı eklenmiş
 
 Gürültüsüz tek hesap: T → `oyAgirliklari(δ)` → `yapisal` → `akis` → `sandalyeDagit`. Ekranda yalnızca Monte Carlo sonucu gelmeden önce (ya da simülasyon yeniden hesaplanırken) sandalye kaynağıdır; Monte Carlo geldikten sonra parti tablosundaki oy yüzdesi ve oy sayısıyla bölge ayrıntısındaki beklenen katılım buradan okunur (§8).
 
-5 Aralık verisiyle merkez sonuç (motorla hesaplandı): AK Parti 256, YENİ 185, DEM 69, MHP 45, İYİ 37, YRP 5, TİP 3, BBP 0 (ittifakla barajı geçiyor ama hiçbir bölgede sandalye kazanamıyor), CHP 0 (%5,90, ittifaksız), Zafer 0 (Ata tek başına %3,86), Anahtar 0.
+5 Aralık verisiyle A senaryosunun merkez sonucu (motorla hesaplandı): AK Parti 250, YENİ 177, DEM 66, MHP 42, İYİ 33, CHP 17 (Cumhur'da), YRP 5, Zafer 5, Anahtar 3, TİP 2, BBP 0 (ittifakla barajı geçiyor ama hiçbir bölgede sandalye kazanamıyor).
 
 ---
 
@@ -561,6 +576,7 @@ Yalnızca simülasyonda, açılırsa: hükümet işareti olmayan, "kalan" olmaya
 
 | Ekran öğesi | Bileşen | Kaynak |
 |---|---|---|
+| Senaryo seçici | `SenaryoSecici.svelte` | `varsayimlar.json` `senaryolar`; seçim projeksiyonun bütün sayılarını o senaryonun Monte Carlo'suna çevirir (§4.4) |
 | Sonuç şeridi (blok toplamları, 301 çizgisi) | `SonucSeridi.svelte:11` | Temsilî turun parti sandalyeleri, ittifaklara toplanmış (`gorunum.ts:23–34`). Simülasyonda fark: projeksiyonun temsilî turuna göre |
 | Meclis grafiği | `MeclisBolumu.svelte:11–14`, `Meclis.svelte` | Temsilî turun parti sandalyeleri; sıra: bloklar sandalyeye göre, blok içinde partiler sandalyeye göre (`gorunum.ts:44–54`). Koltuklar açıya göre dolar; 24 ve daha az sandalyeli parti kendi ışınının ortasında (uçtaki parti dış köşede) kümelenir. Her koltuğun bölgesi temsilî turun bölge sandalyelerinden (`gorunum.ts:146–166`) |
 | Çoğunluk: sandalye ve partilere bölünmüş çubuk | `CogunlukTablosu.svelte` | Temsilî turdaki parti sandalyeleri, bloğa toplanmış |
@@ -603,7 +619,7 @@ Yalnızca simülasyonda, açılırsa: hükümet işareti olmayan, "kalan" olmaya
 | Dosya | Ne sınıyor |
 |---|---|
 | `src/lib/veri.test.ts` | 87 bölge, 600 sandalye (2023 ve 2026); İstanbul 96, Ankara 37; seçmen 60.774.566, oy kullanan 53.994.049, yurt içi geçerli 52.628.182, yurt dışı 1.814.406; 2028 seçmeni 64,5–65,5 milyon; 94/B + ittifak barajıyla 2023'ün 87/87 bölge ve 600/600 sandalye birebir üretimi; her bölgenin harita geometrisi |
-| `src/engine/projeksiyon.test.ts` | Motor üzerinden 2023 üretimi (düzeltmeler kapalı): ulusal ve 87 bölge sandalyesi resmî sonuçla aynı, toplam paylar resmî yüzdelerle aynı. 2026: 600 sandalye, bölge payları beklenen oylarla ağırlıklanınca hedefi tam tutar, katılım sürgüsü ulusal katılımı tutar ve bölge sırasını korur, ittifak barajı, ortak liste illerinde YENİ'nin oy alması, gizli oy kuralları (toplam oy değişmez, TİP en fazla YSP'nin %65'i, Zafer doğuda sıfır değil), bölünme eğimi ve demografik çarpan (ulusal φ korunur, kalan CHP kaynağı aşmaz, çarpanın ağırlıklı ortalaması 1), ek partiler |
+| `src/engine/projeksiyon.test.ts` | Motor üzerinden 2023 üretimi (düzeltmeler kapalı): ulusal ve 87 bölge sandalyesi resmî sonuçla aynı, toplam paylar resmî yüzdelerle aynı. 2026: 600 sandalye, bölge payları beklenen oylarla ağırlıklanınca hedefi tam tutar, katılım sürgüsü ulusal katılımı tutar ve bölge sırasını korur, ittifak barajı, iki ittifak senaryosu (A: CHP, Zafer, Anahtar ittifakla sandalye alır; B: DEVA ve Saadet Diğer'den oy alır, dörtlü ittifak barajı geçer), ortak liste illerinde YENİ'nin oy alması, gizli oy kuralları (toplam oy değişmez, TİP en fazla YSP'nin %65'i, Zafer doğuda sıfır değil), bölünme eğimi ve demografik çarpan (ulusal φ korunur, kalan CHP kaynağı aşmaz, çarpanın ağırlıklı ortalaması 1), ek partiler |
 | `src/engine/akis.test.ts` | Hedef = taban ise değişiklik yok; ulusal hedef tam, negatif pay yok, satırlar 1; θ = 0'da kaybeden her yerde aynı oranda küçülür; θ = 0,5'in etkisi |
 | `src/engine/montecarlo.test.ts` | Üretecin tekrarlanabilirliği ve birim varyans; 2023 kalibrasyonu (2.000 tur): her turda 600, temsilî turun bölge sandalyeleri parti toplamlarını ve bölge oyları D'Hondt ile bölge sandalyelerini verir, temsilî tur çoğunluk desenine uyar ve %5–95 içinde kalır, AKP ortancası 255–277, P(Cumhur ≥ 301) 0,65–0,92 ve gerçek 323 %5–95 içinde, AKP pay SD'si 2–4 puan; 2026 (sabit eski ortalamayla): aynı tohumla aynı sonuç, AKP, YENİ ve DEM'in MC ortancası merkeze 15 sandalyeden yakın, CHP ve İYİ tek başınayken baraj olasılıkları ve koşullu sonuç, tarihsel sapma toplamı korur ve Cumhur ortancasını artırır, 5.000 tur 8 saniyeden kısa |
 | `src/engine/dhondt.test.ts` | 2023 Adana (15 sandalye), toplam korunur, oyu 0 olan sandalye almaz |

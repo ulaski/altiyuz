@@ -17,6 +17,7 @@ const tr = {
   'serit.cogunluk': '301 = çoğunluk',
   'mod.projeksiyon': 'Projeksiyon',
   'mod.simulasyon': 'Kendi simülasyonun',
+  'senaryo.baslik': 'İttifak senaryosu',
   'dil.degistir': 'English',
   'paylas': 'Paylaş',
   'paylas.kopyalandi': 'Bağlantı kopyalandı',
@@ -151,7 +152,7 @@ const tr = {
   'sim.senin': 'Senin senaryon',
 
   'yontem.baslik': 'Yöntem ve varsayımlar',
-  'yontem.metin': 'Ulusal oy oranları anket ortalamasından gelir: her anket şirketin 2023 isabeti ve örneklem büyüklüğüyle ağırlıklandırılır, şirketlerin sistematik sapması düzeltilir. Bu oranlar 2023 seçim bölgesi sonuçlarından (YSK kesin sonuçları) geçiş modeliyle 87 bölgeye indirilir. CHP\'de kalan oyun bölgelere dağılımında bölgenin yaş ve eğitim yapısı, Anahtar Parti\'ninkinde yaş yapısı (anket kırılımları, yarım güçle), 2023\'te aday gösterilmeyen bölgelerde bölge profili de kullanılır. Her bölgenin oyu kayıtlı seçmen × katılım × geçerli oy oranıyla hesaplanır: seçmen 7 Mayıs 2028 için tahmin, katılım 2023 bölge katılımı. Yurt dışı oyları kanundaki gibi bölgelere eklenir; sandalyeler YSK\'nın 2026 dağılımına göre D\'Hondt ve %7 baraj kuralıyla dağıtılır. Anket hatası, bölgesel sapmalar ve katılım Monte Carlo ile simüle edilir (projeksiyonda 5.000, simülasyonda 3.000 tur). İttifaklar ve yeni partilere dair varsayımlar geçicidir ve gelişmelere göre güncellenir.',
+  'yontem.metin': 'Ulusal oy oranları anket ortalamasından gelir: her anket şirketin 2023 isabeti ve örneklem büyüklüğüyle ağırlıklandırılır, şirketlerin sistematik sapması düzeltilir. Bu oranlar 2023 seçim bölgesi sonuçlarından (YSK kesin sonuçları) geçiş modeliyle 87 bölgeye indirilir. CHP\'de kalan oyun bölgelere dağılımında bölgenin yaş ve eğitim yapısı, Anahtar Parti\'ninkinde yaş yapısı (anket kırılımları, yarım güçle), 2023\'te aday gösterilmeyen bölgelerde bölge profili de kullanılır. Her bölgenin oyu kayıtlı seçmen × katılım × geçerli oy oranıyla hesaplanır: seçmen 7 Mayıs 2028 için tahmin, katılım 2023 bölge katılımı. Yurt dışı oyları kanundaki gibi bölgelere eklenir; sandalyeler YSK\'nın 2026 dağılımına göre D\'Hondt ve %7 baraj kuralıyla dağıtılır. Anket hatası, bölgesel sapmalar ve katılım Monte Carlo ile simüle edilir (projeksiyonda 5.000, simülasyonda 3.000 tur). İttifaklar iki senaryo olarak hesaplanır (üstteki seçici); ittifak yalnızca barajı etkiler, partilerin oyunu değiştirmez. İttifaklar ve yeni partilere dair varsayımlar geçicidir ve gelişmelere göre güncellenir.',
   'yontem.ayrinti': 'Yöntemin ayrıntısı',
 
   'anket.baslik': 'Anket eğilimi',
@@ -189,6 +190,7 @@ const en: Record<Anahtar, string> = {
   'serit.cogunluk': '301 = majority',
   'mod.projeksiyon': 'Projection',
   'mod.simulasyon': 'Your simulation',
+  'senaryo.baslik': 'Alliance scenario',
   'dil.degistir': 'Türkçe',
   'paylas': 'Share',
   'paylas.kopyalandi': 'Link copied',
@@ -323,7 +325,7 @@ const en: Record<Anahtar, string> = {
   'sim.senin': 'Your scenario',
 
   'yontem.baslik': 'Method and assumptions',
-  'yontem.metin': 'National vote shares come from the poll average: each poll is weighted by the pollster\'s 2023 accuracy and sample size, and systematic pollster bias is corrected. These shares are distributed to the 87 districts with a transition model built on official 2023 district results. Districts\' age and education profiles also shape the distribution of the remaining CHP vote, and age profiles that of the Anahtar Party (poll crosstabs, at half strength); district profiles are also used where a party ran no candidates in 2023. Each district\'s vote is registered voters × turnout × valid-vote rate: voters are estimated for 7 May 2028, turnout is the district\'s 2023 turnout. Overseas votes are added to districts as the law prescribes; seats follow the 2026 apportionment of the Supreme Election Council and are allocated with D\'Hondt and the 7% threshold. Polling error, regional swings and turnout are simulated with Monte Carlo (5,000 runs for the projection, 3,000 for your own simulation). Assumptions about alliances and new parties are provisional and will be updated.',
+  'yontem.metin': 'National vote shares come from the poll average: each poll is weighted by the pollster\'s 2023 accuracy and sample size, and systematic pollster bias is corrected. These shares are distributed to the 87 districts with a transition model built on official 2023 district results. Districts\' age and education profiles also shape the distribution of the remaining CHP vote, and age profiles that of the Anahtar Party (poll crosstabs, at half strength); district profiles are also used where a party ran no candidates in 2023. Each district\'s vote is registered voters × turnout × valid-vote rate: voters are estimated for 7 May 2028, turnout is the district\'s 2023 turnout. Overseas votes are added to districts as the law prescribes; seats follow the 2026 apportionment of the Supreme Election Council and are allocated with D\'Hondt and the 7% threshold. Polling error, regional swings and turnout are simulated with Monte Carlo (5,000 runs for the projection, 3,000 for your own simulation). Alliances are computed as two scenarios (selector at the top); an alliance only affects the threshold, not the parties\' votes. Assumptions about alliances and new parties are provisional and will be updated.',
   'yontem.ayrinti': 'Method details',
 
   'anket.baslik': 'Polling trend',
