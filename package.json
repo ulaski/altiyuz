@@ -14,6 +14,7 @@
     "data:fetch": "python3 -I pipeline/scripts/fetch_wiki.py && bash pipeline/scripts/fetch_geo.sh",
     "data:build": "python3 -I pipeline/scripts/build_bolgeler.py && node pipeline/scripts/build_harita.mjs",
     "docs:varsayimlar": "node pipeline/scripts/build_varsayimlar_md.mjs",
+    "gecmis:kaydet": "node pipeline/scripts/gecmis.mjs",
     "anket": "python3 -I pipeline/scripts/anket/anket.py --cek",
     "test:pipeline": "python3 -I pipeline/tests/test_anket.py"
   },

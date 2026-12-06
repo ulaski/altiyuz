@@ -42,6 +42,6 @@ python3 -I pipeline/scripts/anket/anket.py --bugun 2026-12-05   # yerel ham veri
 Elle müdahale `data/anketler/elle.json` ile yapılır: bir anketi dışlama (`dislamalar`), değer düzeltme (`duzeltmeler`), kaynaklarda olmayan anket ekleme (`eklemeler`). Şirket puanları `data/anketler/sirket_puanlari.csv` dosyasındadır (bkz. `docs/arastirma/anket-raporu.md`).
 
 ### Zamanlanmış güncelleme
-`.github/workflows/anketler.yml` günde iki kez (06:00 ve 18:00 TSİ) çalışır. Anket listesi değişmediyse hiçbir şey yapmaz. Değiştiyse testleri çalıştırır, sonucu `anket-guncelleme` dalına yazar ve PR açar ya da açık PR'ı günceller. PR açıklamasında yeni anketler, ortalamadaki farklar ve "Gözden geçir" uyarıları (kaybolan anket, 1 puandan büyük oynama, bilinmeyen şirket, toplamı tutmayan anket) yer alır. Birleştirme elle yapılır.
+`.github/workflows/anketler.yml` günde iki kez (06:00 ve 18:00 TSİ) çalışır. Anket listesi değişmediyse hiçbir şey yapmaz. Değiştiyse testleri çalıştırır, sonucu `anket-guncelleme` dalına yazar ve PR açar ya da açık PR'ı günceller. Yeni ortalamayla tahminin günlük kaydı da hesaplanır (`npm run gecmis:kaydet` → `public/data/gecmis.json`) ve aynı PR'a girer; özeti PR açıklamasının sonundadır. PR açıklamasında yeni anketler, ortalamadaki farklar ve "Gözden geçir" uyarıları (kaybolan anket, 1 puandan büyük oynama, bilinmeyen şirket, toplamı tutmayan anket) yer alır. Birleştirme elle yapılır.
 
 Depo ayarı: Settings → Actions → General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests" açık olmalı.

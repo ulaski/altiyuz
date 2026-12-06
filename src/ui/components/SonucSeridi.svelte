@@ -7,6 +7,7 @@
    */
   import { durum, partiHaritasi, PROJEKSIYON_TARIHI } from '../../lib/durum.svelte'
   import { blokToplamlari, ittifakGoster, meclisSirasi } from '../../lib/gorunum'
+  import { GUNCEL_SURUM } from '../../lib/gecmis'
   import { ceviri, t } from '../../lib/i18n.svelte'
 
   let { damgali = false }: { damgali?: boolean } = $props()
@@ -58,7 +59,7 @@
     {#if damgali}
       <p class="damga">
         {durum.mod === 'projeksiyon'
-          ? t('serit.damgaProj', { tarih: ceviri.tarih(PROJEKSIYON_TARIHI), senaryo: senaryoAd })
+          ? t('serit.damgaProj', { tarih: ceviri.tarih(PROJEKSIYON_TARIHI), senaryo: senaryoAd, surum: GUNCEL_SURUM.id })
           : t('serit.damgaSim')}
       </p>
     {/if}

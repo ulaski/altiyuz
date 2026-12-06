@@ -19,6 +19,7 @@
   import KilPayi from '../components/KilPayi.svelte'
   import Yontem from '../components/Yontem.svelte'
   import Varsayimlarimiz from '../components/Varsayimlarimiz.svelte'
+  import TahminGecmisi from '../components/TahminGecmisi.svelte'
   import AnketEgilimi from '../components/AnketEgilimi.svelte'
   import SonAnketler from '../components/SonAnketler.svelte'
   import EvEtkileri from '../components/EvEtkileri.svelte'
@@ -70,6 +71,7 @@
       <div class="kutu"><SonAnketler /></div>
       <div class="kutu"><EvEtkileri /></div>
     {/if}
+    <div class="kutu"><TahminGecmisi /></div>
     <div class="kutu"><Varsayimlarimiz /></div>
     <div class="kutu"><Yontem /></div>
     {#if durum.mod === 'simulasyon'}

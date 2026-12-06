@@ -89,9 +89,14 @@ Uygulama gerekli bütün veriyi depodan okur (`public/data/`, `data/anketler/oze
 | `npm run test:pipeline` | Anket ayrıştırıcı ve ortalama testleri |
 | `npm run data:fetch` | Vikipedi anlık görüntüleri ve harita sınırlarını indirir (yalnızca güncellerken) |
 | `npm run data:build` | `public/data/bolgeler.json` ve `harita.topo.json` dosyalarını yeniden üretir |
+| `npm run gecmis:kaydet` | Güncel anket ortalaması ve model sürümüyle tahminin günlük kaydını ekler (`public/data/gecmis.json`, `data/surumler/SURUMLER.md`) |
 | `npm run docs:varsayimlar` | `data/varsayimlar/VARSAYIMLAR.md` belgesini `varsayimlar.json`'dan yeniden üretir |
 
 Veri hattının ayrıntıları: [`pipeline/README.md`](pipeline/README.md).
+
+### Model sürümleri ve tahminin geçmişi
+
+Her yeni anket ortalamasıyla resmî tahminin özeti `public/data/gecmis.json`'a kaydedilir; kayıtlar sonradan değiştirilmez. Sonucu değiştiren her model ya da varsayım değişikliği yeni bir sürümdür: `data/surumler/surumler.json`'a ne değiştiği ve nedeni yazılır, etkisi kayıtlardan hesaplanır. Bir test, kayıtlı sonuç ile bugünkü kodun sonucunu karşılaştırır; sürüm açılmadan sonuç değişirse düşer. Uygulamada "Tahminin geçmişi" bölümünde zaman çizelgesi ve sürüm notları görünür. Ayrıntı: [YONTEM.md §12](YONTEM.md).
 
 ### Anket güncellemesi
 
@@ -124,6 +129,7 @@ Simülasyonun bütün durumu URL'de tutulur:
 | `data/raw/` | Ham veri; büyük indirmeler git'e eklenmez, betiklerle yeniden üretilir |
 | `data/anketler/` | Şirket puanları, elle düzeltmeler, güncel ortalama (`ozet.json`, derlemeye gömülür) |
 | `data/varsayimlar/` | Siyasi varsayımlar ve değişiklik günlüğü |
+| `data/surumler/` | Model sürümleri (`surumler.json`) ve sürüm notları |
 | `public/data/` | Uygulamanın okuduğu üretilmiş veri |
 | `docs/arastirma/` | Araştırma raporları ve onları üreten betikler |
 
@@ -136,6 +142,7 @@ Simülasyonun bütün durumu URL'de tutulur:
 | [PRODUCT.md](PRODUCT.md) | Kullanıcılar, amaç, konumlandırma |
 | [pipeline/README.md](pipeline/README.md) | Veri hattı ve anket ortalaması |
 | [data/raw/KAYNAKLAR.md](data/raw/KAYNAKLAR.md) | Ham veri kaynakları, lisanslar, doğrulanmış kurallar |
+| [data/surumler/SURUMLER.md](data/surumler/SURUMLER.md) | Model sürümleri: ne değişti, neden, sonuca etkisi |
 | [data/varsayimlar/VARSAYIMLAR.md](data/varsayimlar/VARSAYIMLAR.md) | Varsayımlarımız: ne varsayıyoruz, neden, değişirse sonuç nasıl etkilenir |
 | [data/varsayimlar/DEGISIKLIKLER.md](data/varsayimlar/DEGISIKLIKLER.md) | Varsayım değişiklikleri ve gerekçeleri |
 | `docs/arastirma/` | Anket ortalaması, oy modeli, seçmen verisi, bölge profili, demografik model, anket kırılımları, yerel seçim geri testi |

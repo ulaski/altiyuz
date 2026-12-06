@@ -612,6 +612,7 @@ Yalnızca simülasyonda, açılırsa: hükümet işareti olmayan, "kalan" olmaya
 | Son anketler | `SonAnketler.svelte` | `anketler.json` `anketler` (ortalamaya girenler), ortalamada en yüksek 6 parti |
 | Şirket ev etkileri | `EvEtkileri.svelte` | `anketler.json` `sirketler`: son yinelemenin ev etkileri, puan = kullanılan en büyük rw |
 | Yöntem notu, tarih ve tur sayısı | `Yontem.svelte` | `ozet.json` tarihi, projeksiyonun tur sayısı |
+| Tahminin geçmişi ve sürümler | `TahminGecmisi.svelte` | `public/data/gecmis.json` kayıtları ve `data/surumler/surumler.json`; ayrıntı §12 |
 | Varsayımlarımız | `Varsayimlarimiz.svelte` | `varsayimlar.json` `varsayimlarimiz` (ne, neden, değişirse etkisi); aynı liste `npm run docs:varsayimlar` ile `data/varsayimlar/VARSAYIMLAR.md` belgesine yazılır, test belgenin güncel olduğunu denetler. Etki rakamları merkez hesaptan, sandalye farkı olarak |
 
 ---
@@ -704,3 +705,17 @@ Kod esas alındı; belgeler değiştirilmedi.
    - §7.4'teki MC adımlarında katılım şoku yok; kodda var.
 8. **docs/arastirma/demografik-model-raporu.md** §5.6: bölünen partiler için "küçük/yeni" coğrafi şok sınıfı ve η ~ N(−0,4; 0,4) önerisi; kod T'ye göre sınıf ve σ = 0,25 kullanır.
 9. **varsayimlar.json `$notlar`**: `yeni` tabanda "ağırlıklar toplamı 1" deniyor; kod toplamın 1 olmasını şart koşmaz, `ω_0 + Σ ω_j` ile normalize eder (`taban.ts:336, 351`).
+
+## 12. Sürümler ve tahminin geçmişi
+
+Model zamanla değişir: yeni anketler ortalamayı, siyasi gelişmeler varsayımları, düzeltmeler yöntemi değiştirir. Geçmişte ne tahmin edildiği kaybolmasın diye iki kayıt tutulur.
+
+**Sürümler** (`data/surumler/surumler.json`, `src/lib/gecmis.ts`). Her sürümde kimlik (`v1`, `v2`; sonucu değiştiren küçük düzeltmeler için `v1.1`), yayım tarihi, ne değiştiği ve neden yazılır (TR ve EN). Listenin sonuncusu güncel sürümdür (`GUNCEL_SURUM`). Sürümün etkisi elle yazılmaz: aynı anket ortalamasıyla önceki sürümün ve yeni sürümün kayıtları karşılaştırılır (`surumEtkisi`, `blokFarklari`). İki kaydın anket tarihi farklıysa etki notu bunu söyler. `data/surumler/SURUMLER.md` aynı kaynaktan üretilir.
+
+**Günlük kayıtlar** (`public/data/gecmis.json`). Anahtar: (anket ortalaması tarihi, sürüm). Her kayıtta girdi (ulusal ortalama) ve her senaryo için bloklar ile partiler saklanır: temsilî tur (`s`, o gün ekranda gösterilen sayı), bütün turların ortancası ve %90 aralığı. Olasılık saklanmaz. Kayıt yalnızca girdi değişince (yeni anket ortalaması) ya da yeni sürüm çıkınca eklenir; aynı anahtar yeniden hesaplanırsa yerine yazılır, öbür kayıtlar değişmez. Geçmiş geriye dönük doldurulmaz: ilk kayıt v1'in 5 Aralık 2026 anket ortalamasıyla hesaplanan tahminidir.
+
+**Hesap.** `npm run gecmis:kaydet` (`pipeline/scripts/gecmis.mjs`) uygulamanın kullandığı modülleri Vite'ın modül yükleyicisiyle Node'da çalıştırır: senaryo kurulumu `src/lib/projeksiyonKur.ts` (`projeksiyonGirdisi`; tarayıcıdaki projeksiyon da bunu kullanır), aynı tohum (20261205) ve 5.000 tur. Bu yüzden kayıt ekrandaki sayılarla aynıdır. Anket iş akışı (`anketler.yml`) yeni ortalama geldiğinde komutu çalıştırır, kayıt anket PR'ına girer ve özeti PR açıklamasına yazılır.
+
+**Katı sürüm koruması** (`src/lib/gecmis.test.ts`). Test, güncel anket tarihi ve güncel sürüm için kayıt olmasını ve projeksiyonun yeniden hesabının bu kayda birebir eşit olmasını ister. Model kodu, varsayımlar ya da veri sonucu değiştirip yeni sürüm açılmazsa test düşer. Yeni sürüm: `surumler.json`'a kaydı ekle, `npm run gecmis:kaydet` çalıştır. Sonucu değiştirmeyen değişiklik (yuvarlamadan sonra aynı sayılar) sürüm istemez.
+
+**Ekranda.** "Tahminin geçmişi" (`TahminGecmisi.svelte`): seçili senaryonun blok sandalyeleri anket tarihine göre (her tarih için en yeni sürümün kaydı), seçili bloğun %90 bandı, 301 çizgisi, sürüm değişiminde kesikli dikey çizgi. Bir güne gelince, dokununca ya da ok tuşlarıyla o günün özeti; tablo görünümü; sürüm listesi (ne, neden, etki). Kayıt ikiden azken çizelge yerine not ve tek günün özeti. Damga satırı ve yöntem notu güncel sürümü yazar.

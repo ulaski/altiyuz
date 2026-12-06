@@ -1,6 +1,7 @@
 # Anket ortalamasını günde iki kez (06:00 ve 18:00 TSİ) yeniden hesaplar.
 # Yeni ya da değişen anket varsa `anket-guncelleme` dalına yazar ve bir PR açar (açıksa günceller).
 # Birleştirme elle yapılır: PR açıklamasındaki "Gözden geçir" bölümüne bakın.
+# Yeni ortalamayla tahminin günlük kaydı da (public/data/gecmis.json) aynı PR'a girer.
 #
 # Gerekli depo ayarı: Settings → Actions → General → Workflow permissions →
 # "Allow GitHub Actions to create and approve pull requests" açık olmalı.
@@ -54,10 +55,26 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Bağımlılıklar
+        if: steps.fark.outputs.var == '1'
+        run: npm ci
+
+      # Yeni anket ortalamasıyla tahminin günlük kaydı (güncel model sürümüyle); özet PR açıklamasına eklenir
+      - name: Tahmin kaydı
+        if: steps.fark.outputs.var == '1'
+        run: |
+          {
+            echo
+            echo "## Tahmin kaydı"
+            echo
+            echo '```'
+            npm run -s gecmis:kaydet
+            echo '```'
+          } >> "$RUNNER_TEMP/ozet.md"
+
       - name: Uygulama testleri ve tip denetimi
         if: steps.fark.outputs.var == '1'
         run: |
-          npm ci
           npm run check
           npm test
 
@@ -71,7 +88,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$DAL"
-          git add public/data/anketler.json data/anketler/ozet.json data/raw/anketler
+          git add public/data/anketler.json data/anketler/ozet.json data/raw/anketler public/data/gecmis.json data/surumler/SURUMLER.md
           git commit -m "$baslik"
           # Dal yalnızca bu iş akışına ait; her çalıştırma main üzerinden yeniden kurulur
           git push --force origin "$DAL"

@@ -1,3 +1,4 @@
+import type { GecmisDosyasi } from './gecmis'
 /**
  * public/data/*.json dosyalarının tipleri ve yükleyicileri.
  * Dosyalar pipeline/ betikleriyle üretilir (bkz. pipeline/README.md).
@@ -111,6 +112,13 @@ export async function bolgeVerisiYukle(): Promise<BolgeVerisi> {
 export async function haritaYukle(): Promise<unknown> {
   const r = await fetch(`${taban}data/harita.topo.json`)
   if (!r.ok) throw new Error(`harita.topo.json yüklenemedi: ${r.status}`)
+  return r.json()
+}
+
+/** public/data/gecmis.json: tahminin günlük kayıtları (bkz. lib/gecmis.ts). Yalnızca geçmiş bölümü görününce yüklenir. */
+export async function gecmisYukle(): Promise<GecmisDosyasi> {
+  const r = await fetch(`${taban}data/gecmis.json`)
+  if (!r.ok) throw new Error(`gecmis.json yüklenemedi: ${r.status}`)
   return r.json()
 }
 

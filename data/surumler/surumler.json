@@ -1,0 +1,29 @@
+{
+  "$aciklama": "Model sürümleri: tek kaynak. Sonucu değiştiren her model ya da varsayım değişikliği yeni bir sürüm ister (küçük düzeltmeler için v1.1 gibi ara sürüm); test bunu denetler. Yeni sürüm: buraya kaydı ekle, sonra `npm run gecmis:kaydet`. Sürümün etkisi elle yazılmaz: public/data/gecmis.json'daki kayıtlardan hesaplanır. SURUMLER.md bu dosyadan üretilir.",
+  "surumler": [
+    {
+      "id": "v1",
+      "tarih": "2026-12-06",
+      "baslik": "İlk yayımlanan model",
+      "ne": [
+        "Taban 2023 genel seçimi; ulusal oy, geçiş modeliyle 87 seçim bölgesine indirilir.",
+        "Anket ortalaması şirketlerin 2023 isabetine göre ağırlıklı, ev etkisi düzeltilmiş.",
+        "Belirsizlik 5.000 turluk Monte Carlo ile hesaplanır; aralıklar %90 ve \"seçim bugün yapılsa\" anlamında.",
+        "İki ittifak senaryosu: A (YENİ ve İYİ ayrı, varsayılan) ve B (YENİ ve İYİ birlikte); CHP ikisinde de Cumhur İttifakı'nda.",
+        "Sayfadaki bütün sandalye sayıları tek bir temsilî simülasyondan gelir."
+      ],
+      "neden": "Modelin ilk yayımlanan hali. Sonraki sürümler buna göre karşılaştırılır.",
+      "en": {
+        "baslik": "First published model",
+        "ne": [
+          "The 2023 general election is the baseline; the national vote is brought down to 87 districts with a transition model.",
+          "The poll average is weighted by each pollster's 2023 accuracy and corrected for house effects.",
+          "Uncertainty comes from a 5,000-run Monte Carlo; ranges are 90% and mean \"if the election were held today\".",
+          "Two alliance scenarios: A (YENİ and İYİ apart, default) and B (YENİ and İYİ together); CHP is in the Cumhur Alliance in both.",
+          "All seat counts on the page come from a single representative simulation."
+        ],
+        "neden": "The first published version of the model. Later versions are compared against it."
+      }
+    }
+  ]
+}

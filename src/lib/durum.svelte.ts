@@ -13,21 +13,11 @@ import { merkezSandalye, tipikSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
 import { ekPartiler, partiHaritasi, partiler } from './partiler'
-import { ANKET_SD, ANKET_TARIHI, SENARYOLAR, VARSAYILAN_SENARYO, senaryoBul, senaryoHedefi } from './varsayilanSenaryo'
+import { ANKET_SD, ANKET_TARIHI, SENARYOLAR, VARSAYILAN_SENARYO, senaryoBul } from './varsayilanSenaryo'
+import { projeksiyonGirdisi, senaryoOlustur, simPartileri, varsayilanSim, type SimDurumu } from './projeksiyonKur'
 import { anketlerYukle, bolgeVerisiYukle, haritaYukle, type AnketVerisi, type BolgeVerisi } from './veri'
 
 export type Mod = 'projeksiyon' | 'simulasyon'
-
-export interface SimDurumu {
-  hedef: Record<string, number>
-  /** "Parti ekle" ile etkinleştirilen ek partiler, eklenme sırasıyla */
-  ekli: string[]
-  ittifaklar: IttifakTanimi[]
-  baraj: number
-  sapma: boolean
-  /** Yurt içi ulusal katılım, yüzde; null: her bölgenin 2023 katılımı */
-  katilim: number | null
-}
 
 /** Bir senaryonun Monte Carlo'dan türetilmiş, bileşenlere hazır özeti. */
 export interface Ozet {
@@ -38,40 +28,9 @@ export interface Ozet {
 }
 
 export const PROJEKSIYON_TARIHI = ANKET_TARIHI
-const PROJEKSIYON_TUR = 5000
 const SIM_TUR = 3000
 
-export { ekPartiler, partiler, partiHaritasi, SENARYOLAR }
-
-/** Senaryonun simülasyon karşılığı: kullanıcı simülasyonu bununla başlar, projeksiyon bununla hesaplanır */
-function varsayilanSim(senaryoId: string = VARSAYILAN_SENARYO): SimDurumu {
-  const sn = senaryoBul(senaryoId)
-  return {
-    hedef: senaryoHedefi(sn),
-    ekli: [...sn.ekli],
-    ittifaklar: sn.ittifaklar.map((i) => ({ ...i, partiler: [...i.partiler] })),
-    baraj: varsayimlar.baraj,
-    sapma: false,
-    katilim: null,
-  }
-}
-
-/** Senaryodaki partiler: projeksiyon partileri, eklenen ek partiler ve en sonda "Diğer" */
-export function simPartileri(s: Pick<SimDurumu, 'ekli'>) {
-  const kalan = partiler.filter((p) => p.taban.tur === 'kalan')
-  const ek = s.ekli.map((id) => ekPartiler.find((p) => p.id === id)).filter((p) => p !== undefined)
-  return [...partiler.filter((p) => p.taban.tur !== 'kalan'), ...ek, ...kalan]
-}
-
-function senaryoOlustur(s: SimDurumu): Senaryo {
-  return {
-    partiler: simPartileri(s),
-    ittifaklar: s.ittifaklar.filter((i) => i.partiler.length > 0),
-    baraj: s.baraj,
-    hedef: s.hedef,
-    ...(s.katilim === null ? {} : { katilim: s.katilim }),
-  }
-}
+export { ekPartiler, partiler, partiHaritasi, SENARYOLAR, simPartileri, type SimDurumu }
 
 /** İttifak adı: varsayımlardaki ittifaklar kendi adıyla, kullanıcınınkiler numarayla. */
 export function ittifakAdi(i: IttifakTanimi): string {
@@ -354,7 +313,7 @@ class Durum {
       let istemci = this.projIstemciler.get(id)
       if (!istemci) this.projIstemciler.set(id, (istemci = new MCIstemci()))
       istemci
-        .calistir(senaryoOlustur(varsayilanSim(id)), { tur: PROJEKSIYON_TUR, anketSd: ANKET_SD })
+        .calistir(projeksiyonGirdisi(id).senaryo, projeksiyonGirdisi(id).secenek)
         .then((mc) => (this.projeksiyonMCler = { ...this.projeksiyonMCler, [id]: mc }))
         .catch((e) => {
           if (!(e instanceof IptalEdildi)) this.projeksiyonHata = e instanceof Error ? e.message : String(e)
