@@ -11,7 +11,7 @@
   --yuzey-2: #efefea;
   --murekkep: #16181d;
   --ikincil: #575c66;
-  --soluk: #6b707a;
+  --soluk: #656a74;
   --cizgi: #e3e3dd;
   --cizgi-guclu: #c8c8c0;
   --odak: #2f5bd3;
@@ -213,5 +213,15 @@ section {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* iOS Safari, yazısı 16 px'ten küçük bir form alanına odaklanınca sayfayı yakınlaştırır ve öyle bırakır. Dokunmatik
+   ekranda metin kutuları ve açılır listeler en az 16 px (bileşen stillerini geçmesi için !important). */
+@media (pointer: coarse) {
+  input:not([type='range']):not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: max(16px, 1rem) !important;
   }
 }

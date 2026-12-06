@@ -30,7 +30,7 @@ Ekranda:
 | Varsayımlarımız | Modelin dayandığı varsayımlar: ne, neden, değişirse etkisi |
 | Yöntem | Kısa yöntem özeti, anket tarihi, model sürümü, kaynak kodu linki |
 
-Arayüz Türkçe ve İngilizce, açık ve koyu temalı, öncelikle telefon için tasarlandı.
+Arayüz Türkçe ve İngilizce, açık ve koyu temalı, öncelikle telefon için tasarlandı. Telefonda simülasyon kontrolleri sonuç şeridinin hemen altında; sayfa aşağı kayınca sonuç ve Paylaş düğmesi alttaki yapışkan şeritte kalır. Harita tek parmakla sayfayı kaydırır, iki parmakla kaydırılıp yakınlaştırılır; parmak bir sürgünün üstünden başlayıp sayfayı kaydırırsa oy oranı değişmez.
 
 ### Sayılar nasıl okunur
 

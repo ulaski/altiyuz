@@ -50,8 +50,9 @@
 
 
 <style>
+  /* Yatay telefonda çentik: kenar boşluğu en az güvenli alan kadar (viewport-fit=cover) */
   .icerik {
-    padding: 0 16px 48px;
+    padding: 0 max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
@@ -59,7 +60,7 @@
 
   @media (min-width: 720px) {
     .icerik {
-      padding: 0 24px 48px;
+      padding: 0 max(24px, env(safe-area-inset-right)) 48px max(24px, env(safe-area-inset-left));
     }
   }
 

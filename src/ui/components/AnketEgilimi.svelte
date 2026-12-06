@@ -324,6 +324,14 @@
         </div>
       {/if}
     </div>
+    <!-- Grafikteki ad etiketleri sık dizilir; parmakla seçmek için ayrı düğmeler -->
+    <div class="lejant" role="group" aria-label={t('anket.partiSec')}>
+      {#each seriler as e (e.id)}
+        <button aria-pressed={odak === e.id} onclick={() => sec(e.id)}>
+          <i style:background={partiHaritasi[e.id]?.renk}></i>{partiKisa(e.id)}
+        </button>
+      {/each}
+    </div>
     <p class="not">{t('anket.not')}</p>
   </section>
 {/if}
@@ -524,5 +532,44 @@
   .not {
     font-size: var(--t-12);
     color: var(--ikincil);
+  }
+  .lejant {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    margin-top: 10px;
+  }
+
+  .lejant button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 2px 10px;
+    border: 1px solid var(--cizgi);
+    border-radius: 999px;
+    background: none;
+    font-size: var(--t-12);
+    font-weight: 600;
+    color: var(--ikincil);
+  }
+
+  @media (pointer: coarse) {
+    .lejant button {
+      min-height: 44px;
+    }
+  }
+
+  .lejant button[aria-pressed='true'] {
+    border-color: var(--cizgi-guclu);
+    background: var(--yuzey-2);
+    color: var(--murekkep);
+  }
+
+  .lejant i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
   }
 </style>

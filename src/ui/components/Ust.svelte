@@ -1,65 +1,9 @@
 <script lang="ts">
   /** Üst çubuk: ürün adı, mod seçimi, dil ve paylaş. */
-  import { olay } from '../../lib/analitik'
   import { durum, type Mod } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { bildirim, paylas } from '../../lib/paylas.svelte'
   import { tema } from '../../lib/tema.svelte'
-
-  let bildirim = $state('')
-  let zaman: ReturnType<typeof setTimeout> | undefined
-
-  function goster(metin: string) {
-    bildirim = metin
-    clearTimeout(zaman)
-    zaman = setTimeout(() => (bildirim = ''), 2200)
-  }
-
-  /** Clipboard API yoksa ya da reddederse (güvenli olmayan bağlam, izin) eski yöntemle kopyala */
-  function yedekKopyala(metin: string): boolean {
-    const alan = document.createElement('textarea')
-    alan.value = metin
-    alan.setAttribute('readonly', '')
-    alan.style.position = 'fixed'
-    alan.style.opacity = '0'
-    document.body.appendChild(alan)
-    alan.select()
-    let tamam = false
-    try {
-      tamam = document.execCommand('copy')
-    } catch {
-      tamam = false
-    }
-    alan.remove()
-    return tamam
-  }
-
-  async function paylas() {
-    const url = durum.mod === 'simulasyon' ? durum.paylasimLinki() : durum.projeksiyonLinki()
-    const say = (yontem: 'menu' | 'iptal' | 'kopya' | 'elle') => olay('paylas', { mod: durum.mod, yontem })
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try {
-        await navigator.share({ title: t('urun.baslik'), url })
-        say('menu')
-        return
-      } catch (e) {
-        // Kullanıcı paylaşım menüsünü kapattıysa bir şey yapma; başka hatada kopyalamaya geç
-        if (e instanceof DOMException && e.name === 'AbortError') return say('iptal')
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      goster(t('paylas.kopyalandi'))
-      say('kopya')
-    } catch {
-      if (yedekKopyala(url)) {
-        goster(t('paylas.kopyalandi'))
-        say('kopya')
-      } else {
-        window.prompt(t('paylas.elle'), url)
-        say('elle')
-      }
-    }
-  }
 
   const modlar: { id: Mod; anahtar: 'mod.projeksiyon' | 'mod.simulasyon' }[] = [
     { id: 'projeksiyon', anahtar: 'mod.projeksiyon' },
@@ -92,11 +36,11 @@
       <button class="metin" onclick={() => (ceviri.dil = ceviri.dil === 'tr' ? 'en' : 'tr')} lang={ceviri.dil === 'tr' ? 'en' : 'tr'}>
         {t('dil.degistir')}
       </button>
-      <button class="paylas" onclick={paylas}>
+      <button class="paylas" onclick={() => paylas()} aria-label={t('paylas')}>
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <path d="M10 13V3M6 7l4-4 4 4M4 11v5h12v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        {t('paylas')}
+        <span class="etiket">{t('paylas')}</span>
       </button>
     </div>
   </div>
@@ -107,7 +51,7 @@
   </div>
 </header>
 <!-- Başlığın dışında: başlıktaki backdrop-filter, position: fixed çocukları ekrana değil başlığa göre yerleştirir -->
-<p class="bildirim" class:acik={bildirim} role="status">{bildirim}</p>
+<p class="bildirim" class:acik={bildirim.metin} role="status">{bildirim.metin}</p>
 
 <style>
   .ust {
@@ -116,16 +60,21 @@
     background: color-mix(in srgb, var(--zemin) 92%, transparent);
     backdrop-filter: saturate(1.4) blur(12px);
     border-bottom: 1px solid var(--cizgi);
-    padding: 0 16px 10px;
+    padding: 0 max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+    container: ust / inline-size;
   }
 
+  /* Büyük metinde (tarayıcı/sistem yazı boyutu) satır sarılır, kesilmez */
   .satir {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    height: 52px;
+    gap: 0 8px;
+    min-height: 52px;
     max-width: 1280px;
     width: 100%;
     margin: 0 auto;
@@ -143,6 +92,8 @@
 
   .araclar {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 6px;
   }
 
@@ -184,9 +135,10 @@
     padding: 0 !important;
   }
 
+  /* Büyük metinde iki mod alt alta düşer */
   .modlar {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
     max-width: 1280px;
     width: 100%;
     margin: 0 auto;
@@ -201,7 +153,7 @@
       top: 0;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 0 24px;
+      padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
       height: 64px;
     }
 
@@ -225,11 +177,14 @@
       grid-column: 3;
       grid-row: 1;
       justify-self: end;
+      flex-wrap: nowrap;
     }
   }
 
   .modlar button {
-    height: 44px;
+    min-height: 44px;
+    padding: 4px 8px;
+    line-height: 1.2;
     border: 0;
     border-radius: 9px;
     background: none;
@@ -247,6 +202,19 @@
     box-shadow: var(--golge);
   }
 
+  /* Yazı çok büyükse Paylaş yalnız simge (adı aria-label'da) */
+  @container ust (max-width: 20em) {
+    .paylas .etiket {
+      display: none;
+    }
+
+    .paylas {
+      width: 44px;
+      justify-content: center;
+      padding: 0 !important;
+    }
+  }
+
   .bildirim {
     position: fixed;
     z-index: 50;
@@ -255,7 +223,8 @@
     opacity: 0;
     transition: opacity 160ms ease;
     left: 50%;
-    bottom: 84px;
+    /* Telefonda simülasyonun alt şeridinin üstünde (AnaGorunum --alt-serit-y yazar) */
+    bottom: calc(var(--alt-serit-y, 0px) + 16px + env(safe-area-inset-bottom));
     transform: translateX(-50%);
     background: var(--murekkep);
     color: var(--zemin);

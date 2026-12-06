@@ -135,6 +135,14 @@
     width: 100%;
   }
 
+  /* Yatay telefon: harita (yaklaşık 1,7:1) arama kutusuyla birlikte tek ekrana sığsın */
+  @media (orientation: landscape) and (max-height: 600px) {
+    .harita-bolumu:not(.doldur) .harita-kap {
+      max-width: calc((100dvh - var(--ust-y) - 72px) * 1.7);
+      margin-inline: auto;
+    }
+  }
+
   .bayat-hedef {
     transition: opacity 250ms var(--ease);
   }

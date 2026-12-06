@@ -2,11 +2,16 @@
   /**
    * Ana görünüm (harita önde): harita ekranın ana yüzeyi. Telefonda harita en üstte, altında özet şeridi
    * ve sonuçlar; geniş ekranda harita solda sabit, sonuçlar sağ kenar çubuğunda.
+   *
+   * Telefonda simülasyon: kontroller sonuç şeridinin hemen altında, haritanın üstünde (kullanıcının işi sürgüler).
+   * Alttaki yapışkan şerit sonucu, üstteki şerit ekrandan çıkınca gösterir; toplam %100 değilse "100'e tamamla" ve
+   * her zaman "Paylaş" düğmesi taşır.
    */
   import { onMount } from 'svelte'
   import { slide } from 'svelte/transition'
   import { durum } from '../../lib/durum.svelte'
-  import { t } from '../../lib/i18n.svelte'
+  import { ceviri, t } from '../../lib/i18n.svelte'
+  import { paylas } from '../../lib/paylas.svelte'
   import BolgeDetay from '../components/BolgeDetay.svelte'
   import BolgeKarti from '../components/BolgeKarti.svelte'
   import CogunlukTablosu from '../components/CogunlukTablosu.svelte'
@@ -25,16 +30,35 @@
   import EvEtkileri from '../components/EvEtkileri.svelte'
 
   /** Geniş ekran (≥1024): sabit kabuk. Harita solda yerinde durur, yalnızca sağ panel kayar. */
-  let genis = $state(false)
+  // İlk çizimden doğru: simülasyon kontrolleri geniş ekranda sağ panelde, telefonda üstte; yer değiştirip kaymasın
+  let genis = $state(matchMedia('(min-width: 1024px)').matches)
   let kartHaritada = $state(true)
   let yan: HTMLElement
+  let ustSerit: HTMLElement
+  let ustSeritGorunur = $state(true)
+  let altSeritY = $state(0)
+
+  const toplamUyari = $derived(durum.mod === 'simulasyon' && Math.abs(durum.simToplam - 100) > 0.05)
+  const altSeritAcik = $derived(durum.mod === 'simulasyon' && !genis && (!ustSeritGorunur || toplamUyari))
 
   onMount(() => {
     const mq = matchMedia('(min-width: 1024px)')
     genis = mq.matches
     const f = (e: MediaQueryListEvent) => (genis = e.matches)
     mq.addEventListener('change', f)
-    return () => mq.removeEventListener('change', f)
+    // Üstteki sonuç şeridi ekranda mı (yapışkan üst çubuğun altında kalan kısım görünmüş sayılmaz)
+    const ustY = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ust-y')) || 0
+    const gozcu = new IntersectionObserver(([g]) => (ustSeritGorunur = g.isIntersecting), { rootMargin: `-${ustY}px 0px 0px 0px` })
+    gozcu.observe(ustSerit)
+    return () => {
+      mq.removeEventListener('change', f)
+      gozcu.disconnect()
+    }
+  })
+
+  // Bildirim (Ust.svelte) alt şeridin üstünde çıksın
+  $effect(() => {
+    document.documentElement.style.setProperty('--alt-serit-y', altSeritAcik ? `${altSeritY}px` : '0px')
   })
 
   // Geniş ekranda bölge seçilince ayrıntısı sağ panelin başında açılır; panel başa kaysın
@@ -47,7 +71,10 @@
 <div class="harita-once" aria-busy={durum.bayat}>
   <div class="sahne">
     {#if durum.mod === 'projeksiyon'}<SenaryoSecici />{/if}
-    <SonucSeridi damgali />
+    <div bind:this={ustSerit}><SonucSeridi damgali /></div>
+    {#if durum.mod === 'simulasyon' && !genis}
+      <div class="sahne-sim"><SimKontrolleri /></div>
+    {/if}
     <div class="sahne-harita"><HaritaBolumu baslikli={false} detayli={!genis} doldur={genis} bind:kartHaritada /></div>
   </div>
   <aside class="yan" bind:this={yan}>
@@ -59,7 +86,7 @@
         <BolgeDetay i={durum.secilenBolge} kisa baslikli={kartHaritada} />
       </div>
     {/if}
-    {#if durum.mod === 'simulasyon'}
+    {#if durum.mod === 'simulasyon' && genis}
       <div class="kutu"><SimKontrolleri /></div>
     {/if}
     <div class="kutu"><MeclisBolumu /></div>
@@ -74,11 +101,20 @@
     <div class="kutu"><TahminGecmisi /></div>
     <div class="kutu"><Varsayimlarimiz /></div>
     <div class="kutu"><Yontem /></div>
-    {#if durum.mod === 'simulasyon'}
-      <!-- Telefonda sürgüleri oynarken sonuç görünür kalsın -->
-      <div class="alt-serit" aria-hidden="true"><SonucSeridi /></div>
-    {/if}
   </aside>
+  {#if altSeritAcik}
+    <!-- Telefonda sürgüleri oynarken sonuç görünür kalsın. .harita-once'nin çocuğu: yapışkanlık bütün sayfada geçerli -->
+    <div class="alt-serit" class:ust-uste={!ustSeritGorunur && !toplamUyari} bind:clientHeight={altSeritY}>
+      {#if !ustSeritGorunur}<div aria-hidden="true"><SonucSeridi /></div>{/if}
+      <div class="alt-arac">
+        {#if toplamUyari}
+          <b class="alt-toplam">{t('sim.toplam', { t: ceviri.sayi(durum.simToplam, 1) })}</b>
+          <button class="ikincil" onclick={() => durum.simNormalize()}>{t('sim.tamamla')}</button>
+        {/if}
+        <button class="ikincil alt-paylas" onclick={() => paylas('alt')}>{t('paylas')}</button>
+      </div>
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -92,6 +128,7 @@
   .sahne {
     container: ad-kabi / inline-size;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     padding: 12px 16px 16px;
     background: var(--yuzey);
@@ -108,14 +145,85 @@
     border-bottom: 1px solid var(--cizgi);
   }
 
+  .sahne-sim {
+    padding-top: 8px;
+    border-top: 1px solid var(--cizgi);
+  }
+
   .alt-serit {
     position: sticky;
     bottom: 0;
     z-index: 12;
+    display: grid;
+    gap: 8px;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--yuzey) 94%, transparent);
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--cizgi);
+    container: alt / inline-size;
+  }
+
+  /* Büyük metinde şerit ekranın yarısını kaplamasın: en büyük iki blok yeter */
+  @container alt (max-width: 20em) {
+    .alt-serit :global(.serit li:nth-child(n + 3)) {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .alt-serit {
+      animation: alt-giris 160ms ease-out;
+    }
+  }
+
+  @keyframes alt-giris {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  /* Yalnız sonuç + Paylaş: düğme blok listesinin sağ altındaki boşluğa oturur, şerit alçak kalır */
+  .alt-serit.ust-uste {
+    grid-template-areas: 'tek';
+  }
+
+  .alt-serit.ust-uste > * {
+    grid-area: tek;
+  }
+
+  .alt-serit.ust-uste .alt-arac {
+    align-self: end;
+    justify-self: end;
+  }
+
+  .alt-serit :global(.esik-not) {
+    display: none;
+  }
+
+  .alt-arac {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .alt-toplam {
+    font-size: var(--t-13);
+    color: var(--uyari);
+  }
+
+  .alt-arac .ikincil {
+    flex: none;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: var(--r-m);
+    background: var(--yuzey);
+    font-size: var(--t-13);
+    font-weight: 650;
+  }
+
+  .alt-paylas {
+    margin-left: auto;
   }
 
   @media (min-width: 1024px) {

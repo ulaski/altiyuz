@@ -6,6 +6,7 @@
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { haritayaGit } from '../../lib/haritayaGit'
   import { belirsizBolgeler } from '../../lib/kilPayi'
 
   const ILK = 8
@@ -33,7 +34,7 @@
     <ol>
       {#each gosterilen as r (r.i)}
         <li>
-          <button type="button" onclick={() => durum.bolgeSec(r.i, 'kilpayi')}>
+          <button type="button" onclick={() => (durum.bolgeSec(r.i, 'kilpayi'), haritayaGit())}>
             <span class="ad">{r.ad}</span>
             <span class="kim">
               {#each r.partiler as p, j (p.id)}

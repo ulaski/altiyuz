@@ -5,6 +5,7 @@
    */
   import { acilinca } from '../../lib/analitik'
   import { durum } from '../../lib/durum.svelte'
+  import { haritayaGit } from '../../lib/haritayaGit'
   import { ceviri, t, type Anahtar } from '../../lib/i18n.svelte'
 
   let { i }: { i: number } = $props()
@@ -88,7 +89,7 @@
       <h5>{t('profil.benzer')}</h5>
       <ul>
         {#each benzerler as b (b.j)}
-          <li><button type="button" onclick={() => durum.bolgeSec(b.j, 'benzer')}>{b.ad}</button></li>
+          <li><button type="button" onclick={() => (durum.bolgeSec(b.j, 'benzer'), haritayaGit())}>{b.ad}</button></li>
         {/each}
       </ul>
     </div>

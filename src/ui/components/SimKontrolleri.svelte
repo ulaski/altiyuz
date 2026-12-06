@@ -5,6 +5,7 @@
    */
   import { birKez } from '../../lib/analitik'
   import { durum } from '../../lib/durum.svelte'
+  import { kaydirmaKorumasi } from '../../lib/kaydirmaKorumasi'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { ittifakGoster, partiAd, partiKisa } from '../../lib/gorunum'
 
@@ -92,6 +93,7 @@
             id="oy-{p.id}"
             class="surgu"
             type="range"
+            use:kaydirmaKorumasi
             min="0"
             max="50"
             step="0.1"
@@ -172,6 +174,7 @@
     <div class="baraj-satir">
       <input
         type="range"
+            use:kaydirmaKorumasi
         class="surgu"
         min="0"
         max="10"
@@ -194,6 +197,7 @@
     <div class="baraj-satir">
       <input
         type="range"
+            use:kaydirmaKorumasi
         class="surgu"
         min="70"
         max="95"
@@ -230,11 +234,13 @@
 <style>
   .sim {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 
   .ust {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
@@ -258,7 +264,10 @@
     border: 0;
     margin: 0;
     padding: 0;
+    /* fieldset varsayılanı min-content: büyük metinde sayfayı genişletmesin */
+    min-inline-size: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
   }
 
@@ -283,7 +292,8 @@
   /* Dar kapta iki satır: ad · kutu · ittifak, altında tam genişlik sürgü */
   .satirlar li {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 72px 124px;
+    /* Ad kısa (parti kısaltması); ittifak listesine daha çok yer, adı kesilmesin. Sütunlar her satırda aynı hizada */
+    grid-template-columns: minmax(max-content, 5.5em) auto minmax(124px, 1fr);
     grid-template-areas:
       'ad sayi ittifak'
       'surgu surgu surgu';
@@ -310,9 +320,21 @@
     grid-area: ittifak;
   }
 
+  /* Büyük metin: ittifak listesi kendi satırına iner */
+  @container ad-kabi (max-width: 16em) {
+    .satirlar li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        'ad sayi'
+        'ittifak ittifak'
+        'surgu surgu';
+      row-gap: 6px;
+    }
+  }
+
   @container ad-kabi (min-width: 560px) {
     .satirlar li {
-      grid-template-columns: minmax(84px, auto) minmax(0, 1fr) 72px 124px;
+      grid-template-columns: minmax(84px, auto) minmax(0, 1fr) auto minmax(124px, 11rem);
       grid-template-areas: 'ad surgu sayi ittifak';
       column-gap: 12px;
       padding-top: 0;
@@ -418,8 +440,9 @@
     border: 2px solid var(--murekkep);
   }
 
+  /* "29,2" büyük metinde de sığsın: genişlik yazı boyutuyla büyür */
   .sayi {
-    width: 100%;
+    width: max(72px, calc(4.5ch + 18px));
     height: 44px;
     padding: 0 8px;
     text-align: right;
@@ -491,7 +514,7 @@
 
   .baraj-satir {
     display: grid;
-    grid-template-columns: 1fr 64px;
+    grid-template-columns: minmax(0, 1fr) minmax(64px, auto);
     gap: 12px;
     align-items: center;
   }

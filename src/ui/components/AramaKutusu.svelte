@@ -116,6 +116,7 @@
     id={KIMLIK}
     type="text"
     role="combobox"
+    enterkeyhint="search"
     autocomplete="off"
     spellcheck="false"
     aria-autocomplete="list"

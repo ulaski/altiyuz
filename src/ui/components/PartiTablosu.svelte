@@ -53,53 +53,56 @@
   {:else}
     <h2 id="partiler-baslik" class="gorunmez">{t('partiler.baslik')}</h2>
   {/if}
-  <table>
-    <thead>
-      <tr>
-        <th scope="col" class="sol">{t('partiler.parti')}</th>
-        <th scope="col">{t('partiler.oy')}</th>
-        <th scope="col">{t('partiler.sandalye')}</th>
-        <th scope="col" class="aralik-baslik">{t('partiler.aralik')}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each satirlar as r (r.id)}
-        {@const p = partiHaritasi[r.id]}
-        {@const alti = r.alti}
-        <tr class:alti>
-          <th scope="row" class="sol">
-            <span class="ad"><i style:background={p?.renk}></i><span><PartiAdi id={r.id} /></span></span>
-            {#if !r.kalan}
-              <span class="ittifak">{r.ittifak ? ittifakGoster(r.ittifak.ad, true) : t('partiler.ittifaksiz')}</span>
-            {/if}
-          </th>
-          <td class="oy">{ceviri.yuzdeEtiket(r.oy, 1)}<small>{ceviri.oy(r.oySayisi, true)}</small></td>
-          <td class="sandalye">
-            <b>{r.sandalye}</b>
-            {#if alti}
-              <span class="aralik-mobil alti-not">{t('partiler.barajAlti')}</span>
-            {:else if !Number.isNaN(r.alt) && !r.kalan && r.ust > 0}
-              <span class="aralik-mobil">{Math.round(r.alt)}–{Math.round(r.ust)}</span>
-            {/if}
-            {#if karsilastir && r.fark !== 0}
-              <span class="fark" class:arti={r.fark > 0}>{r.fark > 0 ? '+' : '−'}{Math.abs(r.fark)}</span>
-            {/if}
-          </td>
-          <td class="aralik">
-            {#if alti}
-              <span class="aralik-metin">{t('partiler.barajAlti')}</span>
-            {:else if !Number.isNaN(r.alt) && !r.kalan && r.ust > 0}
-              <span class="ray" aria-hidden="true">
-                <span class="bant" style:left={x(r.alt)} style:width={`calc(${x(r.ust)} - ${x(r.alt)})`} style:background={p?.renk}></span>
-                <span class="nokta" style:left={x(r.sandalye)} style:background={p?.renk}></span>
-              </span>
-              <span class="aralik-metin">{Math.round(r.alt)}–{Math.round(r.ust)}</span>
-            {/if}
-          </td>
+  <!-- Çok büyük metinde tablo sayfayı değil kendi kutusunu yatay kaydırır -->
+  <div class="kaydir">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="sol">{t('partiler.parti')}</th>
+          <th scope="col">{t('partiler.oy')}</th>
+          <th scope="col">{t('partiler.sandalye')}</th>
+          <th scope="col" class="aralik-baslik">{t('partiler.aralik')}</th>
         </tr>
-      {/each}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {#each satirlar as r (r.id)}
+          {@const p = partiHaritasi[r.id]}
+          {@const alti = r.alti}
+          <tr class:alti>
+            <th scope="row" class="sol">
+              <span class="ad"><i style:background={p?.renk}></i><span><PartiAdi id={r.id} /></span></span>
+              {#if !r.kalan}
+                <span class="ittifak">{r.ittifak ? ittifakGoster(r.ittifak.ad, true) : t('partiler.ittifaksiz')}</span>
+              {/if}
+            </th>
+            <td class="oy">{ceviri.yuzdeEtiket(r.oy, 1)}<small>{ceviri.oy(r.oySayisi, true)}</small></td>
+            <td class="sandalye">
+              <b>{r.sandalye}</b>
+              {#if alti}
+                <span class="aralik-mobil alti-not">{t('partiler.barajAlti')}</span>
+              {:else if !Number.isNaN(r.alt) && !r.kalan && r.ust > 0}
+                <span class="aralik-mobil">{Math.round(r.alt)}–{Math.round(r.ust)}</span>
+              {/if}
+              {#if karsilastir && r.fark !== 0}
+                <span class="fark" class:arti={r.fark > 0}>{r.fark > 0 ? '+' : '−'}{Math.abs(r.fark)}</span>
+              {/if}
+            </td>
+            <td class="aralik">
+              {#if alti}
+                <span class="aralik-metin">{t('partiler.barajAlti')}</span>
+              {:else if !Number.isNaN(r.alt) && !r.kalan && r.ust > 0}
+                <span class="ray" aria-hidden="true">
+                  <span class="bant" style:left={x(r.alt)} style:width={`calc(${x(r.ust)} - ${x(r.alt)})`} style:background={p?.renk}></span>
+                  <span class="nokta" style:left={x(r.sandalye)} style:background={p?.renk}></span>
+                </span>
+                <span class="aralik-metin">{Math.round(r.alt)}–{Math.round(r.ust)}</span>
+              {/if}
+            </td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
   <p class="not">{t('partiler.not')}</p>
 </section>
 
@@ -118,6 +121,10 @@
     font-size: var(--t-12);
     color: var(--ikincil);
     line-height: 1.45;
+  }
+
+  .kaydir {
+    overflow-x: auto;
   }
 
   table {
@@ -175,10 +182,8 @@
     font-weight: 500;
     color: var(--ikincil);
     padding-left: 18px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 22ch;
+    /* Uzun ittifak adı kesilmesin, sarılsın */
+    text-wrap: balance;
   }
 
   td {

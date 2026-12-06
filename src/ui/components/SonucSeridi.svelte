@@ -74,6 +74,7 @@
 <style>
   .serit {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 6px;
     transition: opacity 250ms var(--ease);
   }
@@ -109,6 +110,7 @@
 
   .alt {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 12px;
@@ -127,8 +129,9 @@
 
   li {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 5px;
+    gap: 0 5px;
   }
 
   .renk {
@@ -150,6 +153,7 @@
 
   .fark,
   .aralik {
+    white-space: nowrap;
     font-size: var(--t-12);
     font-weight: 500;
     color: var(--ikincil);

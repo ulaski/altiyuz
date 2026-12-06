@@ -2,6 +2,9 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-06 — Telefon deneyimi (sonuca etkisi yok)
+- Arayüz değişikliği; varsayım ve sonuç değişmedi. Telefonda simülasyon kontrolleri haritanın üstüne taşındı, alttaki yapışkan şerit Paylaş ve "100'e tamamla" düğmelerini taşıyor. Sayfayı kaydırırken sürgüye değmek oy oranını artık değiştirmiyor; harita tek parmakla sayfayı kaydırıyor. Anket eğiliminin altına parti düğmeleri, büyük metin ve yatay ekran için düzenlemeler eklendi.
+
 ## 2026-12-06 — Sonuç şeridi sadeleşti (sonuca etkisi yok)
 - Projeksiyondaki damga satırı ("Seçim bugün yapılsa · … anket ortalaması · senaryo · model") ve blok yanındaki "başa baş" etiketi kaldırıldı. Varsayım değişmedi: aralıkların "seçim bugün yapılsa" anlamı (varsayım `bugun`) Varsayımlarımız bölümünde, anket tarihi ve model sürümü altbilgide yazıyor. Çoğunluk bölümünün özet cümlesi aralık 301'in iki yanındaysa "başa baş" demeye devam ediyor.
 

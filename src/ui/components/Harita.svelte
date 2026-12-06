@@ -4,12 +4,15 @@
    *
    * Yakınlaştırma (d3-zoom) sayfa kaydırmasını engellememek için "işbirlikçi" çalışır:
    * - Fare tekerleği yalnızca Ctrl/⌘ ile yakınlaştırır (dokunmatik yüzey kıstırması da bu yoldan gelir).
-   * - Dokunmatikte iki parmakla yakınlaştırılır; yakınken tek parmakla kaydırılır.
+   * - Dokunmatikte harita iki parmakla yakınlaştırılır ve kaydırılır; tek parmak her zaman sayfayı kaydırır (yakınken
+   *   de: bölge seçilince gelen otomatik yakınlaşma sayfayı kilitlemesin). Tek parmakla haritada gezinmeye çalışana bir
+   *   kez ipucu gösterilir.
    * - Düğmeler (+ / − / sıfırla) ve çift tıklama da yakınlaştırır.
    *
    * Bölge seçilince (haritadan ya da aramadan) harita bölgeye hafifçe yakınlaşır ve `kart`
    * içeriği bölgenin yanında açılır (dar ekranda haritanın altında). Dışarı tıklayınca ya da
-   * Esc'ye basınca kart kapanır, harita seçimden önceki haline döner.
+   * Esc'ye basınca kart kapanır, harita seçimden önceki haline döner. Kapatma tıklamayla (click) olur, dokunup
+   * sayfayı kaydırmak seçimi kapatmaz.
    */
   import { geoMercator, geoPath, type GeoPath } from 'd3-geo'
   import { select } from 'd3-selection'
@@ -126,15 +129,15 @@
   const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches
   const sure = (ms: number) => (azHareket() ? 0 : ms)
 
-  function ipucuGoster() {
+  function ipucuGoster(tur: 'teker' | 'dokunma' = 'teker') {
     try {
-      if (sessionStorage.getItem('altiyuz-teker-ipucu')) return
-      sessionStorage.setItem('altiyuz-teker-ipucu', '1')
+      if (sessionStorage.getItem(`altiyuz-${tur}-ipucu`)) return
+      sessionStorage.setItem(`altiyuz-${tur}-ipucu`, '1')
     } catch {
       /* depolama kapalı */
     }
     const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)
-    ipucu = t('harita.ipucuTeker', { tus: mac ? '⌘' : 'Ctrl' })
+    ipucu = tur === 'dokunma' ? t('harita.ipucuDokunma') : t('harita.ipucuTeker', { tus: mac ? '⌘' : 'Ctrl' })
     clearTimeout(ipucuZaman)
     ipucuZaman = setTimeout(() => (ipucu = ''), 2600)
   }
@@ -153,7 +156,11 @@
           ipucuGoster()
           return false
         }
-        if (e.type === 'touchstart') return (e as TouchEvent).touches.length > 1 || donusum.k > 1.02
+        if (e.type === 'touchstart') {
+          if ((e as TouchEvent).touches.length > 1) return true
+          if (donusum.k > 1.02) ipucuGoster('dokunma')
+          return false
+        }
         if (e.type === 'mousedown') return (e as MouseEvent).button === 0 && donusum.k > 1.02
         return !(e as MouseEvent).button
       })
@@ -165,7 +172,7 @@
     // Harita alanının dışına tıklanınca seçimi kapat
     // Olayın yolu tıklama anında saptanır: arama listesindeki öğe seçimden sonra DOM'dan kalksa da
     // (Svelte güncellemesi dinleyiciler arasında çalışır) harita alanının içinde sayılır.
-    const disari = (e: PointerEvent) => {
+    const disari = (e: MouseEvent) => {
       if (secili === null) return
       if (e.composedPath().some((n) => n instanceof Element && n.hasAttribute('data-harita-alani'))) return
       onsec?.(null)
@@ -173,12 +180,13 @@
     const esc = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && secili !== null) onsec?.(null)
     }
-    document.addEventListener('pointerdown', disari)
+    // Yakalama evresinde: başka bir bölge seçen düğme (kıl payı listesi gibi) yeni seçimi bundan sonra yapar
+    document.addEventListener('click', disari, true)
     window.addEventListener('keydown', esc)
     return () => {
       select(svg).on('.zoom', null)
       clearTimeout(ipucuZaman)
-      document.removeEventListener('pointerdown', disari)
+      document.removeEventListener('click', disari, true)
       window.removeEventListener('keydown', esc)
     }
   })
@@ -191,9 +199,9 @@
     ])
   })
 
-  // Yakın değilken sayfa dikey kaydırılabilsin; yakınken tüm hareket haritaya
+  // Tek parmakla sayfa dikey kayar (yakınken de); kıstırma ve iki parmakla kaydırma haritaya kalır
   $effect(() => {
-    if (svg) svg.style.touchAction = yakin ? 'none' : 'pan-y'
+    if (svg) svg.style.touchAction = 'pan-y'
   })
 
   // Seçim değişince bölgeye yakınlaş; seçim kalkınca önceki görünüme dön

@@ -151,6 +151,9 @@
   }
 
   /** İmlecin altındaki (en yakın) sandalye */
+  /** Dokunmatikte basılan nokta: bırakınca az oynadıysa dokunma sayılır */
+  let dokunus: { x: number; y: number } | null = null
+
   function enYakin(e: PointerEvent): number | null {
     const m = svg.getScreenCTM()
     if (!m) return null
@@ -214,8 +217,16 @@
       if (e.pointerType === 'mouse') vurgula(null)
     }}
     onpointerdown={(e) => {
-      if (e.pointerType !== 'mouse' && bolgeler.length) vurgula(enYakin(e))
+      if (e.pointerType !== 'mouse') dokunus = { x: e.clientX, y: e.clientY }
     }}
+    onpointerup={(e) => {
+      // Dokunmatikte ipucu dokunup bırakınca açılır; kaydırmak için konan parmak açmaz (tarayıcı kaydırmaya
+      // geçince pointercancel gelir)
+      if (e.pointerType !== 'mouse' && dokunus && Math.hypot(e.clientX - dokunus.x, e.clientY - dokunus.y) < 10 && bolgeler.length)
+        vurgula(enYakin(e))
+      dokunus = null
+    }}
+    onpointercancel={() => (dokunus = null)}
   >
     {#each sira as j, i (i)}
       {@const k = konumlar[j]}

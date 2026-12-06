@@ -594,4 +594,11 @@
   .govde b {
     font-weight: 650;
   }
+
+  @media (pointer: coarse) {
+    .lejant button,
+    .tablo summary {
+      min-height: 44px;
+    }
+  }
 </style>

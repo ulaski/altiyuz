@@ -7,7 +7,7 @@ colors:
   yuzey-2: "#efefea"
   murekkep: "#16181d"
   ikincil: "#575c66"
-  soluk: "#6b707a"
+  soluk: "#656a74"
   cizgi: "#e3e3dd"
   cizgi-guclu: "#c8c8c0"
   odak: "#2f5bd3"
@@ -202,7 +202,7 @@ Kâğıt tonunda nötrler ve tek bir mürekkep; tüm kromatik renk partilere ayr
 - **Beyaz Yüzey** (`yuzey`): Paneller, harita sahnesi, kartlar, girdiler, seçili mod parçası.
 - **Taş Yüzey** (`yuzey-2`): Hover zemini, mod seçicinin rayı, arama listesinde etkin satır.
 - **İkincil Gri** (`ikincil`): Açıklamalar, tablo başlıkları, fark değerleri, pasif düğme metni.
-- **Soluk Gri** (`soluk`): Yer tutucu metin, barajın altındaki partinin sandalye sayısı, OSM atfı, devre dışı denetimler.
+- **Soluk Gri** (`soluk`): Yer tutucu metin, barajın altındaki partinin sandalye sayısı, OSM atfı, devre dışı denetimler. Açık temada `yuzey-2` üzerinde de küçük metin için yeterli (4,7:1).
 - **İnce Çizgi** (`cizgi`): Satır ayırıcıları, bölüm sınırları, boş çubuk ve sürgü rayı.
 - **Güçlü Çizgi** (`cizgi-guclu`): Girdi kenarları, tablo başlık alt çizgisi, kart kenarı, kapalı anahtar, kaydırma çubuğu.
 - Koyu tema karşılıkları (`*-koyu`) aynı rolleri taşır; seçili mod parçası koyu temada ayrı bir ton alır (`secili-koyu`).
@@ -255,7 +255,11 @@ Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), 
 ## Layout
 
 Harita önde düzen (`AnaGorunum`):
-- **Telefon (< 1024 px):** Tek sütun. Üstte beyaz harita sahnesi (projeksiyonda senaryo seçici, sonuç şeridi, arama, harita), altında sonuç kutuları 20 px × 16 px iç boşlukla ve aralarında ince çizgiyle dizilir. Simülasyon modunda sonuç şeridi alttan yapışkan, %94 yüzey + 10 px bulanıklıkla tekrar görünür (sürgüleri oynarken sonuç gözden kaybolmasın diye).
+- **Telefon (< 1024 px):** Tek sütun. Üstte beyaz harita sahnesi (projeksiyonda senaryo seçici, sonuç şeridi, arama, harita), altında sonuç kutuları 20 px × 16 px iç boşlukla ve aralarında ince çizgiyle dizilir. Simülasyon modunda kontroller sonuç şeridinin hemen altında, haritanın üstündedir (kullanıcının işi sürgüler). Alttan yapışkan şerit (%94 yüzey + 10 px bulanıklık, 160 ms aşağıdan kayarak) üstteki sonuç şeridi ekrandan çıkınca sonucu tekrar gösterir; Paylaş düğmesi blok listesinin sağ altına oturur. Toplam %100 değilse şerit sonuç görünürken de açılır ve uyarıyla "100'e tamamla" düğmesini taşır. Şeridin yüksekliği `--alt-serit-y` olarak yazılır; bildirim balonu onun üstünde çıkar. Kıl payı ve benzer bölgeler listesinden seçilen bölge için sayfa haritaya kayar.
+- **Kenar boşluğu:** İçerik ve üst çubuk `max(16px, env(safe-area-inset-*))` (≥ 720 px'te 24 px); yatay telefonda çentiğe girmez, alt şerit `safe-area-inset-bottom` kadar yükselir.
+- **Büyük metin:** Tarayıcı ya da sistem yazı boyutu %200'e çıkınca sayfa yatay kaymaz: üst çubuk sarılır, Paylaş yalnız simgeye düşer (adı `aria-label`'da), iki mod alt alta iner, simülasyon satırında ittifak listesi kendi satırına geçer, sayı kutusu yazıyla büyür, alt şerit en büyük iki bloğu gösterir, parti tablosu kendi kutusunda kayar.
+- **Yatay telefon:** Harita, arama kutusuyla birlikte tek ekrana sığacak kadar daralır.
+- **Tablet (768 px):** Tek sütun; meclis grafiği en fazla 520 px.
 - **Geniş ekran (≥ 1024 px), sabit kabuk:** Sayfa kaymaz. İki pano `minmax(0, 1fr) 440px`, yükseklik `100dvh − --ust-y`.
   - Sol pano (harita sahnesi) yerinde durur. Senaryo seçici ve sonuç şeridi üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
   - Sağ panel kendi içinde kayar (`overflow-y: auto`, `overscroll-behavior: contain`, `position: relative`; görünmez başlıklar taşmasın diye).
@@ -297,8 +301,9 @@ Taş yüzey rayında 3 px iç boşluk, iki eşit parça ("Altıyüz Projeksiyonu
 
 ### Inputs / Fields
 - **Arama kutusu (`AramaKutusu`):** 44 px, beyaz yüzey, güçlü çizgi kenar, solda büyüteç SVG'si, sağda 44 px temizle düğmesi; en fazla 320 px. Odakta kenar mürekkep olur ve odak mavisinin %30'u kadar 3 px parıltı çıkar. Öneri listesi 6 px aşağıda, `--golge` ile, 160 ms aşağı kayarak açılır; eşleşen harfler 750 ağırlıkla (vurgu rengi yok), satırlar en az 44 px.
-- **Sürgü:** 44 px dokunma alanı, 6 px ray partinin rengiyle dolar (`--renk` / `--dolu`), topuz beyaz ve 2 px mürekkep kenarlı. Sürgünün dolgusu partiye aittir, topuzu arayüze.
-- **Sayı kutusu ve açılır liste:** 44 px, 6 px köşe, güçlü çizgi kenar; açılır listenin oku ikincil gri SVG.
+- **Sürgü:** 44 px dokunma alanı, 6 px ray partinin rengiyle dolar (`--renk` / `--dolu`), topuz beyaz ve 2 px mürekkep kenarlı. Sürgünün dolgusu partiye aittir, topuzu arayüze. Dokunmatikte parmak sürgünün üstünden başlayıp sayfayı kaydırırsa değer dokunuştan önceki haline döner (`kaydirmaKorumasi`); dokunup bırakmak ve yatay sürüklemek değeri değiştirir.
+- **Simülasyon satırı:** Dar kapta ad · sayı kutusu · ittifak listesi, altında tam genişlik sürgü. Ad sütunu kısaltma kadar, ittifak listesi kalan yeri alır ("İYİ–Zafer–Anahtar" kesilmez); sütunlar satırlar arasında hizalıdır. Sayı kutusu en az 72 px, büyük metinde `4,5ch` ile büyür.
+- **Sayı kutusu ve açılır liste:** 44 px, 6 px köşe, güçlü çizgi kenar; açılır listenin oku ikincil gri SVG. Dokunmatikte (`pointer: coarse`) metin girişleri ve açılır listeler en az 16 px yazıyla çizilir: iOS odaklanınca sayfayı büyütmesin.
 - **Anahtar:** 44 × 26 px; kapalıyken güçlü çizgi, açıkken mürekkep.
 - **Parti ekle:** Sürgü listesinin altında en fazla 280 px açılır liste ("+ Parti ekle", tam ad ve kısaltma). Eklenen parti Diğer'in hemen üstüne gelir; adının yanında 32 px'lik ikincil gri × düğmesi onu çıkarır (oy Diğer'e döner). Listede eklenecek parti kalmayınca gizlenir.
 
@@ -309,9 +314,9 @@ Taş yüzey rayında 3 px iç boşluk, iki eşit parça ("Altıyüz Projeksiyonu
 
 ### Harita (`Harita`, imza bileşen)
 87 bölgelik SVG; bölgeler tahminde (bütün simülasyonlarda bölge oyunun ortancası) önde olan partinin rengiyle boyanır, ikinci partiyle fark azaldıkça soldurulur (fark 0'da %28, 10 puan ve üstünde tam doygunluk), sınırlar 0,9 px zemin rengiyle çizilir. Hover %82 opaklık, seçili bölge 2,4 px mürekkep çerçeveyle ve 420 ms'lik "çizilme" animasyonuyla vurgulanır.
-- **İşbirlikçi yakınlaştırma:** Fare tekerleği yalnızca Ctrl/⌘ ile yakınlaştırır (dokunmatik yüzey kıstırması da bu yoldan gelir); dokunmatikte iki parmakla yakınlaştırılır, yakınken tek parmakla kaydırılır. Ctrl/⌘ olmadan tekerlek çevrilirse sayfa kayar ve oturumda bir kez mürekkep bir ipucu balonu tuşu söyler (2,6 sn). + / − / sıfırla düğmeleri ve çift tıklama da yakınlaştırır.
+- **İşbirlikçi yakınlaştırma:** Fare tekerleği yalnızca Ctrl/⌘ ile yakınlaştırır (dokunmatik yüzey kıstırması da bu yoldan gelir); dokunmatikte harita iki parmakla kaydırılır ve yakınlaştırılır; tek parmak her zaman sayfayı kaydırır (`touch-action: pan-y`). Yakınken tek parmakla kaydırmaya çalışılırsa oturumda bir kez "iki parmakla" ipucu çıkar. Ctrl/⌘ olmadan tekerlek çevrilirse sayfa kayar ve oturumda bir kez mürekkep bir ipucu balonu tuşu söyler (2,6 sn). + / − / sıfırla düğmeleri ve çift tıklama da yakınlaştırır.
 - **Seçim:** Haritadan ya da aramadan seçilen bölgeye harita hafifçe yakınlaşır (bölge ekranın yaklaşık üçte biri, 1,6–6 kat, 650 ms), yanında sandalye noktalı bölge kartı (`BolgeKarti`) açılır. Kart önce bölgenin üstüne ya da altına konur; ölçülen yüksekliği ikisine de sığmıyorsa bölgenin yanına geçer ve haritanın içine sıkıştırılır (en fazla harita yüksekliği, gerekirse kendi içinde kayar).
-- **Geri dönüş:** Dışarı tıklamak ya da Esc kartı kapatır ve haritayı seçimden önceki dönüşüme geri götürür.
+- **Geri dönüş:** Dışarı tıklamak ya da dokunmak (kaydırmak değil) ya da Esc kartı kapatır ve haritayı seçimden önceki dönüşüme geri götürür.
 - **Lejant:** Önde olunan her parti için soldan sağa koyulaşan renk ölçeği, ad ve `--t-13` ikincil "59 bölgede önde · 242 sandalye": bölge sayısı renkten, sandalye uzlaşı meclisinden (ikisi karışmasın diye ikisi birden yazılır).
 - **Atıf:** Haritanın altında `--t-12` soluk gri "© OpenStreetMap katkıda bulunanlar" (ODbL gereği zorunlu).
 
@@ -341,7 +346,7 @@ Yalnız projeksiyon modunda, harita sahnesinin en üstünde, sonuç şeridinin �
 **The Tek Meclis Rule.** Sayfadaki bütün sandalye sayıları (şerit, meclis, parti tablosu, çoğunluk tablosundaki blok sayısı, bölge kartı noktaları ve bölge tablosundaki "Sandalye" sütunu) aynı uzlaşı meclisinden okunur (bütün simülasyonların ortancaları, 600'e tamamlanmış; bölge sandalyeleri ortalamalara en yakın tamsayılar); toplamı her zaman 600'dür ve hiçbir yerde başka bir sayı yazmaz. Aralıklar ve bölge oyu ortancası tüm simülasyonlardan gelir; olasılık yüzdesi gösterilmez.
 
 Koltuklar uzlaşı meclisinin bölge dağılımını taşır (`koltukBolgeleri`); parti içinde aynı bölgenin koltukları yan yana durur.
-- Fareyle üstüne gelince ya da dokununca mürekkep zeminli bir ipucu açılır: "TİP · İstanbul III · Bu bölgeden 1 vekil · partinin toplamı 6".
+- Fareyle üstüne gelince ya da dokununca (dokunup 10 px'ten az kaydırınca; kaydırma ipucu açmaz) mürekkep zeminli bir ipucu açılır: "TİP · İstanbul III · Bu bölgeden 1 vekil · partinin toplamı 6".
 - Aynı parti ve bölgenin koltukları dolu kalır, diğerleri %18 opaklığa iner.
 - Bölge haritada 2,6 px mürekkep çizgiyle vurgulanır; varsa İstanbul ekinde de.
 
@@ -356,7 +361,7 @@ Parti tablosunun Oy sütununda yüzdenin altında `--t-12` ikincil tahmini oy sa
 
 ### Anket bölümleri (`AnketEgilimi`, `SonAnketler`, `EvEtkileri`)
 Sağ panelde kıl payı bölgelerin altında; `anketler.json` gelmezse hiç görünmezler (projeksiyonu bekletmez).
-- **Eğilim:** Yapısal kırılmadan bugüne günlük ortalama, iki panelde ortak zaman ekseniyle: üstte en az bir gün %15'i geçen büyük partiler (dar aralık, sol altta eksen kırığı işareti), altta öbürleri 0'dan ve %7 baraj ikincil gri kesikli (eksende kalın "7"). Bir puan iki panelde aynı yükseklikte (24 birim), eğimler karşılaştırılabilir. Parti başına 2 px çizgi, sağ uçta panel içinde çakışmayı önleyen kısa ad + değer etiketi, gerekirse kılavuz çizgi. Etiketler odak düğmesidir (`role=button`, `aria-pressed`, klavyeyle de): seçilen partinin %90 bandı (±1,645 SD, %16 opak) ve ham anketleri görünür, panelin dışına düşen anket kenarda küçük okla; diğerleri %18 opaklığa iner. İmleç iki panelde dikey mürekkep çizgi ve o günün tüm değerlerini büyükten küçüğe sıralayan yüzey ipucu açar. Yazılar `--olcek` ile ekranda sabit boyutta kalır.
+- **Eğilim:** Yapısal kırılmadan bugüne günlük ortalama, iki panelde ortak zaman ekseniyle: üstte en az bir gün %15'i geçen büyük partiler (dar aralık, sol altta eksen kırığı işareti), altta öbürleri 0'dan ve %7 baraj ikincil gri kesikli (eksende kalın "7"). Bir puan iki panelde aynı yükseklikte (24 birim), eğimler karşılaştırılabilir. Parti başına 2 px çizgi, sağ uçta panel içinde çakışmayı önleyen kısa ad + değer etiketi, gerekirse kılavuz çizgi. Etiketler odak düğmesidir (`role=button`, `aria-pressed`, klavyeyle de); sağ uçtaki etiketler sık dizildiği için grafiğin altında aynı işi yapan hap düğmeler de vardır (32 px, dokunmatikte 44 px, renk noktası + kısa ad): seçilen partinin %90 bandı (±1,645 SD, %16 opak) ve ham anketleri görünür, panelin dışına düşen anket kenarda küçük okla; diğerleri %18 opaklığa iner. İmleç iki panelde dikey mürekkep çizgi ve o günün tüm değerlerini büyükten küçüğe sıralayan yüzey ipucu açar. Yazılar `--olcek` ile ekranda sabit boyutta kalır.
 - **Son anketler:** İlk 8 anket, "Tümünü göster" ile hepsi. Şirket adı yayına ya da anketin kaynak sayfasına bağlanır (yalnızca http/https), altında tarih ve örneklem. Sütunlar ortalamada en yüksek altı parti; satırın önde gideni kalın mürekkep, diğerleri ikincil gri.
 - **Ev etkileri:** Kapalı `details`. İşaretli değerler gerçek eksi (−) ile; |x| ≥ 2 kalın, |x| < 0,5 ikincil gri. Yön rengi yok. 2023 puanı olmayan şirketin ağırlığı gri ve yıldızlı. Dar ekranda tablo yatay kayar, şirket sütunu yapışkan.
 
