@@ -12,8 +12,8 @@ Modelin her sürümü: ne değişti, neden ve sonuca etkisi. Etki, aynı anket o
 
 **Etki** (2026-12-06 anket ortalamasıyla):
 
-- A (YENİ ve İYİ ayrı): Cumhur İttifakı 307 → 308, YENİ 172 → 171
-- B (YENİ ve İYİ birlikte): Cumhur İttifakı 306 → 307, Emek ve Özgürlük İttifakı 71 → 70
+- A (YENİ ve İYİ ayrı): YENİ 172 → 173, Emek ve Özgürlük İttifakı 71 → 70
+- B (YENİ ve İYİ birlikte): Millet İttifakı 205 → 206, Emek ve Özgürlük İttifakı 71 → 70
 
 ## v2.1: Zafer'in kazancı kendi coğrafyasına yöneliyor (2026-12-06)
 
