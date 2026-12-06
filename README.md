@@ -2,7 +2,7 @@
 
 TBMM milletvekili genel seçimi için sandalye projeksiyonu ve simülatörü. Ulusal anket ortalamasını 87 seçim bölgesine indirir, seçim kanunundaki kurallarla (bölge bazında D'Hondt, %7 ülke barajı, ittifak kuralı, yurt dışı oylarının dağıtımı) 600 sandalyeye çevirir ve sonucun belirsizliğini Monte Carlo ile hesaplar.
 
-Statik bir web uygulamasıdır: bütün hesap tarayıcıda yapılır, sunucu yoktur. Henüz yayında değil; Cloudflare'de yayınlanacak.
+Statik bir web uygulamasıdır: bütün hesap tarayıcıda yapılır, sunucu yoktur. Henüz yayında değil; Cloudflare'de yayınlanacak (bkz. [Yayın](#yayın)).
 
 ## Ne yapar
 
@@ -102,6 +102,14 @@ Her yeni anket ortalamasıyla resmî tahminin özeti `public/data/gecmis.json`'a
 ### Anket güncellemesi
 
 `.github/workflows/anketler.yml` günde iki kez (06:00 ve 18:00 TSİ) çalışır. Anket listesi değiştiyse testleri çalıştırır, sonucu `anket-guncelleme` dalına yazar ve bir PR açar. PR açıklamasında yeni anketler, ortalamadaki farklar ve gözden geçirilmesi gereken durumlar (kaybolan anket, 1 puandan büyük oynama, bilinmeyen şirket) listelenir. Birleştirme elle yapılır. Tek tek anketlerin düzeltilmesi ya da dışlanması `data/anketler/elle.json` ile yapılır.
+
+### Yayın
+
+Site Cloudflare Workers'ta statik dosya olarak durur (`wrangler.jsonc`, sunucu kodu yok). Cloudflare'in GitHub bağlantısı main'e her push'ta `npm run build` ve `npx wrangler deploy` çalıştırır; öbür dallar (anket PR'ları dahil) için ayrı bir önizleme adresi açılır, PR birleştirilmeden önce sonuç tarayıcıda görülebilir. Node sürümü `.node-version`'da.
+
+- `public/_headers`: güvenlik başlıkları (CSP) ve önbellek kuralları. Satır içi tema betiğinin CSP özeti derlemede kendiliğinden yazılır (`vite.config.ts`).
+- Ziyaretçi sayımı çerezsiz: Umami (analitik.geribesleme.com, yalnız üretim derlemesinde ve yalnız `site.json`'daki adreste sayar; sorgu dizesi kaydedilmez) ve Cloudflare Web Analytics. Olay olarak yalnız "Paylaş" ve mod değişimi sayılır.
+- `public/404.html`: bilinmeyen adresler için.
 
 ## Paylaşım linki
 

@@ -83,7 +83,7 @@
       <button class="metin" onclick={() => (ceviri.dil = ceviri.dil === 'tr' ? 'en' : 'tr')} lang={ceviri.dil === 'tr' ? 'en' : 'tr'}>
         {t('dil.degistir')}
       </button>
-      <button class="paylas" onclick={paylas}>
+      <button class="paylas" onclick={paylas} data-umami-event="paylas" data-umami-event-mod={durum.mod}>
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
           <path d="M10 13V3M6 7l4-4 4 4M4 11v5h12v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -93,7 +93,7 @@
   </div>
   <div class="modlar" role="group" aria-label="Mod">
     {#each modlar as m (m.id)}
-      <button aria-pressed={durum.mod === m.id} onclick={() => (durum.mod = m.id)}>{t(m.anahtar)}</button>
+      <button aria-pressed={durum.mod === m.id} onclick={() => (durum.mod = m.id)} data-umami-event="mod" data-umami-event-mod={m.id}>{t(m.anahtar)}</button>
     {/each}
   </div>
 </header>

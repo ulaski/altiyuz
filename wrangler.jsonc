@@ -1,0 +1,16 @@
+// Cloudflare Workers yapılandırması: yalnız statik dosyalar (sunucu kodu yok).
+// Cloudflare'in Git bağlantısı main'e her push'ta `npm run build` ve `npx wrangler deploy` çalıştırır;
+// öbür dallar (anket PR'ları) için `npx wrangler versions upload` ile önizleme adresi açılır.
+{
+  "name": "altiyuz",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Bilinmeyen adresler public/404.html'i 404 koduyla gösterir
+    "not_found_handling": "404-page"
+  },
+  // Özel alan adı (altiyuz.app) yayın öncesi denetimden sonra eklenecek:
+  // "routes": [{ "pattern": "altiyuz.app", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true
+}
