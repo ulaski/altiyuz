@@ -32,7 +32,7 @@ Başarı: Kullanıcı "kim kaç sandalye alır, hangi ittifak çoğunluğa ne ka
 Mevcut Türk seçim simülatörleri oyları ya her ile düz dağıtıyor ya da yalnızca haritayı boyuyor. Altıyüz'ün farkları:
 - 2018→2023 verisiyle geriye dönük test edilerek seçilmiş bir yöntem (geçiş modeli); bölge tabanında yalnızca geri testte işe yarayan düzeltmeler (2024 yerel meclis oyu yalnızca DEM için) kullanılır.
 - 2023 sonucunu 87/87 bölgede ve 600/600 sandalyede birebir yeniden üreten bir motor.
-- Tek sayı yerine olası aralık, ama tutarlı tek bir meclis: sayfadaki bütün sandalye sayıları aynı temsilî simülasyondan gelir, toplam her zaman 600.
+- Tek sayı yerine olası aralık, ama tutarlı tek bir meclis: sayfadaki bütün sandalye sayıları aynı uzlaşı meclisinden gelir (bütün simülasyonların ortancaları, toplamı 600'e tamamlanmış), toplam her zaman 600.
 - Şirket isabetine göre ağırlıklı, ev etkisi düzeltilmiş anket ortalaması; günde iki kez güncellenir.
 
 ## Operating Context
@@ -46,7 +46,7 @@ Mevcut Türk seçim simülatörleri oyları ya her ile düz dağıtıyor ya da y
 - 87 seçim bölgesi, 600 sandalye, bölge bazında D'Hondt. %7 baraj: ittifak yalnızca barajda sayılır, sandalye partinin kendi oyuyla dağıtılır (7393 sayılı Kanun).
 - Yurt dışı oyları 298 sayılı Kanun md. 94/B'ye göre eklenir: her bölgenin geçerli oyu aynı oranda artırılır, ek oy partilere yurt dışı oydaki payları oranında bölünür.
 - Girdi yurt içi oy payıdır, çünkü anketler yurt içi örneklemle yapılır.
-- Çıktılar: temsilî simülasyonun parti ve ittifak sandalyeleri ve %90 olası aralıkları; ittifakların 301 (salt çoğunluk), 360 (referandum) ve 400 (anayasa değişikliği) eşiklerine uzaklığı; bölge bazında tahmini oy (ortanca ve aralık), sandalye, D'Hondt tablosu, kıl payı bölgeler; anket eğilimi ve şirket ev etkileri.
+- Çıktılar: uzlaşı meclisinin parti ve ittifak sandalyeleri ve %90 olası aralıkları; ittifakların 301 (salt çoğunluk), 360 (referandum) ve 400 (anayasa değişikliği) eşiklerine uzaklığı; bölge bazında tahmini oy (ortanca ve aralık), sandalye, D'Hondt tablosu, kıl payı bölgeler; anket eğilimi ve şirket ev etkileri.
 - Olasılık yüzdesi (çoğunluk, baraj, birincilik olasılığı) arayüzde gösterilmez; motor hesaplar, testlerde kullanılır. Sebep: kullanıcıya gösterilen sayılar zaten tahmindir; "%54 ihtimal" gibi ifadeler kafa karıştırıyor (kullanıcı kararı).
 - İttifak senaryoları (`varsayimlar.json` → `senaryolar`): A, YENİ ve İYİ ayrı (varsayılan); B, YENİ ve İYİ birlikte. CHP iki senaryoda da Cumhur İttifakı'nda. İttifak yalnızca barajı etkiler, partilerin oyunu değiştirmez. Ortak liste modellenmez.
 - Model sürümlüdür: her yeni anket ortalamasıyla tahminin özeti kaydedilir ve sonradan değiştirilmez; varsayım ya da yöntem değişince ne değiştiği, neden ve etkisiyle yeni sürüm (v1, v2…) yayımlanır. Arayüzde tahminin zaman çizelgesi ve sürüm notları gösterilir. Geçmiş geriye dönük doldurulmaz.

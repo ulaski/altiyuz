@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { dhondt } from './dhondt'
 import { histogramYuzdelik, simuleEt, sapmaUygula } from './montecarlo'
 import { hesapla, hedefDizisi } from './projeksiyon'
 import { blokOzeti, kosulluOzet, partiOzetleri } from './ozet'
@@ -52,47 +51,52 @@ describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karş�
     }
   })
 
-  it('tipik turun bölge sandalyeleri o turun parti toplamlarını verir', () => {
+  it('uzlaşı meclisi: bölge satırları kontenjanı, sütunlar parti sayılarını, toplam 600 verir', () => {
     const K = mc.partiler.length
-    const I = mc.tipikBolgeSandalye.length / K
+    const I = mc.uzlasiBolgeSandalye.length / K
     expect(I).toBe(87)
+    expect(mc.uzlasiSandalye.reduce((a, v) => a + v, 0)).toBe(600)
+    for (let i = 0; i < I; i++) {
+      let t = 0
+      for (let k = 0; k < K; k++) t += mc.uzlasiBolgeSandalye[i * K + k]
+      expect(t).toBe(taban.sandalye[i])
+    }
     for (let k = 0; k < K; k++) {
       let t = 0
-      for (let i = 0; i < I; i++) t += mc.tipikBolgeSandalye[i * K + k]
-      expect(t).toBe(mc.sandalye[mc.tipikTur * K + k])
+      for (let i = 0; i < I; i++) t += mc.uzlasiBolgeSandalye[i * K + k]
+      expect(t).toBe(mc.uzlasiSandalye[k])
     }
   })
 
-  it('tipik turun bölge oyları D\'Hondt ile o turun bölge sandalyelerini verir', () => {
-    const K = mc.partiler.length
-    for (let i = 0; i < taban.I; i++) {
-      const oy = Array.from({ length: K }, (_, k) => (mc.tipikGecti[k] ? mc.tipikBolgeOy[i * K + k] : 0))
-      expect(dhondt(oy, taban.sandalye[i])).toEqual(Array.from(mc.tipikBolgeSandalye.slice(i * K, (i + 1) * K)))
+  it('uzlaşı meclisi: her bölge hücresi ortalama sandalyenin tabanı ya da tavanı; hiç kazanılmamış hücre boş', () => {
+    for (let n = 0; n < mc.uzlasiBolgeSandalye.length; n++) {
+      const m = mc.bolgeOrtSandalye[n]
+      const x = mc.uzlasiBolgeSandalye[n]
+      expect(Math.abs(x - m)).toBeLessThan(1)
+      if (m === 0) expect(x).toBe(0)
     }
-    const G = mc.tipikToplamOy.reduce((a, v) => a + v, 0)
-    mc.tipikToplamOy.forEach((v, k) => expect(v / G).toBeCloseTo(mc.toplamPay[mc.tipikTur * K + k], 5))
-    expect(mc.tipikKatilim).toBeGreaterThan(0.85)
-    expect(mc.tipikKatilim).toBeLessThan(0.93)
   })
 
-  it('tipik tur çoğunluk desenine uyar: yarıdan fazla turda sandalye alan parti orada da sandalye alır', () => {
+  it('uzlaşı meclisi çoğunluk desenine uyar: turların yarısından azında sandalye alan parti 0', () => {
     const K = mc.partiler.length
     mc.partiler.forEach((id, k) => {
       let girdi = 0
       for (let s = 0; s < mc.tur; s++) if (mc.sandalye[s * K + k] > 0) girdi++
-      expect(mc.sandalye[mc.tipikTur * K + k] > 0).toBe(girdi >= mc.tur / 2)
+      if (girdi < mc.tur * 0.45) expect(mc.uzlasiSandalye[k], id).toBe(0)
+      if (girdi > mc.tur * 0.55) expect(mc.uzlasiSandalye[k], id).toBeGreaterThan(0)
     })
   })
 
-  it('tipik turda her parti 90% aralığının içinde, büyük partiler ortancaya yakın', () => {
+  it('uzlaşı meclisinde her parti %90 aralığının içinde ve ortancasına yakın', () => {
     const K = mc.partiler.length
     mc.partiler.forEach((id, k) => {
-      const v = mc.sandalye[mc.tipikTur * K + k]
+      const v = mc.uzlasiSandalye[k]
       const d = oz[id].sandalye
       expect(v).toBeGreaterThanOrEqual(Math.floor(d.alt))
       expect(v).toBeLessThanOrEqual(Math.ceil(d.ust))
-      if (d.medyan >= 50) expect(Math.abs(v - d.medyan)).toBeLessThanOrEqual(Math.max(8, d.medyan * 0.04))
+      expect(Math.abs(v - d.medyan), id).toBeLessThanOrEqual(Math.max(4, d.medyan * 0.03))
     })
+    void K
   })
 
   it('AKP medyanı ve aralığı raporla uyumlu', () => {
@@ -142,15 +146,15 @@ describe('Monte Carlo — 2026 senaryosu', () => {
     expect(Array.from(a.sandalye)).toEqual(Array.from(b.sandalye))
   })
 
-  it('bölge oy payı aralığı: alt ≤ ortanca ≤ üst, ortanca merkez senaryoya yakın, tipik tur çoğunlukla aralıkta', () => {
+  it('bölge oy payı aralığı: alt ≤ ortanca ≤ üst, ortanca merkez senaryoya yakın, ortancaların toplamı ≈ 1', () => {
     const mc = simuleEt(senaryo, taban, { tur: 1500 })
     const det = hesapla(senaryo, taban)
     const K = mc.partiler.length
-    let icinde = 0
-    let n = 0
     for (let i = 0; i < taban.I; i++) {
       let top = 0
-      for (let k = 0; k < K; k++) top += mc.tipikBolgeOy[i * K + k]
+      for (let k = 0; k < K; k++) top += mc.bolgePayOrtanca[i * K + k]
+      // Arayüz ortancaları bölgede 1'e ölçekler (durum.aktifOylar); ölçek küçük kalmalı
+      expect(Math.abs(top - 1)).toBeLessThan(0.08)
       for (const id of ['akp', 'yep', 'dem', 'chp']) {
         const k = mc.partiler.indexOf(id)
         const j = i * K + k
@@ -158,14 +162,57 @@ describe('Monte Carlo — 2026 senaryosu', () => {
         expect(mc.bolgePayOrtanca[j]).toBeLessThanOrEqual(mc.bolgePayUst[j])
         const merkez = det.bolgeOy[j] / det.bolgeOy.slice(i * K, (i + 1) * K).reduce((a, v) => a + v, 0)
         expect(Math.abs(mc.bolgePayOrtanca[j] - merkez)).toBeLessThan(0.02 + 0.1 * merkez)
-        const t = mc.tipikBolgeOy[j] / top
-        if (t >= mc.bolgePayAlt[j] && t <= mc.bolgePayUst[j]) icinde++
-        n++
       }
     }
-    // %90 aralık: tipik turun bölge payları kabaca %90'ında aralıkta
-    expect(icinde / n).toBeGreaterThan(0.8)
   })
+
+  it('CHP–YENİ: toplam ve oran ayrı şoklanır; oranın logit yayılımı anketlerdeki oynaklığa yakın', () => {
+    const mc = simuleEt(senaryo, taban, { tur: 3000 })
+    const K = mc.partiler.length
+    const c = mc.partiler.indexOf('chp')
+    const y = mc.partiler.indexOf('yep')
+    const oran = Array.from({ length: mc.tur }, (_, s) => {
+      const r = mc.toplamPay[s * K + c] / (mc.toplamPay[s * K + c] + mc.toplamPay[s * K + y])
+      return Math.log(r / (1 - r))
+    })
+    const top = Array.from({ length: mc.tur }, (_, s) => mc.toplamPay[s * K + c] + mc.toplamPay[s * K + y])
+    const sd = (v: number[]) => {
+      const m = v.reduce((a, x) => a + x, 0) / v.length
+      return Math.sqrt(v.reduce((a, x) => a + (x - m) ** 2, 0) / v.length)
+    }
+    // 15 Ekim'den beri 19 ankette CHP/(CHP+YENİ) logit SD ≈ 0,61; model σ = 0,45 + anket ortalaması belirsizliği
+    expect(sd(oran)).toBeGreaterThan(0.4)
+    expect(sd(oran)).toBeLessThan(0.8)
+    // Toplam (CHP + YENİ) oran şokundan etkilenmez: göreli yayılımı oranınkinden çok küçük
+    expect(sd(top) / (top.reduce((a, x) => a + x, 0) / top.length)).toBeLessThan(0.15)
+  })
+
+  it('uzlaşı meclisi tohumdan tohuma kararlı ve ortancalara yakın', () => {
+    const K = varsayimlar.partiler.length
+    const gruplar = senaryo.ittifaklar
+      .map((it) => it.partiler.map((id) => varsayimlar.partiler.findIndex((p) => p.id === id)).filter((k) => k >= 0))
+      .filter((g) => g.length > 1)
+    const ortanca = (v: number[]) => v.slice().sort((a, b) => a - b)[Math.floor(v.length / 2)]
+    const goruldu: number[][] = []
+    for (const tohum of [11, 12, 13]) {
+      const mc = simuleEt(senaryo, taban, { tur: 3000, tohum })
+      goruldu.push(Array.from(mc.uzlasiSandalye))
+      for (let k = 0; k < K; k++) {
+        const o = ortanca(Array.from({ length: mc.tur }, (_, r) => mc.sandalye[r * K + k]))
+        expect(Math.abs(mc.uzlasiSandalye[k] - o), `${mc.partiler[k]} (tohum ${tohum})`).toBeLessThanOrEqual(o < 20 ? 3 : 6)
+      }
+      for (const g of gruplar) {
+        const o = ortanca(Array.from({ length: mc.tur }, (_, r) => g.reduce((a, k) => a + mc.sandalye[r * K + k], 0)))
+        const u = g.reduce((a, k) => a + mc.uzlasiSandalye[k], 0)
+        expect(Math.abs(u - o), `blok (tohum ${tohum})`).toBeLessThanOrEqual(3)
+      }
+    }
+    // Üç tohumda parti sayıları en çok 3 sandalye oynar (temsilî turda 15–19 oynuyordu)
+    for (let k = 0; k < K; k++) {
+      const v = goruldu.map((g) => g[k])
+      expect(Math.max(...v) - Math.min(...v), varsayimlar.partiler[k].id).toBeLessThanOrEqual(3)
+    }
+  }, 60_000)
 
   it('anket ortalamasının belirsizliği ulusal dağılımı genişletir', () => {
     const sd = (mc: ReturnType<typeof simuleEt>, id: string) => {

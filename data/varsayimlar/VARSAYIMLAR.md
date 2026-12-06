@@ -76,19 +76,19 @@ Her parti 87 bölgede kendi listesiyle girer; küçük partilerin adayları büy
 
 <a id="yeni-chp"></a>
 
-YENİ ile CHP, CHP'nin 2023 coğrafyasını paylaşır. CHP'de kalan oy yaşlı ve eğitim düzeyi düşük bölgelerde görece daha güçlüdür.
+YENİ ile CHP, CHP'nin 2023 coğrafyasını paylaşır. CHP'de kalan oy ülkeye düz dağılır (batıda %6 civarı); yaşlı ve eğitim düzeyi düşük bölgelerde biraz daha güçlüdür. İki partinin toplamı ile aralarındaki oran ayrı ayrı belirsizdir.
 
-**Neden:** YENİ Parti, CHP'den ayrılan kadrolarla kuruldu; iki partinin seçmeni büyük ölçüde 2023 CHP seçmeni. Bölgesel eğilim tek anket şirketinin yaş ve eğitim kırılımından, yarım güçle alınır.
+**Neden:** YENİ Parti, CHP'den ayrılan kadrolarla kuruldu; iki partinin seçmeni büyük ölçüde 2023 CHP seçmeni. Geçmiş bölünmelerde ayrılan partiler ana partiden daha düz dağıldı. Yaş ve eğitim eğilimi tek anket şirketinin, partinin kurulduğu hafta alınmış kırılımından, çeyrek güçle alınır. Anketlerde ikisinin toplamı kararlı, ama CHP'nin bu toplamdaki payı %6 ile %34 arasında oynuyor; model bu oynaklığı ayrı bir belirsizlik olarak hesaba katar.
 
-**Değişirse:** Çoğunluğu en çok bu oran belirliyor: CHP'nin oyu YENİ'den 1 puan artarsa Cumhur yaklaşık 10 sandalye kazanır; 1 puan azalırsa 6, 2 puan azalırsa 12 sandalye kaybeder. Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.
+**Değişirse:** Çoğunluğu en çok bu oran belirliyor: CHP'nin oyu YENİ'den 1 puan artarsa Cumhur yaklaşık 10 sandalye kazanır; 1 puan azalırsa 6, 2 puan azalırsa 12 sandalye kaybeder. Oran belirsizliği yüzünden CHP'nin olası aralığı geniş (bugün 2–48 sandalye). Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.
 
 ### Anahtar Parti'nin coğrafyası
 
 <a id="anahtar"></a>
 
-Anahtar Parti'nin oyu yarı yarıya ülkeye eşit dağılır ve İYİ, Zafer ve MHP'nin 2023 coğrafyasını izler; genç nüfusu fazla bölgelerde görece güçlüdür.
+Anahtar Parti'nin oyu yarı yarıya ülkeye eşit dağılır ve İYİ, Zafer ve MHP'nin 2023 coğrafyasını izler; genç nüfusu fazla bölgelerde görece güçlüdür. Eşit dağılan yarı, DEM'in güçlü olduğu bölgelerde o oranda küçülür.
 
-**Neden:** 2023'te seçime girmediği için kendi sonucu yok. Anketler seçmeninin büyük kısmının bu partilerden geldiğini ve genç seçmende güçlü olduğunu gösteriyor.
+**Neden:** 2023'te seçime girmediği için kendi sonucu yok. Anketler seçmeninin büyük kısmının bu partilerden geldiğini ve genç seçmende güçlü olduğunu gösteriyor. Milliyetçi bir partinin DEM'in %60 aldığı Hakkâri ya da Batman'da ülke ortalaması kadar oy alması beklenmez.
 
 **Değişirse:** Toplam sandalyesini değil, sandalyelerin hangi bölgelerden geldiğini etkiler.
 
@@ -108,7 +108,7 @@ DEM'in bölgesel tabanı, 2024 yerel seçimindeki meclis oyuna doğru %30 eğili
 
 2023'te bazı bölgelerde aday göstermeyen partilere (TİP 33 bölgede, Zafer 12 doğu ilinde) orada da oy verilir.
 
-**Neden:** Aday çıkarmamak orada seçmeni olmadığı anlamına gelmez; oy, benzer bölgelerdeki oranlardan ve 2024 yerel seçiminden tahmin edilir.
+**Neden:** Aday çıkarmamak orada seçmeni olmadığı anlamına gelmez; oy, benzer bölgelerdeki oranlardan ve 2024 yerel seçiminden tahmin edilir. TİP'in payı önce 2023 YSP oyundan alınır, ama YSP, DEM'in 2024 yerel seçimindeki oyunun altına düşürülmez; sığmayan kısım CHP'den gelir. Aynı mantıkla İYİ'nin 2023'te liste vermediği 9 ilde (Adıyaman, Bartın, Batman, Çorum, Düzce, Erzincan, Hakkâri, Rize, Van) CHP listesine giden İYİ oyu, 2018 oranıyla İYİ'ye geri verilir.
 
 **Değişirse:** Küçük: birkaç bölgede 1–2 sandalyelik denge (ör. DEM ile TİP arasında).
 

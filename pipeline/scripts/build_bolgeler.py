@@ -133,6 +133,33 @@ def parse_bolge_tablosu(text: str) -> dict:
     return out
 
 
+# ilçe CSV'sinin parti kolonları → taban partileri (kalan: diger)
+ILCE_KOLON = {'akp': 'akp', 'chp': 'chp', 'mhp': 'mhp', 'iyi': 'iyip', 'ysp': 'ysp', 'yrp': 'yrefah',
+              'zafer': 'zafer', 'tip': 'tip', 'bbp': 'bbp', 'memleket': 'memleket'}
+
+
+def sinir_degisiklikleri(kayitlar: list) -> list:
+    """YSK 2026/109 sınır değişiklikleri: taşınan ilçenin 2023 yurt içi oyu (ilçe CSV'sindeki paylar × geçerli oy)
+    ve seçmeni. 2023 alanları değişmez (2023'ü yeniden üretme testi); motor gelecek seçimde taşır. Gelecek seçimin
+    seçmen tahmini (secmen_tahmin_2028.csv) Güdül'ü zaten 3. bölgede sayar (secmen-verisi-raporu.md §5)."""
+    satirlar = {(norm(r['sehir']), norm(r['ilce'])): r for r in oku_csv(CSV)}
+    byid = {k['id']: k for k in kayitlar}
+    out = []
+    for d in _TANIM.get('degisiklik2026', []):
+        r = satirlar[(d['il'], norm(d['ilce']))]
+        gecerli = float(r['gecerli_oy_sayisi_2023'])
+        secmen = float(r['secmen_sayisi_2023'])
+        oy = [round(float(r[ILCE_KOLON[p]] or 0) / 100 * gecerli) if p in ILCE_KOLON else 0 for p in PARTILER]
+        oy[PARTILER.index('diger')] = round(gecerli) - sum(oy)
+        assert oy[-1] >= 0, oy
+        kaynak, hedef = byid[f"{d['il']}{d['eski']}"], byid[f"{d['il']}{d['yeni']}"]
+        out.append({'ilce': d['ilce'], 'kaynak': kaynak['id'], 'hedef': hedef['id'], 'oy': oy,
+                    'secmen2023': round(secmen), 'kullanan2023': round(secmen * float(r['katilim_orani_2023']) / 100),
+                    'belge': d['kaynak']})
+        print(f"Sınır değişikliği: {d['ilce']} {kaynak['ad']} → {hedef['ad']} ({round(gecerli)} geçerli oy)")
+    return out
+
+
 def chp_iyi_orani_2018() -> dict:
     """İl bazında 2018 CHP oyunun CHP + İYİ toplamına oranı (ilçe CSV'sinden)."""
     chp, iyi = {}, {}
@@ -278,6 +305,17 @@ def main() -> None:
             ortak.append(f"{k['ad']} ({k['ortakListeChpOrani']:.2f})")
     print('CHP-İYİ ortak liste bölgeleri:', ', '.join(ortak))
     assert len(ortak) == 7, ortak
+    # Tersi: İYİ'nin liste vermediği 9 il (YSK 2023/643; 5'inde İYİ il başkanı CHP listesinde 2. sıradaydı).
+    # CHP listesinin oyunun İYİ'ye ait sayılacak kısmı = 2018 İYİ / (CHP + İYİ).
+    i_iyi = PARTILER.index('iyi')
+    ters = []
+    for k in kayitlar:
+        if k['oy'][i_iyi] / sum(k['oy']) < 0.005:
+            k['ortakListeIyiOrani'] = round(1 - oran18[k['il']], 4)
+            ters.append(f"{k['ad']} ({k['ortakListeIyiOrani']:.2f})")
+    print('İYİ adaylarının CHP listesinde olduğu bölgeler:', ', '.join(ters))
+    assert {k['id'] for k in kayitlar if 'ortakListeIyiOrani' in k} == {
+        'adiyaman', 'bartin', 'batman', 'corum', 'duzce', 'erzincan', 'hakkari', 'rize', 'van'}, ters
 
     # Bölge profili (2025), benzer bölgeler, gizli oy tahmini (2023 profili; TİP ve Zafer)
     prof = PROFIL.oku()
@@ -315,6 +353,8 @@ def main() -> None:
         print(f'Gizli {p} (profil modeli, {len(v)} bölge):',
               ', '.join(f"{i} {100 * x:.1f}" for i, x in sorted(v.items(), key=lambda t: -t[1])[:6]), '…')
 
+    sinir = sinir_degisiklikleri(kayitlar)
+
     degisen = [f"{k['ad']} {k['sandalye2023']}→{k['sandalye']}" for k in kayitlar if k['sandalye'] != k['sandalye2023']]
     print('Sandalyesi değişen bölgeler:', ', '.join(degisen))
 
@@ -322,7 +362,9 @@ def main() -> None:
         'aciklama': '2023 milletvekili genel seçimi tabanı (YSK 2023/1255) ve bir sonraki seçimin parametreleri. '
                     'bolgeler[].oy yurt içi geçerli oylardır. Yurt dışı oyları 298 md. 94/B uyarınca her bölgeye '
                     'geçerli oyuyla orantılı eklenir ve partilere yurt dışı paylarıyla bölünür. sandalye: YSK 2026/109; '
-                    'sandalye2023: 2023 seçimi. secmen: seçim tarihi için kayıtlı seçmen tahmini.',
+                    'sandalye2023: 2023 seçimi. secmen: seçim tarihi için kayıtlı seçmen tahmini (2026 sınırlarıyla). '
+                    'sinirDegisiklikleri: YSK 2026/109 ile bölge değiştiren ilçelerin 2023 oyu ve seçmeni; '
+                    'bolgeler[] 2023 sınırlarındadır, motor gelecek seçimde taşır.',
         'secim': {
             'tarih': SECIM_TARIHI.isoformat(),
             'sandalyeKaynagi': 'YSK 2026/109 (ADNKS 31.12.2025)',
@@ -330,6 +372,7 @@ def main() -> None:
         'partiler': PARTILER,
         'nuts1': {k: ad for k, (ad, _) in NUTS1.items()},
         'bolgeler': kayitlar,
+        'sinirDegisiklikleri': sinir,
         'profil': {
             'yil': 2025,
             'kaynak': 'TÜİK ADNKS ve Ulusal Eğitim İstatistikleri (MEDAS), SGK, YÖK, Sanayi ve Teknoloji Bak. SEGE-2022',

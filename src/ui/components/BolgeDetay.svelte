@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
-   * Seçili seçim bölgesinin ayrıntısı. Oy ve sandalye meclis grafiğindeki simülasyondan (D'Hondt tablosuyla
-   * aynı sayılar), oya göre sıralı. "Tahmin" bütün simülasyonlardaki bölge oyunun ortancası ve %80 aralığı;
-   * "ort." ortalama sandalye. Altında seçmen, katılım, D'Hondt hesabı
+   * Seçili seçim bölgesinin ayrıntısı. Oy: bütün simülasyonlarda bölge oy payının ortancası (D'Hondt tablosuyla
+   * aynı sayılar), oya göre sıralı; "Aralık" aynı payın %90 olası aralığı. Sandalye meclis grafiğindeki uzlaşı
+   * meclisinden, "ort." bütün simülasyonların ortalama sandalyesi. Altında seçmen, katılım, D'Hondt hesabı
    * ve bölge profili.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
@@ -18,8 +18,8 @@
   /** Beklenen (merkez senaryo) bölge katılımı */
   const katilim = $derived(durum.aktifMerkez?.katilim[i] ?? NaN)
 
-  /** Meclis grafiğindeki simülasyonun bu bölgedeki oyları (yurt dışı payı dahil) */
-  const temsiliOy = $derived.by(() => {
+  /** Bu bölgedeki oylar (yurt dışı payı dahil; bkz. durum.aktifOylar) */
+  const bolgeOylar = $derived.by(() => {
     const o = durum.aktifOylar
     if (!o) return null
     const K = o.partiler.length
@@ -32,23 +32,23 @@
   const satirlar = $derived.by(() => {
     const oz = durum.aktif
     const m = durum.aktifMerkez
-    const temsili = durum.aktifBolgeSandalye
+    const uzlasi = durum.aktifBolgeSandalye
     if (!m) return []
-    const Kt = temsili?.partiler.length ?? 0
+    const Kt = uzlasi?.partiler.length ?? 0
     const K = m.partiler.length
     return m.partiler
       .map((id, k) => {
         const kk = oz ? oz.mc.partiler.indexOf(id) : -1
         const Km = oz ? oz.mc.partiler.length : 0
-        const kt = temsili ? temsili.partiler.indexOf(id) : -1
-        const ko = temsiliOy ? temsiliOy.partiler.indexOf(id) : -1
-        const oy = ko >= 0 ? temsiliOy!.satir[ko] : NaN
+        const kt = uzlasi ? uzlasi.partiler.indexOf(id) : -1
+        const ko = bolgeOylar ? bolgeOylar.partiler.indexOf(id) : -1
+        const oy = ko >= 0 ? bolgeOylar!.satir[ko] : NaN
         return {
           id,
-          pay: ko >= 0 ? oy / temsiliOy!.toplam : m.bolgePay[i * K + k],
+          pay: ko >= 0 ? oy / bolgeOylar!.toplam : m.bolgePay[i * K + k],
           oy,
-          // Meclis grafiğindeki temsilî simülasyonun bu bölgedeki sandalyesi
-          vekil: kt >= 0 ? temsili!.v[i * Kt + kt] : 0,
+          // Meclis grafiğindeki uzlaşı meclisinin bu bölgedeki sandalyesi
+          vekil: kt >= 0 ? uzlasi!.v[i * Kt + kt] : 0,
           beklenen: oz && kk >= 0 ? oz.mc.bolgeOrtSandalye[i * Km + kk] : m.bolgeSandalye[i * K + k],
           ortanca: oz && kk >= 0 ? oz.mc.bolgePayOrtanca[i * Km + kk] : NaN,
           alt: oz && kk >= 0 ? oz.mc.bolgePayAlt[i * Km + kk] : NaN,
@@ -59,7 +59,7 @@
       .sort((a, b) => b.pay - a.pay || b.vekil - a.vekil)
   })
 
-  /** %80 aralık: %10'un altındaki paylarda bir ondalık */
+  /** %90 aralık: %10'un altındaki paylarda bir ondalık */
   const aralik = (alt: number, ust: number) => {
     const b = ust < 0.1 ? 1 : 0
     return `${ceviri.yuzdeEtiket(alt, b)}–${ceviri.yuzde(ust, b)}`
@@ -80,7 +80,7 @@
       <tr>
         <th scope="col"><span class="gorunmez">{t('partiler.parti')}</span></th>
         <th scope="col">{t('bolge.oy')}</th>
-        <th scope="col">{t('bolge.tahmin')}</th>
+        <th scope="col">{t('bolge.aralik')}</th>
         <th scope="col">{t('bolge.vekil')}</th>
       </tr>
     </thead>
@@ -95,9 +95,7 @@
             {#if !Number.isNaN(s.oy)}<small>{ceviri.oy(s.oy, true)}</small>{/if}
           </td>
           <td>
-            {#if Number.isNaN(s.ortanca)}–{:else}
-              {ceviri.yuzdeEtiket(s.ortanca, 1)}<small>{aralik(s.alt, s.ust)}</small>
-            {/if}
+            {#if Number.isNaN(s.alt)}–{:else}{aralik(s.alt, s.ust)}{/if}
           </td>
           <td class="guclu">
             {s.vekil}

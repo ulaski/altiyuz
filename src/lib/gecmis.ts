@@ -104,7 +104,8 @@ const sirasi = (surumler: Surum[], id: string) => surumler.findIndex((s) => s.id
 /** Bir senaryonun Monte Carlo sonucundan kayıt özeti (uygulamadaki şerit ve tablolarla aynı sayılar) */
 export function senaryoOzeti(mc: MCSonucu, ittifaklar: IttifakTanimi[]): GecmisSenaryo {
   const K = mc.partiler.length
-  const tipik = (id: string) => mc.sandalye[mc.tipikTur * K + mc.partiler.indexOf(id)] ?? 0
+  // Gösterilen sayı: uzlaşı meclisi (v2'den önce temsilî tur)
+  const goster = (id: string) => mc.uzlasiSandalye[mc.partiler.indexOf(id)] ?? 0
   const po = partiOzetleri(mc)
   const dolu = ittifaklar.filter((i) => i.partiler.length > 0)
   const ittifakli = new Set(dolu.flatMap((i) => i.partiler))
@@ -114,7 +115,7 @@ export function senaryoOzeti(mc: MCSonucu, ittifaklar: IttifakTanimi[]): GecmisS
       id,
       ad,
       partiler: [...partiler],
-      s: partiler.reduce((a, p) => a + tipik(p), 0),
+      s: partiler.reduce((a, p) => a + goster(p), 0),
       ortanca: Math.round(d.medyan),
       alt: Math.round(d.alt),
       ust: Math.round(d.ust),
@@ -128,7 +129,7 @@ export function senaryoOzeti(mc: MCSonucu, ittifaklar: IttifakTanimi[]): GecmisS
     .sort((a, b) => b.s - a.s || b.ortanca - a.ortanca)
   const partiler = po.map((p) => ({
     id: p.id,
-    s: tipik(p.id),
+    s: goster(p.id),
     ortanca: Math.round(p.sandalye.medyan),
     alt: Math.round(p.sandalye.alt),
     ust: Math.round(p.sandalye.ust),
@@ -165,7 +166,7 @@ export function gecmisiDogrula(d: GecmisDosyasi, surumler: Surum[] = SURUMLER): 
     if (!Object.keys(k.senaryolar).length) hata.push(`${ad}: senaryo yok`)
     for (const [id, s] of Object.entries(k.senaryolar)) {
       const toplam = s.partiler.reduce((a, p) => a + p.s, 0)
-      if (toplam !== 600) hata.push(`${ad}/${id}: temsilî tur toplamı ${toplam}, 600 olmalı`)
+      if (toplam !== 600) hata.push(`${ad}/${id}: gösterilen sandalye toplamı ${toplam}, 600 olmalı`)
     }
   })
   return hata
@@ -213,7 +214,7 @@ export function surumlerMd(surumler: Surum[], kayitlar: GecmisKaydi[], senaryoAd
   const s: string[] = ['# Model sürümleri', '']
   s.push('<!-- Bu dosya data/surumler/surumler.json ve public/data/gecmis.json dosyalarından `npm run gecmis:kaydet` ile üretilir. Elle düzenlemeyin. -->', '')
   s.push(
-    'Modelin her sürümü: ne değişti, neden ve sonuca etkisi. Etki, aynı anket ortalamasıyla önceki sürümün ve yeni sürümün temsilî simülasyonları karşılaştırılarak hesaplanır. Varsayım değişikliklerinin ayrıntısı: [DEGISIKLIKLER.md](../varsayimlar/DEGISIKLIKLER.md).',
+    'Modelin her sürümü: ne değişti, neden ve sonuca etkisi. Etki, aynı anket ortalamasıyla önceki sürümün ve yeni sürümün gösterilen sandalyeleri karşılaştırılarak hesaplanır (v2 ve sonrasında uzlaşı meclisi, v1 içinde temsilî simülasyon). Varsayım değişikliklerinin ayrıntısı: [DEGISIKLIKLER.md](../varsayimlar/DEGISIKLIKLER.md).',
     '',
   )
   for (const sr of [...surumler].reverse()) {

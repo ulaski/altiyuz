@@ -121,19 +121,23 @@ describe('2026 senaryosu (varsayimlar.json + 5 Aralık anket ortalaması)', () =
   it('YEP, CHP-İYİ ortak listesi olan illerde de anlamlı oy alır (taban temizliği)', () => {
     for (const id of ['aksaray', 'yozgat', 'mus']) {
       const i = veri.bolgeler.findIndex((b) => b.id === id)
-      // CHP'nin bu illerdeki 2023 oyu (YSK kesin sonuçlarında 0) İYİ listesinden ayrıştırılmasa YEP ~%0 kalırdı
-      expect(s.bolgePay[i * K + k('yep')], id).toBeGreaterThan(0.04)
+      // CHP'nin bu illerdeki 2023 oyu (YSK kesin sonuçlarında 0) İYİ listesinden ayrıştırılmasa YEP ~%0 kalırdı.
+      // η = −1 (v2): CHP'nin zayıf olduğu bu illerde kalan CHP payı büyük, YEP %3–5
+      expect(s.bolgePay[i * K + k('yep')], id).toBeGreaterThan(0.03)
     }
   })
 
   it('YEP / (YEP + CHP) oranı bölgeden bölgeye eğilse de ulusal orana yakın kalır', () => {
     const oran = s.yurticiPay[k('yep')] / (s.yurticiPay[k('yep')] + s.yurticiPay[k('chp')])
-    // CHP'nin eğimi (η) ve demografik çarpanı oranı bölgeye göre eğer; akış da ikisini farklı etkiler. Sapma sınırlı kalmalı
+    // CHP'nin eğimi (η = −1) ve demografik çarpanı oranı bölgeye göre eğer; akış da ikisini farklı etkiler. En çok
+    // CHP'nin 2023'te zayıf olduğu Kürt illerinde eğilir (Hakkâri ≈ 0,58, ülke ≈ 0,81); sapma yine sınırlı kalmalı
     for (let i = 0; i < taban.I; i++) {
       const y = s.bolgePay[i * K + k('yep')]
       const c = s.bolgePay[i * K + k('chp')]
-      if (y + c > 0.05) expect(y / (y + c)).toBeGreaterThan(oran - 0.1)
+      if (y + c > 0.05) expect(y / (y + c), veri.bolgeler[i].ad).toBeGreaterThan(oran - 0.3)
     }
+    // Kalan CHP oyu düz dağılır ama hiçbir bölgede ülke payının çok üstüne çıkmaz
+    for (let i = 0; i < taban.I; i++) expect(s.bolgePay[i * K + k('chp')]).toBeLessThan(1.5 * s.yurticiPay[k('chp')])
   })
 
   it('yurt dışında güçlü AKP\'nin toplam payı yurt içinden yüksektir', () => {

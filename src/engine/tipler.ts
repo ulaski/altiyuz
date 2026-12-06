@@ -12,7 +12,14 @@ export type TabanKurali =
    * `egim` (η): partinin kaynaktaki payının kaynağın bölge gücüne göre eğimi; φ_i ∝ ((q_i + 0,02) / (B + 0,02))^η.
    * Negatif η, kaynağın zayıf olduğu yerlerde daha büyük pay demektir (ayrılan partiler genelde daha düz dağılır).
    */
-  | { tur: 'bolunme'; kaynak: TabanParti; egim?: number; demografi?: DemografiEgilimi }
+  | {
+      tur: 'bolunme'
+      kaynak: TabanParti
+      egim?: number
+      /** Monte Carlo'da η ~ N(egim; egimSd); verilmezse MC_PARAMETRELERI.sigmaBolunmeEgimi */
+      egimSd?: number
+      demografi?: DemografiEgilimi
+    }
   /**
    * 2023'te olmayan parti: `duz` kadar her yere eşit, kalanı donör partilerin 2023 profili ve `yerelDonorler`
    * ile 2024 yerel meclis profili (2024 parti kimliğiyle; bölge payı / ülke ortalaması).
@@ -23,6 +30,11 @@ export type TabanKurali =
       donorler: Partial<Record<TabanParti, number>>
       yerelDonorler?: Record<string, number>
       demografi?: DemografiEgilimi
+      /**
+       * Düz bileşen bu 2023 partisinin bölge payı oranında küçülür: duz × (1 − q). Ör. 'ysp': milliyetçi bir yeni
+       * parti DEM'in %60 aldığı bölgede ülke ortalaması kadar düz oy almaz.
+       */
+      duzHaric?: TabanParti
     }
   /** Hiçbir partiye atanmamış 2023 oyları. */
   | { tur: 'kalan' }
@@ -113,6 +125,12 @@ export interface GirmedigiBolgeKurali {
    */
   tasma?: TabanParti[]
   tasmaTavan?: number
+  /**
+   * Kaynak partilerin bölgede düşemeyeceği taban: bu partinin 2024 yerel meclis payı (bolgeler.json `yerel2024`
+   * anahtarı) × bölge oyu, 2023 kaynak oyunu aşmamak üzere. Ör. TİP'in gizli oyu alındıktan sonra YSP, DEM'in
+   * 2024 meclis payının altına inmez; sığmayan kısım `tasma` partilerinden alınır.
+   */
+  kaynakTabani?: string
 }
 
 export interface IttifakTanimi {

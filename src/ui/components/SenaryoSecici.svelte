@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Projeksiyonun ittifak senaryosu seçicisi (varsayimlar.json `senaryolar`). Her senaryonun Monte Carlo'su
-   * ayrı çalışır; seçim sayfadaki bütün sonuçları o senaryonun temsilî turuna çevirir.
+   * ayrı çalışır; seçim sayfadaki bütün sonuçları o senaryonun uzlaşı meclisine çevirir.
    */
   import { durum, SENARYOLAR } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'

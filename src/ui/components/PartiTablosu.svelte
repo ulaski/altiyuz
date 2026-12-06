@@ -27,7 +27,7 @@
           oy: m.yurticiPay[k],
           // Beklenen ülke geneli oy (yurt içi + yurt dışı), merkez senaryo
           oySayisi: m.toplamOy[k],
-          // Kalın sayı meclis grafiğiyle aynı temsilî turdan (toplam 600); MC gelmeden önce merkez senaryo
+          // Kalın sayı meclis grafiğiyle aynı uzlaşı meclisinden (toplam 600); MC gelmeden önce merkez senaryo
           sandalye: s[id] ?? 0,
           alt: po?.sandalye.alt ?? NaN,
           ust: po?.sandalye.ust ?? NaN,

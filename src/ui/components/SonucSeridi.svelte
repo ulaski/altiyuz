@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Sonuç şeridi: 600 sandalyelik yığılmış çubuk, 301 çizgisi ve blok toplamları.
-   * Toplamlar tipik simülasyondandır (her zaman 600); yanında %90 olası aralık. Çoğunluk alt çizgisi yalnızca
+   * Toplamlar uzlaşı meclisindendir (her zaman 600); yanında %90 olası aralık. Çoğunluk alt çizgisi yalnızca
    * aralığın tamamı 301'in üstündeyse çizilir; aralığı 301'in iki yanına uzanan bloğun yanına "başa baş" yazılır.
    * Simülasyonda projeksiyona göre fark gösterilir. `damgali`: tarih, senaryo ve "seçim bugün yapılsa" satırı.
    */

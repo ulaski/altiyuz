@@ -32,13 +32,14 @@
       "taban": {
         "tur": "bolunme",
         "kaynak": "chp",
-        "egim": -0.4,
+        "egim": -1,
+        "egimSd": 0.5,
         "demografi": {
           "kirilim": "chp_yep",
-          "guc": 0.5
+          "guc": 0.25
         }
       },
-      "$not": "CHP'de kalan oy: 2023 CHP tabanının YENİ Parti'ye geçmeyen kısmı. Eğim −0,4: ayrılan partiler ana partiden daha düz dağılır, kalan CHP oyu CHP'nin güçlü olduğu yerlerde orantıdan az, zayıf olduğu yerlerde fazladır (İYİ, Zafer, Memleket geçmişinden; docs/arastirma/demografik-model-raporu.md). Yaş ve eğitim çarpanı yarım güçle (Özdemir kırılımı, demografi.chp_yep)."
+      "$not": "CHP'de kalan oy: 2023 CHP tabanının YENİ Parti'ye geçmeyen kısmı. Eğim −1 (v2; v1'de −0,4): ayrılan partiler ana partiden daha düz dağılır, kalan CHP oyu CHP'nin güçlü olduğu yerlerde orantıdan az, zayıf olduğu yerlerde fazladır (İYİ ≈ −0,45, Memleket ≈ −0,3, Zafer ≈ −1; docs/arastirma/demografik-model-raporu.md). Model incelemesi İzmir il anketi ve demografik model raporuna dayanarak −1'i önerdi; belirsizlik büyük olduğu için Monte Carlo'da σ 0,5. Yaş ve eğitim çarpanı çeyrek güçle (v2; v1'de yarım): Özdemir kırılımı partinin kurulduğu hafta alınmış tek tablo, genç Kürt nüfusunu CHP'ye yazıyordu."
     },
     {
       "id": "dem",
@@ -104,8 +105,10 @@
         "demografi": {
           "kirilim": "anahtar_yas",
           "guc": 0.5
-        }
-      }
+        },
+        "duzHaric": "ysp"
+      },
+      "$not": "Düz bileşen (her yere eşit pay) v2'den beri bölgenin 2023 YSP payı oranında küçülür: milliyetçi bir partinin DEM'in %60 aldığı Hakkâri, Diyarbakır, Batman'da ülke ortalaması kadar oy alması beklenmez (v1'de bu illerde %2 civarındaydı; 2023'te Batman'da MHP + İYİ + Zafer toplamı ≈ %1,4)."
     },
     {
       "id": "yrp",
@@ -295,13 +298,14 @@
         "ysp"
       ],
       "tavan": 0.65,
-      "$not": "2023'te TİP 33 bölgede (Ankara I, İzmir I, Aydın, Kocaeli, doğu illeri…) ittifak ortağı YSP lehine aday göstermedi. Gizli TİP oyu iki tahminin ortalaması: (a) 2023 tahmini = NUTS-1 TİP/CHP oranı ile bölge profili modelinin ortalaması; (b) 2024 yerel meclis oyu × ρ24 (TİP'in her iki seçimde de girdiği 54 bölgede 2023 oyu / 2024 meclis oyu ≈ 3,8). Doğrulama (birini-dışarıda-bırak, 54 bölge): oy ağırlıklı hata 0,74 → 0,67 puan, korelasyon 0,64 → 0,87 (docs/arastirma/scripts-model/yerel2024_cv.py). Önce YSP oyundan alınır (en fazla %65'i; TİP'in girdiği batı bölgelerinde TİP/(TİP+YSP) 0,43–0,63), sığmayan kısım CHP'den (en fazla %10'u): TİP'e yakın seçmenin bir kısmı 2023'te TİP'in girmediği bölgede CHP'ye oy verdi.",
+      "$not": "2023'te TİP 33 bölgede (Ankara I, İzmir I, Aydın, Kocaeli, doğu illeri…) ittifak ortağı YSP lehine aday göstermedi. Gizli TİP oyu iki tahminin ortalaması: (a) 2023 tahmini = NUTS-1 TİP/CHP oranı ile bölge profili modelinin ortalaması; (b) 2024 yerel meclis oyu × ρ24 (TİP'in her iki seçimde de girdiği 54 bölgede 2023 oyu / 2024 meclis oyu ≈ 3,8). Doğrulama (birini-dışarıda-bırak, 54 bölge): oy ağırlıklı hata 0,74 → 0,67 puan, korelasyon 0,64 → 0,87 (docs/arastirma/scripts-model/yerel2024_cv.py). Önce YSP oyundan alınır (en fazla %65'i; TİP'in girdiği batı bölgelerinde TİP/(TİP+YSP) 0,43–0,63), sığmayan kısım CHP'den (en fazla %10'u): TİP'e yakın seçmenin bir kısmı 2023'te TİP'in girmediği bölgede CHP'ye oy verdi. Taban (v2): TİP payı alındıktan sonra YSP, DEM'in 2024 meclis payının altına inmez (Kocaeli'de 2,0 yerine 2,7; İzmir I'de 5,1 yerine 5,6); 2024'te bile DEM'in o kadar oyu olan yerde YSP'nin daha da eridiğini varsaymak abartı.",
       "profilAgirligi": 0.5,
       "yerelAgirligi": 0.5,
       "tasma": [
         "chp"
       ],
-      "tasmaTavan": 0.1
+      "tasmaTavan": 0.1,
+      "kaynakTabani": "dem"
     },
     {
       "parti": "zafer",
@@ -504,27 +508,27 @@
       "id": "yeni-chp",
       "grup": "cografya",
       "baslik": "YENİ ve CHP, 2023 CHP oylarını bölüşür",
-      "ne": "YENİ ile CHP, CHP'nin 2023 coğrafyasını paylaşır. CHP'de kalan oy yaşlı ve eğitim düzeyi düşük bölgelerde görece daha güçlüdür.",
-      "neden": "YENİ Parti, CHP'den ayrılan kadrolarla kuruldu; iki partinin seçmeni büyük ölçüde 2023 CHP seçmeni. Bölgesel eğilim tek anket şirketinin yaş ve eğitim kırılımından, yarım güçle alınır.",
-      "etki": "Çoğunluğu en çok bu oran belirliyor: CHP'nin oyu YENİ'den 1 puan artarsa Cumhur yaklaşık 10 sandalye kazanır; 1 puan azalırsa 6, 2 puan azalırsa 12 sandalye kaybeder. Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.",
+      "ne": "YENİ ile CHP, CHP'nin 2023 coğrafyasını paylaşır. CHP'de kalan oy ülkeye düz dağılır (batıda %6 civarı); yaşlı ve eğitim düzeyi düşük bölgelerde biraz daha güçlüdür. İki partinin toplamı ile aralarındaki oran ayrı ayrı belirsizdir.",
+      "neden": "YENİ Parti, CHP'den ayrılan kadrolarla kuruldu; iki partinin seçmeni büyük ölçüde 2023 CHP seçmeni. Geçmiş bölünmelerde ayrılan partiler ana partiden daha düz dağıldı. Yaş ve eğitim eğilimi tek anket şirketinin, partinin kurulduğu hafta alınmış kırılımından, çeyrek güçle alınır. Anketlerde ikisinin toplamı kararlı, ama CHP'nin bu toplamdaki payı %6 ile %34 arasında oynuyor; model bu oynaklığı ayrı bir belirsizlik olarak hesaba katar.",
+      "etki": "Çoğunluğu en çok bu oran belirliyor: CHP'nin oyu YENİ'den 1 puan artarsa Cumhur yaklaşık 10 sandalye kazanır; 1 puan azalırsa 6, 2 puan azalırsa 12 sandalye kaybeder. Oran belirsizliği yüzünden CHP'nin olası aralığı geniş (bugün 2–48 sandalye). Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.",
       "en": {
         "baslik": "YENİ and CHP split the 2023 CHP vote",
-        "ne": "YENİ and CHP share CHP's 2023 geography. The vote remaining with CHP is relatively stronger in older and less educated districts.",
-        "neden": "YENİ Parti was founded by cadres who left CHP; both parties' voters are largely 2023 CHP voters. The regional tilt comes from one pollster's age and education breakdown, at half strength.",
-        "etki": "This split matters most for the majority: if CHP gains 1 point from YENİ, Cumhur gains about 10 seats; 1 point less costs it 6, 2 points less 12. Turning the demographic tilt off leaves totals unchanged and moves where CHP's seats are."
+        "ne": "YENİ and CHP share CHP's 2023 geography. The vote remaining with CHP is spread evenly (around 6% in the west) and is slightly stronger in older and less educated districts. The two parties' combined vote and the split between them are uncertain separately.",
+        "neden": "YENİ Parti was founded by cadres who left CHP; both parties' voters are largely 2023 CHP voters. In past splits, breakaway parties were spread more evenly than the parent party. The age and education tilt comes from one pollster's breakdown taken in the party's founding week, at quarter strength. Polls agree on the combined vote, but CHP's share of it swings between 6% and 34%; the model treats this swing as a separate uncertainty.",
+        "etki": "This split matters most for the majority: if CHP gains 1 point from YENİ, Cumhur gains about 10 seats; 1 point less costs it 6, 2 points less 12. Because of the split uncertainty, CHP's likely range is wide (2–48 seats today). Turning the demographic tilt off leaves totals unchanged and moves where CHP's seats are."
       }
     },
     {
       "id": "anahtar",
       "grup": "cografya",
       "baslik": "Anahtar Parti'nin coğrafyası",
-      "ne": "Anahtar Parti'nin oyu yarı yarıya ülkeye eşit dağılır ve İYİ, Zafer ve MHP'nin 2023 coğrafyasını izler; genç nüfusu fazla bölgelerde görece güçlüdür.",
-      "neden": "2023'te seçime girmediği için kendi sonucu yok. Anketler seçmeninin büyük kısmının bu partilerden geldiğini ve genç seçmende güçlü olduğunu gösteriyor.",
+      "ne": "Anahtar Parti'nin oyu yarı yarıya ülkeye eşit dağılır ve İYİ, Zafer ve MHP'nin 2023 coğrafyasını izler; genç nüfusu fazla bölgelerde görece güçlüdür. Eşit dağılan yarı, DEM'in güçlü olduğu bölgelerde o oranda küçülür.",
+      "neden": "2023'te seçime girmediği için kendi sonucu yok. Anketler seçmeninin büyük kısmının bu partilerden geldiğini ve genç seçmende güçlü olduğunu gösteriyor. Milliyetçi bir partinin DEM'in %60 aldığı Hakkâri ya da Batman'da ülke ortalaması kadar oy alması beklenmez.",
       "etki": "Toplam sandalyesini değil, sandalyelerin hangi bölgelerden geldiğini etkiler.",
       "en": {
         "baslik": "Anahtar Parti's geography",
-        "ne": "Half of Anahtar Parti's vote is spread evenly, half follows the 2023 geography of İYİ, Zafer and MHP; it is relatively stronger where the population is young.",
-        "neden": "It did not run in 2023, so it has no results of its own. Polls show most of its voters come from these parties and that it is strong among young voters.",
+        "ne": "Half of Anahtar Parti's vote is spread evenly, half follows the 2023 geography of İYİ, Zafer and MHP; it is relatively stronger where the population is young. The evenly spread half shrinks in proportion to DEM's strength in a district.",
+        "neden": "It did not run in 2023, so it has no results of its own. Polls show most of its voters come from these parties and that it is strong among young voters. A nationalist party is not expected to poll its national average in Hakkâri or Batman, where DEM wins 60%.",
         "etki": "Affects where its seats come from, not how many."
       }
     },
@@ -547,12 +551,12 @@
       "grup": "cografya",
       "baslik": "2023'te aday çıkarılmayan bölgelerde gizli oy",
       "ne": "2023'te bazı bölgelerde aday göstermeyen partilere (TİP 33 bölgede, Zafer 12 doğu ilinde) orada da oy verilir.",
-      "neden": "Aday çıkarmamak orada seçmeni olmadığı anlamına gelmez; oy, benzer bölgelerdeki oranlardan ve 2024 yerel seçiminden tahmin edilir.",
+      "neden": "Aday çıkarmamak orada seçmeni olmadığı anlamına gelmez; oy, benzer bölgelerdeki oranlardan ve 2024 yerel seçiminden tahmin edilir. TİP'in payı önce 2023 YSP oyundan alınır, ama YSP, DEM'in 2024 yerel seçimindeki oyunun altına düşürülmez; sığmayan kısım CHP'den gelir. Aynı mantıkla İYİ'nin 2023'te liste vermediği 9 ilde (Adıyaman, Bartın, Batman, Çorum, Düzce, Erzincan, Hakkâri, Rize, Van) CHP listesine giden İYİ oyu, 2018 oranıyla İYİ'ye geri verilir.",
       "etki": "Küçük: birkaç bölgede 1–2 sandalyelik denge (ör. DEM ile TİP arasında).",
       "en": {
         "baslik": "Hidden vote where parties stood down in 2023",
         "ne": "Parties that did not field candidates in some districts in 2023 (TİP in 33, Zafer in 12 eastern provinces) still get votes there.",
-        "neden": "Not fielding candidates does not mean having no voters; the vote is estimated from similar districts and the 2024 local election.",
+        "neden": "Not fielding candidates does not mean having no voters; the vote is estimated from similar districts and the 2024 local election. TİP's share is taken first from the 2023 YSP vote, but YSP is never pushed below DEM's 2024 local vote; the rest comes from CHP. By the same logic, in the 9 provinces where İYİ ran no list in 2023 (Adıyaman, Bartın, Batman, Çorum, Düzce, Erzincan, Hakkâri, Rize, Van), the İYİ vote that went to the CHP list is given back to İYİ using the 2018 ratio.",
         "etki": "Small: a 1–2 seat balance in a few districts (e.g. between DEM and TİP)."
       }
     },
@@ -615,7 +619,7 @@
     "theta: bölgesel olarak yoğun partilerde oy kazancının partinin zaten güçlü olduğu yerlere yönelme derecesi (0 = saf geçiş modeli). Araştırma önerisi: DEM ve TİP için 0,5.",
     "hukumet: Monte Carlo'daki ortak 'hükümet bloğu' anket hatası faktörü için işaret. İttifaktan bağımsızdır.",
     "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
-    "senaryolar: projeksiyonun ittifak senaryoları; ilki varsayılan, arayüzde seçiciyle değişir. Her senaryo kendi Monte Carlo'sunu çalıştırır, sayfadaki sandalyeler seçili senaryonun temsilî turundandır. 'ekli': senaryoda projeksiyona katılan ek partiler; 'baslangic' kadar oy Diğer'den alınır, 'sd' (puan) anket ortalamasının belirsizliği yerine kullanılır. İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (2026-12-06 kararı). Gelişmelere göre güncellenecek.",
+    "senaryolar: projeksiyonun ittifak senaryoları; ilki varsayılan, arayüzde seçiciyle değişir. Her senaryo kendi Monte Carlo'sunu çalıştırır, sayfadaki sandalyeler seçili senaryonun uzlaşı meclisindendir (YONTEM §7.4). 'ekli': senaryoda projeksiyona katılan ek partiler; 'baslangic' kadar oy Diğer'den alınır, 'sd' (puan) anket ortalamasının belirsizliği yerine kullanılır. İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (2026-12-06 kararı). Gelişmelere göre güncellenecek.",
     "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Bir senaryonun 'ekli' listesinde ya da simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok.",
     "girmedigiBolgeler: 2023'te bir partinin bazı bölgelerde aday göstermemesi (ittifak ortağına bırakması) o bölgede tabanını sıfır gösterir. Bu kurallar o bölgelerdeki gizli oyu iki tahminle bulur: partinin aynı NUTS-1 bölgesinde girdiği yerlerdeki 'benzer' partilere oranı (bölgede 2'den az yer varsa ülke oranı) ve bölge profili modeli (bolgeler.json gizliOy); 'profilAgirligi' ikincinin ağırlığıdır. Gizli oy 'kaynak' partilerin oyundan alınır, en fazla 'tavan' kadarı.",
     "bolunme.egim (η): bölünen partinin kaynaktaki payı φ_i ∝ ((q_i + 0,02)/(B + 0,02))^η; negatif η kaynağın zayıf olduğu yerlerde daha büyük pay. Ulusal pay hedef oyları oranında kalır. Monte Carlo'da η ~ N(egim; 0,25).",

@@ -55,8 +55,8 @@ export interface TabanSecenekleri {
    */
   secim?: 'gelecek' | '2023'
   /**
-   * CHP adaylarının İYİ listesinden girdiği 7 ilde İYİ listesinin oyunu 2018 CHP/İYİ
-   * oranına göre CHP ve İYİ'ye ayırır. 2026 projeksiyonu için açık olmalı;
+   * CHP adaylarının İYİ listesinden girdiği 7 ilde İYİ listesinin oyunu, İYİ'nin liste vermediği 9 ilde de
+   * CHP listesinin oyunu 2018 CHP/İYİ oranına göre CHP ve İYİ'ye ayırır. 2026 projeksiyonu için açık olmalı;
    * yalnızca 2023'ü birebir yeniden üretme testinde kapatılır.
    */
   ortakListeDuzelt?: boolean
@@ -73,8 +73,8 @@ export interface TabanSecenekleri {
  * böyle yer varsa bölge oranı, yoksa ülke oranı. Oran tahmini = ρ × benzer oyu. Profil tahmini (bölge profili
  * modelinin payı × bölge oyu) varsa ikisi `profilAgirligi` ile karıştırılır. 2024 yerel meclis oyu varsa sonuç
  * `yerelAgirligi` ile yerel tahminle (ρ24 × 2024 meclis payı × bölge oyu) karıştırılır. Gizli oy önce kaynak
- * partilerden (en fazla tavan × kaynak oyu), sığmayan kısmı `tasma` partilerinden (en fazla tasmaTavan × oyları)
- * oranlı alınır. Toplam oy değişmez.
+ * partilerden (en fazla tavan × kaynak oyu; `kaynakTabani` varsa kaynak o partinin 2024 meclis payının altına inmez),
+ * sığmayan kısmı `tasma` partilerinden (en fazla tasmaTavan × oyları) oranlı alınır. Toplam oy değişmez.
  */
 export function girmedigiBolgeleriDoldur(
   oy: number[][],
@@ -128,7 +128,8 @@ export function girmedigiBolgeleriDoldur(
       const ya = kural.yerelAgirligi ?? 0
       const y = yerel2024[i]?.[kural.parti] ?? 0
       if (ya > 0 && y > 0 && rho24 > 0) tahmin = (1 - ya) * tahmin + ya * rho24 * y * toplam
-      const tasinan = Math.min(tahmin, kural.tavan * kaynak)
+      const taban = kural.kaynakTabani ? Math.min(kaynak, (yerel2024[i]?.[kural.kaynakTabani] ?? 0) * toplam) : 0
+      const tasinan = Math.max(0, Math.min(tahmin, kural.tavan * kaynak, kaynak - taban))
       for (const k of S) o[k] -= (o[k] / kaynak) * tasinan
       o[p] += tasinan
       // Sığmayan kısım taşma partilerinden
@@ -158,12 +159,34 @@ export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}):
   const katilim23 = new Float64Array(I)
   const gecerliOran = new Float64Array(I)
   const nuts = new Int32Array(I)
-  const oylar = veri.bolgeler.map((b) => {
-    const oy = b.oy.slice()
+  // YSK 2026/109 sınır değişiklikleri (Güdül: Ankara II → III): gelecek seçimde ilçenin 2023 oyu ve katılımı taşınır
+  const ham = veri.bolgeler.map((b) => ({ oy: b.oy.slice(), secmen2023: b.secmen2023, kullanan2023: b.kullanan2023 }))
+  if (gelecek) {
+    const sira = new Map(veri.bolgeler.map((b, i) => [b.id, i]))
+    for (const d of veri.sinirDegisiklikleri ?? []) {
+      const k = ham[sira.get(d.kaynak)!]
+      const h = ham[sira.get(d.hedef)!]
+      d.oy.forEach((v, p) => {
+        k.oy[p] -= v
+        h.oy[p] += v
+      })
+      k.secmen2023 -= d.secmen2023
+      h.secmen2023 += d.secmen2023
+      k.kullanan2023 -= d.kullanan2023
+      h.kullanan2023 += d.kullanan2023
+    }
+  }
+  const oylar = veri.bolgeler.map((b, i) => {
+    const oy = ham[i].oy
     if (ortakListeDuzelt && b.ortakListeChpOrani !== undefined) {
       const tasinan = oy[iIyi] * b.ortakListeChpOrani
       oy[iIyi] -= tasinan
       oy[iChp] += tasinan
+    }
+    if (ortakListeDuzelt && b.ortakListeIyiOrani !== undefined) {
+      const tasinan = oy[iChp] * b.ortakListeIyiOrani
+      oy[iChp] -= tasinan
+      oy[iIyi] += tasinan
     }
     return oy
   })
@@ -184,8 +207,8 @@ export function tabanHazirla(veri: BolgeVerisi, secenek: TabanSecenekleri = {}):
     for (let k = 0; k < K23; k++) q[i * K23 + k] = oy[k] / toplam
     sandalye[i] = gelecek ? b.sandalye : b.sandalye2023
     secmen[i] = gelecek ? b.secmen : b.secmen2023
-    katilim23[i] = b.kullanan2023 / b.secmen2023
-    gecerliOran[i] = toplam / b.kullanan2023
+    katilim23[i] = ham[i].kullanan2023 / ham[i].secmen2023
+    gecerliOran[i] = toplam / ham[i].kullanan2023
     nuts[i] = nutsKodlari.indexOf(b.nuts1)
     const ys = b.profil.yas.reduce((a, v) => a + v, 0)
     b.profil.yas.forEach((v, g) => (yas[i * 5 + g] = v / ys))
@@ -441,9 +464,10 @@ export function yapisal(
       const guc = kirilim ? (degisken.guc?.[pt.id] ?? dem!.guc) : 0
       const m = guc !== 0 ? demografiCarpani(t, kirilim!) : null
       const profil = new Float64Array(R)
+      const haric = pt.taban.duzHaric ? kolon(pt.taban.duzHaric) : -1
       let norm = 0
       for (let r = 0; r < R; r++) {
-        let x = pt.taban.duz
+        let x = haric >= 0 ? pt.taban.duz * (1 - q[r * K23 + haric]) : pt.taban.duz
         for (const [c, a] of donor) if (B23[c] > 0) x += (a * q[r * K23 + c]) / B23[c]
         for (const [y, a] of yerelDonor) x += a * y[r]
         if (m) x *= Math.pow(m[r], guc)
@@ -451,7 +475,7 @@ export function yapisal(
         if (r < I) norm += (t.w[r] * x) / t.W
       }
       // Demografi yoksa norm = toplamA (q_c / B_c'nin ve yerel profilin ağırlıklı ortalaması 1)
-      if (!m) norm = toplamA
+      if (!m && haric < 0) norm = toplamA
       for (let r = 0; r < R; r++) {
         const v = norm > 0 ? (T[k] * profil[r]) / norm : 0
         p[r * K + k] = v

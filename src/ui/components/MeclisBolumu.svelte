@@ -10,7 +10,7 @@
 
   const dilimler = $derived(durum.aktifSandalye ? meclisDilimleri(durum.aktifSandalye, durum.aktifIttifaklar) : [])
 
-  /** Parti lejantı: tipik simülasyondaki sandalyeler, meclisteki sırayla */
+  /** Parti lejantı: uzlaşı meclisindeki sandalyeler, meclisteki sırayla */
   const bolgeler = $derived(koltukBolgeleri(dilimler, durum.aktifBolgeSandalye))
   const bolgeAdi = (i: number) => durum.veri?.bolgeler[i]?.ad ?? ''
 

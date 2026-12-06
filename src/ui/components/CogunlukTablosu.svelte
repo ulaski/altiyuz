@@ -11,6 +11,11 @@
   let { baslikli = true }: { baslikli?: boolean } = $props()
 
   const TOPLAM = 600
+  /**
+   * İttifak üyeliği bir varsayım olan parti (varsayimlar.json `chp-cumhur`): bloğunda sandalyesi varsa satıra
+   * "CHP hariç N" notu düşülür, okur varsayımın ağırlığını görsün.
+   */
+  const VARSAYIMSAL_UYE = 'chp'
   const ESIKLER = [301, 360, 400] as const
 
   const satirlar = $derived.by(() => {
@@ -32,6 +37,10 @@
           alt: Math.round(b.sandalye.alt),
           ust: Math.round(b.sandalye.ust),
           fark,
+          haric:
+            b.partiler.length > 1 && (s[VARSAYIMSAL_UYE] ?? 0) > 0 && b.partiler.includes(VARSAYIMSAL_UYE)
+              ? sandalye - (s[VARSAYIMSAL_UYE] ?? 0)
+              : null,
         }
       })
       .filter((b) => b.sandalye > 0)
@@ -105,6 +114,9 @@
         </div>
         <p class="not">
           {`${durumMetni(b.sandalye)} · ${t('cogunluk.aralikKisa', { alt: b.alt, ust: b.ust })}`}
+          {#if b.haric !== null}
+            · <span class="haric">{t('cogunluk.haric', { p: partiKisa(VARSAYIMSAL_UYE), n: b.haric })}</span>
+          {/if}
         </p>
       </li>
     {/each}
@@ -274,5 +286,11 @@
     font-size: var(--t-13);
     color: var(--ikincil);
     line-height: 1.4;
+  }
+
+  .haric {
+    color: var(--murekkep);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 </style>

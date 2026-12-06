@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
    * Haritada seçilen bölge için mini kart: bölgenin milletvekilleri nokta nokta, partilere göre.
-   * Noktalar meclis grafiğindeki temsilî simülasyonun bu bölgedeki sandalyeleridir; böylece bütün bölge
-   * kartlarının toplamı meclis grafiğini verir. Oy payı da aynı simülasyondan.
+   * Noktalar meclis grafiğindeki uzlaşı meclisinin bu bölgedeki sandalyeleridir; böylece bütün bölge
+   * kartlarının toplamı meclis grafiğini verir. Oy payı bütün simülasyonların ortancası (durum.aktifOylar).
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { partiAd, partiKisa } from '../../lib/gorunum'
@@ -14,23 +14,23 @@
 
   const dagilim = $derived.by(() => {
     const oz = durum.aktif
-    // Milletvekilleri meclis grafiğiyle aynı temsilî simülasyondan (bölge toplamları parti toplamlarını verir)
-    const temsili = durum.aktifBolgeSandalye
-    if (!temsili) return []
-    const K = temsili.partiler.length
+    // Milletvekilleri meclis grafiğiyle aynı uzlaşı meclisinden (bölge toplamları parti toplamlarını verir)
+    const uzlasi = durum.aktifBolgeSandalye
+    if (!uzlasi) return []
+    const K = uzlasi.partiler.length
     const Km = oz?.mc.partiler.length ?? 0
     const o = durum.aktifOylar
     const Ko = o?.partiler.length ?? 0
     let toplam = 0
     if (o) for (let k = 0; k < Ko; k++) toplam += o.bolgeOy[i * Ko + k]
-    return temsili.partiler
+    return uzlasi.partiler
       .map((id, k) => {
         const km = oz ? oz.mc.partiler.indexOf(id) : -1
         const ko = o ? o.partiler.indexOf(id) : -1
         return {
           id,
-          vekil: temsili.v[i * K + k],
-          beklenen: km >= 0 ? oz!.mc.bolgeOrtSandalye[i * Km + km] : temsili.v[i * K + k],
+          vekil: uzlasi.v[i * K + k],
+          beklenen: km >= 0 ? oz!.mc.bolgeOrtSandalye[i * Km + km] : uzlasi.v[i * K + k],
           pay: ko >= 0 && toplam > 0 ? o!.bolgeOy[i * Ko + ko] / toplam : NaN,
         }
       })

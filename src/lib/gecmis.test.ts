@@ -111,7 +111,7 @@ describe('kayıt ve etki mantığı', () => {
     expect(md.indexOf('## v2')).toBeLessThan(md.indexOf('## v1'))
   })
 
-  it('temsilî toplam 600 değilse ve sürüm bilinmiyorsa hata', () => {
+  it('gösterilen toplam 600 değilse ve sürüm bilinmiyorsa hata', () => {
     const bozuk = kayit('2026-12-05', 'v9', 300)
     bozuk.senaryolar.a.partiler[0].s = 1
     const h = gecmisiDogrula({ kayitlar: [bozuk] }, surumler)

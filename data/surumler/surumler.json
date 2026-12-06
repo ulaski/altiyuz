@@ -24,6 +24,32 @@
         ],
         "neden": "The first published version of the model. Later versions are compared against it."
       }
+    },
+    {
+      "id": "v2",
+      "tarih": "2026-12-06",
+      "baslik": "Model incelemesi düzeltmeleri",
+      "ne": [
+        "CHP ile YENİ'nin toplamı ve aralarındaki oran ayrı ayrı belirsiz sayılıyor; CHP'nin olası aralığı genişledi.",
+        "Kalan CHP oyu ülkeye daha düz dağılıyor; yaş ve eğitim eğilimi çeyrek güçte.",
+        "İYİ'nin 2023'te liste vermediği 9 ilde CHP listesine giden İYİ oyu İYİ'ye geri veriliyor.",
+        "TİP'in gizli oyu YSP'yi DEM'in 2024 yerel seçimindeki oyunun altına düşürmüyor; Anahtar Parti'nin eşit dağılan oyu DEM'in güçlü olduğu bölgelerde küçülüyor.",
+        "Güdül, YSK kararıyla Ankara III'te sayılıyor.",
+        "Sayfadaki meclis artık tek bir simülasyon değil: her parti ve ittifakın sayısı bütün simülasyonların ortancasından gelir, toplam 600'e tamamlanır (uzlaşı meclisi); bölge sandalyeleri de bütün simülasyonların ortalamasına en yakın biçimde dağıtılır. Kıl payı listesi bütün simülasyonlardan hesaplanıyor; Çoğunluk bölümünde Cumhur'un CHP'siz sandalyesi de yazıyor."
+      ],
+      "neden": "Modelin ayrıntılı incelemesinde bulunan sorunlar: anketlerde CHP–YENİ oranı modelin varsaydığından çok daha fazla oynuyor, 2023 tabanında ortak listelerden kalan çarpıklıklar var, bazı küçük partiler beklenmedik bölgelerde fazla görünüyordu. Tek bir simülasyonu göstermek ise sayıları ortancalardan 10 sandalyeye kadar uzaklaştırıyor ve rastgele tohuma göre değişiyordu.",
+      "en": {
+        "baslik": "Fixes from the model review",
+        "ne": [
+          "The combined CHP and YENİ vote and the split between them are uncertain separately; CHP's likely range is wider.",
+          "The vote remaining with CHP is spread more evenly; the age and education tilt is at quarter strength.",
+          "In the 9 provinces where İYİ ran no list in 2023, the İYİ vote that went to the CHP list is given back to İYİ.",
+          "TİP's hidden vote no longer pushes YSP below DEM's 2024 local vote; Anahtar Parti's evenly spread vote shrinks where DEM is strong.",
+          "Güdül counts in Ankara III, following the YSK decision.",
+          "The parliament on the page is no longer a single simulation: each party's and alliance's number comes from the median of all simulations, topped up to 600 (consensus parliament); district seats are spread as close as possible to the average over all simulations. The close-seats list uses all simulations; the Majority section also shows Cumhur's seats without CHP."
+        ],
+        "neden": "Issues found in a detailed review of the model: the CHP–YENİ split swings far more in polls than the model assumed, the 2023 baseline carried distortions from joint lists, and some small parties looked too strong in unlikely districts. Showing a single simulation also moved numbers up to 10 seats away from the medians and changed with the random seed."
+      }
     }
   ]
 }

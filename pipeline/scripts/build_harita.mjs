@@ -60,6 +60,8 @@ for (const [il, d] of Object.entries(TANIM.bolunmus)) {
     for (const a of adlar) bolunmus.set(`${il}/${norm(a)}`, `${il}${no}`)
   }
 }
+// Harita bir sonraki seçimin sınırlarıyla çizilir (YSK 2026/109)
+for (const d of TANIM.degisiklik2026 ?? []) bolunmus.set(`${d.il}/${norm(d.ilce)}`, `${d.il}${d.yeni}`)
 const gecerli = new Set(BOLGELER.bolgeler.map((b) => b.id))
 const eksik = []
 const atama = kayitlar.map((r) => {

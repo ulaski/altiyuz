@@ -2,7 +2,7 @@
   /**
    * Tahminin geçmişi ve model sürümleri. Kayıtlar `public/data/gecmis.json`'dan (bölüm görünür olunca yüklenir),
    * sürümler `data/surumler/surumler.json`'dan. Çizelge seçili senaryonun blok sandalyelerini anket tarihine göre
-   * çizer: çizgi o gün gösterilen sayı (temsilî tur), gölge seçili bloğun %90 aralığı, kesikli dikey çizgi sürüm
+   * çizer: çizgi o gün gösterilen sayı (v2'den beri uzlaşı meclisi, öncesinde temsilî tur), gölge seçili bloğun %90 aralığı, kesikli dikey çizgi sürüm
    * değişimi. Bir güne gelince ya da dokununca (klavyede ok tuşları) o günün özeti açılır. Olasılık yüzdesi yok.
    */
   import { onMount } from 'svelte'

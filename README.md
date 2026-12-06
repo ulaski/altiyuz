@@ -29,7 +29,7 @@ Arayüz Türkçe ve İngilizce, açık ve koyu temalı, öncelikle telefon için
 
 ### Sayılar nasıl okunur
 
-- **Tek Meclis kuralı:** Sayfadaki bütün sandalye sayıları tek bir "temsilî" simülasyondan gelir. Bu, bütün simülasyonların ortasına en yakın olandır. Toplam her zaman 600'dür; parti, ittifak ve bölge sayıları birbiriyle tutarlıdır.
+- **Tek Meclis kuralı:** Sayfadaki bütün sandalye sayıları tek bir "uzlaşı meclisinden" gelir: her parti ve ittifakın sayısı bütün simülasyonların ortancasından alınır ve toplam 600'e tamamlanır; bölge sandalyeleri bütün simülasyonların ortalamasına en yakın biçimde dağıtılır. Toplam her zaman 600'dür; parti, ittifak ve bölge sayıları birbiriyle tutarlıdır.
 - **Olası aralık:** Anket hatası, bölgesel farklar ve katılım hesaba katılınca simülasyonların 10'da 9'unun düştüğü aralık (projeksiyonda 5.000, simülasyonda 3.000 tur).
 - Olasılık yüzdesi gösterilmez. Belirsizlik aralıklarla ve haritadaki soluklukla anlatılır.
 

@@ -9,7 +9,7 @@ import { hesapla, type ProjeksiyonSonucu } from '../engine/projeksiyon'
 import { tabanHazirla, type Taban23 } from '../engine/taban'
 import type { IttifakTanimi, Senaryo } from '../engine/tipler'
 import { dogrula, varsayimlar } from '../engine/varsayimlar'
-import { merkezSandalye, tipikSandalye } from './gorunum'
+import { merkezSandalye, uzlasiSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
 import { ekPartiler, partiHaritasi, partiler } from './partiler'
@@ -179,18 +179,18 @@ class Durum {
   /** Ekranda gösterilen özet: moda göre */
   aktif = $derived(this.mod === 'projeksiyon' ? this.projeksiyon : this.simulasyon)
   aktifMerkez = $derived(this.mod === 'projeksiyon' ? this.projeksiyonMerkez : this.simMerkez)
-  /** Projeksiyonun sandalyeleri: tahmine en yakın simülasyon (tam 600), MC yoksa merkez senaryo */
+  /** Projeksiyonun sandalyeleri: uzlaşı meclisi (tam 600), MC yoksa merkez senaryo */
   projeksiyonSandalye = $derived<Record<string, number> | null>(
     this.projeksiyon
-      ? tipikSandalye(this.projeksiyon.mc)
+      ? uzlasiSandalye(this.projeksiyon.mc)
       : this.projeksiyonMerkez
         ? merkezSandalye(this.projeksiyonMerkez)
         : null,
   )
-  /** Simülasyon sandalyeleri: sürgü oynarken anlık merkez, MC gelince tahmine en yakın simülasyon */
+  /** Simülasyon sandalyeleri: sürgü oynarken anlık merkez, MC gelince uzlaşı meclisi */
   simSandalye = $derived<Record<string, number> | null>(
     this.simulasyon && !this.simHesaplaniyor
-      ? tipikSandalye(this.simulasyon.mc)
+      ? uzlasiSandalye(this.simulasyon.mc)
       : this.simMerkez
         ? merkezSandalye(this.simMerkez)
         : null,
@@ -198,34 +198,43 @@ class Durum {
   aktifSandalye = $derived(this.mod === 'projeksiyon' ? this.projeksiyonSandalye : this.simSandalye)
   /**
    * Meclis grafiğindeki sandalyelerin bölgelere dağılımı (I × K). aktifSandalye ile aynı kaynaktan:
-   * MC varsa tipik turun bölge sandalyeleri, yoksa merkez senaryonun.
+   * MC varsa uzlaşı meclisinin bölge sandalyeleri, yoksa merkez senaryonun.
    */
   aktifBolgeSandalye = $derived.by<{ partiler: string[]; v: ArrayLike<number> } | null>(() => {
     const proj = this.mod === 'projeksiyon'
     const oz = proj ? this.projeksiyon : this.simulasyon && !this.simHesaplaniyor ? this.simulasyon : null
-    if (oz) return { partiler: oz.mc.partiler, v: oz.mc.tipikBolgeSandalye }
+    if (oz) return { partiler: oz.mc.partiler, v: oz.mc.uzlasiBolgeSandalye }
     const m = proj ? this.projeksiyonMerkez : this.simMerkez
     return m ? { partiler: m.partiler, v: m.bolgeSandalye } : null
   })
   /**
-   * Meclis grafiğindeki simülasyonun oyları: bölge oyları (yurt dışı payı eklenmiş, D'Hondt'a giren), barajı
-   * geçenler, ülke geneli oy ve katılım. aktifBolgeSandalye ile aynı kaynaktan, D'Hondt tablosu bununla kurulur.
+   * Bölge oyları (yurt dışı payı eklenmiş, D'Hondt'a giren) ve barajı geçenler; bölge kartı, bölge ayrıntısı ve
+   * D'Hondt tablosu bununla kurulur. MC varsa her bölgede bütün simülasyonların oy payı ortancası (bölgede 1'e
+   * ölçeklenmiş) × merkez hesabın bölge oyu; barajı geçen = merkez hesapta geçen ya da uzlaşı meclisinde sandalyesi
+   * olan. Uzlaşı meclisi tek bir tur olmadığı için bu oyların D'Hondt'u kıl payı bölgelerde gösterilen sandalyeden
+   * bir sandalye farklı çıkabilir (`DhondtTablosu` bunu söyler). MC yoksa merkez hesabın kendisi.
    */
-  aktifOylar = $derived.by<{
-    partiler: string[]
-    bolgeOy: Float64Array
-    gecti: Uint8Array
-    toplamOy: Float64Array
-    katilim: number
-  } | null>(() => {
+  aktifOylar = $derived.by<{ partiler: string[]; bolgeOy: Float64Array; gecti: Uint8Array } | null>(() => {
     const proj = this.mod === 'projeksiyon'
     const oz = proj ? this.projeksiyon : this.simulasyon && !this.simHesaplaniyor ? this.simulasyon : null
-    if (oz) {
-      const m = oz.mc
-      return { partiler: m.partiler, bolgeOy: m.tipikBolgeOy, gecti: m.tipikGecti, toplamOy: m.tipikToplamOy, katilim: m.tipikKatilim }
-    }
     const m = proj ? this.projeksiyonMerkez : this.simMerkez
-    return m ? { partiler: m.partiler, bolgeOy: m.bolgeOy, gecti: m.gecti, toplamOy: m.toplamOy, katilim: m.ulusalKatilim } : null
+    if (!m) return null
+    if (!oz) return { partiler: m.partiler, bolgeOy: m.bolgeOy, gecti: m.gecti }
+    const mc = oz.mc
+    const K = mc.partiler.length
+    const Km = m.partiler.length
+    const km = mc.partiler.map((id) => m.partiler.indexOf(id))
+    const I = mc.bolgePayOrtanca.length / K
+    const bolgeOy = new Float64Array(I * K)
+    for (let i = 0; i < I; i++) {
+      let toplam = 0
+      for (let j = 0; j < Km; j++) toplam += m.bolgeOy[i * Km + j]
+      let pay = 0
+      for (let k = 0; k < K; k++) pay += mc.bolgePayOrtanca[i * K + k]
+      for (let k = 0; k < K; k++) bolgeOy[i * K + k] = pay > 0 ? (mc.bolgePayOrtanca[i * K + k] / pay) * toplam : 0
+    }
+    const gecti = Uint8Array.from(mc.partiler, (_, k) => (mc.uzlasiSandalye[k] > 0 || (km[k] >= 0 && m.gecti[km[k]]) ? 1 : 0))
+    return { partiler: mc.partiler, bolgeOy, gecti }
   })
   /** 2023 bölge katılımlarının bir sonraki seçimin seçmeniyle ulusal karşılığı (yüzde) */
   varsayilanKatilim = $derived(this.taban ? varsayilanKatilim(this.taban) * 100 : 88.8)

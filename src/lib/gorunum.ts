@@ -9,14 +9,11 @@ import { ceviri } from './i18n.svelte'
 import { partiHaritasi } from './partiler'
 
 /**
- * Tahmine en yakın tek simülasyon turu: parti ortancalarına karesel uzaklığı en küçük olan.
- * Meclis grafiği ve blok toplamları bununla çizilir: toplamı tam 600'dür ve tutarlı bir
- * senaryodur (ör. barajın eşiğindeki parti ya hiç ya da tam grup olarak görünür; ortalamanın
- * ürettiği "9 sandalyelik CHP" gibi hiç gerçekleşmeyen bir durum oluşmaz).
+ * Gösterilen meclis: uzlaşı meclisinin parti sandalyeleri (bkz. engine/uzlasi.ts). Toplamı tam 600; her sayı
+ * bütün simülasyonların ortancasına birkaç sandalye yakın, turların yarısından azında sandalye alan parti 0.
  */
-export function tipikSandalye(mc: MCSonucu): Record<string, number> {
-  const K = mc.partiler.length
-  return Object.fromEntries(mc.partiler.map((id, k) => [id, mc.sandalye[mc.tipikTur * K + k]]))
+export function uzlasiSandalye(mc: MCSonucu): Record<string, number> {
+  return Object.fromEntries(mc.partiler.map((id, k) => [id, mc.uzlasiSandalye[k]]))
 }
 
 /** Blok (ittifak ya da ittifaksız parti) toplamları, büyükten küçüğe */

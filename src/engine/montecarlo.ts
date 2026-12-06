@@ -13,10 +13,10 @@
  */
 import { akis, yenidenMerkezle } from './akis'
 import { oyAgirliklari } from './katilim'
-import { dagilim } from './ozet'
-import { hedefDizisi, senaryoKaymasi, ulusalOy } from './projeksiyon'
+import { hedefDizisi, senaryoKaymasi } from './projeksiyon'
 import { expit, logit, Rastgele } from './rastgele'
 import { sandalyeDagit } from './sandalye'
+import { uzlasiHedefi, uzlasiMatrisi } from './uzlasi'
 import { yapisal, type Taban23, type YapisalDegisken } from './taban'
 import type { PartiTanimi, Senaryo } from './tipler'
 
@@ -53,10 +53,17 @@ export const MC_PARAMETRELERI = {
   /** Seçim bölgesi şoku, aynı sınıflar */
   sigmaSecimBolgesi: [0.18, 0.35, 0.5],
   /**
-   * Bölünen partilerin coğrafi eğim belirsizliği: eğimi tanımlı parti η ~ N(egim, σ); grubunda eğim tanımlı
-   * parti yoksa her üye η ~ N(0, σ). Demografik çarpanın gücü ~ U(0, 2 × guc).
+   * Bölünen partilerin coğrafi eğim belirsizliği: eğimi tanımlı parti η ~ N(egim, σ) (σ partinin `egimSd`si,
+   * yoksa bu değer); grubunda eğim tanımlı parti yoksa her üye η ~ N(0, σ). Demografik çarpanın gücü ~ U(0, 2 × guc).
    */
   sigmaBolunmeEgimi: 0.25,
+  /**
+   * Bölünen partilerin ulusal oranı: grup (ör. YENİ + CHP) toplamı tek parti gibi sarsılır, gruptaki paylar
+   * ayrıca log-odds ölçeğinde N(0, σ) ile sarsılır (en büyük üye referans). Anket şirketleri CHP mirasının
+   * toplamında anlaşıp bölüşümünde ayrışıyor (15 Ekim sonrası 19 ankette oran 0,06–0,34, logit SD 0,61;
+   * iki partinin anket değerleri arasında korelasyon −0,75). σ yayılımın yaklaşık üçte ikisi: kalanı örneklem gürültüsü.
+   */
+  sigmaBolunmeOrani: 0.45,
   /** Tarihsel sapma (puan) */
   sapmaPuan: 2,
   /**
@@ -90,81 +97,12 @@ export interface MCSonucu {
   /** Simülasyonun merkez (gürültüsüz) yurt içi hedefi, sapma uygulanmışsa sapmalı hali */
   merkezPay: Float64Array
   /**
-   * Temsilî tur (bkz. `tipikTurBul`). Arayüzdeki sandalye sayıları bu turdan okunur: toplamı tam 600,
-   * parti, ittifak ve bölge sayıları birbiriyle tutarlı tek bir meclis.
+   * Uzlaşı meclisi (bkz. uzlasi.ts): arayüzdeki sandalye sayıları. K: parti sandalyeleri (toplam 600), bloklar ve
+   * ittifak içinde ortak yüzdelikle ortancalardan kurulur. Tek bir simülasyon turu değildir.
    */
-  tipikTur: number
-  /** I × K: tipik turda her bölgenin parti sandalyeleri (meclis noktalarının bölgesi için) */
-  tipikBolgeSandalye: Uint8Array
-  /** I × K: tipik turda bölge oyları (yurt dışı payı eklenmiş, D'Hondt'a giren; tüm partiler) */
-  tipikBolgeOy: Float64Array
-  /** K: tipik turda ülke geneli oy */
-  tipikToplamOy: Float64Array
-  /** K: tipik turda barajı geçen partiler */
-  tipikGecti: Uint8Array
-  /** Tipik turda yurt içi ulusal katılım (oran) */
-  tipikKatilim: number
-}
-
-/**
- * Temsilî tur: arayüzdeki tüm sandalye sayıları (şerit, meclis, tablolar) bu turdan okunur, böylece
- * toplamı tam 600 olan ve kendi içinde tutarlı tek bir meclis gösterilir.
- *
- * Parti ortancaları doğrudan kullanılamaz: barajın kıyısındaki bir parti turların yarısından fazlasında
- * sıfır alırsa ortancası 0 olur, ama geçtiği turlarda sandalyeleri başka partilerden gelir; ortancaların
- * toplamı 600 tutmaz. Bu yüzden:
- *  1. Çoğunluk deseni: turların en az yarısında sandalye alan partiler "girer". Yalnızca bu desene uyan
- *     turlar aday olur (çok azsa tüm turlar).
- *  2. Adaylar üzerinde parti ve blok (ittifak) ortancaları alınır.
- *  3. Parti ve blok toplamlarının bu ortancalara karesel uzaklığı en küçük olan tur seçilir.
- * Bölge sonuçlarını da ortalamaya yaklaştırmak denendi (bölge sandalyeleri ve bölge oy paylarıyla): toplam
- * bölge sapması 87 bölge × partiler üzerinden her turda hemen hemen aynıdır, hiçbir aday belirgin biçimde
- * daha "olağan" değildir. Bu yüzden yalnızca ülke geneline bakılır; tek turda bazı bölgelerin uç çıkması doğaldır.
- */
-export function tipikTurBul(sandalye: Int16Array, tur: number, K: number, gruplar: number[][] = []): number {
-  const girdi = new Float64Array(K)
-  for (let s = 0; s < tur; s++) for (let k = 0; k < K; k++) if (sandalye[s * K + k] > 0) girdi[k]++
-  const desen = Array.from(girdi, (v) => v >= tur / 2)
-  let aday: number[] = []
-  for (let s = 0; s < tur; s++) {
-    let uyar = true
-    for (let k = 0; k < K && uyar; k++) if (sandalye[s * K + k] > 0 !== desen[k]) uyar = false
-    if (uyar) aday.push(s)
-  }
-  if (aday.length < Math.max(20, tur * 0.02)) aday = Array.from({ length: tur }, (_, s) => s)
-
-  const n = aday.length
-  const sutun = new Float64Array(n)
-  const ortanca = new Float64Array(K)
-  for (let k = 0; k < K; k++) {
-    for (let a = 0; a < n; a++) sutun[a] = sandalye[aday[a] * K + k]
-    ortanca[k] = dagilim(sutun).medyan
-  }
-  const bloklar = gruplar.filter((g) => g.length > 1)
-  const blokToplam = (s: number, g: number[]) => g.reduce((t, k) => t + sandalye[s * K + k], 0)
-  const blokOrtanca = bloklar.map((g) => {
-    for (let a = 0; a < n; a++) sutun[a] = blokToplam(aday[a], g)
-    return dagilim(sutun).medyan
-  })
-
-  let enIyi = aday[0]
-  let enKucuk = Infinity
-  for (const s of aday) {
-    let d = 0
-    for (let k = 0; k < K; k++) {
-      const f = sandalye[s * K + k] - ortanca[k]
-      d += f * f
-    }
-    bloklar.forEach((g, b) => {
-      const f = blokToplam(s, g) - blokOrtanca[b]
-      d += f * f
-    })
-    if (d < enKucuk) {
-      enKucuk = d
-      enIyi = s
-    }
-  }
-  return enIyi
+  uzlasiSandalye: Int16Array
+  /** I × K: uzlaşı meclisinin bölge sandalyeleri (satırlar kontenjanı, sütunlar uzlasiSandalye'yi verir) */
+  uzlasiBolgeSandalye: Uint8Array
 }
 
 /** Parti şok sınıfı: 0 büyük, 1 orta, 2 küçük ya da profili tahmini yeni parti */
@@ -244,11 +182,36 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
   for (const pt of partiler) {
     if (pt.taban.tur === 'bolunme') bolunmeGruplari.set(pt.taban.kaynak, [...(bolunmeGruplari.get(pt.taban.kaynak) ?? []), pt])
   }
-  const egimDagilimi: { id: string; ort: number }[] = []
+  // Ulusal şokta bölünme grupları: toplam bir şok, gruptaki oranlar ayrı şok. Grubun ulusal σ'sı toplamın
+  // payından; ortalamanın belirsizliği üyelerinkinin karesel toplamı (korelasyon varsayılmaz, temkinli).
+  const oranGruplari = [...bolunmeGruplari.values()]
+    .map((uyeler) => uyeler.map((pt) => partiler.indexOf(pt)).filter((k) => T[k] > 0))
+    .filter((g) => g.length > 1)
+    .map((g) => {
+      const toplam = g.reduce((a, k) => a + T[k], 0)
+      const ref = g.reduce((a, k) => (T[k] > T[a] ? k : a), g[0])
+      const t = Math.min(Math.max(toplam, 1e-4), 1 - 1e-4)
+      const sd = Math.sqrt(g.reduce((a, k) => a + (anketSd[partiler[k].id] ?? 0) ** 2, 0))
+      const tarihsel = P.a / Math.sqrt(t * (1 - t))
+      const ortalama = sd / 100 / (t * (1 - t))
+      return {
+        uyeler: g,
+        toplam,
+        logOran: g.map((k) => Math.log(T[k] / T[ref])),
+        isaret: blokIsareti[ref],
+        sigma: Math.min(P.sigmaMaks, Math.sqrt(tarihsel * tarihsel + ortalama * ortalama)) * belirsizlik,
+        ref,
+      }
+    })
+  const grupta = new Uint8Array(K)
+  for (const g of oranGruplari) for (const k of g.uyeler) grupta[k] = 1
+  const oranSoku = new Float64Array(K)
+  const egimDagilimi: { id: string; ort: number; sd: number }[] = []
   for (const uyeler of bolunmeGruplari.values()) {
     const egimli = uyeler.filter((pt) => pt.taban.tur === 'bolunme' && pt.taban.egim !== undefined)
     for (const pt of egimli.length ? egimli : uyeler) {
-      egimDagilimi.push({ id: pt.id, ort: pt.taban.tur === 'bolunme' ? (pt.taban.egim ?? 0) : 0 })
+      const bt = pt.taban.tur === 'bolunme' ? pt.taban : undefined
+      egimDagilimi.push({ id: pt.id, ort: bt?.egim ?? 0, sd: bt?.egimSd ?? P.sigmaBolunmeEgimi })
     }
   }
   const gucDagilimi = partiler.flatMap((pt) =>
@@ -270,8 +233,6 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
   const birincilik = new Float64Array(I * K)
   // Bölge oy payı histogramı (√pay ölçeğinde KUTU kutu; tur ≤ 65.535)
   const payHistogram = new Uint16Array(I * K * KUTU)
-  // Her turun bölge sandalyeleri (tipik turu sonradan seçmek için; bölge başına ≤ 255 sandalye)
-  const bolgeTur = new Uint8Array(tur * I * K)
 
   const Ts = new Float64Array(K)
   const u = new Float64Array(nBolge * K)
@@ -280,15 +241,14 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
   const delta = senaryoKaymasi(senaryo, taban)
 
   const katilimSapma = new Float64Array(I)
-  const durumlar = new Float64Array(tur * 5)
 
-  /** Bir tur: rng'nin o anki durumundan; bolgeOy verilirse bölge oyları yazılır */
-  const birTur = (bolgeOy?: Float64Array) => {
+  /** Bir tur: rng'nin o anki durumundan */
+  const birTur = () => {
     // 1) Ulusal şok
     const z0 = rng.t5()
     let toplam = 0
     for (let k = 0; k < K; k++) {
-      if (T[k] <= 0) {
+      if (T[k] <= 0 || grupta[k]) {
         Ts[k] = 0
         continue
       }
@@ -296,10 +256,24 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
       Ts[k] = expit(logit(T[k]) + e)
       toplam += Ts[k]
     }
+    // Bölünme grupları: toplam şoku + gruptaki oran şoku (softmax, en büyük üye referans)
+    for (const g of oranGruplari) {
+      const e = g.isaret * P.sigmaBlok * belirsizlik * z0 + g.sigma * rng.t5()
+      const Tg = expit(logit(g.toplam) + e)
+      let payda = 0
+      g.uyeler.forEach((k, j) => {
+        oranSoku[k] = Math.exp(g.logOran[j] + (k === g.ref ? 0 : P.sigmaBolunmeOrani * belirsizlik * rng.normal()))
+        payda += oranSoku[k]
+      })
+      for (const k of g.uyeler) {
+        Ts[k] = (Tg * oranSoku[k]) / payda
+        toplam += Ts[k]
+      }
+    }
     for (let k = 0; k < K; k++) Ts[k] /= toplam
 
     // 2) Bölünme eğimi, demografi gücü ve yerel eğim λ
-    for (const e of egimDagilimi) degisken.egim[e.id] = e.ort + P.sigmaBolunmeEgimi * rng.normal()
+    for (const e of egimDagilimi) degisken.egim[e.id] = e.ort + e.sd * rng.normal()
     for (const g of gucDagilimi) degisken.guc[g.id] = g.ust * rng.duzgun()
     for (const y of yerelDagilimi) degisken.yerel[y.id] = y.ust * rng.duzgun()
 
@@ -333,13 +307,12 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     // 7) Baraj + D'Hondt
     const sonuc = sandalyeDagit({
       p, K, w: ag.w, A: ag.A, sandalye: taban.sandalye,
-      partiler, ittifaklar, baraj: senaryo.baraj / 100, bolgeOy,
+      partiler, ittifaklar, baraj: senaryo.baraj / 100,
     })
     return { sonuc, p, katilim: ag.ulusalKatilim, A: ag.A, W: ag.w.reduce((a, v) => a + v, 0) }
   }
 
   for (let s = 0; s < tur; s++) {
-    durumlar.set(rng.durumAl(), s * 5)
     const { sonuc, p, A, W } = birTur()
     // Bölge oy payı (yurt dışı payı eklenmiş, D'Hondt'a giren): (p_ik + (A/W) p_yd,k) / (1 + A/W)
     const ydOran = A / W
@@ -360,7 +333,6 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
       let enIyi = 0
       for (let k = 0; k < K; k++) {
         bolgeToplam[i * K + k] += sonuc.bolgeSandalye[i * K + k]
-        bolgeTur[s * I * K + i * K + k] = sonuc.bolgeSandalye[i * K + k]
         if (p[i * K + k] > p[i * K + enIyi]) enIyi = k
       }
       birincilik[i * K + enIyi] += 1
@@ -384,22 +356,12 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
   const gruplar = ittifaklar
     .map((it) => it.partiler.map((id) => partiler.findIndex((pt) => pt.id === id)).filter((k) => k >= 0))
     .filter((g) => g.length)
-  const tipikTur = tipikTurBul(sandalye, tur, K, gruplar)
-  const tipikBolgeSandalye = bolgeTur.slice(tipikTur * I * K, (tipikTur + 1) * I * K)
-  // Tipik turu aynı rastgele sayılarla yeniden oyna: bölge oyları her turda saklanmaz
-  rng.durumKur(durumlar.subarray(tipikTur * 5, tipikTur * 5 + 5))
-  const tipikBolgeOy = new Float64Array(I * K)
-  const tekrar = birTur(tipikBolgeOy)
-  for (let n = 0; n < I * K; n++) {
-    if (tekrar.sonuc.bolgeSandalye[n] !== tipikBolgeSandalye[n]) throw new Error('Tipik tur yeniden üretilemedi')
-  }
+  const toplamSandalye = taban.sandalye.reduce((a, v) => a + v, 0)
+  const { hedef } = uzlasiHedefi(sandalye, tur, K, gruplar, toplamSandalye)
+  const uzlasiBolgeSandalye = uzlasiMatrisi(bolgeOrtSandalye, I, K, taban.sandalye, hedef)
   return {
-    tipikTur,
-    tipikBolgeSandalye,
-    tipikBolgeOy,
-    tipikToplamOy: ulusalOy(tipikBolgeOy, I, K),
-    tipikGecti: tekrar.sonuc.gecti,
-    tipikKatilim: tekrar.katilim,
+    uzlasiSandalye: Int16Array.from(hedef),
+    uzlasiBolgeSandalye,
     partiler: partiler.map((pt) => pt.id),
     tur,
     sandalye,

@@ -38,6 +38,11 @@ export interface Bolge {
    * oyunun CHP'ye ait sayılacak kısmı (2018 CHP / (CHP + İYİ) oranı).
    */
   ortakListeChpOrani?: number
+  /**
+   * Tersi, İYİ'nin liste vermediği 9 bölgede (YSK 2023/643): CHP listesinin oyunun İYİ'ye ait sayılacak kısmı
+   * (2018 İYİ / (CHP + İYİ) oranı).
+   */
+  ortakListeIyiOrani?: number
   /** Bölge profili (`profil.yil` değerleri; paylar 0–1) */
   profil: BolgeProfili
   /** Profili en çok benzeyen üç bölgenin kimliği */
@@ -57,6 +62,16 @@ export interface Bolge {
    * (pipeline/scripts/yerel.py). Bu ilçeler bölgenin 2023 oyunun yarısından azını kapsıyorsa yok.
    */
   yerelOran?: Record<string, number>
+}
+
+export interface SinirDegisikligi {
+  ilce: string
+  kaynak: string
+  hedef: string
+  oy: number[]
+  secmen2023: number
+  kullanan2023: number
+  belge: string
 }
 
 export interface BolgeProfili {
@@ -93,6 +108,12 @@ export interface BolgeVerisi {
    */
   yurtdisi: { oy: number[]; secmen2023: number; kullanan2023: number; secmen: number }
   ulusal2023: { yurtici: number[]; sandalye: number[] }
+  /**
+   * YSK 2026/109 ile bölge değiştiren ilçeler (Güdül: Ankara II → III). `bolgeler[]` oy ve 2023 seçmen alanları
+   * 2023 sınırlarındadır; motor gelecek seçim hesabında ilçenin 2023 yurt içi oyunu (`partiler` sırasıyla),
+   * seçmenini ve oy kullananını kaynaktan hedefe taşır. `secmen` (gelecek seçim tahmini) zaten 2026 sınırlarındadır.
+   */
+  sinirDegisiklikleri?: SinirDegisikligi[]
   /** Profil verisinin yılı, kaynağı ve Türkiye ortalaması (18+ nüfusla ağırlıklı) */
   profil: {
     yil: number

@@ -1,5 +1,14 @@
 {
-  "$aciklama": "Seçim bölgesi tanımları (YSK 2023). Büyükşehirlerin ilçe → seçim bölgesi eşlemesi ve NUTS-1 (İBBS-1) bölgeleri.",
+  "$aciklama": "Seçim bölgesi tanımları (YSK 2023). Büyükşehirlerin ilçe → seçim bölgesi eşlemesi ve NUTS-1 (İBBS-1) bölgeleri. 'degisiklik2026': bir sonraki seçimin sınır değişiklikleri (2023 tabanı 2023 sınırlarında kalır; motor gelecek seçim hesabında ilçenin 2023 oyunu ve seçmenini taşır, harita yeni sınırla çizilir).",
+  "degisiklik2026": [
+    {
+      "il": "ankara",
+      "ilce": "Güdül",
+      "eski": 2,
+      "yeni": 3,
+      "kaynak": "YSK 2026/109 (RG 03.03.2026, 33185): seçim iş ve işlemlerinin daha sağlıklı yürütülmesi için 3. bölgeye alındı"
+    }
+  ],
   "bolunmus": {
     "istanbul": {
       "1": [

@@ -1,8 +1,9 @@
 <script lang="ts">
   /**
-   * Seçili bölgenin D'Hondt hesabı: meclis grafiğindeki simülasyonun bölge oyları 1, 2, 3… ile bölünür,
-   * en büyük S bölüm sandalye kazanır. Son sandalye, sıradaki bölüm ve her partinin bir sandalye daha
-   * için gereken oyu. Sandalyeler meclis grafiğiyle aynı kaynaktan gelir (Tek Meclis Rule).
+   * Seçili bölgenin D'Hondt hesabı: bölge oyları (bütün simülasyonların ortancası, bkz. durum.aktifOylar)
+   * 1, 2, 3… ile bölünür, en büyük S bölüm sandalye kazanır. Son sandalye, sıradaki bölüm ve her partinin bir
+   * sandalye daha için gereken oyu. Meclis grafiği uzlaşı meclisini gösterir (tek bir tur değil); bu oyların
+   * D'Hondt'u oradaki dağılımdan farklıysa, kıl payı bölgelerde olur, bunu açıkça söyler.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { dhondtAnaliz } from '../../lib/dhondtAnaliz'
@@ -26,7 +27,15 @@
       .filter((s) => !kalan(s.k) && (s.gecti || s.oy / toplam >= 0.01))
       .sort((x, y) => Number(y.gecti) - Number(x.gecti) || y.oy - x.oy)
     const enCok = Math.max(0, ...satirlar.map((s) => s.sandalye))
-    return { o, a, satirlar, sutun: Math.min(S, enCok + 1) }
+    // Meclis grafiğindeki (uzlaşı) dağılımla karşılaştır
+    const g = durum.aktifBolgeSandalye
+    const goster = (k: number) => {
+      const kg = g ? g.partiler.indexOf(o.partiler[k]) : -1
+      return kg >= 0 ? g!.v[i * g!.partiler.length + kg] : 0
+    }
+    const farkli = a.satirlar.filter((s) => s.sandalye !== goster(s.k)).sort((x, y) => y.oy - x.oy)
+    const kayan = farkli.reduce((t, s) => t + Math.max(0, s.sandalye - goster(s.k)), 0)
+    return { o, a, satirlar, sutun: Math.min(S, enCok + 1), farkli, goster, kayan }
   })
 
   const ad = (k: number) => {
@@ -47,6 +56,15 @@
       {/if}
     </summary>
     <p class="aciklama">{t('dhondt.aciklama', { s: S })}</p>
+    {#if analiz.farkli.length}
+      <p class="aciklama uyari">
+        {t(analiz.kayan > 1 ? 'dhondt.farkliCok' : 'dhondt.farkli', {
+          n: analiz.kayan,
+          h: analiz.farkli.map((s) => `${ad(s.k)} ${s.sandalye}`).join(', '),
+          m: analiz.farkli.map((s) => `${ad(s.k)} ${analiz.goster(s.k)}`).join(', '),
+        })}
+      </p>
+    {/if}
     {#if a.son && a.siradaki}
       <p class="aciklama">
         {t('dhondt.son', {
@@ -133,6 +151,12 @@
 
   details[open] summary::after {
     transform: rotate(225deg) translate(-2px, 0);
+  }
+
+  .uyari {
+    padding-left: 10px;
+    border-left: 2px solid var(--cizgi-guclu);
+    color: var(--murekkep);
   }
 
   h4 {

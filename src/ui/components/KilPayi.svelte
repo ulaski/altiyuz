@@ -1,30 +1,25 @@
 <script lang="ts">
   /**
-   * Kıl payı bölgeler: meclis grafiğindeki simülasyonda son sandalyenin en az ek oyla el değiştireceği bölgeler.
-   * Satıra basınca bölge seçilir (haritada yakınlaşır, D'Hondt hesabı bölge ayrıntısında).
+   * Kıl payı bölgeler, bütün simülasyonlardan (bkz. lib/kilPayi.ts): son sandalyesi partiler arasında en çok gidip
+   * gelen bölgeler ve çekişen partilerin ortalama sandalyeleri. Satıra basınca bölge seçilir; tek simülasyonun
+   * D'Hondt hesabı ("bir sandalye daha için gereken oy") bölge ayrıntısında kalır.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
-  import { dhondtAnaliz } from '../../lib/dhondtAnaliz'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { belirsizBolgeler } from '../../lib/kilPayi'
 
   const ILK = 8
   let tumu = $state(false)
 
   const satirlar = $derived.by(() => {
-    const o = durum.aktifOylar
+    const mc = durum.aktif?.mc
     const v = durum.veri
-    if (!o || !v) return []
-    const K = o.partiler.length
-    return v.bolgeler
-      .map((b, i) => {
-        const oy = o.bolgeOy.subarray(i * K, (i + 1) * K)
-        const kp = dhondtAnaliz(oy, o.gecti, b.sandalye).kilPayi
-        let gecerli = 0
-        for (let k = 0; k < K; k++) gecerli += oy[k]
-        return kp ? { i, ad: b.ad, kazanan: o.partiler[kp.k], kaybeden: o.partiler[kp.kimden], gereken: kp.gereken, oran: kp.gereken / gecerli } : null
-      })
-      .filter((x) => x !== null)
-      .sort((a, b) => a.gereken - b.gereken)
+    if (!mc || !v) return []
+    return belirsizBolgeler(mc.bolgeOrtSandalye, mc.partiler, v.bolgeler.length).map((r) => ({
+      ...r,
+      ad: v.bolgeler[r.i].ad,
+      sandalye: v.bolgeler[r.i].sandalye,
+    }))
   })
 
   const gosterilen = $derived(tumu ? satirlar : satirlar.slice(0, ILK))
@@ -41,13 +36,14 @@
           <button type="button" onclick={() => (durum.secilenBolge = r.i)}>
             <span class="ad">{r.ad}</span>
             <span class="kim">
-              <i style:background={partiHaritasi[r.kazanan]?.renk}></i>
-              {t('kilpayi.satir', { p: kisa(r.kazanan), k: kisa(r.kaybeden) })}
-              <i class="kaybeden" style:background={partiHaritasi[r.kaybeden]?.renk}></i>
+              {#each r.partiler as p, j (p.id)}
+                {#if j > 0}<span class="ayrac" aria-hidden="true">·</span>{/if}
+                <span class="parti"><i style:background={partiHaritasi[p.id]?.renk}></i>{kisa(p.id)} {ceviri.sayi(p.ort, 1)}</span>
+              {/each}
             </span>
             <span class="oy">
-              <b>{t('kilpayi.oy', { o: ceviri.sayi(r.gereken) })}</b>
-              <small>{ceviri.yuzdeEtiket(r.oran, 2)}</small>
+              <b>{r.sandalye}</b>
+              <small>{t('kilpayi.sandalye')}</small>
             </span>
           </button>
         </li>
@@ -120,6 +116,18 @@
     color: var(--ikincil);
   }
 
+  .kim {
+    flex-wrap: wrap;
+    column-gap: 6px;
+  }
+
+  .parti {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
   .kim i {
     flex: none;
     width: 10px;
@@ -127,8 +135,8 @@
     border-radius: 3px;
   }
 
-  .kim i.kaybeden {
-    opacity: 0.55;
+  .ayrac {
+    color: var(--cizgi-guclu);
   }
 
   .oy {

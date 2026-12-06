@@ -16,7 +16,7 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const GECMIS = path.join(KOK, 'public/data/gecmis.json')
 const BELGE = path.join(KOK, 'data/surumler/SURUMLER.md')
 const ACIKLAMA =
-  'Tahminin geçmişi: her anket ortalaması tarihi ve model sürümü için resmî projeksiyonun özeti. `npm run gecmis:kaydet` üretir; elle düzenlemeyin. s: temsilî tur (o gün gösterilen sayı), alt/ust: %90 aralık.'
+  'Tahminin geçmişi: her anket ortalaması tarihi ve model sürümü için resmî projeksiyonun özeti. `npm run gecmis:kaydet` üretir; elle düzenlemeyin. s: o gün gösterilen sayı (v1 temsilî tur, v2 ve sonrası uzlaşı meclisi), alt/ust: %90 aralık.'
 
 async function yukle(goreli) {
   const { module } = await runnerImport(path.join(KOK, goreli), { configFile: false, root: KOK, logLevel: 'error' })
