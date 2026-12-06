@@ -51,7 +51,7 @@ const tr = {
   'cogunluk.aciklama': "Çubuk meclis grafiğindeki sandalyeleri partilere bölünmüş gösterir. 301 salt çoğunluk. 360: anayasa değişikliğini referanduma götürme ve seçimleri yenileme (erken seçim) kararı. 400: anayasa değişikliğini referandumsuz kabul etme (Cumhurbaşkanı yine de referanduma götürebilir). Altındaki gri çizgi olası aralık: anket hatası, bölgesel farklar ve katılım hesaba katılınca {tur} simülasyonun 10'da 9'unun düştüğü aralık.",
 
   'meclis.baslik': 'Meclis dağılımı',
-  'meclis.aciklama': "Her nokta bir sandalye; üstüne gelince ya da dokununca milletvekilinin seçim bölgesi görünür. Sayılar bütün simülasyonların ortancasıdır. Ortancalar toplanınca 600 etmediği için hepsi aynı ölçüde, en çok birkaç sandalye yukarı tamamlanır; her bölgede partilere simülasyonlarda ortalama aldıkları sandalyeye en yakın tam sayı verilir. Sayfadaki bütün sandalye sayıları bu tek meclisten gelir.",
+  'meclis.aciklama': "Her nokta bir sandalye; üstüne gelince ya da dokununca milletvekilinin seçim bölgesi görünür. Sayılar bütün simülasyonların ortancasıdır. Ortancalar toplanınca 600 etmediği için hepsi aynı ölçüde, en çok birkaç sandalye yukarı tamamlanır; bölgelerde oyu yüksek parti daha az sandalye almaz ve her parti, simülasyonlarda ortalama aldığı sandalyeye en yakın tam sayıyı alır. Sayfadaki bütün sandalye sayıları bu tek meclisten gelir.",
   'meclis.ipucuSayi': 'Bu bölgeden {n} vekil · partinin toplamı {toplam}',
   'meclis.cizgi': '{e} sandalye',
 
@@ -270,7 +270,7 @@ const en: Record<Anahtar, string> = {
   'cogunluk.aciklama': 'The bar shows the seats in the parliament chart, split by party. 301 is a majority. 360: can put a constitutional amendment to a referendum and call an early election. 400: can pass an amendment without a referendum (the President may still put it to one). The grey line below is the likely range: where 9 in 10 of {tur} simulations land once polling error, regional swings and turnout are accounted for.',
 
   'meclis.baslik': 'Parliament',
-  'meclis.aciklama': "Each dot is a seat; hover or tap to see the MP's electoral district. Numbers are the medians of all simulations. Medians do not add up to 600, so all are topped up by the same amount, at most a few seats; in each district parties get the whole number closest to their average seats across simulations. Every seat count on the page comes from this one parliament.",
+  'meclis.aciklama': "Each dot is a seat; hover or tap to see the MP's electoral district. Numbers are the medians of all simulations. Medians do not add up to 600, so all are topped up by the same amount, at most a few seats; within a district a party with more votes never gets fewer seats, and each party gets the whole number closest to its average seats across simulations. Every seat count on the page comes from this one parliament.",
   'meclis.ipucuSayi': '{n} from this district · {toplam} in total',
   'meclis.cizgi': '{e} seats',
 

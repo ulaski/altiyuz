@@ -230,6 +230,9 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
   const gecti = new Uint8Array(tur * K)
   const toplamPay = new Float32Array(tur * K)
   const bolgeToplam = new Float64Array(I * K)
+  // Bölge × parti sandalye sayısının dağılımı (uzlaşı meclisi her bölgede sık görülen sonuçları seçsin diye)
+  const H = Math.max(...Array.from(taban.sandalye)) + 1
+  const bolgeSayac = new Uint32Array(I * K * H)
   const birincilik = new Float64Array(I * K)
   // Bölge oy payı histogramı (√pay ölçeğinde KUTU kutu; tur ≤ 65.535)
   const payHistogram = new Uint16Array(I * K * KUTU)
@@ -333,6 +336,7 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
       let enIyi = 0
       for (let k = 0; k < K; k++) {
         bolgeToplam[i * K + k] += sonuc.bolgeSandalye[i * K + k]
+        bolgeSayac[(i * K + k) * H + sonuc.bolgeSandalye[i * K + k]]++
         if (p[i * K + k] > p[i * K + enIyi]) enIyi = k
       }
       birincilik[i * K + enIyi] += 1
@@ -358,7 +362,7 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     .filter((g) => g.length)
   const toplamSandalye = taban.sandalye.reduce((a, v) => a + v, 0)
   const { hedef } = uzlasiHedefi(sandalye, tur, K, gruplar, toplamSandalye)
-  const uzlasiBolgeSandalye = uzlasiMatrisi(bolgeOrtSandalye, I, K, taban.sandalye, hedef)
+  const uzlasiBolgeSandalye = uzlasiMatrisi(bolgeOrtSandalye, I, K, taban.sandalye, hedef, bolgePayOrtanca, { sayac: bolgeSayac, H, tur })
   return {
     uzlasiSandalye: Int16Array.from(hedef),
     uzlasiBolgeSandalye,

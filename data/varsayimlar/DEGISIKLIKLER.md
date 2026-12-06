@@ -2,6 +2,12 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-07 — Bölge sandalyeleri oy sırasına uyuyor (ülke sayıları değişmedi)
+- **Sorun:** bölge tablosunda bazı bölgelerde oyu yüksek parti daha az sandalye alıyordu: İstanbul III'te MHP (%4,2) 1, Zafer (%3,9) 2; Ankara I'de Zafer (%4,0) 0, Anahtar (%3,7) 1. 6 Aralık ortalamasıyla A'da 16, B'de 14 böyle çift vardı. Sebep: bölge oyları (bütün turların ortancası), bölge sandalyeleri (ortalama) ve ülke sayıları farklı istatistiklerden geliyor; bölge tablosu yalnız ortalamaya yakınlığa bakıyor, oy sırasını hiç gözetmiyordu.
+- **Yeni kurallar** (YONTEM §7.4): aynı bölgede oyu yüksek parti daha az sandalye almaz; her sayı o bölgede simülasyonların makul aralığında (iki uçtan en az %25, olmazsa %15/%10/%5 olasılıkla görülen); bu koşullar içinde ortalamaya en yakın tablo. Ters çift A'da ve B'de 0; her hücre ortalamasından en çok 0,85 sandalye uzakta.
+- **Seçilmeyen yol:** ortanca oylara bölge bölge D'Hondt. Küçük partilerin yalnız bazı turlarda kazandığı sandalyeleri siliyor (A'da Cumhur 307 → 319, Zafer 9 → 3), meclis simülasyonları özetlemekten çıkıyor.
+- **Etki:** parti ve ittifak sayıları aynı. A'da 21, B'de 23 bölgede sandalye yer değiştirdi. Örnekler (A): İstanbul III Zafer 2 → 1, DEM 4 → 5; Ankara I Zafer 0 → 1, Anahtar 1 → 0; Giresun İYİ 1 → 0, AK Parti 2 → 3; Muğla Anahtar 1 → 0, İYİ 1 → 2. B'de Sivas MHP 0 → 1, AK Parti 3 → 2 (BBP 1 kalıyor).
+
 ## 2026-12-06 — Telefon deneyimi (sonuca etkisi yok)
 - Arayüz değişikliği; varsayım ve sonuç değişmedi. Telefonda simülasyon kontrolleri haritanın üstüne taşındı, alttaki yapışkan şerit Paylaş ve "100'e tamamla" düğmelerini taşıyor. Sayfayı kaydırırken sürgüye değmek oy oranını artık değiştirmiyor; harita tek parmakla sayfayı kaydırıyor. Anket eğiliminin altına parti düğmeleri, büyük metin ve yatay ekran için düzenlemeler eklendi.
 

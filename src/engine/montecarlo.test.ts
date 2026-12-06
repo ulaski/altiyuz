@@ -68,6 +68,23 @@ describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karş�
     }
   })
 
+  it('uzlaşı meclisi: aynı bölgede oyu (ortanca) yüksek olan parti daha az sandalye almaz', () => {
+    const K = mc.partiler.length
+    const I = mc.uzlasiBolgeSandalye.length / K
+    const ters: string[] = []
+    for (let i = 0; i < I; i++)
+      for (let a = 0; a < K; a++)
+        for (let c = 0; c < K; c++) {
+          const n = (k: number) => i * K + k
+          if (mc.bolgeOrtSandalye[n(a)] <= 0 || mc.bolgeOrtSandalye[n(c)] <= 0) continue
+          // Uzlaşı meclisinde sandalyesiz parti barajı geçmemiş sayılır: bölgede oyu yüksek olsa da 0
+          if (mc.uzlasiSandalye[a] <= 0 || mc.uzlasiSandalye[c] <= 0) continue
+          if (mc.bolgePayOrtanca[n(a)] > mc.bolgePayOrtanca[n(c)] && mc.uzlasiBolgeSandalye[n(a)] < mc.uzlasiBolgeSandalye[n(c)])
+            ters.push(`${i}: ${mc.partiler[a]} < ${mc.partiler[c]}`)
+        }
+    expect(ters).toEqual([])
+  })
+
   it('uzlaşı meclisi: her bölge hücresi ortalama sandalyenin tabanı ya da tavanı; hiç kazanılmamış hücre boş', () => {
     for (let n = 0; n < mc.uzlasiBolgeSandalye.length; n++) {
       const m = mc.bolgeOrtSandalye[n]
@@ -128,6 +145,43 @@ describe('Monte Carlo — 2023 kalibrasyonu (araştırma raporu §6.4 ile karş�
     expect(sd).toBeGreaterThan(2.0)
     expect(sd).toBeLessThan(4.0)
   })
+})
+
+describe('Uzlaşı meclisi — rastgele simülasyon girdileri', () => {
+  // Simülasyon modunda kullanıcı her türlü oy ve barajı verebilir: bölge dağılımı her durumda oy sırasına uymalı,
+  // satır ve sütun toplamları tutmalı
+  const taban = tabanHazirla(veri)
+  const r = new Rastgele(99)
+  for (let s = 0; s < 6; s++) {
+    const hedef: Record<string, number> = {}
+    for (const [p, v] of Object.entries(anket20261205)) hedef[p] = Math.max(0.3, v * Math.exp(0.35 * r.normal()))
+    const baraj = [7, 10, 5, 3, 10, 7][s]
+    const ittifaklar = varsayimlar.senaryolar[s % varsayimlar.senaryolar.length].ittifaklar
+    it(`girdi ${s + 1} (baraj %${baraj})`, () => {
+      const mc = simuleEt({ partiler: varsayimlar.partiler, ittifaklar, baraj, hedef }, taban, { tur: 600, tohum: s + 1 })
+      const K = mc.partiler.length
+      const ters: string[] = []
+      for (let i = 0; i < taban.I; i++) {
+        let satir = 0
+        for (let a = 0; a < K; a++) {
+          satir += mc.uzlasiBolgeSandalye[i * K + a]
+          for (let c = 0; c < K; c++) {
+            if (mc.uzlasiSandalye[a] <= 0 || mc.uzlasiSandalye[c] <= 0) continue
+            if (mc.bolgeOrtSandalye[i * K + a] <= 0 || mc.bolgeOrtSandalye[i * K + c] <= 0) continue
+            if (mc.bolgePayOrtanca[i * K + a] > mc.bolgePayOrtanca[i * K + c] && mc.uzlasiBolgeSandalye[i * K + a] < mc.uzlasiBolgeSandalye[i * K + c])
+              ters.push(`${i}: ${mc.partiler[a]} < ${mc.partiler[c]}`)
+          }
+        }
+        expect(satir).toBe(taban.sandalye[i])
+      }
+      expect(ters).toEqual([])
+      for (let k = 0; k < K; k++) {
+        let t = 0
+        for (let i = 0; i < taban.I; i++) t += mc.uzlasiBolgeSandalye[i * K + k]
+        expect(t).toBe(mc.uzlasiSandalye[k])
+      }
+    })
+  }
 })
 
 describe('Monte Carlo — 2026 senaryosu', () => {
