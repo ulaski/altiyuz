@@ -7,19 +7,48 @@
   let bildirim = $state('')
   let zaman: ReturnType<typeof setTimeout> | undefined
 
+  function goster(metin: string) {
+    bildirim = metin
+    clearTimeout(zaman)
+    zaman = setTimeout(() => (bildirim = ''), 2200)
+  }
+
+  /** Clipboard API yoksa ya da reddederse (güvenli olmayan bağlam, izin) eski yöntemle kopyala */
+  function yedekKopyala(metin: string): boolean {
+    const alan = document.createElement('textarea')
+    alan.value = metin
+    alan.setAttribute('readonly', '')
+    alan.style.position = 'fixed'
+    alan.style.opacity = '0'
+    document.body.appendChild(alan)
+    alan.select()
+    let tamam = false
+    try {
+      tamam = document.execCommand('copy')
+    } catch {
+      tamam = false
+    }
+    alan.remove()
+    return tamam
+  }
+
   async function paylas() {
     const url = durum.mod === 'simulasyon' ? durum.paylasimLinki() : durum.projeksiyonLinki()
-    try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+      try {
         await navigator.share({ title: t('urun.baslik'), url })
         return
+      } catch (e) {
+        // Kullanıcı paylaşım menüsünü kapattıysa bir şey yapma; başka hatada kopyalamaya geç
+        if (e instanceof DOMException && e.name === 'AbortError') return
       }
+    }
+    try {
       await navigator.clipboard.writeText(url)
-      bildirim = t('paylas.kopyalandi')
-      clearTimeout(zaman)
-      zaman = setTimeout(() => (bildirim = ''), 2200)
+      goster(t('paylas.kopyalandi'))
     } catch {
-      /* kullanıcı paylaşımı iptal etti */
+      if (yedekKopyala(url)) goster(t('paylas.kopyalandi'))
+      else window.prompt(t('paylas.elle'), url)
     }
   }
 
@@ -67,10 +96,9 @@
       <button aria-pressed={durum.mod === m.id} onclick={() => (durum.mod = m.id)}>{t(m.anahtar)}</button>
     {/each}
   </div>
-  {#if bildirim}
-    <p class="bildirim" role="status">{bildirim}</p>
-  {/if}
 </header>
+<!-- Başlığın dışında: başlıktaki backdrop-filter, position: fixed çocukları ekrana değil başlığa göre yerleştirir -->
+<p class="bildirim" class:acik={bildirim} role="status">{bildirim}</p>
 
 <style>
   .ust {
@@ -212,6 +240,11 @@
 
   .bildirim {
     position: fixed;
+    z-index: 50;
+    margin: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms ease;
     left: 50%;
     bottom: 84px;
     transform: translateX(-50%);
@@ -222,5 +255,8 @@
     font-size: var(--t-13);
     font-weight: 600;
     box-shadow: var(--golge);
+  }
+  .bildirim.acik {
+    opacity: 1;
   }
 </style>

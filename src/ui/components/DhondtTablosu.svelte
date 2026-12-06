@@ -3,7 +3,9 @@
    * Seçili bölgenin D'Hondt hesabı: bölge oyları (bütün simülasyonların ortancası, bkz. durum.aktifOylar)
    * 1, 2, 3… ile bölünür, en büyük S bölüm sandalye kazanır. Son sandalye, sıradaki bölüm ve her partinin bir
    * sandalye daha için gereken oyu. Meclis grafiği uzlaşı meclisini gösterir (tek bir tur değil); bu oyların
-   * D'Hondt'u oradaki dağılımdan farklıysa, kıl payı bölgelerde olur, bunu açıkça söyler.
+   * D'Hondt'u oradaki dağılımdan farklıysa, kıl payı bölgelerde olur, bunu açıkça söyler. Böyle bölgelerde kapalı
+   * başlıkta kıl payı cümlesi yerine "son sandalye başa baş" yazar; kıl payı bu oyların D'Hondt'una göredir ve
+   * meclis grafiğiyle çelişir (ör. grafikte sandalyesi olan partiye "bir sandalye kazanır" demek).
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { dhondtAnaliz } from '../../lib/dhondtAnaliz'
@@ -49,7 +51,14 @@
   <details class="dhondt">
     <summary>
       <h4>{t('dhondt.baslik')}</h4>
-      {#if a.kilPayi}
+      {#if analiz.farkli.length}
+        <span class="ozet">
+          {t(analiz.kayan > 1 ? 'dhondt.basabasCok' : 'dhondt.basabas', {
+            n: analiz.kayan,
+            p: ceviri.liste(analiz.farkli.map((s) => ad(s.k))),
+          })}
+        </span>
+      {:else if a.kilPayi}
         <span class="ozet">
           {t('dhondt.kilPayi', { p: ad(a.kilPayi.k), o: ceviri.sayi(a.kilPayi.gereken), k: ad(a.kilPayi.kimden) })}
         </span>

@@ -25,6 +25,7 @@ const tr = {
   'dil.degistir': 'English',
   'paylas': 'Paylaş',
   'paylas.kopyalandi': 'Bağlantı kopyalandı',
+  'paylas.elle': 'Bağlantı kopyalanamadı; buradan kopyalayın:',
   'hata.genel': 'Simülasyon çalıştırılamadı: {mesaj}',
   'hata.tekrar': 'Tekrar dene',
   'hata.hesapModulu': 'hesap modülü yüklenemedi. Sayfayı yenilemek genellikle düzeltir.',
@@ -91,6 +92,8 @@ const tr = {
   'dhondt.farkliCok': 'Son {n} sandalye başa baş: bu oylarla hesap {h} veriyor, meclis grafiğinde {m}. Meclis grafiği bütün simülasyonların ortalamasından kurulur; bu bölgenin son sandalyeleri simülasyonlarda iki yana da gidiyor.',
   'dhondt.son': 'Son sandalyeyi kazanan bölüm: {p}, {b}. Kazanamayan en büyük bölüm: {r}, {q}.',
   'dhondt.kilPayi': 'Kıl payı: {o} oy daha alan {p} bir sandalye kazanır, {k} bir sandalye kaybeder.',
+  'dhondt.basabas': 'Son sandalye başa baş: {p} arasında gidip geliyor.',
+  'dhondt.basabasCok': 'Son {n} sandalye başa baş: {p} arasında gidip geliyor.',
   'dhondt.gereken': 'Bir sandalye daha için',
   'dhondt.barajAlti': 'baraj altı',
   'dhondt.oy': 'Oy',
@@ -239,6 +242,7 @@ const en: Record<Anahtar, string> = {
   'dil.degistir': 'Türkçe',
   'paylas': 'Share',
   'paylas.kopyalandi': 'Link copied',
+  'paylas.elle': 'Could not copy the link; copy it from here:',
   'hata.genel': 'The simulation could not run: {mesaj}',
   'hata.tekrar': 'Try again',
   'hata.hesapModulu': 'the calculation module failed to load. Reloading the page usually fixes it.',
@@ -305,6 +309,8 @@ const en: Record<Anahtar, string> = {
   'dhondt.farkliCok': 'Last {n} seats too close to call: these votes give {h}, the parliament chart shows {m}. The chart is built from the average of all simulations; this district\'s last seats go either way across simulations.',
   'dhondt.son': 'Lowest winning quotient: {p}, {b}. Highest losing quotient: {r}, {q}.',
   'dhondt.kilPayi': 'Closest seat: with {o} more votes, {p} gains a seat and {k} loses one.',
+  'dhondt.basabas': 'Last seat too close to call: it goes either way between {p}.',
+  'dhondt.basabasCok': 'Last {n} seats too close to call: they go either way between {p}.',
   'dhondt.gereken': 'For one more seat',
   'dhondt.barajAlti': 'below threshold',
   'dhondt.oy': 'Votes',
@@ -477,6 +483,10 @@ class Ceviri {
     if (a >= 1e4) return `${this.sayi(v / 1e3, 0)}${tr ? ' bin' : 'k'}`
     return this.sayi(Math.round(v))
   }
+
+  /** Liste: ["AK Parti", "ZP"] → "AK Parti ve ZP" / "AK Parti and ZP" */
+  liste = (ogeler: string[]): string =>
+    new Intl.ListFormat(this.dil === 'tr' ? 'tr-TR' : 'en-GB', { type: 'conjunction' }).format(ogeler)
 
   tarih = (iso: string): string =>
     new Date(iso).toLocaleDateString(this.dil === 'tr' ? 'tr-TR' : 'en-GB', {
