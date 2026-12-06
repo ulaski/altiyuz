@@ -100,6 +100,20 @@ class Birlestirme(unittest.TestCase):
         self.assertEqual(asal['kaynak'], 'wikipedia')
         self.assertEqual(asal['url'], 'https://ornek.org/asal')
 
+    def test_elle_eklenen_kaynakta_varsa_tek_sayilir(self):
+        w = [anket('ILSA', '2026-12-04', {'akp': 26, 'yep': 25})]
+        elle = {'eklemeler': [
+            {'sirketAd': 'İLSA', 'bitis': '2026-12-06', 'hassasiyet': 'yayin', 'orneklem': 2000, 'url': None,
+             'oylar': {'akp': 25.8, 'yep': 24.8}},
+            {'sirketAd': 'Net-Ar', 'baslangic': '2026-12-01', 'bitis': '2026-12-03', 'orneklem': None, 'url': None,
+             'oylar': {'akp': 26.2, 'yep': 26.6}},
+        ]}
+        sonuc, hatalar, uyarilar = birlestir(w, [], elle, dt.date(2026, 7, 25))
+        self.assertEqual(hatalar, [])
+        self.assertEqual(sorted((a['sirket'], a['kaynak']) for a in sonuc), [('ILSA', 'wikipedia'), ('NETAR', 'elle')])
+        self.assertTrue(any('elle eklenen anket' in u for u in uyarilar))
+        self.assertFalse(any('tanınmayan' in u for u in uyarilar))
+
     def test_kirilmadan_onceki_anketler_atilir(self):
         w = [anket('ASAL', '2026-06-15', {'akp': 30}), anket('ASAL', '2026-09-15', {'akp': 30})]
         sonuc, _, _ = birlestir(w, [], {}, dt.date(2026, 7, 25))

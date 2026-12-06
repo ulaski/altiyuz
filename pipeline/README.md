@@ -39,7 +39,7 @@ python3 -I pipeline/scripts/anket/anket.py --bugun 2026-12-05   # yerel ham veri
 - `data/anketler/ozet.json`: güncel ortalama (onda bire yuvarlı, toplam 100). Projeksiyonun girdisi; derlemeye gömülür.
 - `public/data/anketler.json`: günlük eğilim, son anketler, şirket ev etkileri. Arayüz ayrıca yükler.
 
-Elle müdahale `data/anketler/elle.json` ile yapılır: bir anketi dışlama (`dislamalar`), değer düzeltme (`duzeltmeler`), kaynaklarda olmayan anket ekleme (`eklemeler`). Şirket puanları `data/anketler/sirket_puanlari.csv` dosyasındadır (bkz. `docs/arastirma/anket-raporu.md`).
+Elle müdahale `data/anketler/elle.json` ile yapılır: bir anketi dışlama (`dislamalar`), değer düzeltme (`duzeltmeler`), kaynaklarda olmayan anket ekleme (`eklemeler`; yayın bağlantısıyla, ör. şirketin tweet'i ya da haber). Elle eklenen anket sonradan Vikipedi ya da siyasetmarkt'a girerse iki kez sayılmaz: kaynaktaki kayıt kullanılır ve PR özetinde elle kaydın silinebileceği yazılır. Şirket puanları `data/anketler/sirket_puanlari.csv` dosyasındadır (bkz. `docs/arastirma/anket-raporu.md`).
 
 ### Zamanlanmış güncelleme
 `.github/workflows/anketler.yml` günde iki kez (06:00 ve 18:00 TSİ) çalışır. Anket listesi değişmediyse hiçbir şey yapmaz. Değiştiyse testleri çalıştırır, sonucu `anket-guncelleme` dalına yazar ve PR açar ya da açık PR'ı günceller. Yeni ortalamayla tahminin günlük kaydı da hesaplanır (`npm run gecmis:kaydet` → `public/data/gecmis.json`) ve aynı PR'a girer; özeti PR açıklamasının sonundadır. PR açıklamasında yeni anketler, ortalamadaki farklar ve "Gözden geçir" uyarıları (kaybolan anket, 1 puandan büyük oynama, bilinmeyen şirket, toplamı tutmayan anket) yer alır. Birleştirme elle yapılır.

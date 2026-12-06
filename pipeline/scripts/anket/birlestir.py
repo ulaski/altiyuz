@@ -75,6 +75,18 @@ def birlestir(
     for e in elle.get('eklemeler', []):
         a = {'kaynak': 'elle', 'yakinlik': None, 'kararsizDagitildi': False, 'hassasiyet': 'day', **e}
         a['sirket'] = anahtar(a['sirketAd'])
+        # Aynı anket sonradan Vikipedi ya da siyasetmarkt'a girdiyse iki kez sayılmasın: kaynaktaki kayıt kalır
+        d = _gun(a['bitis'])
+        es = next(
+            (x for x in anketler if x['sirket'] == a['sirket'] and -CIFT_GUN <= (d - _gun(x['bitis'])).days <= CIFT_GUN),
+            None,
+        )
+        if es:
+            uyarilar.append(
+                f"{a['sirketAd']} ({a['bitis']}): elle eklenen anket {es['kaynak']} kaynağında da var ({es['bitis']}); "
+                "kaynaktaki kullanıldı, elle.json'dan silinebilir"
+            )
+            continue
         sonuc.append(a)
 
     # Kırılmadan önceki anketler (ör. "Özel parti kurarsa" senaryo anketleri) kullanılmaz
