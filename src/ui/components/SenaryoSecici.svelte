@@ -7,6 +7,17 @@
   import { ceviri, t } from '../../lib/i18n.svelte'
 
   const metin = (sn: (typeof SENARYOLAR)[number]) => (ceviri.dil === 'en' && sn.en ? sn.en : sn)
+
+  /** Varsayımlarımız bölümüne kaydırır ve ittifak varsayımlarını açar (geniş ekranda bölüm kayan yan panelde). */
+  function varsayimaGit(e: MouseEvent) {
+    const hedef = document.getElementById('varsayimlar')
+    if (!hedef) return
+    e.preventDefault()
+    hedef.querySelectorAll<HTMLDetailsElement>('details[data-grup="ittifak"]').forEach((d) => (d.open = true))
+    const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches
+    hedef.scrollIntoView({ behavior: azHareket ? 'auto' : 'smooth', block: 'start' })
+    hedef.querySelector<HTMLElement>('summary')?.focus({ preventScroll: true })
+  }
 </script>
 
 <div class="senaryo">
@@ -18,7 +29,10 @@
       {/each}
     </div>
   </div>
-  <p class="aciklama" aria-live="polite">{metin(durum.senaryo).aciklama}</p>
+  <p class="aciklama" aria-live="polite">
+    {metin(durum.senaryo).aciklama}
+    <a href="#varsayimlar" onclick={varsayimaGit}>{t('senaryo.varsayim')}</a>
+  </p>
 </div>
 
 <style>
@@ -71,6 +85,12 @@
     font-size: var(--t-13);
     line-height: 1.4;
     color: var(--ikincil);
+  }
+
+  .aciklama a {
+    color: var(--murekkep);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   @container ad-kabi (min-width: 560px) {

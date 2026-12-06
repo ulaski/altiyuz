@@ -20,7 +20,13 @@ let taban: Promise<Taban23> | null = null
 self.onmessage = async (e: MessageEvent<MCIstek>) => {
   const { id, senaryo, secenek } = e.data
   try {
-    taban ??= bolgeVerisiYukle().then((v) => tabanHazirla(v))
+    // Yükleme başarısız olursa önbelleğe alınmasın; bir sonraki istek yeniden denesin
+    taban ??= bolgeVerisiYukle()
+      .then((v) => tabanHazirla(v))
+      .catch((e) => {
+        taban = null
+        throw e
+      })
     const t = await taban
     const sonuc = simuleEt(senaryo, t, {
       ...secenek,
@@ -41,6 +47,6 @@ self.onmessage = async (e: MessageEvent<MCIstek>) => {
       sonuc.tipikGecti.buffer,
     ])
   } catch (err) {
-    self.postMessage({ id, tip: 'hata', mesaj: err instanceof Error ? err.message : String(err) })
+    self.postMessage({ id, tip: 'hata', mesaj: (err instanceof Error ? err.message : String(err)) || 'Bilinmeyen hata' })
   }
 }

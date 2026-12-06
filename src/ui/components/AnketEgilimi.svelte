@@ -2,7 +2,7 @@
   /**
    * Anket ortalamasının günlük seyri (yapısal kırılmadan bugüne), iki panelde: üstte büyük partiler (en az bir
    * gün %15'i geçen), altta öbürleri ve %7 baraj çizgisi. İki panelde bir puan aynı yüksekliktir, eğimler
-   * karşılaştırılabilir. Sağdaki parti adına dokununca o partinin ±1 standart sapma bandı ve ham anketleri
+   * karşılaştırılabilir. Sağdaki parti adına dokununca o partinin %90 belirsizlik bandı (±1,645 standart sapma) ve ham anketleri
    * görünür. İmleçle o günün değerleri okunur.
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
@@ -85,12 +85,14 @@
 
   const cizgi = (p: Panel, o: number[]) =>
     o.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p, v).toFixed(1)}`).join('')
+  /** %90 aralık: sayfadaki bütün aralıklarla aynı genişlik */
+  const Z90 = 1.645
   const bant = (p: Panel, o: number[], s: number[]) => {
-    const ust = o.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p, v + s[i]).toFixed(1)}`).join('')
+    const ust = o.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p, v + Z90 * s[i]).toFixed(1)}`).join('')
     const alt = o
       .map((v, i) => [i, v] as const)
       .reverse()
-      .map(([i, v]) => `L${x(i).toFixed(1)},${y(p, Math.max(0, v - s[i])).toFixed(1)}`)
+      .map(([i, v]) => `L${x(i).toFixed(1)},${y(p, Math.max(0, v - Z90 * s[i])).toFixed(1)}`)
       .join('')
     return ust + alt + 'Z'
   }

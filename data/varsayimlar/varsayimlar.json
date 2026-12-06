@@ -443,6 +443,162 @@
       ]
     }
   ],
+  "varsayimlarimiz": [
+    {
+      "id": "chp-cumhur",
+      "grup": "ittifak",
+      "baslik": "CHP, Cumhur İttifakı'nda",
+      "ne": "İki senaryoda da CHP (mutlak butlan kararı sonrası yönetim) seçime Cumhur İttifakı içinde girer.",
+      "neden": "CHP anketlerde %5,9 ile tek başına barajın altında. Barajın altında kalacak bir partinin meclise ittifakla girmeyi seçeceğini ve bunun Cumhur İttifakı olacağını düşünüyoruz.",
+      "etki": "CHP ittifaksız girse barajı geçemez ve sandalyesiz kalır; Cumhur yaklaşık 9 sandalye kaybeder.",
+      "en": {
+        "baslik": "CHP in the Cumhur Alliance",
+        "ne": "In both scenarios CHP (under its post-annulment leadership) runs inside the Cumhur Alliance.",
+        "neden": "CHP polls 5.9%, below the threshold on its own. We think a party facing the threshold will choose to enter parliament through an alliance, and that this alliance will be Cumhur.",
+        "etki": "Running alone, CHP would miss the threshold and win no seats; Cumhur would lose about 9 seats."
+      }
+    },
+    {
+      "id": "zafer-anahtar",
+      "grup": "ittifak",
+      "baslik": "Zafer ve Anahtar Parti ittifakla girer; iki senaryo",
+      "ne": "Zafer ve Anahtar Parti tek başına değil ittifakla girer. YENİ ile İYİ ayrı kalırsa İYİ ile (senaryo A), birlikte olurlarsa DEVA ve Saadet ile (senaryo B).",
+      "neden": "İkisi de anketlerde %3–4 ile tek başına barajın altında; meclise ittifakla gireceklerini düşünüyoruz. YENİ–İYİ ilişkisi henüz belli olmadığı için iki senaryo ayrı hesaplanır.",
+      "etki": "İttifaksız girseler ikisi de sandalyesiz kalır. A ile B'de parti sandalyeleri 1–2 içinde aynı; değişen blok yapısı (B'de YENİ + İYİ tek blok).",
+      "en": {
+        "baslik": "Zafer and Anahtar enter through alliances; two scenarios",
+        "ne": "Zafer and Anahtar Parti run in alliances, not alone: with İYİ if YENİ and İYİ stay apart (scenario A), with DEVA and Saadet if they join (scenario B).",
+        "neden": "Both poll 3–4%, below the threshold on their own; we think they will enter parliament through an alliance. The YENİ–İYİ relationship is still open, so both scenarios are computed.",
+        "etki": "Running alone, both would win no seats. Party seats in A and B are within 1–2 of each other; what changes is the bloc structure (YENİ + İYİ as one bloc in B)."
+      }
+    },
+    {
+      "id": "ittifak-oy",
+      "grup": "ittifak",
+      "baslik": "İttifak oyları değiştirmez",
+      "ne": "Bir partinin ittifaka girmesi oy oranını artırmaz ya da azaltmaz; ittifak yalnızca barajda sayılır.",
+      "neden": "Kanuna göre sandalyeler partinin kendi oyuyla dağıtılır. İttifakın seçmeni artırdığına ('oyum boşa gitmez') ya da azalttığına (ortağını sevmeyen seçmen) dair güvenilir ölçüm yok.",
+      "etki": "Bilinmiyor; bu yüzden varsayılmıyor. Kendi simülasyonunda oyları elle değiştirerek deneyebilirsin.",
+      "en": {
+        "baslik": "Alliances do not change votes",
+        "ne": "Joining an alliance neither raises nor lowers a party's vote share; alliances only count for the threshold.",
+        "neden": "By law, seats go by each party's own vote. There is no reliable measurement of alliances gaining voters ('my vote won't be wasted') or losing them (voters who dislike the partner).",
+        "etki": "Unknown, so not assumed. You can try it in your own simulation by changing the shares."
+      }
+    },
+    {
+      "id": "ortak-liste",
+      "grup": "ittifak",
+      "baslik": "Ortak liste yok",
+      "ne": "Her parti 87 bölgede kendi listesiyle girer; küçük partilerin adayları büyük partilerin listesinden girmez.",
+      "neden": "2023'te DEVA, Saadet ve Gelecek adayları CHP listesinden girdi. Bugünkü ittifak ihtimallerinde böyle bir düzenleme beklemiyoruz.",
+      "etki": "Ortak liste olsaydı küçük partilerin oyu daha verimli sandalyeye dönüşürdü; Zafer ve Anahtar'ın sandalyesi belirgin artabilirdi.",
+      "en": {
+        "baslik": "No joint lists",
+        "ne": "Every party runs its own list in all 87 districts; small parties' candidates do not run on larger parties' lists.",
+        "neden": "In 2023 DEVA, Saadet and Gelecek candidates ran on the CHP list. We do not expect such arrangements among today's likely alliances.",
+        "etki": "Joint lists would turn small parties' votes into seats more efficiently; Zafer and Anahtar could gain noticeably."
+      }
+    },
+    {
+      "id": "yeni-chp",
+      "grup": "cografya",
+      "baslik": "YENİ ve CHP, 2023 CHP oylarını bölüşür",
+      "ne": "YENİ ile CHP, CHP'nin 2023 coğrafyasını paylaşır. CHP'de kalan oy yaşlı ve eğitim düzeyi düşük bölgelerde görece daha güçlüdür.",
+      "neden": "YENİ Parti, CHP'den ayrılan kadrolarla kuruldu; iki partinin seçmeni büyük ölçüde 2023 CHP seçmeni. Bölgesel eğilim tek anket şirketinin yaş ve eğitim kırılımından, yarım güçle alınır.",
+      "etki": "Çoğunluğu en çok bu oran belirliyor: CHP'nin oyu YENİ'den 1 puan artarsa Cumhur yaklaşık 10 sandalye kazanır; 1 puan azalırsa 6, 2 puan azalırsa 12 sandalye kaybeder. Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.",
+      "en": {
+        "baslik": "YENİ and CHP split the 2023 CHP vote",
+        "ne": "YENİ and CHP share CHP's 2023 geography. The vote remaining with CHP is relatively stronger in older and less educated districts.",
+        "neden": "YENİ Parti was founded by cadres who left CHP; both parties' voters are largely 2023 CHP voters. The regional tilt comes from one pollster's age and education breakdown, at half strength.",
+        "etki": "This split matters most for the majority: if CHP gains 1 point from YENİ, Cumhur gains about 10 seats; 1 point less costs it 6, 2 points less 12. Turning the demographic tilt off leaves totals unchanged and moves where CHP's seats are."
+      }
+    },
+    {
+      "id": "anahtar",
+      "grup": "cografya",
+      "baslik": "Anahtar Parti'nin coğrafyası",
+      "ne": "Anahtar Parti'nin oyu yarı yarıya ülkeye eşit dağılır ve İYİ, Zafer ve MHP'nin 2023 coğrafyasını izler; genç nüfusu fazla bölgelerde görece güçlüdür.",
+      "neden": "2023'te seçime girmediği için kendi sonucu yok. Anketler seçmeninin büyük kısmının bu partilerden geldiğini ve genç seçmende güçlü olduğunu gösteriyor.",
+      "etki": "Toplam sandalyesini değil, sandalyelerin hangi bölgelerden geldiğini etkiler.",
+      "en": {
+        "baslik": "Anahtar Parti's geography",
+        "ne": "Half of Anahtar Parti's vote is spread evenly, half follows the 2023 geography of İYİ, Zafer and MHP; it is relatively stronger where the population is young.",
+        "neden": "It did not run in 2023, so it has no results of its own. Polls show most of its voters come from these parties and that it is strong among young voters.",
+        "etki": "Affects where its seats come from, not how many."
+      }
+    },
+    {
+      "id": "dem-yerel",
+      "grup": "cografya",
+      "baslik": "DEM'in tabanı 2024 yerel seçimine eğilir",
+      "ne": "DEM'in bölgesel tabanı, 2024 yerel seçimindeki meclis oyuna doğru %30 eğilir.",
+      "neden": "Geçmiş seçimlerle yapılan testte (2018 + 2019 → 2023) bu eğim HDP → YSP'de bölge hatasını yarıya indirdi; öteki partilerde işe yaramadığı için yalnız DEM'e uygulanır.",
+      "etki": "Bugünkü anketlerle DEM'in sandalye sayısını değiştirmiyor; birkaç bölgede oy payını kaydırıyor.",
+      "en": {
+        "baslik": "DEM's base tilts toward the 2024 local election",
+        "ne": "DEM's regional base is tilted 30% toward its 2024 local council vote.",
+        "neden": "In backtests (2018 + 2019 → 2023) this halved district error for HDP → YSP; it did not help other parties, so it applies to DEM only.",
+        "etki": "With today's polls it does not change DEM's seat count; it shifts vote shares in a few districts."
+      }
+    },
+    {
+      "id": "gizli-oy",
+      "grup": "cografya",
+      "baslik": "2023'te aday çıkarılmayan bölgelerde gizli oy",
+      "ne": "2023'te bazı bölgelerde aday göstermeyen partilere (TİP 33 bölgede, Zafer 12 doğu ilinde) orada da oy verilir.",
+      "neden": "Aday çıkarmamak orada seçmeni olmadığı anlamına gelmez; oy, benzer bölgelerdeki oranlardan ve 2024 yerel seçiminden tahmin edilir.",
+      "etki": "Küçük: birkaç bölgede 1–2 sandalyelik denge (ör. DEM ile TİP arasında).",
+      "en": {
+        "baslik": "Hidden vote where parties stood down in 2023",
+        "ne": "Parties that did not field candidates in some districts in 2023 (TİP in 33, Zafer in 12 eastern provinces) still get votes there.",
+        "neden": "Not fielding candidates does not mean having no voters; the vote is estimated from similar districts and the 2024 local election.",
+        "etki": "Small: a 1–2 seat balance in a few districts (e.g. between DEM and TİP)."
+      }
+    },
+    {
+      "id": "bugun",
+      "grup": "belirsizlik",
+      "baslik": "Aralıklar 'seçim bugün yapılsa' belirsizliği",
+      "ne": "Olası aralık anket hatasını, bölgesel farkları ve katılımı içerir; seçime kadar kamuoyunun değişmesini içermez.",
+      "neden": "Seçime yaklaşık 17 ay var ve bu sürede oyların ne kadar değişeceğini kestirecek güvenilir veri yok. Değişim, modeli güncelledikçe sürüm geçmişinde görünür.",
+      "etki": "Seçime kalan süre hesaba katılsaydı aralıklar belirgin genişlerdi: Cumhur'un olası aralığı yaklaşık 100 yerine 160 sandalye genişliğinde olurdu.",
+      "en": {
+        "baslik": "Ranges describe an election held today",
+        "ne": "The likely range covers polling error, regional differences and turnout; it does not cover opinion shifting before election day.",
+        "neden": "The election is about 17 months away and there is no reliable data on how much votes move over that time. Shifts show up in the version history as the model is updated.",
+        "etki": "Allowing for the time to election would widen the ranges noticeably: Cumhur's likely range would span about 160 seats instead of 100."
+      }
+    },
+    {
+      "id": "anket-sapma",
+      "grup": "belirsizlik",
+      "baslik": "Anketlerin geçmişteki yanılgısı kaydırılmaz",
+      "ne": "Son dört seçimin üçünde anketler hükümet bloğunu 3–7 puan düşük ölçtü. Projeksiyonda bu bir kayma olarak değil, rastgele hata olarak ele alınır.",
+      "neden": "Dört seçim kalıcı bir eğilim demek için az; şirketler de yöntemlerini düzeltiyor.",
+      "etki": "Kaydırma uygulansa Cumhur'un ortancası yaklaşık 18 sandalye artardı. Kendi simülasyonunda 'tarihsel anket sapması' ile deneyebilirsin.",
+      "en": {
+        "baslik": "Past polling error is not applied as a shift",
+        "ne": "In three of the last four elections polls underestimated the governing bloc by 3–7 points. The projection treats this as random error, not a shift.",
+        "neden": "Four elections are too few to call it a lasting pattern, and pollsters adjust their methods.",
+        "etki": "Applying the shift would raise Cumhur's median by about 18 seats. You can try it with 'historical polling error' in your own simulation."
+      }
+    },
+    {
+      "id": "secmen-sandalye",
+      "grup": "kural",
+      "baslik": "Seçmen 2028, sandalyeler YSK'nın 2026 dağılımı",
+      "ne": "Kayıtlı seçmen 7 Mayıs 2028 için tahmin edilir, katılım 2023 düzeyindedir; sandalyeler YSK'nın 2026/109 sayılı kararındaki dağılımdır.",
+      "neden": "7 Mayıs 2028 olağan takvimdeki son seçim tarihi; YSK sandalye dağılımını her yıl nüfusa göre yeniler, bugün geçerli olan 2026 kararı. Bütün partilerin seçime katılma yeterliliği alıp 87 bölgede liste verdiği varsayılır.",
+      "etki": "Sandalye dağılımı 2028'e kadar birkaç ilde ±1 değişebilir (son sandalyeyi Tunceli, Hatay'ın önünde yaklaşık 480 kişilik farkla alıyor). Ulusal katılım %80'e düşse Cumhur yaklaşık 1 sandalye kaybeder.",
+      "en": {
+        "baslik": "Electorate 2028, seats per YSK's 2026 allocation",
+        "ne": "Registered voters are projected to 7 May 2028 with 2023 turnout; seats follow YSK decision 2026/109.",
+        "neden": "7 May 2028 is the latest date under the regular calendar; YSK reallocates seats by population every year and the 2026 decision is the one in force. All parties are assumed eligible and running lists in all 87 districts.",
+        "etki": "The allocation may shift by ±1 in a few provinces by 2028 (Tunceli takes the last seat ahead of Hatay by about 480 people). Turnout falling to 80% would cost Cumhur about 1 seat."
+      }
+    }
+  ],
   "olaylar": [
     {
       "tarih": "2026-07-24",
@@ -464,6 +620,7 @@
     "girmedigiBolgeler: 2023'te bir partinin bazı bölgelerde aday göstermemesi (ittifak ortağına bırakması) o bölgede tabanını sıfır gösterir. Bu kurallar o bölgelerdeki gizli oyu iki tahminle bulur: partinin aynı NUTS-1 bölgesinde girdiği yerlerdeki 'benzer' partilere oranı (bölgede 2'den az yer varsa ülke oranı) ve bölge profili modeli (bolgeler.json gizliOy); 'profilAgirligi' ikincinin ağırlığıdır. Gizli oy 'kaynak' partilerin oyundan alınır, en fazla 'tavan' kadarı.",
     "bolunme.egim (η): bölünen partinin kaynaktaki payı φ_i ∝ ((q_i + 0,02)/(B + 0,02))^η; negatif η kaynağın zayıf olduğu yerlerde daha büyük pay. Ulusal pay hedef oyları oranında kalır. Monte Carlo'da η ~ N(egim; 0,25).",
     "mevcut.yerel: 2024 yerel meclis oyuyla taban eğimi. Bölgede q' = (1 − λ)·q + λ·ρ·q·r; r partinin 2024'te listesi olan ilçelerde 2024 meclis payının 2023 genel seçim payına oranı (bolgeler.json yerelOran; bu ilçeler bölge oyunun yarısından azını kapsıyorsa eğim yok), ρ ulusal düzeyi korur. Monte Carlo'da λ ~ U(0; enFazla). Geri testte yalnız DEM'de tutarlı kazanç verdi; AKP, CHP, MHP ve İYİ'de vermedi.",
-    "demografi: anket kırılımından bölge çarpanı. Bölgenin yaş (18+) ve eğitim (25+) yapısı kırılımdaki grup oranlarıyla ağırlıklanır, ülke ortalamasına bölünür ve 'guc' üssüyle uygulanır (0,5 = yarım güç). Monte Carlo'da güç ~ U(0; 2 × guc). Bölge profili: TÜİK ADNKS ve Ulusal Eğitim İstatistikleri 2025."
+    "demografi: anket kırılımından bölge çarpanı. Bölgenin yaş (18+) ve eğitim (25+) yapısı kırılımdaki grup oranlarıyla ağırlıklanır, ülke ortalamasına bölünür ve 'guc' üssüyle uygulanır (0,5 = yarım güç). Monte Carlo'da güç ~ U(0; 2 × guc). Bölge profili: TÜİK ADNKS ve Ulusal Eğitim İstatistikleri 2025.",
+    "varsayimlarimiz: arayüzdeki 'Varsayımlarımız' bölümü ve VARSAYIMLAR.md bu listeden üretilir (ne varsayıyoruz, neden, değişirse etkisi; İngilizcesi 'en'). Etki sayıları belirtilen veriyle motorla hesaplanmıştır; varsayım ya da veri değişince güncellenmelidir. grup: ittifak, cografya, belirsizlik, kural."
   ]
 }

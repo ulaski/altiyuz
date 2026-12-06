@@ -87,7 +87,7 @@
         {@const r = partiHaritasi[l.id]?.renk ?? '#999999'}
         <li>
           <span class="olcek" style:background={`linear-gradient(90deg, ${karistir(r, 0.28, tema.zemin)}, ${r})`}></span>
-          <PartiAdi id={l.id} /> <span class="n">{t('harita.bolgeSayisi', { n: l.n })}</span>
+          <PartiAdi id={l.id} /> <span class="n">{t('harita.bolgeSayisi', { n: l.n, s: durum.aktifSandalye?.[l.id] ?? 0 })}</span>
         </li>
       {/each}
     </ul>

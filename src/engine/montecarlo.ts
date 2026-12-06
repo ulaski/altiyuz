@@ -81,7 +81,7 @@ export interface MCSonucu {
   /** I × K: bölgede birinci olma olasılığı (yalnızca harita rengi) */
   bolgeBirincilik: Float32Array
   /**
-   * I × K: bölge oy payı (yurt dışı payı eklenmiş) dağılımının ortancası ve %10 / %90 yüzdelikleri, bütün turlardan.
+   * I × K: bölge oy payı (yurt dışı payı eklenmiş) dağılımının ortancası ve %5 / %95 yüzdelikleri (%90 aralık), bütün turlardan.
    * Paylar √pay ölçeğinde 400 kutulu histogramla toplanır (%2 civarında ±0,07, %50 civarında ±0,35 puan çözünürlük).
    */
   bolgePayOrtanca: Float32Array
@@ -377,9 +377,9 @@ export function simuleEt(senaryo: Senaryo, taban: Taban23, secenek: MCSecenekler
     bolgeOrtSandalye[n] = bolgeToplam[n] / tur
     bolgeBirincilik[n] = birincilik[n] / tur
     const h = payHistogram.subarray(n * KUTU, (n + 1) * KUTU)
-    bolgePayAlt[n] = histogramYuzdelik(h, tur, 0.1)
+    bolgePayAlt[n] = histogramYuzdelik(h, tur, 0.05)
     bolgePayOrtanca[n] = histogramYuzdelik(h, tur, 0.5)
-    bolgePayUst[n] = histogramYuzdelik(h, tur, 0.9)
+    bolgePayUst[n] = histogramYuzdelik(h, tur, 0.95)
   }
   const gruplar = ittifaklar
     .map((it) => it.partiler.map((id) => partiler.findIndex((pt) => pt.id === id)).filter((k) => k >= 0))

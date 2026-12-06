@@ -163,8 +163,8 @@ describe('Monte Carlo — 2026 senaryosu', () => {
         n++
       }
     }
-    // %80 aralık: tipik turun bölge payları kabaca %80'inde aralıkta
-    expect(icinde / n).toBeGreaterThan(0.65)
+    // %90 aralık: tipik turun bölge payları kabaca %90'ında aralıkta
+    expect(icinde / n).toBeGreaterThan(0.8)
   })
 
   it('anket ortalamasının belirsizliği ulusal dağılımı genişletir', () => {

@@ -173,9 +173,9 @@ def secilen(ic: dict, yd: dict, baraj_toplam: dict) -> list[str]:
     G = sum(baraj_toplam.values())
     gecen = set()
     for itt in ITTIFAK_2023:
-        if sum(baraj_toplam[p] for p in itt) / G >= 0.07:
+        if sum(baraj_toplam[p] for p in itt) / G > 0.07:
             gecen |= set(itt)
-    gecen |= {p for p in PARTILER if p != 'diger' and baraj_toplam[p] / G >= 0.07}
+    gecen |= {p for p in PARTILER if p != 'diger' and baraj_toplam[p] / G > 0.07}
     return [p for p in PARTILER if p in gecen]
 
 

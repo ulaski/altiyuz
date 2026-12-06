@@ -2,6 +2,12 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-06 — Varsayımlar yazıya döküldü
+- **Yeni liste `varsayimlarimiz`:** modelin dayandığı 11 varsayım dört grupta (ittifaklar, oyların bölgelere dağılımı, belirsizlik, kurallar ve veri); her birinde ne varsaydığımız, neden ve değişirse sonucun nasıl etkileneceği. Hesap değişmedi; yalnızca yazılı hale geldi.
+- Uygulamada "Varsayımlarımız" bölümünde gösterilir; `npm run docs:varsayimlar` aynı listeden `VARSAYIMLAR.md` belgesini üretir.
+- **Aralıkların anlamı:** "seçim bugün yapılsa". Seçime kalan süre için aralık genişletilmez (varsayım `bugun`); ekranda damga satırıyla söylenir.
+- Etki rakamları 5 Aralık 2026 anket ortalamasıyla merkez hesaptan, sandalye farkı olarak verildi (ör. CHP ittifaksız → Cumhur ≈ −9; CHP'nin oyu YENİ'den +1 puan → Cumhur ≈ +10).
+
 ## 2026-12-06 — İttifak senaryoları
 - **Tek ittifak yapısı yerine iki senaryo** (`senaryolar`; projeksiyonda seçiciyle değişir, A varsayılan). Eski yapı (Cumhur: AKP, MHP, YRP, BBP; Millet: YENİ, İYİ; Emek; Ata: Zafer tek başına) kaldırıldı.
 - **Ortak varsayım:** CHP (mutlak butlan sonrası yönetim; anketlerde %5,9), Zafer (%3,9) ve Anahtar Parti (%3,6) tek başına baraj riskine girmez, ittifakla meclise girer. CHP iki senaryoda da Cumhur İttifakı'nda.

@@ -50,6 +50,8 @@ Ayrıntılı ve kod referanslı anlatım için: [YONTEM.md](YONTEM.md).
 
 Değiştirilebilir bütün siyasi varsayımlar tek bir dosyadadır: [`data/varsayimlar/varsayimlar.json`](data/varsayimlar/varsayimlar.json). Bu dosya partileri, taban kurallarını, ek partileri, ittifak senaryolarını ve olayları içerir. Siyasi bir gelişmede yalnızca bu dosya güncellenir, değişiklik gerekçesiyle birlikte [`data/varsayimlar/DEGISIKLIKLER.md`](data/varsayimlar/DEGISIKLIKLER.md)'ye yazılır. Dosya yüklenirken doğrulanır; tutarsızlık varsa uygulama açılmaz.
 
+Modelin dayandığı varsayımlar (ittifaklar, oyların bölgelere dağılımı, belirsizlik, kurallar) aynı dosyanın `varsayimlarimiz` listesinde, her biri için ne varsaydığımız, neden ve değişirse sonucun nasıl etkileneceğiyle birlikte yazılıdır. Uygulamada "Varsayımlarımız" bölümünde gösterilir, belge olarak [`data/varsayimlar/VARSAYIMLAR.md`](data/varsayimlar/VARSAYIMLAR.md)'ye üretilir.
+
 ## Veri kaynakları
 
 | Veri | Kaynak | Lisans |
@@ -87,6 +89,7 @@ Uygulama gerekli bütün veriyi depodan okur (`public/data/`, `data/anketler/oze
 | `npm run test:pipeline` | Anket ayrıştırıcı ve ortalama testleri |
 | `npm run data:fetch` | Vikipedi anlık görüntüleri ve harita sınırlarını indirir (yalnızca güncellerken) |
 | `npm run data:build` | `public/data/bolgeler.json` ve `harita.topo.json` dosyalarını yeniden üretir |
+| `npm run docs:varsayimlar` | `data/varsayimlar/VARSAYIMLAR.md` belgesini `varsayimlar.json`'dan yeniden üretir |
 
 Veri hattının ayrıntıları: [`pipeline/README.md`](pipeline/README.md).
 
@@ -133,6 +136,7 @@ Simülasyonun bütün durumu URL'de tutulur:
 | [PRODUCT.md](PRODUCT.md) | Kullanıcılar, amaç, konumlandırma |
 | [pipeline/README.md](pipeline/README.md) | Veri hattı ve anket ortalaması |
 | [data/raw/KAYNAKLAR.md](data/raw/KAYNAKLAR.md) | Ham veri kaynakları, lisanslar, doğrulanmış kurallar |
+| [data/varsayimlar/VARSAYIMLAR.md](data/varsayimlar/VARSAYIMLAR.md) | Varsayımlarımız: ne varsayıyoruz, neden, değişirse sonuç nasıl etkilenir |
 | [data/varsayimlar/DEGISIKLIKLER.md](data/varsayimlar/DEGISIKLIKLER.md) | Varsayım değişiklikleri ve gerekçeleri |
 | `docs/arastirma/` | Anket ortalaması, oy modeli, seçmen verisi, bölge profili, demografik model, anket kırılımları, yerel seçim geri testi |
 

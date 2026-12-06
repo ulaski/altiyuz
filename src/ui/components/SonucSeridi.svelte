@@ -1,17 +1,26 @@
 <script lang="ts">
   /**
    * Sonuç şeridi: 600 sandalyelik yığılmış çubuk, 301 çizgisi ve blok toplamları.
-   * Toplamlar tipik simülasyondandır (her zaman 600). Simülasyonda projeksiyona göre fark gösterilir.
+   * Toplamlar tipik simülasyondandır (her zaman 600); yanında %90 olası aralık. Çoğunluk alt çizgisi yalnızca
+   * aralığın tamamı 301'in üstündeyse çizilir; aralığı 301'in iki yanına uzanan bloğun yanına "başa baş" yazılır.
+   * Simülasyonda projeksiyona göre fark gösterilir. `damgali`: tarih, senaryo ve "seçim bugün yapılsa" satırı.
    */
-  import { durum, partiHaritasi } from '../../lib/durum.svelte'
+  import { durum, partiHaritasi, PROJEKSIYON_TARIHI } from '../../lib/durum.svelte'
   import { blokToplamlari, ittifakGoster, meclisSirasi } from '../../lib/gorunum'
-  import { t } from '../../lib/i18n.svelte'
+  import { ceviri, t } from '../../lib/i18n.svelte'
+
+  let { damgali = false }: { damgali?: boolean } = $props()
 
   const s = $derived(durum.aktifSandalye)
   const bloklar = $derived(s ? blokToplamlari(s, durum.aktifIttifaklar) : [])
   const projBloklar = $derived(
     durum.mod === 'simulasyon' && durum.projeksiyonSandalye ? blokToplamlari(durum.projeksiyonSandalye, durum.aktifIttifaklar) : null,
   )
+  /** Blok kimliğine göre %90 aralık (aktif sonucun MC özetinden) */
+  const araliklar = $derived(
+    new Map((durum.aktif?.bloklar ?? []).map((b) => [b.id, { alt: Math.round(b.sandalye.alt), ust: Math.round(b.sandalye.ust) }])),
+  )
+  const senaryoAd = $derived(ceviri.dil === 'en' && durum.senaryo.en ? durum.senaryo.en.ad : durum.senaryo.ad)
   const sira = $derived(s ? meclisSirasi(s, durum.aktifIttifaklar).filter((p) => (s[p] ?? 0) > 0) : [])
 
   function fark(id: string, v: number): number | null {
@@ -33,16 +42,26 @@
       <ul>
         {#each bloklar.slice(0, 4) as b (b.id)}
           {@const d = fark(b.id, b.s)}
-          <li class:cogunluk={b.s >= 301}>
+          {@const a = araliklar.get(b.id)}
+          <li class:cogunluk={b.s >= 301 && a !== undefined && a.alt >= 301}>
             <span class="renk" style:background={partiHaritasi[b.partiler[0]]?.renk}></span>
             {ittifakGoster(b.ad, true)}
             <b>{b.s}</b>
+            {#if a && a.ust > a.alt}<span class="aralik" aria-label={t('cogunluk.aralikKisa', { alt: a.alt, ust: a.ust })}>{a.alt}–{a.ust}</span>{/if}
             {#if d !== null}<span class="fark">{d > 0 ? '+' : '−'}{Math.abs(d)}</span>{/if}
+            {#if a && a.alt < 301 && a.ust >= 301}<span class="basa-bas">{t('serit.basaBas')}</span>{/if}
           </li>
         {/each}
       </ul>
       <span class="esik-not">{t('serit.cogunluk')}</span>
     </div>
+    {#if damgali}
+      <p class="damga">
+        {durum.mod === 'projeksiyon'
+          ? t('serit.damgaProj', { tarih: ceviri.tarih(PROJEKSIYON_TARIHI), senaryo: senaryoAd })
+          : t('serit.damgaSim')}
+      </p>
+    {/if}
   </div>
 {/if}
 
@@ -123,7 +142,23 @@
     text-underline-offset: 3px;
   }
 
-  .fark {
+  .fark,
+  .aralik {
+    font-size: var(--t-12);
+    font-weight: 500;
+    color: var(--ikincil);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .basa-bas {
+    font-size: var(--t-12);
+    font-weight: 650;
+    padding: 0 5px;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: 4px;
+  }
+
+  .damga {
     font-size: var(--t-12);
     color: var(--ikincil);
   }

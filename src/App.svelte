@@ -26,8 +26,24 @@
     </div>
   {/if}
 
+  {#if durum.linkGecersiz}
+    <div class="uyari" role="status">
+      <p>{t('link.gecersiz')}</p>
+      <button onclick={() => (durum.linkGecersiz = false)} aria-label={t('kapat')}>×</button>
+    </div>
+  {/if}
+
   {#if durum.veri}
-    <AnaGorunum />
+    <!-- Bir bileşen hata verirse sayfa boş kalmasın -->
+    <svelte:boundary onerror={(e) => console.error(e)}>
+      <AnaGorunum />
+      {#snippet failed()}
+        <div class="hata" role="alert">
+          <p>{t('hata.beklenmedik')}</p>
+          <button onclick={() => (location.href = location.pathname)}>{t('hata.tekrar')}</button>
+        </div>
+      {/snippet}
+    </svelte:boundary>
   {/if}
 
 </main>
@@ -64,6 +80,28 @@
     background: var(--hata-zemin);
     color: var(--hata);
     font-size: var(--t-15);
+  }
+
+  .uyari {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding: 8px 8px 8px 16px;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: var(--r-m);
+    background: var(--yuzey);
+    font-size: var(--t-13);
+  }
+
+  .uyari button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    font-size: var(--t-20);
+    color: var(--ikincil);
   }
 
   .hata button {

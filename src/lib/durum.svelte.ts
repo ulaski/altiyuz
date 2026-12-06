@@ -8,7 +8,7 @@ import { varsayilanKatilim } from '../engine/katilim'
 import { hesapla, type ProjeksiyonSonucu } from '../engine/projeksiyon'
 import { tabanHazirla, type Taban23 } from '../engine/taban'
 import type { IttifakTanimi, Senaryo } from '../engine/tipler'
-import { varsayimlar } from '../engine/varsayimlar'
+import { dogrula, varsayimlar } from '../engine/varsayimlar'
 import { merkezSandalye, tipikSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
@@ -93,7 +93,7 @@ function ozetle(mc: MCSonucu, ittifaklar: IttifakTanimi[]): Ozet {
 
 // ---------- URL ----------
 
-function simKodla(s: SimDurumu): URLSearchParams {
+export function simKodla(s: SimDurumu): URLSearchParams {
   const p = new URLSearchParams()
   p.set('o', simPartileri(s).map((x) => `${x.id}_${+(s.hedef[x.id] ?? 0).toFixed(1)}`).join('-'))
   p.set('i', s.ittifaklar.filter((i) => i.partiler.length).map((i) => `${i.id}_${i.partiler.join('.')}`).join('-'))
@@ -108,44 +108,64 @@ const BILINEN_ITTIFAKLAR: Record<string, string> = Object.fromEntries(
   SENARYOLAR.flatMap((sn) => sn.ittifaklar.map((i) => [i.id, i.ad])),
 )
 
-function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null {
+export function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null {
   if (!p.has('o')) return null
   const s = varsayilanSim(senaryoId)
   const tabanEkli = s.ekli
   s.ekli = []
-  for (const parca of p.get('o')!.split('-')) {
+  for (const parca of p.get('o')!.split('-').slice(0, 40)) {
     const [id, v] = parca.split('_')
-    if (!(id in partiHaritasi) || !Number.isFinite(+v)) continue
+    if (!Object.hasOwn(partiHaritasi, id) || v === undefined || v === '' || !Number.isFinite(+v)) continue
     s.hedef[id] = Math.max(0, Math.min(100, +v))
     if (ekPartiler.some((e) => e.id === id) && !s.ekli.includes(id)) s.ekli.push(id)
   }
   for (const id of tabanEkli) if (!s.ekli.includes(id)) delete s.hedef[id]
   if (p.has('i') && /^[a-z0-9]+_[a-z.]+(-[a-z0-9]+_[a-z.]+)*$/.test(p.get('i')!)) {
     const bilinen = BILINEN_ITTIFAKLAR
+    const kalan = partiler.find((x) => x.taban.tur === 'kalan')?.id
+    const ittifakli = new Set<string>()
+    const kimlikler = new Set<string>()
     let n = 0
+    // Bozuk ya da elle değiştirilmiş link: yinelenen ittifak kimliği atlanır, bir parti yalnız ilk
+    // ittifakında kalır, Diğer ittifaka giremez, en fazla 12 ittifak
     s.ittifaklar = p
       .get('i')!
       .split('-')
       .filter(Boolean)
-      .map((parca) => {
+      .slice(0, 12)
+      .flatMap((parca) => {
         const [id, liste] = parca.split('_')
-        const ad = bilinen[id] ?? `${ceviri.t('sim.yeniIttifak')} ${++n}`
-        return {
-          id,
-          ad,
-          partiler: (liste ?? '').split('.').filter((x) => partiler.some((p) => p.id === x) || s.ekli.includes(x)),
-        }
+        if (kimlikler.has(id)) return []
+        kimlikler.add(id)
+        const ad = Object.hasOwn(bilinen, id) ? bilinen[id] : `${ceviri.t('sim.yeniIttifak')} ${++n}`
+        const uyeler = (liste ?? '')
+          .split('.')
+          .filter((x) => x !== kalan && !ittifakli.has(x) && (partiler.some((p) => p.id === x) || s.ekli.includes(x)))
+        for (const x of uyeler) ittifakli.add(x)
+        return [{ id, ad, partiler: uyeler }]
       })
     // Senaryonun URL'de olmayan ittifaklarını boş olarak geri ekle ki seçicide görünsünler
     for (const i of senaryoBul(senaryoId).ittifaklar)
       if (!s.ittifaklar.some((x) => x.id === i.id)) s.ittifaklar.push({ ...i, partiler: [] })
   }
   const b = Number(p.get('b'))
-  if (Number.isFinite(b) && b >= 0 && b <= 15) s.baraj = b
+  if (p.has('b') && p.get('b') !== '' && Number.isFinite(b) && b >= 0 && b <= 15) s.baraj = b
   s.sapma = p.get('s') === '1'
   const k = Number(p.get('k'))
   if (p.has('k') && Number.isFinite(k) && k >= 50 && k <= 99) s.katilim = k
+  // Oy girilmemiş ya da tanımları tutarsız senaryo açılmaz; çağıran varsayılana döner
+  const toplam = simPartileri(s).reduce((a, x) => a + (s.hedef[x.id] ?? 0), 0)
+  if (!(toplam > 0) || dogrula(simPartileri(s), s.ittifaklar.filter((i) => i.partiler.length)).length) return null
   return s
+}
+
+/** Merkez hesap; tanımsız senaryoda (ör. bütün oylar 0) sayfayı düşürmek yerine null */
+function guvenliHesapla(s: Senaryo, taban: Taban23): ProjeksiyonSonucu | null {
+  try {
+    return hesapla(s, taban)
+  } catch {
+    return null
+  }
 }
 
 // ---------- Durum ----------
@@ -155,6 +175,8 @@ class Durum {
   topo = $state.raw<unknown>(null)
   taban = $state.raw<Taban23 | null>(null)
   yuklemeHatasi = $state('')
+  /** Açılan paylaşım linki geçersizdi, varsayılan senaryo gösteriliyor */
+  linkGecersiz = $state(false)
   /** Anket eğilimi ve listeleri; ana akışı beklettirmez, gelmezse ilgili bölümler gizlenir */
   anketler = $state.raw<AnketVerisi | null>(null)
 
@@ -189,10 +211,10 @@ class Durum {
 
   /** Kullanıcı senaryosunun anlık (gürültüsüz) sonucu: sürgü oynarken meclis bununla güncellenir */
   simMerkez = $derived<ProjeksiyonSonucu | null>(
-    this.taban ? hesapla(senaryoOlustur($state.snapshot(this.sim) as SimDurumu), this.taban) : null,
+    this.taban ? guvenliHesapla(senaryoOlustur($state.snapshot(this.sim) as SimDurumu), this.taban) : null,
   )
   projeksiyonMerkez = $derived<ProjeksiyonSonucu | null>(
-    this.taban ? hesapla(this.projeksiyonSenaryo, this.taban) : null,
+    this.taban ? guvenliHesapla(this.projeksiyonSenaryo, this.taban) : null,
   )
 
   /** Ekranda gösterilen özet: moda göre */
@@ -276,6 +298,7 @@ class Durum {
     if (sn && SENARYOLAR.some((x) => x.id === sn)) this.senaryoId = sn
     const s = simCoz(p, this.senaryoId)
     this.sim = s ?? varsayilanSim(this.senaryoId)
+    if (p.has('o') && !s) this.linkGecersiz = true
     if (p.get('mod') === 'sim' || s) this.mod = 'simulasyon'
 
     anketlerYukle()
@@ -302,14 +325,23 @@ class Durum {
         this.simHesaplaniyor = true
         zamanlayici = setTimeout(() => this.simCalistir(anlik), 180)
       })
+      let urlZamanlayici: ReturnType<typeof setTimeout> | undefined
       $effect(() => {
-        // URL'yi durumla eşitle
+        // URL'yi durumla eşitle. Sürgü oynarken her olayda değil, durunca yazılır: Safari kısa sürede
+        // çok sayıda replaceState çağrısını reddeder.
         const q = this.mod === 'simulasyon' ? simKodla($state.snapshot(this.sim) as SimDurumu) : new URLSearchParams()
         if (this.mod === 'simulasyon') q.set('mod', 'sim')
         if (this.senaryoId !== VARSAYILAN_SENARYO) q.set('senaryo', this.senaryoId)
         if (ceviri.dil !== 'tr') q.set('dil', ceviri.dil)
         const yeni = q.toString()
-        history.replaceState(null, '', yeni ? `?${yeni}` : location.pathname)
+        clearTimeout(urlZamanlayici)
+        urlZamanlayici = setTimeout(() => {
+          try {
+            history.replaceState(null, '', yeni ? `?${yeni}` : location.pathname)
+          } catch {
+            /* tarayıcı reddetti; bir sonraki değişiklikte yeniden denenir */
+          }
+        }, 250)
       })
     })
   }
@@ -343,6 +375,11 @@ class Durum {
 
   private async simCalistir(s: SimDurumu) {
     this.simHata = ''
+    if (!(simPartileri(s).reduce((a, x) => a + (s.hedef[x.id] ?? 0), 0) > 0)) {
+      this.simHata = ceviri.t('sim.oyYok')
+      this.simHesaplaniyor = false
+      return
+    }
     // Senaryo projeksiyonun aynısıysa projeksiyonun (daha çok turlu) sonucunu kullan
     const id = this.senaryoId
     if (!s.sapma && simKodla(s).toString() === simKodla(varsayilanSim(id)).toString()) {
@@ -417,6 +454,15 @@ class Durum {
     }
     const hedef = this.sim.ittifaklar.find((i) => i.id === ittifakId)
     if (hedef) hedef.partiler.push(parti)
+  }
+
+  /** Projeksiyonun paylaşım linki: seçili senaryo ve dil */
+  projeksiyonLinki(): string {
+    const q = new URLSearchParams()
+    if (this.senaryoId !== VARSAYILAN_SENARYO) q.set('senaryo', this.senaryoId)
+    if (ceviri.dil !== 'tr') q.set('dil', ceviri.dil)
+    const k = q.toString()
+    return `${location.origin}${location.pathname}${k ? `?${k}` : ''}`
   }
 
   paylasimLinki(): string {

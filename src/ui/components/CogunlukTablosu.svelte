@@ -52,13 +52,9 @@
     if (!b) return ''
     const kaynak = t(durum.mod === 'simulasyon' ? 'cogunluk.kaynakSim' : 'cogunluk.kaynakProj')
     const Kaynak = kaynak.charAt(0).toLocaleUpperCase(ceviri.dil === 'tr' ? 'tr-TR' : 'en-GB') + kaynak.slice(1)
-    const bas =
-      b.sandalye >= 301
-        ? t('cogunluk.ozetVar', { ad: b.ad, s: b.sandalye, kaynak })
-        : t('cogunluk.ozetYok', { ad: b.ad, s: b.sandalye, kaynak, Kaynak })
-    const kuyruk =
-      b.alt < 301 && b.ust >= 301 ? t('cogunluk.basaBas') : b.alt >= 301 ? t('cogunluk.araliktaUstte') : ''
-    return kuyruk ? `${bas} ${kuyruk}` : bas
+    // Tek hüküm: aralığın tamamı 301'in üstünde / iki yanında / altında
+    const anahtar = b.sandalye >= 301 && b.alt >= 301 ? 'ozetKesin' : b.ust >= 301 ? 'ozetBasaBas' : 'ozetYok'
+    return t(`cogunluk.${anahtar}`, { ad: b.ad, s: b.sandalye, alt: b.alt, ust: b.ust, kaynak, Kaynak })
   })
 
   const x = (v: number) => `${(Math.max(0, Math.min(TOPLAM, v)) / TOPLAM) * 100}%`

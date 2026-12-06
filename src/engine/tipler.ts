@@ -132,6 +132,17 @@ export interface IttifakSenaryosu {
   ittifaklar: IttifakTanimi[]
 }
 
+/** Arayüzde ve VARSAYIMLAR.md'de yazılı varsayım: ne varsayıyoruz, neden, değişirse etkisi */
+export interface YaziliVarsayim {
+  id: string
+  grup: 'ittifak' | 'cografya' | 'belirsizlik' | 'kural'
+  baslik: string
+  ne: string
+  neden: string
+  etki: string
+  en: { baslik: string; ne: string; neden: string; etki: string }
+}
+
 export interface Olay {
   tarih: string
   tur: string
@@ -152,6 +163,8 @@ export interface Varsayimlar {
   demografi: Record<string, DemografiKirilimi>
   /** İttifak senaryoları; ilki varsayılan */
   senaryolar: IttifakSenaryosu[]
+  /** Yazılı varsayımlar (arayüzdeki 'Varsayımlarımız' bölümü) */
+  varsayimlarimiz: YaziliVarsayim[]
   olaylar: Olay[]
 }
 

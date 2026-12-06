@@ -18,6 +18,7 @@
   import SimKontrolleri from '../components/SimKontrolleri.svelte'
   import KilPayi from '../components/KilPayi.svelte'
   import Yontem from '../components/Yontem.svelte'
+  import Varsayimlarimiz from '../components/Varsayimlarimiz.svelte'
   import AnketEgilimi from '../components/AnketEgilimi.svelte'
   import SonAnketler from '../components/SonAnketler.svelte'
   import EvEtkileri from '../components/EvEtkileri.svelte'
@@ -45,7 +46,7 @@
 <div class="harita-once" aria-busy={durum.bayat}>
   <div class="sahne">
     {#if durum.mod === 'projeksiyon'}<SenaryoSecici />{/if}
-    <SonucSeridi />
+    <SonucSeridi damgali />
     <div class="sahne-harita"><HaritaBolumu baslikli={false} detayli={!genis} doldur={genis} bind:kartHaritada /></div>
   </div>
   <aside class="yan" bind:this={yan}>
@@ -69,6 +70,7 @@
       <div class="kutu"><SonAnketler /></div>
       <div class="kutu"><EvEtkileri /></div>
     {/if}
+    <div class="kutu"><Varsayimlarimiz /></div>
     <div class="kutu"><Yontem /></div>
     {#if durum.mod === 'simulasyon'}
       <!-- Telefonda sürgüleri oynarken sonuç görünür kalsın -->

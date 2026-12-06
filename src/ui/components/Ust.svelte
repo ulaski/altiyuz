@@ -8,7 +8,7 @@
   let zaman: ReturnType<typeof setTimeout> | undefined
 
   async function paylas() {
-    const url = durum.mod === 'simulasyon' ? durum.paylasimLinki() : location.origin + location.pathname
+    const url = durum.mod === 'simulasyon' ? durum.paylasimLinki() : durum.projeksiyonLinki()
     try {
       if (navigator.share && matchMedia('(pointer: coarse)').matches) {
         await navigator.share({ title: t('urun.baslik'), url })

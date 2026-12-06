@@ -30,7 +30,8 @@ export interface SandalyeSonucu {
 
 /**
  * 2839 sayılı Kanun (7393 ile değişik) uyarınca sandalye dağıtımı:
- * 1. Baraj: toplam oyun %baraj'ını geçen parti ya da toplamı barajı geçen ittifakın üyesi.
+ * 1. Baraj: toplam oyun %baraj'ını geçen (tam baraj yetmez; 2839 md. 33 "geçmeyen") parti ya da toplamı
+ *    barajı geçen ittifakın üyesi.
  * 2. Yurt dışı oyları (298 md. 94/B): her bölgenin geçerli oyu aynı oranda (A / W) artırılır, bu ek oy
  *    partilere yurt dışı oydaki payları oranında bölünür: v_ik + A_k · w_i / W.
  * 3. Her bölgede barajı geçen partilerin KENDİ oylarına D'Hondt uygulanır.
@@ -52,12 +53,12 @@ export function sandalyeDagit(g: SandalyeGirdisi): SandalyeSonucu {
   const gecti = new Uint8Array(K)
   const idx = new Map(partiler.map((pt, k) => [pt.id, k]))
   partiler.forEach((pt, k) => {
-    if (pt.taban.tur !== 'kalan' && toplamPay[k] >= baraj) gecti[k] = 1
+    if (pt.taban.tur !== 'kalan' && toplamPay[k] > baraj) gecti[k] = 1
   })
   for (const itt of ittifaklar) {
     const uyeler = itt.partiler.map((id) => idx.get(id)).filter((k): k is number => k !== undefined)
     const s = uyeler.reduce((a, k) => a + toplamPay[k], 0)
-    if (s >= baraj) for (const k of uyeler) if (partiler[k].taban.tur !== 'kalan') gecti[k] = 1
+    if (s > baraj) for (const k of uyeler) if (partiler[k].taban.tur !== 'kalan') gecti[k] = 1
   }
 
 

@@ -80,6 +80,15 @@ function yukle(): Varsayimlar {
     for (const i of sn.ittifaklar) if (!/^[a-z0-9]+$/.test(i.id)) hatalar.push(`senaryo ${sn.id}: ittifak kimliği küçük harf ve rakam olmalı: ${i.id}`)
   }
   hatalar.push(...dogrula([...v.partiler, ...v.ekPartiler], []))
+  v.varsayimlarimiz ??= []
+  const yaziliIds = new Set<string>()
+  for (const y of v.varsayimlarimiz) {
+    if (yaziliIds.has(y.id)) hatalar.push(`Tekrarlanan varsayım kimliği: ${y.id}`)
+    yaziliIds.add(y.id)
+    if (!['ittifak', 'cografya', 'belirsizlik', 'kural'].includes(y.grup)) hatalar.push(`varsayım ${y.id}: bilinmeyen grup ${y.grup}`)
+    for (const m of [y.baslik, y.ne, y.neden, y.etki, y.en?.baslik, y.en?.ne, y.en?.neden, y.en?.etki])
+      if (!m?.trim()) hatalar.push(`varsayım ${y.id}: boş alan (Türkçe ve İngilizce baslik, ne, neden, etki gerekli)`)
+  }
   const tabanMi = (k: string) => (TABAN_PARTILERI as readonly string[]).includes(k)
   for (const k of v.girmedigiBolgeler) {
     for (const x of [k.parti, ...k.benzer, ...k.kaynak]) if (!tabanMi(x)) hatalar.push(`girmedigiBolgeler: bilinmeyen 2023 kolonu ${x}`)

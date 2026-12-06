@@ -1,6 +1,10 @@
 import type { MCSecenekleri, MCSonucu } from '../engine/montecarlo'
 import type { Senaryo } from '../engine/tipler'
 import type { MCIstek } from '../workers/montecarlo.worker'
+import { t } from './i18n.svelte'
+
+/** Bir çalıştırmanın en uzun süresi; aşılırsa worker sonlandırılır */
+const ZAMAN_ASIMI_MS = 90_000
 
 type Yanit =
   | { id: number; tip: 'ilerleme'; tamamlanan: number }
@@ -42,21 +46,38 @@ export class MCIstemci {
     const worker = (this.worker ??= this.yeniWorker())
 
     return new Promise<MCSonucu>((coz, reddet) => {
-      this.bekleyen = { id, reddet }
+      // Worker yüklenemez, çöker ya da takılırsa: sonlandır ki bir sonraki çağrı temiz bir worker açsın
+      const bitir = (hata: Error) => {
+        clearTimeout(zamanlayici)
+        if (this.bekleyen?.id === id) this.bekleyen = null
+        worker.terminate()
+        if (this.worker === worker) this.worker = null
+        reddet(hata)
+      }
+      const zamanlayici = setTimeout(() => bitir(new Error(t('hata.zamanAsimi'))), ZAMAN_ASIMI_MS)
+      this.bekleyen = {
+        id,
+        reddet: (e) => {
+          clearTimeout(zamanlayici)
+          reddet(e)
+        },
+      }
       worker.onmessage = (e: MessageEvent<Yanit>) => {
         const m = e.data
         if (m.id !== id) return
         if (m.tip === 'ilerleme') ilerleme?.(m.tamamlanan / tur)
         else {
+          clearTimeout(zamanlayici)
           this.bekleyen = null
           if (m.tip === 'sonuc') coz(m.sonuc)
-          else reddet(new Error(m.mesaj))
+          else reddet(new Error(m.mesaj || t('hata.beklenmedik')))
         }
       }
       worker.onerror = (e) => {
-        this.bekleyen = null
-        reddet(new Error(e.message))
+        e.preventDefault?.()
+        bitir(new Error(e.message || t('hata.hesapModulu')))
       }
+      worker.onmessageerror = () => bitir(new Error(t('hata.beklenmedik')))
       // Svelte $state vekillerini düz nesneye çevir (structured clone için)
       const istek: MCIstek = { id, senaryo: JSON.parse(JSON.stringify(senaryo)), secenek }
       worker.postMessage(istek)
