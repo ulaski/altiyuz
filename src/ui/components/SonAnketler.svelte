@@ -91,7 +91,7 @@
       </button>
     {/if}
     <!-- Arama motorları için üretilen düz sayfa (pipeline/scripts/sayfalar.mjs) -->
-    <a class="sayfa-bag" href={ANKETLER_YOLU}>{t('son.sayfa')}</a>
+    <a class="sayfa-bag" href={ANKETLER_YOLU} data-umami-event="duz-sayfa" data-umami-event-hedef="anketler">{t('son.sayfa')}</a>
   </section>
 {/if}
 

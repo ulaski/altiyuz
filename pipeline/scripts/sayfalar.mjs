@@ -90,7 +90,11 @@ export function sayfalariYaz(g) {
   const renk = (id) => partiHaritasi[id]?.renk ?? '#B4B8BF'
   const kutu = (r) => `<i class="p" style="background:${r}"></i>`
 
-  const sayfa = ({ yol, baslik, aciklama, h1, iz, govde, secili }) => {
+  /** Uygulamaya geçiş linklerinin Umami olayı (README → Yayın): hangi düz sayfadan, sayfanın neresinden */
+  const gecis = (tur, yer) => ` data-umami-event="uygulamaya-gecis" data-umami-event-sayfa="${tur}" data-umami-event-yer="${yer}"`
+  const dugme = (tur, metin) => `<p><a class="dugme" href="/"${gecis(tur, 'dugme')}>${metin}</a></p>`
+
+  const sayfa = ({ yol, baslik, aciklama, h1, iz, govde, secili, tur }) => {
     const url = `${site}${yol}`
     const ld = {
       '@context': 'https://schema.org',
@@ -107,7 +111,7 @@ export function sayfalariYaz(g) {
       [adres.ANKETLER_YOLU, 'Anketler'],
       [adres.BOLGELER_YOLU, 'Seçim bölgeleri'],
     ]
-      .map(([y, a]) => `<a href="${y}"${y === secili ? ' aria-current="page"' : ''}>${a}</a>`)
+      .map(([y, a]) => `<a href="${y}"${y === secili ? ' aria-current="page"' : ''}${y === '/' ? gecis(tur, 'menu') : ''}>${a}</a>`)
       .join('')
     const izHtml = iz.length
       ? `<p class="iz"><a href="/">Altıyüz</a>${iz.map((x, n) => ` › ${n === iz.length - 1 ? kac(x.ad) : `<a href="${x.yol}">${kac(x.ad)}</a>`}`).join('')}</p>`
@@ -136,14 +140,14 @@ ${analitik}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header><a class="marka" href="/">Altıyüz</a><nav aria-label="Sayfalar">${menu}</nav></header>
+<header><a class="marka" href="/"${gecis(tur, 'marka')}>Altıyüz</a><nav aria-label="Sayfalar">${menu}</nav></header>
 <main>
 ${izHtml}
 <h1>${kac(h1)}</h1>
 ${govde}
 </main>
 <footer>
-<p>Anket ortalaması: ${kac(tarih)}. Sayılar <a href="/">Altıyüz</a>'deki meclis tahminiyle aynı hesaptan gelir ve anket ortalaması güncellendikçe yenilenir.</p>
+<p>Anket ortalaması: ${kac(tarih)}. Sayılar <a href="/"${gecis(tur, 'altbilgi')}>Altıyüz</a>'deki meclis tahminiyle aynı hesaptan gelir ve anket ortalaması güncellendikçe yenilenir.</p>
 <p><a href="https://github.com/ulaski/altiyuz/blob/main/YONTEM.md">Yöntem</a> · <a href="https://github.com/ulaski/altiyuz">Kaynak kodu</a> (AGPL-3.0) · Anket verisi: Türkçe Vikipedi (CC BY-SA 4.0) ve siyasetmarkt.com · 2023 sonuçları: YSK</p>
 </footer>
 </body>
@@ -261,7 +265,7 @@ ${govde}
 <p class="not">Yurt içi geçerli oylar (YSK). Milletvekili dağılımında yurt dışı oyları da bölgelere geçerli oyları oranında eklenir (298 sayılı Kanun md. 94/B); Yeşil Sol Parti bugünkü DEM Parti'nin 2023'teki listesidir.</p>
 ${cokBolgeli && kardes.length ? `<h2>${kac(b.ilAd)}'nin öbür seçim bölgeleri</h2><p>${kardes.map(bag).join(' · ')}</p>` : ''}
 ${benzer.length ? `<h2>Benzer seçim bölgeleri</h2><p>${benzer.map(bag).join(' · ')}</p>` : ''}
-<p><a class="dugme" href="/">Haritada ve meclis tahmininde gör</a></p>
+${dugme('bolge', 'Haritada ve meclis tahmininde gör')}
 <p class="not"><a href="${adres.BOLGELER_YOLU}">Bütün seçim bölgeleri</a> · <a href="${adres.ANKETLER_YOLU}">Son seçim anketleri</a></p>`
     yaz(
       `${yol.slice(1)}.html`,
@@ -273,6 +277,7 @@ ${benzer.length ? `<h2>Benzer seçim bölgeleri</h2><p>${benzer.map(bag).join(' 
         iz: [{ ad: 'Seçim bölgeleri', yol: adres.BOLGELER_YOLU }, { ad: b.ad, yol }],
         govde,
         secili: adres.BOLGELER_YOLU,
+        tur: 'bolge',
       }),
     )
   })
@@ -301,7 +306,9 @@ ${benzer.length ? `<h2>Benzer seçim bölgeleri</h2><p>${benzer.map(bag).join(' 
         )
         .join('')}</tbody>
 </table></div>
-<p class="not">Milletvekili sayıları: YSK 2026/109 (ADNKS 31.12.2025). Tahmini dağılım, sitedeki meclis tahminiyle aynı hesaptan (varsayılan ittifak senaryosu).</p>`,
+<p class="not">Milletvekili sayıları: YSK 2026/109 (ADNKS 31.12.2025). Tahmini dağılım, sitedeki meclis tahminiyle aynı hesaptan (varsayılan ittifak senaryosu).</p>
+${dugme('bolgeler', 'Haritada ve meclis tahmininde gör')}`,
+      tur: 'bolgeler',
     }),
   )
 
@@ -338,7 +345,7 @@ ${benzer.length ? `<h2>Benzer seçim bölgeleri</h2><p>${benzer.map(bag).join(' 
         )
         .join('')}</tbody>
 </table></div>
-<p class="not">Her anket, şirketin 2023 seçimindeki isabetine ve örneklem büyüklüğüne göre ağırlıklandırılır; şirketlerin bir partiyi sistematik olarak yüksek ya da düşük ölçmesi (ev etkisi) düzeltilir. Kararsızlar dağıtılmış oranlar. Bu ortalamanın meclise nasıl yansıdığı: <a href="/">meclis tahmini</a>, <a href="${adres.BOLGELER_YOLU}">seçim bölgeleri</a>.</p>
+<p class="not">Her anket, şirketin 2023 seçimindeki isabetine ve örneklem büyüklüğüne göre ağırlıklandırılır; şirketlerin bir partiyi sistematik olarak yüksek ya da düşük ölçmesi (ev etkisi) düzeltilir. Kararsızlar dağıtılmış oranlar. Bu ortalamanın meclise nasıl yansıdığı: <a href="/"${gecis('anketler', 'metin')}>meclis tahmini</a>, <a href="${adres.BOLGELER_YOLU}">seçim bölgeleri</a>.</p>
 <h2>Bütün anketler</h2>
 <p>Ortalamaya giren ${liste.length} anket, yeniden eskiye (${kac(tarihYaz(anketler.kirilma))} sonrası). Şirket adı anketin yayımlandığı yere bağlanır.</p>
 <div class="kaydir"><table class="genis">
@@ -352,7 +359,9 @@ ${benzer.length ? `<h2>Benzer seçim bölgeleri</h2><p>${benzer.map(bag).join(' 
             .join('')}</tr>`
         })
         .join('')}</tbody>
-</table></div>`,
+</table></div>
+${dugme('anketler', 'Bu ortalamayla meclis tahminini gör')}`,
+      tur: 'anketler',
     }),
   )
 

@@ -114,7 +114,7 @@
     })}
   </p>
   <!-- Arama motorları için üretilen düz sayfa (pipeline/scripts/sayfalar.mjs) -->
-  <a class="sayfa-bag" href={bolgeYolu(bolge.id)}>{t('bolge.sayfa')}</a>
+  <a class="sayfa-bag" href={bolgeYolu(bolge.id)} data-umami-event="duz-sayfa" data-umami-event-hedef="bolge">{t('bolge.sayfa')}</a>
   <DhondtTablosu {i} />
   <BolgeProfili {i} />
 </div>

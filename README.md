@@ -130,8 +130,10 @@ Site https://altiyuz.app adresinde, Cloudflare Workers'ta statik dosya olarak du
   | `bolge` | Bölge seçimi | `kaynak`: harita, arama, kilpayi, benzer; `bolge` |
   | `varsayim`, `ayrinti`, `gecmis` | Varsayımlar, D'Hondt / ev etkileri / bölge profili, tahmin geçmişi bölümleri ilk açılınca | `id` ya da `bolum` |
   | `dis-link` | Anket kaynağı ve kaynak kodu linkleri | `hedef` |
+  | `duz-sayfa` | Uygulamadan anket ya da bölge sayfasına link | `hedef`: anketler, bolge |
+  | `uygulamaya-gecis` | Anket, bölgeler ya da bölge sayfasından uygulamaya link | `sayfa`: anketler, bolgeler, bolge; `yer`: dugme, menu, marka, metin, altbilgi |
 
-  Umami panelinde bu olaylar için hedefler (paylaşım, simülasyon kullanımı, paylaşımla geliş, bölge) ve iki huni (ziyaretten paylaşıma, paylaşım döngüsü) tanımlı.
+  Umami panelinde bu olaylar için hedefler (paylaşım, simülasyon kullanımı, paylaşımla geliş, bölge, düz sayfadan uygulamaya geçiş, uygulamadan düz sayfaya) ve dört huni (ziyaretten paylaşıma, paylaşım döngüsü, `/bolge/*` → uygulama, `/anketler` → uygulama) tanımlı.
 - `public/404.html`: bilinmeyen adresler için.
 
 ## Paylaşım linki
