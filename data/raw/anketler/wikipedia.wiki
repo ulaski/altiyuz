@@ -37,7 +37,7 @@ Renkler ve anlamları şu şekildedir:
 
 == Ülke geneli parti anketleri ==
 
-=== Grafik gösterimi ===
+=== [https://www.cumhuriyet.com.tr/turkiye/son-secim-anketinde-partilerin-oy-oranlari-belli-oldu-akp-ve-yeni-parti-arasindaki-fark-dikkat-cekti-2563792 Grafik] gösterimi ===
 <u>29 Temmuz 2026</u> itibarıyla milletvekili seçimi anketlerine dair grafik aşağıda gösterilmektedir. Grafikte her partiye ait iki yatay çubuk bulunmaktadır. Altta bulunan açık renkli çubuk partinin son genel seçimde aldığı oy oranını, üstte bulunan koyu renkli çubuksa grafiğin güncellenmesinden önceki son 14 günlük anket ortalamasını. Grafikteki eğriler, [[Yerel regresyon|yerel regresyon (LOESS)]] yöntemi kullanılarak oluşturulmuştur.
 [[Dosya:Opinion Polling for the Next Turkish Parliamentary Election.png|orta|küçükresim|upright=4.55]]
 
@@ -70,6 +70,27 @@ Renkler ve anlamları şu şekildedir:
 ! style="background: {{Siyasi parti renk|Türkiye İşçi Partisi (2017)}}; width:40px;" |
 ! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
 ! style="background: {{Siyasi parti renk|Yeni Parti (2026)}}; width:40px;" |
+|-
+|28-31 Ekim
+|Gündemar <ref>{{Web kaynağı
+ |url=https://www.gundemar.com/arastirmalarimiz/milletvekili-secim-anketi-ekim-2026
+ |başlık=Milletvekili Seçim Anketi - Ekim 2026
+ |yayıncı=Gündemar
+ |erişimtarihi=9 Aralık 2026
+}}</ref>
+|2370
+|28,21
+|1,86
+|4,66
+|8,18
+|8,73
+|1,89
+|4,44
+|1,22
+|3,33
+|30,29
+|3,45
+|2,08 
 |-
 |EKİM
 |GENAR
