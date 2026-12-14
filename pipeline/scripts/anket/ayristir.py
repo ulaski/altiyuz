@@ -65,7 +65,9 @@ def ayristir(wikitext: str) -> list[dict]:
             if sirket in ('Genel seçimler', 'Yerel seçimler'):
                 continue
             m = re.search(r'#([0-9A-Fa-f]{6})', hucre[1]['attrs'])
-            u = re.search(r'\[(https?://[^\s\]]+)', hucre[1]['raw']) or re.search(r'\[(https?://[^\s\]]+)', hucre[0]['raw'])
+            u = (re.search(r'\[(https?://[^\s\]]+)', hucre[1]['raw']) or re.search(r'\[(https?://[^\s\]]+)', hucre[0]['raw'])
+                 # Kaynak şablonu ({{Web kaynağı |url=…}}) içindeki bağlantı
+                 or re.search(r'\burl\s*=\s*(https?://[^\s|}]+)', hucre[1]['raw']))
             oylar = {}
             for k in range(3, len(sutun)):
                 p = sutun[k]

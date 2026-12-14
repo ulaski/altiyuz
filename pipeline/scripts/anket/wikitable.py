@@ -95,6 +95,13 @@ def tables(wikitext):
                 yield start + 1, '\n'.join(buf)
 
 
+def _acik(raw):
+    """Hücre metninde kapanmamış {{ … }} ya da <ref> var mı"""
+    if raw.count('{{') > raw.count('}}'):
+        return True
+    return len(re.findall(r'<ref(?:\s[^>]*)?>', raw)) > raw.count('</ref>')
+
+
 def table_rows(ttext):
     """return list of rows; each row: dict(attrs, cells=[{text,raw,header,...}])"""
     lines = ttext.split('\n')[1:]
@@ -112,6 +119,12 @@ def table_rows(ttext):
         if cur is None:
             cur = {'attrs': '', 'cells': []}
             rows.append(cur)
+        # Önceki hücrede açık kalan şablon ya da <ref> (ör. çok satırlı {{Web kaynağı |url=… }}): "|" ile başlayan
+        # satırlar şablon parametresidir, yeni hücre değil
+        if cur['cells'] and _acik(cur['cells'][-1]['raw']):
+            cur['cells'][-1]['raw'] += '\n' + ln
+            cur['cells'][-1]['text'] = strip_markup(cur['cells'][-1]['raw'])
+            continue
         if st.startswith('!') or st.startswith('|'):
             hdr = st.startswith('!')
             body = st[1:]

@@ -73,6 +73,31 @@ class Ayristirma(unittest.TestCase):
         self.assertEqual(a[1]['hassasiyet'], 'month')
         self.assertIsNone(a[1]['orneklem'])
 
+    def test_cok_satirli_kaynak_sablonu(self):
+        # Vikipedi'de şirket hücresine eklenen çok satırlı {{Web kaynağı}}: "|url=" satırları hücre sayılmamalı
+        satir = """|-
+|28-31 Ekim
+|Gündemar <ref>{{Web kaynağı
+ |url=https://ornek.org/ekim
+ |başlık=Ekim anketi
+ |erişimtarihi=9 Aralık 2026
+}}</ref>
+|2370
+|28,21
+|8,18
+|30,29
+|33,32
+|2,08
+"""
+        a = A.ayristir(BASLIK + satir + SATIRLAR)
+        self.assertEqual(len(a), 3)
+        g = a[0]
+        self.assertEqual(g['sirketAd'], 'Gündemar')
+        self.assertEqual(g['orneklem'], 2370)
+        self.assertEqual(g['oylar'], {'akp': 28.21, 'chp': 8.18, 'yep': 30.29, 'diger': 33.32})
+        self.assertEqual(g['url'], 'https://ornek.org/ekim')
+        self.assertEqual(a[1]['sirketAd'], 'Özdemir')
+
     def test_taninmayan_baslik_hata_verir(self):
         with self.assertRaises(A.BicimHatasi):
             A.ayristir(BASLIK.replace('|YEP]]', '|DEVA]]') + SATIRLAR)
@@ -99,6 +124,15 @@ class Birlestirme(unittest.TestCase):
         asal = next(a for a in sonuc if a['sirket'] == 'ASAL')
         self.assertEqual(asal['kaynak'], 'wikipedia')
         self.assertEqual(asal['url'], 'https://ornek.org/asal')
+
+    def test_siyasetmarkt_icinde_cift_kayit_tek_sayilir(self):
+        # Aynı anket iki haber bağlantısıyla iki kez listelenmiş (HBS, 7 Aralık 2026)
+        s = [anket('HBS Araştırma', '2026-12-07', {'akp': 26.1, 'yep': 23.6}, kaynak='siyasetmarkt'),
+             anket('HBS Araştırma', '2026-12-07', {'akp': 26.1, 'yep': 23.64}, kaynak='siyasetmarkt'),
+             anket('HBS Araştırma', '2026-11-07', {'akp': 27, 'yep': 23}, kaynak='siyasetmarkt')]
+        sonuc, hatalar, _ = birlestir([], s, {}, dt.date(2026, 7, 25))
+        self.assertEqual(hatalar, [])
+        self.assertEqual(sorted(a['bitis'] for a in sonuc), ['2026-11-07', '2026-12-07'])
 
     def test_elle_eklenen_kaynakta_varsa_tek_sayilir(self):
         w = [anket('ILSA', '2026-12-04', {'akp': 26, 'yep': 25})]

@@ -41,6 +41,10 @@ def birlestir(
         a['sirket'] = anahtar(a['sirketAd'])
     anketler = [dict(a) for a in wiki]
     for x in sm:
+        # siyasetmarkt aynı anketi farklı haber bağlantılarıyla birden çok kez listeleyebiliyor: aynı şirket ve
+        # yayın günü tek anket sayılır, ilk kayıt kalır
+        if any(a['kaynak'] == 'siyasetmarkt' and kimlik(a) == kimlik(x) for a in anketler):
+            continue
         d = _gun(x['bitis'])
         es = None
         for a in anketler:
