@@ -6,7 +6,7 @@
 
 const tr = {
   'urun.alt': 'TBMM sandalye projeksiyonu',
-  'urun.baslik': 'Altıyüz · TBMM sandalye projeksiyonu',
+  'urun.baslik': 'Seçim anketleri ve milletvekili dağılımı tahmini · Altıyüz',
   'partiler.not': "Oy: yurt içi oy oranı; altında yurt dışı dahil tahmini oy sayısı. Sandalye: meclis grafiğindeki tahmin (bütün simülasyonların ortancasından kurulan, toplamı 600 olan meclis). Küçük rakamlar: olası aralık; anket hatası, bölgesel farklar ve katılım hesaba katılınca simülasyonların 10'da 9'unun düştüğü aralık. Barajın altında: tahminde parti ya da ittifakı %7'nin altında.",
   'harita.lejant': 'Bölgede tahminde önde olan parti · soluk renk = fark az',
   'harita.bolgeSayisi': '{n} bölgede önde · {s} sandalye',
@@ -83,6 +83,7 @@ const tr = {
   'tema.koyu': 'Koyu temaya geç',
   'tema.acik': 'Açık temaya geç',
   'bolge.2023': '2023 sonucu',
+  'bolge.sayfa': 'Bölgenin sayfası: tahmin ve 2023 sonuçları',
   'bolge.secmen': '{s} kayıtlı seçmen ({tarih} tahmini) · beklenen katılım {k}. Oy: bütün simülasyonlarda bölge oy payının ortancası, yanında %90 olası aralığı; sandalye meclis grafiğindeki dağılım, altında simülasyonlardaki ortalaması. Yurt dışı payı dahil.',
 
   'dhondt.baslik': "D'Hondt hesabı",
@@ -211,6 +212,7 @@ const tr = {
   'son.orneklem': '{n} kişi',
   'son.tumu': 'Tümünü göster ({n})',
   'son.daha': 'Daha az göster',
+  'son.sayfa': 'Bütün anketler ve ortalama tek sayfada',
   'ev.baslik': 'Şirket ev etkileri',
   'ev.ozet': '{n} şirket',
   'ev.aciklama': 'Her şirketin bir partiyi, tüm şirketlerin ağırlıklı ortalamasına göre sistematik olarak kaç puan yüksek (+) ya da düşük (−) ölçtüğü. Ortalama hesaplanırken anketler bu farka göre düzeltilir; az anketi olan şirketin etkisi sıfıra doğru çekilir.',
@@ -225,7 +227,7 @@ export type Anahtar = keyof typeof tr
 
 const en: Record<Anahtar, string> = {
   'urun.alt': 'Turkish parliament seat projection',
-  'urun.baslik': 'Altıyüz · Turkish parliament seat projection',
+  'urun.baslik': 'Turkey election polls and parliament seat projection · Altıyüz',
   'partiler.not': 'Vote: domestic share; below it, the estimated number of votes including overseas. Seats: the forecast shown in the parliament chart (built from the medians of all simulations, summing to 600). Small numbers: likely range, where 9 in 10 simulations land once polling error, regional swings and turnout are accounted for. Below threshold: the party or its alliance is under 7% in the forecast.',
   'harita.lejant': 'Party ahead in each district in the forecast · paler = narrow lead',
   'harita.bolgeSayisi': 'ahead in {n} districts · {s} seats',
@@ -302,6 +304,7 @@ const en: Record<Anahtar, string> = {
   'tema.koyu': 'Switch to dark theme',
   'tema.acik': 'Switch to light theme',
   'bolge.2023': '2023 result',
+  'bolge.sayfa': 'District page (in Turkish): forecast and 2023 results',
   'bolge.secmen': '{s} registered voters ({tarih} estimate) · expected turnout {k}. Vote: the median of the district vote share across all simulations, with its 90% likely range; seats as in the parliament chart, with the simulation average below. Overseas share included.',
 
   'dhondt.baslik': 'D\'Hondt calculation',
@@ -430,6 +433,7 @@ const en: Record<Anahtar, string> = {
   'son.orneklem': 'n = {n}',
   'son.tumu': 'Show all ({n})',
   'son.daha': 'Show fewer',
+  'son.sayfa': 'All polls and the average on one page (in Turkish)',
   'ev.baslik': 'House effects',
   'ev.ozet': '{n} pollsters',
   'ev.aciklama': 'How many points each pollster systematically measures a party above (+) or below (−) the weighted average of all pollsters. Polls are corrected by this amount in the average; pollsters with few polls are pulled toward zero.',

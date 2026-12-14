@@ -3,6 +3,7 @@
   import { durum } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { partiKisa } from '../../lib/gorunum'
+  import { ANKETLER_YOLU } from '../../lib/sayfalar'
 
   const ILK = 8
   let tumu = $state(false)
@@ -89,10 +90,19 @@
         {tumu ? t('son.daha') : t('son.tumu', { n: a.anketler.length })}
       </button>
     {/if}
+    <!-- Arama motorları için üretilen düz sayfa (pipeline/scripts/sayfalar.mjs) -->
+    <a class="sayfa-bag" href={ANKETLER_YOLU}>{t('son.sayfa')}</a>
   </section>
 {/if}
 
 <style>
+  .sayfa-bag {
+    justify-self: start;
+    font-size: var(--t-13);
+    font-weight: 600;
+    color: var(--murekkep);
+  }
+
   .son {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

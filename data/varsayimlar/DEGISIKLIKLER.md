@@ -2,6 +2,9 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-14 — Arama motorları için sayfalar (sonuca etkisi yok)
+- Arayüz ve yayın değişikliği; varsayım ve sonuç değişmedi. Sekme başlığı "Seçim anketleri ve milletvekili dağılımı tahmini · Altıyüz" oldu. Derleme artık `/anketler`, `/bolgeler` ve 87 bölge sayfasını (`/bolge/istanbul-3` gibi; tahmin, oy payı aralığı, 2023 sonucu) düz HTML olarak üretiyor, `sitemap.xml` ve JSON-LD yazıyor. Sayılar sayfadaki meclisle aynı hesaptan.
+
 ## 2026-12-07 — Bölge sandalyeleri oy sırasına uyuyor (ülke sayıları değişmedi)
 - **Sorun:** bölge tablosunda bazı bölgelerde oyu yüksek parti daha az sandalye alıyordu: İstanbul III'te MHP (%4,2) 1, Zafer (%3,9) 2; Ankara I'de Zafer (%4,0) 0, Anahtar (%3,7) 1. 6 Aralık ortalamasıyla A'da 16, B'de 14 böyle çift vardı. Sebep: bölge oyları (bütün turların ortancası), bölge sandalyeleri (ortalama) ve ülke sayıları farklı istatistiklerden geliyor; bölge tablosu yalnız ortalamaya yakınlığa bakıyor, oy sırasını hiç gözetmiyordu.
 - **Yeni kurallar** (YONTEM §7.4): aynı bölgede oyu yüksek parti daha az sandalye almaz; her sayı o bölgede simülasyonların makul aralığında (iki uçtan en az %25, olmazsa %15/%10/%5 olasılıkla görülen); bu koşullar içinde ortalamaya en yakın tablo. Ters çift A'da ve B'de 0; her hücre ortalamasından en çok 0,85 sandalye uzakta.

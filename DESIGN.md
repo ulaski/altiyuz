@@ -239,7 +239,7 @@ Değerler `data/varsayimlar/varsayimlar.json` dosyasından gelir ve PRODUCT.md'y
 
 ### Hierarchy
 Boyutlar `--t-*` ölçeğinden gelir: `--t-12` (0.75rem), `--t-13` (0.8125rem), `--t-15` (0.9375rem), `--t-17` (1.0625rem), `--t-20` (1.25rem), `--t-24`, `--t-32`, `--t-40`. Yeni boyut icat edilmez.
-- **Display / Headline:** Şu an kullanılmıyor. Sayfa manşet cümlesiyle açılmaz; sayfanın `h1`'i görünmezdir ("Altıyüz · TBMM sandalye projeksiyonu"). Cevap sonuç şeridinde, meclis grafiğinde ve çoğunluk tablosunda zaten okunur, manşet bunu tekrar edip haritanın yerini alıyordu.
+- **Display / Headline:** Şu an kullanılmıyor. Sayfa manşet cümlesiyle açılmaz; sayfanın `h1`'i görünmezdir ("Seçim anketleri ve milletvekili dağılımı tahmini · Altıyüz", sekme başlığıyla aynı). Cevap sonuç şeridinde, meclis grafiğinde ve çoğunluk tablosunda zaten okunur, manşet bunu tekrar edip haritanın yerini alıyordu.
 - **Title** (700, `--t-17`, −0.01em): Bölüm başlıkları; bölge kartı başlığı 750.
 - **Numeral** (750, `--t-20`, −0.01em, mürekkep): Tablolardaki ana sayı (sandalye). Meclis ortasındaki toplam 800, 30 px.
 - **Body** (400, `--t-15`, 1.5): Tablo gövdesi, girdiler, arama listesi. Açıklama metinleri 52–62ch ile sınırlanır.

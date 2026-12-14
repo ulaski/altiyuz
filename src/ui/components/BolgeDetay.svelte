@@ -7,6 +7,7 @@
    */
   import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { ceviri, t } from '../../lib/i18n.svelte'
+  import { bolgeYolu } from '../../lib/sayfalar'
   import BolgeProfili from './BolgeProfili.svelte'
   import DhondtTablosu from './DhondtTablosu.svelte'
   import PartiAdi from './PartiAdi.svelte'
@@ -112,6 +113,8 @@
       tarih: ceviri.tarih(durum.veri?.secim.tarih ?? '2028-05-07'),
     })}
   </p>
+  <!-- Arama motorları için üretilen düz sayfa (pipeline/scripts/sayfalar.mjs) -->
+  <a class="sayfa-bag" href={bolgeYolu(bolge.id)}>{t('bolge.sayfa')}</a>
   <DhondtTablosu {i} />
   <BolgeProfili {i} />
 </div>
@@ -189,6 +192,14 @@
     color: var(--murekkep);
     font-weight: 700;
     line-height: 1.15;
+  }
+
+  .sayfa-bag {
+    display: inline-block;
+    margin: 2px 0 10px;
+    font-size: var(--t-13);
+    font-weight: 600;
+    color: var(--murekkep);
   }
 
   .secmen {
