@@ -2,9 +2,6 @@ import ham from '../../data/varsayimlar/varsayimlar.json'
 import type { TabanParti } from '../lib/veri'
 import type { IttifakTanimi, PartiTanimi, Varsayimlar } from './tipler'
 
-/** İttifak adlarının soneki; arayüz kısaltırken ve İngilizceye çevirirken bunu değiştirir */
-export const ITTIFAK_SONEKI = ' İttifakı'
-
 export const TABAN_PARTILERI: readonly TabanParti[] = [
   'akp', 'chp', 'mhp', 'iyi', 'ysp', 'yrp', 'zafer', 'tip', 'bbp', 'memleket', 'diger',
 ]
@@ -81,13 +78,6 @@ function yukle(): Varsayimlar {
     const partiler = [...v.partiler, ...ek.filter((p) => p !== undefined)]
     for (const h of dogrula(partiler, sn.ittifaklar)) hatalar.push(`senaryo ${sn.id}: ${h}`)
     for (const i of sn.ittifaklar) if (!/^[a-z0-9]+$/.test(i.id)) hatalar.push(`senaryo ${sn.id}: ittifak kimliği küçük harf ve rakam olmalı: ${i.id}`)
-    for (const i of sn.ittifaklar) {
-      if (!i.adPartilerden) continue
-      // Ad, üyelerin sırasıyla "A–B–C İttifakı" olmalı: simülasyonda üyeler değişince ad buradan yeniden kurulur
-      const parcalar = i.ad.endsWith(ITTIFAK_SONEKI) ? i.ad.slice(0, -ITTIFAK_SONEKI.length).split('–') : []
-      if (parcalar.length !== i.partiler.length || parcalar.some((x) => !x.trim()))
-        hatalar.push(`senaryo ${sn.id}: ${i.id} adı üyelerinden kurulmalı ("A–B İttifakı", ${i.partiler.length} parça)`)
-    }
   }
   hatalar.push(...dogrula([...v.partiler, ...v.ekPartiler], []))
   v.varsayimlarimiz ??= []

@@ -384,7 +384,6 @@
         {
           "id": "iza",
           "ad": "İYİ–Zafer–Anahtar İttifakı",
-          "adPartilerden": true,
           "partiler": [
             "iyi",
             "zafer",
@@ -436,7 +435,6 @@
         {
           "id": "zads",
           "ad": "Zafer–Anahtar–DEVA–Saadet İttifakı",
-          "adPartilerden": true,
           "partiler": [
             "zafer",
             "anahtar",

@@ -13,7 +13,6 @@ import { merkezSandalye, uzlasiSandalye } from './gorunum'
 import { ceviri, type Dil } from './i18n.svelte'
 import { IptalEdildi, MCIstemci } from './montecarloIstemci'
 import { onHesapAc, ozetle, type OnHesapDosyasi, type Ozet } from './ozetle'
-import { ittifakAdlariniGuncelle } from './ittifakAdi'
 import { ekPartiler, partiHaritasi, partiler } from './partiler'
 import { ANKET_SD, ANKET_TARIHI, SENARYOLAR, VARSAYILAN_SENARYO, senaryoBul } from './varsayilanSenaryo'
 import { projeksiyonGirdisi, senaryoOlustur, simPartileri, varsayilanSim, type SimDurumu } from './projeksiyonKur'
@@ -46,8 +45,8 @@ export function simKodla(s: SimDurumu): URLSearchParams {
 }
 
 /** Bütün senaryolardaki ittifakların adları (URL'deki ittifak kimliğinden ad bulmak için) */
-const BILINEN_ITTIFAKLAR: Record<string, IttifakTanimi> = Object.fromEntries(
-  SENARYOLAR.flatMap((sn) => sn.ittifaklar.map((i) => [i.id, i])),
+const BILINEN_ITTIFAKLAR: Record<string, string> = Object.fromEntries(
+  SENARYOLAR.flatMap((sn) => sn.ittifaklar.map((i) => [i.id, i.ad])),
 )
 
 export function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null {
@@ -79,18 +78,16 @@ export function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null 
         const [id, liste] = parca.split('_')
         if (kimlikler.has(id)) return []
         kimlikler.add(id)
-        const tanim = Object.hasOwn(bilinen, id) ? bilinen[id] : undefined
-        const ad = tanim ? tanim.ad : `${ceviri.t('sim.yeniIttifak')} ${++n}`
+        const ad = Object.hasOwn(bilinen, id) ? bilinen[id] : `${ceviri.t('sim.yeniIttifak')} ${++n}`
         const uyeler = (liste ?? '')
           .split('.')
           .filter((x) => x !== kalan && !ittifakli.has(x) && (partiler.some((p) => p.id === x) || s.ekli.includes(x)))
         for (const x of uyeler) ittifakli.add(x)
-        return [{ id, ad, partiler: uyeler, ...(tanim?.adPartilerden ? { adPartilerden: true } : {}) }]
+        return [{ id, ad, partiler: uyeler }]
       })
     // Senaryonun URL'de olmayan ittifaklarını boş olarak geri ekle ki seçicide görünsünler
     for (const i of senaryoBul(senaryoId).ittifaklar)
       if (!s.ittifaklar.some((x) => x.id === i.id)) s.ittifaklar.push({ ...i, partiler: [] })
-    ittifakAdlariniGuncelle(s.ittifaklar)
   }
   const b = Number(p.get('b'))
   if (p.has('b') && p.get('b') !== '' && Number.isFinite(b) && b >= 0 && b <= 15) s.baraj = b
@@ -487,7 +484,6 @@ class Durum {
     delete this.sim.hedef[id]
     this.sim.ekli = this.sim.ekli.filter((x) => x !== id)
     for (const i of this.sim.ittifaklar) i.partiler = i.partiler.filter((x) => x !== id)
-    ittifakAdlariniGuncelle(this.sim.ittifaklar)
   }
 
   /** Partiyi bir ittifaka taşır (null: ittifaksız). */
@@ -496,11 +492,10 @@ class Durum {
     if (ittifakId === '__yeni') {
       const n = this.sim.ittifaklar.filter((i) => i.id.startsWith('y')).length + 1
       this.sim.ittifaklar.push({ id: `y${n}`, ad: `${ceviri.t('sim.yeniIttifak')} ${n}`, partiler: [parti] })
-    } else {
-      const hedef = this.sim.ittifaklar.find((i) => i.id === ittifakId)
-      if (hedef) hedef.partiler.push(parti)
+      return
     }
-    ittifakAdlariniGuncelle(this.sim.ittifaklar)
+    const hedef = this.sim.ittifaklar.find((i) => i.id === ittifakId)
+    if (hedef) hedef.partiler.push(parti)
   }
 
   /** Bölge seçimi; kaynak (harita, arama, kıl payı listesi, benzer bölgeler) analitik için */
