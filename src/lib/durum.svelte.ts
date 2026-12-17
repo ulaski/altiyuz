@@ -34,13 +34,34 @@ export function ittifakAdi(i: IttifakTanimi): string {
 
 // ---------- URL ----------
 
-export function simKodla(s: SimDurumu): URLSearchParams {
+/** Kullanıcının verdiği ittifak adı: kontrol karakterleri ve fazla boşluk atılır, en çok 40 karakter */
+export function ittifakAdiTemizle(ad: string): string {
+  return ad
+    .replace(/[\u0000-\u001f\u007f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40)
+    .trim()
+}
+
+/** İttifakın kendiliğinden aldığı ad mı: senaryodaki adı ya da "Yeni ittifak 2" (linke yazılmaz) */
+function varsayilanAdMi(i: IttifakTanimi): boolean {
+  if (Object.hasOwn(BILINEN_ITTIFAKLAR, i.id)) return i.ad === BILINEN_ITTIFAKLAR[i.id]
+  return /^(Yeni ittifak|New alliance) \d+$/.test(i.ad)
+}
+
+/**
+ * Senaryonun link parametreleri. `adlarla` false: yalnız hesabı etkileyen girdiler (ittifak adı sonucu değiştirmez;
+ * ad değişince simülasyon yeniden hesaplanmaz, dokunulmamış senaryo projeksiyonun sonucunu kullanmaya devam eder).
+ */
+export function simKodla(s: SimDurumu, adlarla = true): URLSearchParams {
   const p = new URLSearchParams()
   p.set('o', simPartileri(s).map((x) => `${x.id}_${+(s.hedef[x.id] ?? 0).toFixed(1)}`).join('-'))
   p.set('i', s.ittifaklar.filter((i) => i.partiler.length).map((i) => `${i.id}_${i.partiler.join('.')}`).join('-'))
   p.set('b', String(s.baraj))
   if (s.sapma) p.set('s', '1')
   if (s.katilim !== null) p.set('k', String(s.katilim))
+  if (adlarla) for (const i of s.ittifaklar) if (i.partiler.length && !varsayilanAdMi(i)) p.append('a', `${i.id}_${i.ad}`)
   return p
 }
 
@@ -94,10 +115,28 @@ export function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null 
   s.sapma = p.get('s') === '1'
   const k = Number(p.get('k'))
   if (p.has('k') && Number.isFinite(k) && k >= 50 && k <= 99) s.katilim = k
+  // Kullanıcının verdiği ittifak adları: "kimlik_ad"; bilinmeyen kimlik ve boş ad atlanır
+  for (const parca of p.getAll('a').slice(0, 12)) {
+    const j = parca.indexOf('_')
+    const itt = j > 0 ? s.ittifaklar.find((i) => i.id === parca.slice(0, j)) : undefined
+    const ad = itt ? ittifakAdiTemizle(parca.slice(j + 1)) : ''
+    if (itt && ad) itt.ad = ad
+  }
   // Oy girilmemiş ya da tanımları tutarsız senaryo açılmaz; çağıran varsayılana döner
   const toplam = simPartileri(s).reduce((a, x) => a + (s.hedef[x.id] ?? 0), 0)
   if (!(toplam > 0) || dogrula(simPartileri(s), s.ittifaklar.filter((i) => i.partiler.length)).length) return null
   return s
+}
+
+/**
+ * Özetteki ittifak adlarını kullanıcının verdiği adlarla değiştirir. Ad hesabı etkilemediği için özet (ör.
+ * dokunulmamış senaryoda projeksiyonun özeti) yeniden hesaplanmaz, yalnız adlar güncellenir.
+ */
+function adlariUygula(o: Ozet | null, ittifaklar: IttifakTanimi[]): Ozet | null {
+  if (!o) return o
+  const ad = new Map(ittifaklar.map((i) => [i.id, i.ad]))
+  if (!o.bloklar.some((b) => ad.has(b.id) && ad.get(b.id) !== b.ad)) return o
+  return { ...o, bloklar: o.bloklar.map((b) => (ad.has(b.id) ? { ...b, ad: ad.get(b.id)! } : b)) }
 }
 
 /** Merkez hesap; tanımsız senaryoda (ör. bütün oylar 0) sayfayı düşürmek yerine null */
@@ -179,7 +218,8 @@ class Durum {
 
   /** Kullanıcı senaryosu projeksiyonun aynısı mı (hiç dokunulmamış) */
   simDokunulmamis = $derived(
-    !this.sim.sapma && simKodla(this.sim as SimDurumu).toString() === simKodla(varsayilanSim(this.senaryoId)).toString(),
+    !this.sim.sapma &&
+      simKodla(this.sim as SimDurumu, false).toString() === simKodla(varsayilanSim(this.senaryoId), false).toString(),
   )
   /**
    * Simülasyonun şu anki girdiye ait özeti: dokunulmamışsa projeksiyonunki (beklemeden), değilse hesap bittiyse
@@ -196,7 +236,9 @@ class Durum {
   private simMerkezGoster = $derived(this.simIlkBekleme ? null : this.simMerkez)
 
   /** Ekranda gösterilen özet: moda göre */
-  aktif = $derived(this.mod === 'projeksiyon' ? this.projeksiyon : (this.simGecerli ?? this.simulasyon))
+  aktif = $derived(
+    this.mod === 'projeksiyon' ? this.projeksiyon : adlariUygula(this.simGecerli ?? this.simulasyon, this.sim.ittifaklar),
+  )
   aktifMerkez = $derived(this.mod === 'projeksiyon' ? this.projeksiyonMerkez : this.simMerkez)
   /** Projeksiyonun sandalyeleri: uzlaşı meclisi (tam 600), MC yoksa merkez senaryo */
   projeksiyonSandalye = $derived<Record<string, number> | null>(
@@ -333,7 +375,7 @@ class Durum {
         // Sürgü oynatılmadan önce worker hazırlansın (bölge verisini yükleyip tabanı kursun)
         this.simIstemci.isit()
         clearTimeout(zamanlayici)
-        const anahtar = simKodla(anlik).toString()
+        const anahtar = simKodla(anlik, false).toString()
         // Bu girdi zaten hesaplanıyor ya da hesaplandı (ör. açılışta başlatılan ilk hesap)
         if (anahtar === this.simAnahtar) {
           if (anahtar === this.simBitenAnahtar) this.simHesaplaniyor = false
@@ -406,7 +448,7 @@ class Durum {
   }
 
   private async simCalistir(s: SimDurumu) {
-    const anahtar = simKodla(s).toString()
+    const anahtar = simKodla(s, false).toString()
     this.simAnahtar = anahtar
     this.simHata = ''
     const bitti = () => {
@@ -421,7 +463,7 @@ class Durum {
     }
     // Senaryo projeksiyonun aynısıysa projeksiyonun (daha çok turlu) sonucunu kullan
     const id = this.senaryoId
-    if (!s.sapma && simKodla(s).toString() === simKodla(varsayilanSim(id)).toString()) {
+    if (!s.sapma && simKodla(s, false).toString() === simKodla(varsayilanSim(id), false).toString()) {
       const proj = this.projeksiyonOzetleri[id] ?? (await this.projeksiyonBekle(id))
       if (proj) {
         if (this.simAnahtar !== anahtar) return
@@ -496,6 +538,14 @@ class Durum {
     }
     const hedef = this.sim.ittifaklar.find((i) => i.id === ittifakId)
     if (hedef) hedef.partiler.push(parti)
+  }
+
+  /** İttifakın adını değiştirir; boş ad senaryodaki adına döner (kullanıcının kurduğu ittifakta eski ad kalır) */
+  ittifakAdiDegistir(id: string, ad: string) {
+    const itt = this.sim.ittifaklar.find((i) => i.id === id)
+    if (!itt) return
+    const temiz = ittifakAdiTemizle(ad)
+    itt.ad = temiz || (Object.hasOwn(BILINEN_ITTIFAKLAR, id) ? BILINEN_ITTIFAKLAR[id] : itt.ad)
   }
 
   /** Bölge seçimi; kaynak (harita, arama, kıl payı listesi, benzer bölgeler) analitik için */
