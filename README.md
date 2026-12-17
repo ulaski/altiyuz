@@ -125,7 +125,7 @@ Site https://altiyuz.app adresinde, Cloudflare Workers'ta statik dosya olarak du
   | `paylasim-acildi` | Sayfa paylaşılmış bir linkle açılınca (projeksiyon linkleri bunun için `ref=paylas` taşır; adres çubuğunda kalmaz) | `tur`: simulasyon, projeksiyon, gecersiz |
   | `paylas` | Paylaş düğmesi | `mod`; `yontem`: menu, kopya, elle, iptal |
   | `mod` | Mod değişimi | `mod` |
-  | `sim-degisti` | Simülasyonda her ayar türünün sayfa başına ilk kullanımı | `ayar`: oy, ittifak, parti, tamamla, baraj, katilim, sapma, sifirla |
+  | `sim-degisti` | Simülasyonda her ayar türünün sayfa başına ilk kullanımı | `ayar`: oy, ittifak, ittifakAdi, parti, tamamla, baraj, katilim, sapma, sifirla |
   | `senaryo` | İttifak senaryosu seçimi | `senaryo` |
   | `bolge` | Bölge seçimi | `kaynak`: harita, arama, kilpayi, benzer; `bolge` |
   | `varsayim`, `ayrinti`, `gecmis` | Varsayımlar, D'Hondt / ev etkileri / bölge profili, tahmin geçmişi bölümleri ilk açılınca | `id` ya da `bolum` |

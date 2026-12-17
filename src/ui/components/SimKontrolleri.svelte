@@ -4,7 +4,7 @@
    * Her parti satırında sürgü + sayı kutusu + ittifak seçici aynı düzende.
    */
   import { birKez } from '../../lib/analitik'
-  import { durum } from '../../lib/durum.svelte'
+  import { durum, partiHaritasi } from '../../lib/durum.svelte'
   import { kaydirmaKorumasi } from '../../lib/kaydirmaKorumasi'
   import { ceviri, t } from '../../lib/i18n.svelte'
   import { ittifakGoster, partiAd, partiKisa } from '../../lib/gorunum'
@@ -28,9 +28,10 @@
     return [...acilista, ...sonradan, ...kalan].filter((p) => p !== undefined)
   })
   const ekMi = (id: string) => durum.sim.ekli.includes(id)
+  const doluIttifaklar = $derived(durum.sim.ittifaklar.filter((i) => i.partiler.length > 0))
 
   /** Analitik: her ayar türünün ilk kullanımı (sürgü her kıpırdadığında değil) */
-  const degisti = (ayar: 'oy' | 'ittifak' | 'parti' | 'tamamla' | 'baraj' | 'katilim' | 'sapma' | 'sifirla') =>
+  const degisti = (ayar: 'oy' | 'ittifak' | 'ittifakAdi' | 'parti' | 'tamamla' | 'baraj' | 'katilim' | 'sapma' | 'sifirla') =>
     birKez(`sim:${ayar}`, 'sim-degisti', { ayar })
 
   function ittifakId(parti: string): string {
@@ -169,6 +170,43 @@
     </div>
   </fieldset>
 
+  {#if doluIttifaklar.length}
+    <fieldset>
+      <legend>{t('sim.ittifakAdlari')}</legend>
+      <p class="not">{t('sim.ittifakAdlariAciklama')}</p>
+      <ul class="adlar">
+        {#each doluIttifaklar as i (i.id)}
+          <li>
+            <input
+              class="ad-kutusu"
+              type="text"
+              maxlength="40"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label={t('sim.ittifakAdi', { partiler: i.partiler.map(partiKisa).join(', ') })}
+              value={ittifakGoster(i.ad)}
+              onchange={(e) => {
+                const el = e.currentTarget as HTMLInputElement
+                durum.ittifakAdiDegistir(i.id, el.value)
+                el.value = ittifakGoster(i.ad)
+                degisti('ittifakAdi')
+              }}
+              onkeydown={(e) => {
+                if (e.key === 'Enter') (e.currentTarget as HTMLInputElement).blur()
+              }}
+            />
+            <small>
+              <span class="uyeler" aria-hidden="true">
+                {#each i.partiler as p (p)}<i style:background={partiHaritasi[p]?.renk}></i>{/each}
+              </span>
+              {i.partiler.map(partiKisa).join(', ')}
+            </small>
+          </li>
+        {/each}
+      </ul>
+    </fieldset>
+  {/if}
+
   <fieldset class="baraj">
     <legend>{t('sim.baraj')}</legend>
     <div class="baraj-satir">
@@ -280,6 +318,49 @@
   .not {
     font-size: var(--t-12);
     color: var(--ikincil);
+  }
+
+  .adlar {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .adlar li {
+    display: grid;
+    gap: 4px;
+  }
+
+  .adlar small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--t-12);
+    color: var(--ikincil);
+  }
+
+  .adlar .uyeler {
+    display: flex;
+    gap: 3px;
+  }
+
+  .adlar .uyeler i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .ad-kutusu {
+    min-width: 0;
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--cizgi-guclu);
+    border-radius: var(--r-s);
+    background: var(--yuzey);
+    font-size: var(--t-15);
+    font-weight: 650;
   }
 
   .satirlar {

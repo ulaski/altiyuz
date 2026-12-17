@@ -42,3 +42,30 @@ describe('paylaşım linki (simCoz / simKodla)', () => {
     expect(coz('mod=sim')).toBeNull()
   })
 })
+
+describe('kullanıcının verdiği ittifak adı', () => {
+  it('ad linke yazılır ve geri çözülür; hesap anahtarını değiştirmez', () => {
+    const s = coz('o=akp_30-yep_25-iyi_9-zafer_5-anahtar_3.5&i=cumhur_akp.anahtar-iza_iyi.zafer')!
+    s.ittifaklar.find((i) => i.id === 'iza')!.ad = 'Milliyetçi İttifak'
+    const q = simKodla(s)
+    expect(q.getAll('a')).toEqual(['iza_Milliyetçi İttifak'])
+    const t = simCoz(q, VARSAYILAN_SENARYO)!
+    expect(t.ittifaklar.find((i) => i.id === 'iza')!.ad).toBe('Milliyetçi İttifak')
+    expect(t.ittifaklar.find((i) => i.id === 'cumhur')!.ad).toBe('Cumhur İttifakı')
+    expect(simKodla(t, false).toString()).toBe(simKodla(coz(q.toString().replace(/&a=[^&]*/g, ''))!, false).toString())
+    expect(simKodla(s, false).has('a')).toBe(false)
+  })
+
+  it('değişmemiş ad linke yazılmaz', () => {
+    const s = coz('o=akp_30-yep_25&i=cumhur_akp.chp-y1_yep')!
+    expect(simKodla(s).has('a')).toBe(false)
+  })
+
+  it('linkteki ad temizlenir; bilinmeyen kimlik ve boş ad atlanır', () => {
+    const uzun = 'x'.repeat(60)
+    const s = coz(`o=akp_30-yep_25&i=cumhur_akp-millet_yep&a=millet_${encodeURIComponent('  Yeni\n  Cephe ')}&a=yok_Ad&a=cumhur_${uzun}&a=emek_`)!
+    expect(s.ittifaklar.find((i) => i.id === 'millet')!.ad).toBe('Yeni Cephe')
+    expect(s.ittifaklar.find((i) => i.id === 'cumhur')!.ad).toBe('x'.repeat(40))
+    expect(s.ittifaklar.find((i) => i.id === 'emek')!.ad).toBe('Emek ve Özgürlük İttifakı')
+  })
+})
