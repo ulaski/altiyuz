@@ -137,6 +137,11 @@ export interface IttifakTanimi {
   id: string
   ad: string
   partiler: string[]
+  /**
+   * Adı üyelerinden kurulur ("İYİ–Zafer–Anahtar İttifakı"): simülasyonda üyeler değişince ad da değişir.
+   * Gerçek adı olan ittifaklarda (Cumhur, Millet…) yok; onların adı üyelerden bağımsız kalır.
+   */
+  adPartilerden?: boolean
 }
 
 /** Projeksiyonun bir ittifak senaryosu */
