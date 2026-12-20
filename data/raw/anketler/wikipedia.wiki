@@ -1,6 +1,6 @@
 {{Row hover highlight}}
 {{Hakkında||Cumhurbaşkanlığı seçimi anketleri|Bir sonraki Türkiye cumhurbaşkanlığı seçimi için yapılan anketler|Yerel bazda seçim anketleri|İllere göre bir sonraki Türkiye genel seçimleri için yapılan anketler|Belirli seçmen kitlelerine odaklanan seçim anketleri|Seçmen kitlelerine göre bir sonraki Türkiye genel seçimleri için yapılan anketler}}
-En geç 7 Mayıs 2028<ref>{{Web kaynağı | url = https://www.yenisafak.com/foto-galeri/ozgun/tbmm-ve-cumhurbaskanligi-secimi-ne-zaman-bir-sonraki-2028-secimi-tarihi-belli-mi-cumhurbaskani-kac-yilda-bir-secilir-4686176 | başlık = TBMM ve Cumhurbaşkanlığı seçimi ne zaman? Bir sonraki 2028 seçimi tarihi belli mi? Cumhurbaşkanı kaç yılda bir seçilir? {{!}} Özgün Haberler | erişimtarihi = 11 Temmuz 2025 | dil = tr-TR | çalışma = Yeni Şafak | ad = Yeni | soyadı = Şafak | arşivurl = https://web.archive.org/web/20250322112009/https://www.yenisafak.com/foto-galeri/ozgun/tbmm-ve-cumhurbaskanligi-secimi-ne-zaman-bir-sonraki-2028-secimi-tarihi-belli-mi-cumhurbaskani-kac-yilda-bir-secilir-4686176 | arşivtarihi = 22 Mart 2025}}</ref> veya daha erken bir tarihte düzenlenmesi beklenen [[bir sonraki Türkiye genel seçimleri]] için yapılan anketler bu maddede listelenmektedir. Anketler yalnızca yurt içindeki seçmenleri kapsamaktadır ve yurt dışında oy kullanan Türk vatandaşlarını hesaba katmamaktadır.
+En geç 7 Mayıs 2028<ref>{{Web kaynağı | url = https://www.yenisafak.com/foto-galeri/ozgun/tbmm-ve-cumhurbaskanligi-secimi-ne-zaman-bir-sonraki-2028-secimi-tarihi-belli-mi-cumhurbaskani-kac-yilda-bir-secilir-4686176 | başlık = TBMM ve Cumhurbaşkanlığı seçimi ne zaman? Bir sonraki 2028 seçimi tarihi belli mi? Cumhurbaşkanı kaç yılda bir seçilir? {{!}} Özgün Haberler | erişimtarihi = 11 Temmuz 2025 | dil = tr-TR | çalışma = Yeni Şafak | arşivurl = https://web.archive.org/web/20250322112009/https://www.yenisafak.com/foto-galeri/ozgun/tbmm-ve-cumhurbaskanligi-secimi-ne-zaman-bir-sonraki-2028-secimi-tarihi-belli-mi-cumhurbaskani-kac-yilda-bir-secilir-4686176 | arşivtarihi = 22 Mart 2025}}</ref> veya daha erken bir tarihte düzenlenmesi beklenen [[bir sonraki Türkiye genel seçimleri]] için yapılan anketler bu maddede listelenmektedir. Anketler yalnızca yurt içindeki seçmenleri kapsamaktadır ve yurt dışında oy kullanan Türk vatandaşlarını hesaba katmamaktadır.
 
 == Genel bilgiler ==
 Anketler listelenirken şu hususlara dikkat edilir:
@@ -37,7 +37,7 @@ Renkler ve anlamları şu şekildedir:
 
 == Ülke geneli parti anketleri ==
 
-=== [https://www.cumhuriyet.com.tr/turkiye/son-secim-anketinde-partilerin-oy-oranlari-belli-oldu-akp-ve-yeni-parti-arasindaki-fark-dikkat-cekti-2563792 Grafik] gösterimi ===
+=== Grafik gösterimi ===
 <u>29 Temmuz 2026</u> itibarıyla milletvekili seçimi anketlerine dair grafik aşağıda gösterilmektedir. Grafikte her partiye ait iki yatay çubuk bulunmaktadır. Altta bulunan açık renkli çubuk partinin son genel seçimde aldığı oy oranını, üstte bulunan koyu renkli çubuksa grafiğin güncellenmesinden önceki son 14 günlük anket ortalamasını. Grafikteki eğriler, [[Yerel regresyon|yerel regresyon (LOESS)]] yöntemi kullanılarak oluşturulmuştur.
 [[Dosya:Opinion Polling for the Next Turkish Parliamentary Election.png|orta|küçükresim|upright=4.55]]
 
@@ -77,6 +77,9 @@ Renkler ve anlamları şu şekildedir:
  |başlık=Milletvekili Seçim Anketi - Ekim 2026
  |yayıncı=Gündemar
  |erişimtarihi=9 Aralık 2026
+ |arşivtarihi=9 Aralık 2026
+ |arşivurl=https://web.archive.org/web/20261209213208/https://www.gundemar.com/arastirmalarimiz/milletvekili-secim-anketi-ekim-2026
+ |ölüurl=hayır
 }}</ref>
 |2370
 |28,21
@@ -236,8 +239,8 @@ Renkler ve anlamları şu şekildedir:
 |2,8
 ! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |18,7
 |-
-| colspan="3" |'''17 Eylül'''
-| colspan="12" |'''İktidar sahiplerinin ekseriyetinin fon yolsuzluğuna karıştığının ortaya çıkması'''<ref>{{Kaynak|url=https://tr.wikipedia.org/w/index.php?title=2026_T%C3%BCrkiye_fon_krizi&oldid=38628967|başlık=2026 Türkiye fon krizi|erişimtarihi=25 Kasım 2026|tarih=19 Kasım 2026|dil=Türkçe}}</ref>
+! colspan="3" |17 Eylül
+! colspan="12" |İktidar sahiplerinin ekseriyetinin fon yolsuzluğuna karıştığının ortaya çıkması<ref>{{Kaynak|url=https://tr.wikipedia.org/w/index.php?title=2026_T%C3%BCrkiye_fon_krizi&oldid=38628967|başlık=2026 Türkiye fon krizi|erişimtarihi=25 Kasım 2026|tarih=19 Kasım 2026|dil=Türkçe}}</ref>
 |-
 |12-18 Eyl
 |style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2102619957930451303 Asal]
@@ -448,7 +451,7 @@ Renkler ve anlamları şu şekildedir:
 ! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |13,0
 |-
 ! colspan="3" |10 Ağustos
-! colspan="12" |[[Çerçeve yasa|Çerçeve Yasa]] Meclisten geçti
+! colspan="12" |[[Millî Dayanışma ve Toplumsal Bütünleşmenin Güçlendirilmesine Dair Kanun|Çerçeve Yasa]] Meclisten geçti
 |-
 |5-10 Ağu
 |style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2087773789463413225 Asal]

@@ -3,9 +3,62 @@
  "license": "CC BY 4.0 — kaynak: SiyasetMarkt",
  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Kaynak: SiyasetMarkt",
- "generatedAt": "2026-12-17T09:17:09.608Z",
+ "generatedAt": "2026-12-20T09:00:21.610Z",
  "count": 98,
  "data": [
+  {
+   "id": "a204e905-769c-46c2-9dfd-f12513cb1a24",
+   "pollDate": "2026-12-20",
+   "source": "GENAR Araştırma",
+   "sampleSize": null,
+   "sourceUrl": "https://www.yenisafak.com/yazarlar/ihsan-aktas/ak-partinin-oylari-neden-dusmuyor-4884276",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 32.8
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 23.2
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.6
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.7
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.3
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.5
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.7
+    },
+    {
+     "partyId": "yye",
+     "percentage": 1.7
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.9
+    }
+   ]
+  },
   {
    "id": "110382de-84e9-447d-a3dd-0a3018a218b1",
    "pollDate": "2026-12-14",
@@ -52,6 +105,100 @@
     {
      "partyId": "zp",
      "percentage": 2.42
+    }
+   ]
+  },
+  {
+   "id": "b02660f8-669a-476c-a703-8be79e3857ae",
+   "pollDate": "2026-12-12",
+   "source": "Yön Araştırma",
+   "sampleSize": 2120,
+   "sourceUrl": "https://www.karar.com/guncel-haberler/yon-arastirma-aralik-2026-secim-anketini-acikladi-ak-parti-ve-mhp-2089724",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 27.4
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 26.1
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 7
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 6.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 5.5
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 3.7
+    },
+    {
+     "partyId": "sp",
+     "percentage": 3.2
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.8
+    },
+    {
+     "partyId": "yye",
+     "percentage": 2.6
+    },
+    {
+     "partyId": "zp",
+     "percentage": 1.6
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.1
+    }
+   ]
+  },
+  {
+   "id": "eb90de20-df3b-417f-8583-26f580e1229c",
+   "pollDate": "2026-12-11",
+   "source": "PİAR Araştırma",
+   "sampleSize": 2060,
+   "sourceUrl": "https://www.cumhuriyet.com.tr/siyaset/son-ankette-erdogan-i-uzecek-sonuc-birinci-sira-degisti-yeni-parti-yukseldi-akp-geriledi-2564794",
+   "parties": [
+    {
+     "partyId": "yeni-parti",
+     "percentage": 29.1
+    },
+    {
+     "partyId": "akp",
+     "percentage": 28.1
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 9.4
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 9.3
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 8.6
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.1
+    },
+    {
+     "partyId": "yye",
+     "percentage": 3.9
+    },
+    {
+     "partyId": "zp",
+     "percentage": 3.1
     }
    ]
   },
@@ -244,6 +391,39 @@
     {
      "partyId": "zp",
      "percentage": 2.12
+    }
+   ]
+  },
+  {
+   "id": "7653dfbb-b83d-49ef-8a05-3cc8dfdbe079",
+   "pollDate": "2026-12-06",
+   "source": "İlsa Araştırma",
+   "sampleSize": 2000,
+   "sourceUrl": "https://mansethaber.com/ozel-haber/sandik-bugun-kurulsa-ne-olur-iste-9-anketin-sonucu",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 25.8
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 24.8
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 11.5
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 9
+    },
+    {
+     "partyId": "chp",
+     "percentage": 5.4
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 4.7
     }
    ]
   },
@@ -4641,186 +4821,6 @@
     {
      "partyId": "a-parti",
      "percentage": 1.7
-    }
-   ]
-  },
-  {
-   "id": "2c111be6-c263-411a-a81e-f180c04823de",
-   "pollDate": "2026-05-31",
-   "source": "ADA Araştırma",
-   "sampleSize": null,
-   "sourceUrl": null,
-   "parties": [
-    {
-     "partyId": "akp",
-     "percentage": 35.3
-    },
-    {
-     "partyId": "chp",
-     "percentage": 31.4
-    },
-    {
-     "partyId": "mhp",
-     "percentage": 8.9
-    },
-    {
-     "partyId": "dem-parti",
-     "percentage": 8.9
-    },
-    {
-     "partyId": "iyip",
-     "percentage": 4
-    },
-    {
-     "partyId": "zp",
-     "percentage": 3
-    },
-    {
-     "partyId": "yye",
-     "percentage": 2.8
-    },
-    {
-     "partyId": "a-parti",
-     "percentage": 2.6
-    },
-    {
-     "partyId": "tip",
-     "percentage": 1.1
-    }
-   ]
-  },
-  {
-   "id": "00cb2d38-693d-46a0-9b9f-dcbf92111699",
-   "pollDate": "2026-05-27",
-   "source": "Gündemar Araştırma",
-   "sampleSize": 2275,
-   "sourceUrl": "https://www.gundemar.com/arastirmalarimiz/mutlak-butlan-sonrasi-ilk-secim-anketi-gundemar",
-   "parties": [
-    {
-     "partyId": "yeni-parti",
-     "percentage": 35.65
-    },
-    {
-     "partyId": "akp",
-     "percentage": 28.89
-    },
-    {
-     "partyId": "dem-parti",
-     "percentage": 7.32
-    },
-    {
-     "partyId": "chp",
-     "percentage": 5.61
-    },
-    {
-     "partyId": "mhp",
-     "percentage": 5.15
-    },
-    {
-     "partyId": "zp",
-     "percentage": 4.66
-    },
-    {
-     "partyId": "iyip",
-     "percentage": 4.42
-    },
-    {
-     "partyId": "a-parti",
-     "percentage": 3.11
-    },
-    {
-     "partyId": "yye",
-     "percentage": 2.44
-    },
-    {
-     "partyId": "tip",
-     "percentage": 0.65
-    }
-   ]
-  },
-  {
-   "id": "b563110e-fd71-4a94-8923-4e48c4069826",
-   "pollDate": "2026-04-30",
-   "source": "Areda Survey",
-   "sampleSize": null,
-   "sourceUrl": null,
-   "parties": [
-    {
-     "partyId": "akp",
-     "percentage": 34.4
-    },
-    {
-     "partyId": "chp",
-     "percentage": 30.3
-    },
-    {
-     "partyId": "dem-parti",
-     "percentage": 9.2
-    },
-    {
-     "partyId": "mhp",
-     "percentage": 9
-    },
-    {
-     "partyId": "iyip",
-     "percentage": 5.1
-    },
-    {
-     "partyId": "a-parti",
-     "percentage": 3.9
-    },
-    {
-     "partyId": "zp",
-     "percentage": 3
-    },
-    {
-     "partyId": "yye",
-     "percentage": 2.1
-    }
-   ]
-  },
-  {
-   "id": "10468171-ceca-4ea1-a0f3-b29a4cf3429c",
-   "pollDate": "2026-04-30",
-   "source": "GENAR Araştırma",
-   "sampleSize": 3000,
-   "sourceUrl": null,
-   "parties": [
-    {
-     "partyId": "akp",
-     "percentage": 35.3
-    },
-    {
-     "partyId": "chp",
-     "percentage": 30.5
-    },
-    {
-     "partyId": "dem-parti",
-     "percentage": 9.5
-    },
-    {
-     "partyId": "mhp",
-     "percentage": 8.7
-    },
-    {
-     "partyId": "iyip",
-     "percentage": 6
-    },
-    {
-     "partyId": "zp",
-     "percentage": 2.9
-    },
-    {
-     "partyId": "a-parti",
-     "percentage": 2.2
-    },
-    {
-     "partyId": "yye",
-     "percentage": 2.1
-    },
-    {
-     "partyId": "tip",
-     "percentage": 1.1
     }
    ]
   }
