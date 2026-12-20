@@ -1,27 +1,19 @@
 {
   "$aciklama": "Elle anket düzeltmeleri. kimlik = ŞİRKET_ANAHTARI|bitiş tarihi (public/data/anketler.json içindeki kimlikler listesine bakın). eklemeler: kaynaklarda olmayan anketler (yayın bağlantısıyla). SP gibi ayrı izlenmeyen partiler 'diger'e katılır; kararsız dahil yayımlanan değerler olduğu gibi yazılır, hat 100'e ölçekler. Aynı anket sonradan Vikipedi ya da siyasetmarkt'a girerse kaynaktaki kullanılır.",
   "dislamalar": [],
-  "duzeltmeler": [],
-  "eklemeler": [
+  "duzeltmeler": [
     {
-      "sirketAd": "İLSA",
-      "bitis": "2026-12-06",
-      "hassasiyet": "yayin",
-      "orneklem": 2000,
+      "kimlik": "ILSA|2026-12-06",
+      "neden": "siyasetmarkt kaydı yalnız 6 parti içeriyor; YRP, Zafer, Anahtar, TİP şirketin kendi paylaşımından",
       "url": "https://x.com/ilsaarastirma/status/2129493788510818534",
       "oylar": {
-        "akp": 25.8,
-        "yep": 24.8,
-        "iyi": 11.5,
-        "dem": 9.0,
-        "chp": 5.4,
         "yrp": 5.1,
-        "mhp": 4.7,
         "zafer": 4.4,
         "anahtar": 3.5,
         "tip": 2.5,
         "diger": 3.3
       }
     }
-  ]
+  ],
+  "eklemeler": []
 }
