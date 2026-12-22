@@ -2,6 +2,13 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-22 — Model v2.3 (şirket ağırlıkları daraldı, anket kayıtları düzeltildi)
+- **Çarpan artık puanın karekökü.** GENAR 1,32 → 1,15, ASAL 1,27 → 1,13, MetroPOLL 0,70 → 0,84, puansız şirket 0,79 → 0,89; siyasetmarkt'ın kendi anketi 0,5'te kalıyor. Puanlar neredeyse yalnız 2023'e dayanıyor: sektör o seçimde muhalefeti yüksek ölçtüğü için AK Parti'yi yüksek gösteren şirketler iyi puan aldı, bunun beceri mi şans mı olduğu ayırt edilemiyor.
+- **Kanıt:** kırılma sonrası 55 anketi 1–4 gün önceden öngörme sınamasında altı partinin ortalama RMSE'si puanla 1,852, karekökle 1,834, eşit ağırlıkla 1,819. Fark küçük ve sınama seçim isabetini değil, anketlerin birbirini öngörmesini ölçüyor; bu yüzden puan tümden kaldırılmadı.
+- **Son anketlere duyarlılık değişmedi.** Günlük oynama katsayısı 0,05–0,30 arasında denendi; bugünkü 0,20 en düşük hatayı veriyor.
+- **Kayıt düzeltmeleri:** siyasetmarkt'ta "OCR" diye geçen üç anket ORC'ye bağlandı (bağlantıları ORC'nin hesabına gidiyor); ANK-AR'ın 2003 kişilik anketi 30 Eylül ve 8 Ekim tarihleriyle iki kez sayılıyordu, teke indi. Gündemar'ın 22 Aralık'ta yayımlanan 28–30 Kasım anketi elle eklendi.
+- **"Diğer"i %8'i aşan anketler** artık PR açıklamasında uyarılıyor. Yön'ün 12 Aralık anketinde yayımlanan partiler 87,4 ediyor, kalan 12,6 puanın ne olduğu kaynaklarda yazmıyor; değer değiştirilmedi.
+
 ## 2026-12-14 — Arama motorları için sayfalar (sonuca etkisi yok)
 - Arayüz ve yayın değişikliği; varsayım ve sonuç değişmedi. Sekme başlığı "Seçim anketleri ve milletvekili dağılımı tahmini · Altıyüz" oldu. Derleme artık `/anketler`, `/bolgeler` ve 87 bölge sayfasını (`/bolge/istanbul-3` gibi; tahmin, oy payı aralığı, 2023 sonucu) düz HTML olarak üretiyor, `sitemap.xml` ve JSON-LD yazıyor. Sayılar sayfadaki meclisle aynı hesaptan.
 

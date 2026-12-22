@@ -13,7 +13,8 @@ PARAMETRE = dict(
     pencere=120,           # yedek yöntem geriye bakış, gün
     n_ref=1500, n_tavan=5000, n_eksik=1200,
     deff=1.5,              # örnekleme varyansı için tasarım etkisi
-    puansiz=0.79,          # 2023 puanı olmayan şirketin çarpanı
+    puansiz=0.79,          # 2023 puanı olmayan şirketin puanı
+    puan_ussu=0.5,         # çarpan = puan^0,5: puan tek seçime dayandığı için şirket farkları daraltılır (v2.3)
     ic_anket=0.5,          # parti iç anketi / toplayıcının kendi anketi
     ay_cezasi=0.8,         # yalnızca ayı bilinen anket
     p0_sd=5.0,             # kırılmadaki durum SD'si
@@ -46,7 +47,7 @@ def hazirla(anketler: list[dict], puanlar: dict[str, float], partiler: list[str]
             continue
         if abs(toplam - 100) > 0.5:
             oy = {p: (v * 100 / toplam if v is not None else None) for p, v in oy.items()}
-        rw = puanlar.get(a['sirket'], PARAMETRE['puansiz'])
+        rw = puanlar.get(a['sirket'], PARAMETRE['puansiz']) ** PARAMETRE['puan_ussu']
         if a['sirket'] in IC_ANKET:
             rw = min(rw, PARAMETRE['ic_anket'])
         if a['hassasiyet'] == 'month':

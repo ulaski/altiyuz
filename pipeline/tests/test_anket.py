@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 
 import ayristir as A  # noqa: E402
 from birlestir import birlestir, orta_tarih  # noqa: E402
-from ortala import ortala  # noqa: E402
+from ortala import hazirla, ortala  # noqa: E402
 from sirketler import anahtar  # noqa: E402
 
 BASLIK = """=== 2026 ===
@@ -110,6 +110,7 @@ class Ayristirma(unittest.TestCase):
         self.assertEqual(anahtar('Özdemir Araştırma'), anahtar('Özdemir'))
         self.assertEqual(anahtar('İvem'), 'IVEM')
         self.assertEqual(anahtar('ANK-AR'), 'ANKAR')
+        self.assertEqual(anahtar('OCR Araştırma'), anahtar('ORC Araştırma'))
 
 
 class Birlestirme(unittest.TestCase):
@@ -159,6 +160,14 @@ class Birlestirme(unittest.TestCase):
         self.assertEqual([a['sirket'] for a in sonuc], ['TEAM'])
         self.assertTrue(any('aralık dışında' in h for h in hatalar))
 
+    def test_buyuk_diger_uyarisi(self):
+        w = [anket('YÖN', '2026-12-12', {'akp': 27.4, 'yep': 26.1, 'diger': 15.8}),
+             anket('ASAL', '2026-12-18', {'akp': 30.5, 'yep': 24.3, 'diger': 3.2})]
+        _, hatalar, uyarilar = birlestir(w, [], {}, dt.date(2026, 7, 25))
+        self.assertEqual(hatalar, [])
+        self.assertEqual([u for u in uyarilar if 'diğer' in u and 'ASAL' in u], [])
+        self.assertTrue(any('YÖN' in u and "'diğer' %15.8" in u for u in uyarilar))
+
     def test_orta_tarih(self):
         self.assertEqual(orta_tarih(anket('X', '2026-09-14', {}, baslangic='2026-09-08')), dt.date(2026, 9, 11))
         self.assertEqual(orta_tarih(anket('X', '2026-10-31', {}, hassasiyet='month')), dt.date(2026, 10, 15))
@@ -198,6 +207,17 @@ class Ortalama(unittest.TestCase):
         for p in ('akp', 'yep'):
             self.assertGreater(o['partiler'][p]['sd'], 0.05)
             self.assertLess(o['partiler'][p]['sd'], 1.5)
+
+
+    def test_puan_farki_daraltilir(self):
+        a = [anket('ASAL', '2026-09-01', {'akp': 30}), anket('TEAM', '2026-09-01', {'akp': 30}),
+             anket('SiyasetMarkt', '2026-09-01', {'akp': 30})]
+        for x in a:
+            x['sirket'] = anahtar(x['sirketAd'])
+        q = {h['firma']: h['rw'] for h in hazirla(a, {'ASAL': 1.44}, ['akp'], dt.date(2026, 9, 2), dt.date(2026, 7, 25))}
+        self.assertAlmostEqual(q['ASAL'], 1.2)
+        self.assertAlmostEqual(q['TEAM'], 0.79 ** 0.5)
+        self.assertEqual(q['SIYASETMARKT'], 0.5)
 
 
 if __name__ == '__main__':

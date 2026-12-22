@@ -10,6 +10,8 @@ import datetime as dt
 from sirketler import BILINEN, anahtar
 
 CIFT_GUN = 10
+# 'Diğer' bundan büyükse kaynakta eksik parti ya da dağıtılmamış kararsız olabilir
+DIGER_ESIK = 8
 
 
 def _gun(s: str) -> dt.date:
@@ -112,6 +114,9 @@ def birlestir(
         toplam = sum(a['oylar'].values())
         if a['oylar'] and not 85 <= toplam <= 103:
             uyarilar.append(f'{ad}: toplam {toplam:.1f}, 100\'e ölçeklenecek')
+        diger = a['oylar'].get('diger') or 0
+        if diger > DIGER_ESIK and orta_tarih(a) >= baslangic:
+            uyarilar.append(f"{ad}: 'diğer' %{diger:.1f}; kaynakta eksik parti ya da dağıtılmamış kararsız olabilir")
         if a['sirket'] not in BILINEN:
             uyarilar.append(f"{ad}: tanınmayan şirket adı \"{a['sirketAd']}\" (takma ad tablosuna eklenmeli mi?)")
     sonuc.sort(key=lambda a: (a['bitis'], a['sirket']), reverse=True)

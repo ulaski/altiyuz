@@ -16,11 +16,12 @@ TAKMA_ADLAR = {
     'remres': 'REMRES', 'pusula': 'PUSULA', 'piar': 'PIAR', 'europoll': 'EUROPOLL', 'argetus': 'ARGETUS',
     'ar-g': 'ARG', 'anapollia': 'ANAPOLLIA', 'konsensus': 'KONSENSUS', 'mediar': 'MEDIAR',
     'plus mayak': 'PLUSMAYAK', 'varyans': 'VARYANS', 'ipsos': 'IPSOS', 'chp': 'CHP_IC',
-    'hbs araştırma': 'HBS', 'ser-ar': 'SERAR', 'ocr': 'OCR', 'verimetre anket': 'VERIMETRE',
+    'hbs araştırma': 'HBS', 'ser-ar': 'SERAR', 'verimetre anket': 'VERIMETRE',
     'verimetre': 'VERIMETRE', 'veri saptama merkezi': 'VSM', 'mak danışmanlık': 'MAK',
     'siyasetmarkt': 'SIYASETMARKT', 'atlas': 'ATLAS', 'rota': 'ROTA', 'eksen': 'EKSEN',
     'ilsa': 'ILSA', 'yön': 'YON', 'net-ar': 'NETAR', 'netar': 'NETAR',
     'angora': 'ANGORA',
+    'ocr': 'ORC',  # siyasetmarkt'taki yazım hatası: üç kaydın da bağlantısı ORC'nin hesabına gidiyor
 }
 BILINEN = set(TAKMA_ADLAR.values())
 # Parti iç anketleri ve toplayıcının kendi anketleri: düşük ağırlık

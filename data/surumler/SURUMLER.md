@@ -4,6 +4,18 @@
 
 Modelin her sürümü: ne değişti, neden ve sonuca etkisi. Etki, aynı anket ortalamasıyla önceki sürümün ve yeni sürümün gösterilen sandalyeleri karşılaştırılarak hesaplanır (v2 ve sonrasında uzlaşı meclisi, v1 içinde temsilî simülasyon). Varsayım değişikliklerinin ayrıntısı: [DEGISIKLIKLER.md](../varsayimlar/DEGISIKLIKLER.md).
 
+## v2.3: Şirket ağırlıkları birbirine yaklaştı (2026-12-22)
+
+- Anket şirketlerinin 2023 isabetine göre aldığı ağırlıklar arasındaki fark yarı yarıya azaldı: GENAR 1,32 yerine 1,15, MetroPOLL 0,70 yerine 0,84, 2023 puanı olmayan şirketler 0,79 yerine 0,89 ağırlık alıyor.
+- ORC'nin yanlış adla kaydedilmiş üç anketi ORC'ye bağlandı, ANK-AR'ın iki kez sayılan anketi teke indi, Gündemar'ın 28–30 Kasım anketi eklendi.
+
+**Neden:** Şirket puanları neredeyse yalnız 2023 seçimine dayanıyor. O seçimde anketler genel olarak muhalefeti yüksek ölçtüğü için AK Parti'yi yüksek gösteren şirketler iyi puan aldı; bunun beceri mi şans mı olduğu tek seçimle ayırt edilemiyor. Son aylarda daha dar ağırlıklar bir sonraki anketleri de biraz daha iyi öngördü; fark küçük.
+
+**Etki** (2026-12-22 anket ortalamasıyla):
+
+- A (YENİ ve İYİ ayrı): Cumhur İttifakı 306 → 304, YENİ 178 → 180
+- B (YENİ ve İYİ birlikte): Cumhur İttifakı 306 → 304, Millet İttifakı 208 → 210
+
 ## v2.2: Yükselen partilerin kazancı kendi coğrafyalarına yöneliyor (2026-12-06)
 
 - Anketlerde oyu artan öbür partilerin (YENİ, CHP, YRP, BBP) kazancı da artık kısmen partinin güçlü olduğu bölgelere yöneliyor. En belirgin etki YENİ'de: kazancı batıda toplanıyor, iç ve doğu bölgelerde azalıyor.

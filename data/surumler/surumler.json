@@ -82,6 +82,24 @@
         ],
         "neden": "The backtest done for Zafer gave the same result for the other rising parties. The model spread gains as an equal number of points everywhere; in past elections, growing parties gained partly where they were already strong. The 2018 → 2023 district backtest also shows lower district errors and fewer wrong seats."
       }
+    },
+    {
+      "id": "v2.3",
+      "tarih": "2026-12-22",
+      "baslik": "Şirket ağırlıkları birbirine yaklaştı",
+      "ne": [
+        "Anket şirketlerinin 2023 isabetine göre aldığı ağırlıklar arasındaki fark yarı yarıya azaldı: GENAR 1,32 yerine 1,15, MetroPOLL 0,70 yerine 0,84, 2023 puanı olmayan şirketler 0,79 yerine 0,89 ağırlık alıyor.",
+        "ORC'nin yanlış adla kaydedilmiş üç anketi ORC'ye bağlandı, ANK-AR'ın iki kez sayılan anketi teke indi, Gündemar'ın 28–30 Kasım anketi eklendi."
+      ],
+      "neden": "Şirket puanları neredeyse yalnız 2023 seçimine dayanıyor. O seçimde anketler genel olarak muhalefeti yüksek ölçtüğü için AK Parti'yi yüksek gösteren şirketler iyi puan aldı; bunun beceri mi şans mı olduğu tek seçimle ayırt edilemiyor. Son aylarda daha dar ağırlıklar bir sonraki anketleri de biraz daha iyi öngördü; fark küçük.",
+      "en": {
+        "baslik": "Pollster weights moved closer together",
+        "ne": [
+          "The spread between pollster weights, which come from 2023 accuracy, was roughly halved: GENAR 1.15 instead of 1.32, MetroPOLL 0.84 instead of 0.70, pollsters without a 2023 rating 0.89 instead of 0.79.",
+          "Three ORC polls recorded under a misspelled name now count as ORC, an ANK-AR poll counted twice is counted once, and Gündemar's 28–30 November poll was added."
+        ],
+        "neden": "Pollster ratings rest almost entirely on the 2023 election. Polls overstated the opposition that year, so pollsters showing AK Parti higher scored well; one election cannot tell skill from luck. In recent months narrower weights also predicted the next polls slightly better; the difference is small."
+      }
     }
   ]
 }

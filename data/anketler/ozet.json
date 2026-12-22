@@ -2,29 +2,29 @@
   "tarih": "2026-12-22",
   "ortalama": {
     "akp": 30.4,
-    "yep": 25.0,
-    "chp": 5.1,
+    "yep": 25.3,
+    "chp": 5.0,
     "dem": 9.3,
-    "mhp": 7.2,
+    "mhp": 7.1,
     "iyi": 7.6,
-    "zafer": 3.6,
+    "zafer": 3.7,
     "anahtar": 3.7,
     "yrp": 2.9,
-    "tip": 1.6,
-    "bbp": 1.6,
-    "diger": 2.0
+    "tip": 1.7,
+    "bbp": 1.5,
+    "diger": 1.8
   },
   "sd": {
     "akp": 0.83,
-    "yep": 0.99,
+    "yep": 1.0,
     "chp": 0.52,
     "dem": 0.46,
-    "mhp": 0.44,
+    "mhp": 0.45,
     "iyi": 0.48,
     "zafer": 0.35,
     "anahtar": 0.31,
     "yrp": 0.29,
     "tip": 0.25,
-    "bbp": 0.41
+    "bbp": 0.4
   }
 }

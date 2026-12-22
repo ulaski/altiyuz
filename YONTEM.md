@@ -196,6 +196,7 @@ Kod: `pipeline/scripts/anket/`. Varsayılan parametreler `ortala.py:11–23`.
 - `elle.json` dışlama, düzeltme ve eklemeleri uygulanır (`:61–78`).
 - Anketin temsil ettiği gün (`orta_tarih`, `:19–27`): saha başı ve sonu biliniyorsa ortası; yalnız ay biliniyorsa ayın 15'i; yalnız yayın tarihi biliniyorsa yayın − 3 gün.
 - Kırılma: `varsayimlar.json` `olaylar` içindeki en son `kirilma` tarihinin ertesi günü; şu an 2026-07-25 (`anket.py:50–54`). Orta tarihi bundan önce olan anketler atılır (`birlestir.py:81`).
+- "Diğer"i %8'i aşan anket PR açıklamasında uyarılır (kaynakta eksik parti ya da dağıtılmamış kararsız olabilir); değerler değiştirilmez.
 - Doğrulama hataları (gelecek tarih, 0–60 dışı değer) hattı durdurur (`:84–100`).
 - Ortalamaya giren partiler: en az 5 ankette değeri olanlar (`anket.py:112`).
 
@@ -205,7 +206,7 @@ Her anket q için:
 
 - CHP iç anketi (`CHP_IC`) tamamen dışlanır (`:41`).
 - Değerlerin (izlenen partiler + diğer) toplamı 100'den 0,5 puandan fazla saparsa 100'e ölçeklenir (`:47–48`). Kararsız dağıtımı ayrıca yapılmaz.
-- Puan çarpanı rw = `sirket_puanlari.csv` `rating_weight`; puanı olmayan şirket 0,79. siyasetmarkt'ın kendi anketi için en fazla 0,5. Yalnız ay bilgisi olan anket ×0,8 (`:49–53`).
+- Puan çarpanı rw = √puan (v2.3; önce rw = puan). Puan `sirket_puanlari.csv` `rating_weight`, puanı olmayan şirkette 0,79 (rw 0,89). Karekök şirketler arası farkı daraltır: puanlar neredeyse yalnız 2023'e dayanıyor, o seçimde sektör muhalefeti yüksek ölçtüğü için AK Parti'yi yüksek gösteren şirketler iyi puan aldı. Kırılma sonrası 55 anketi 1–4 gün önceden öngörme sınamasında altı partinin ortalama RMSE'si: puan 1,852, √puan 1,834, eşit ağırlık 1,819 (fark küçük; sınama anketleri öngörür, seçimi değil). siyasetmarkt'ın kendi anketi için rw en fazla 0,5. Yalnız ay bilgisi olan anket ×0,8 (`:49–53`).
 - Örneklem n = min(örneklem, 5000); bilinmiyorsa 1200 (`:54`).
 - k = aynı şirketin ±30 gün içindeki anket sayısı, kendisi dahil (`:58–59`).
 
