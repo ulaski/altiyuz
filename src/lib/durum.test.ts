@@ -33,6 +33,17 @@ describe('paylaşım linki (simCoz / simKodla)', () => {
     expect(coz('mod=sim&o=akp_31')!.baraj).toBe(7)
   })
 
+  it('linkte olmayan ek parti varsayılan ittifakından da çıkar, link geçersiz sayılmaz', () => {
+    const s = coz('mod=sim&o=akp_31-yrp_4')!
+    expect(s.ekli).toEqual([])
+    expect(s.ittifaklar.find((i) => i.id === 'sdy')!.partiler).toEqual(['yrp'])
+  })
+
+  it('eski senaryoların linkleri ittifakları kendi adlarıyla açar', () => {
+    const s = coz('o=akp_30-yep_25-iyi_8-dem_9-tip_2&i=cumhur_akp-millet_yep.iyi-emek_dem.tip')!
+    expect(s.ittifaklar.filter((i) => i.partiler.length).map((i) => i.ad)).toEqual(['Cumhur İttifakı', 'Millet İttifakı', 'Emek ve Özgürlük İttifakı'])
+  })
+
   it('bütün oylar 0 ise geçersiz sayılır (null → varsayılan senaryo)', () => {
     const sifir = 'o=' + ['akp', 'yep', 'chp', 'dem', 'mhp', 'iyi', 'zafer', 'anahtar', 'yrp', 'tip', 'bbp', 'diger'].map((p) => `${p}_0`).join('-')
     expect(coz(sifir)).toBeNull()
@@ -63,9 +74,9 @@ describe('kullanıcının verdiği ittifak adı', () => {
 
   it('linkteki ad temizlenir; bilinmeyen kimlik ve boş ad atlanır', () => {
     const uzun = 'x'.repeat(60)
-    const s = coz(`o=akp_30-yep_25&i=cumhur_akp-millet_yep&a=millet_${encodeURIComponent('  Yeni\n  Cephe ')}&a=yok_Ad&a=cumhur_${uzun}&a=emek_`)!
+    const s = coz(`o=akp_30-yep_25&i=cumhur_akp-millet_yep&a=millet_${encodeURIComponent('  Yeni\n  Cephe ')}&a=yok_Ad&a=cumhur_${uzun}&a=iza_`)!
     expect(s.ittifaklar.find((i) => i.id === 'millet')!.ad).toBe('Yeni Cephe')
     expect(s.ittifaklar.find((i) => i.id === 'cumhur')!.ad).toBe('x'.repeat(40))
-    expect(s.ittifaklar.find((i) => i.id === 'emek')!.ad).toBe('Emek ve Özgürlük İttifakı')
+    expect(s.ittifaklar.find((i) => i.id === 'iza')!.ad).toBe('İYİ–Zafer–Anahtar İttifakı')
   })
 })

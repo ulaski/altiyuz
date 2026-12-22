@@ -12,8 +12,8 @@
 
   const TOPLAM = 600
   /**
-   * İttifak üyeliği bir varsayım olan parti (varsayimlar.json `chp-cumhur`): bloğunda sandalyesi varsa satıra
-   * "CHP hariç N" notu düşülür, okur varsayımın ağırlığını görsün.
+   * İttifak üyeliği en tartışmalı varsayım olan parti (varsayimlar.json `chp-dem`): ikiden çok üyeli bir bloktaysa
+   * satıra "CHP hariç N" notu düşülür. İki üyeli blokta öbür partinin sandalyesi zaten çubukta yazar.
    */
   const VARSAYIMSAL_UYE = 'chp'
   const ESIKLER = [301, 360, 400] as const
@@ -38,7 +38,7 @@
           ust: Math.round(b.sandalye.ust),
           fark,
           haric:
-            b.partiler.length > 1 && (s[VARSAYIMSAL_UYE] ?? 0) > 0 && b.partiler.includes(VARSAYIMSAL_UYE)
+            b.partiler.length > 2 && (s[VARSAYIMSAL_UYE] ?? 0) > 0 && b.partiler.includes(VARSAYIMSAL_UYE)
               ? sandalye - (s[VARSAYIMSAL_UYE] ?? 0)
               : null,
         }

@@ -4,51 +4,72 @@
 
 Bugünkü bilgimizle böyle olacağını düşünüyoruz; modeli bu yüzden böyle kurduk. Her birinin neden seçildiği ve değişirse sonucu nasıl etkilediği aşağıda. Gelişmelere göre güncellenir; değişiklikler gerekçeleriyle [DEGISIKLIKLER.md](DEGISIKLIKLER.md) dosyasındadır.
 
-Son güncelleme: 2026-12-06. Etki rakamları o tarihteki anket ortalamasıyla, merkez hesaptan (Monte Carlo olmadan) hesaplandı; aralıklar "seçim bugün yapılsa" anlamındadır.
+Son güncelleme: 2026-12-22. Etki rakamları o tarihteki anket ortalamasıyla hesaplandı: ittifaklarda sayfadaki tahminden (uzlaşı meclisi), öbürlerinde merkez hesaptan (Monte Carlo olmadan); aralıklar "seçim bugün yapılsa" anlamındadır.
 
-## İttifak senaryoları
+## Beklediğimiz ittifaklar
 
-İttifaklar yalnızca %7 barajında sayılır; sandalyeler her bölgede partinin kendi oyuyla dağıtılır. Senaryolar partilerin oyunu değiştirmez.
+İttifaklar yalnızca %7 barajında sayılır; sandalyeler her bölgede partinin kendi oyuyla dağıtılır. İttifak partilerin oyunu değiştirmez.
 
-### A: YENİ ve İYİ ayrı (varsayılan)
+Beş ittifak bekliyoruz: AK Parti–MHP–BBP, YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar ve Saadet–DEVA–YRP.
 
-YENİ Parti tek başına girer; İYİ, Zafer ve Anahtar Parti ittifak kurar; CHP Cumhur İttifakı'nda.
-
-- **Cumhur İttifakı:** AK Parti, MHP, YRP, BBP, CHP
+- **Cumhur İttifakı:** AK Parti, MHP, BBP
+- **YENİ–TİP İttifakı:** YENİ, TİP
+- **DEM–CHP İttifakı:** DEM, CHP
 - **İYİ–Zafer–Anahtar İttifakı:** İYİ, ZP, A Parti
-- **Emek ve Özgürlük İttifakı:** DEM, TİP
-
-### B: YENİ ve İYİ birlikte
-
-YENİ Parti ile İYİ Parti ittifak kurar; Zafer, Anahtar Parti, DEVA ve Saadet ayrı bir ittifakta; CHP Cumhur İttifakı'nda.
-
-- **Cumhur İttifakı:** AK Parti, MHP, YRP, BBP, CHP
-- **Millet İttifakı:** YENİ, İYİ
-- **Zafer–Anahtar–DEVA–Saadet İttifakı:** ZP, A Parti, DEVA, SP
-- **Emek ve Özgürlük İttifakı:** DEM, TİP
-- **Bu senaryoda "Diğer"den ayrı gösterilen partiler:** DEVA, SP
+- **Saadet–DEVA–YRP İttifakı:** SP, DEVA, YRP
+- **"Diğer"den ayrı gösterilen partiler:** SP, DEVA
 
 ## İttifaklar
 
-### CHP, Cumhur İttifakı'nda
+### Beş ittifak bekliyoruz
 
-<a id="chp-cumhur"></a>
+<a id="bes-ittifak"></a>
 
-İki senaryoda da CHP (mutlak butlan kararı sonrası yönetim) seçime Cumhur İttifakı içinde girer.
+AK Parti, MHP ve BBP Cumhur İttifakı'nda; YENİ ile TİP, DEM ile CHP, İYİ ile Zafer ve Anahtar, Saadet ile DEVA ve YRP ayrı ittifaklarda seçime girer.
 
-**Neden:** CHP anketlerde %5,9 ile tek başına barajın altında. Barajın altında kalacak bir partinin meclise ittifakla girmeyi seçeceğini ve bunun Cumhur İttifakı olacağını düşünüyoruz.
+**Neden:** Son siyasi gelişmelerden çıkardığımız tablo bu. Hiçbiri resmen açıklanmış değil; gelişmelere göre değiştiririz.
 
-**Değişirse:** CHP ittifaksız girse barajı geçemez ve sandalyesiz kalır; Cumhur yaklaşık 9 sandalye kaybeder.
+**Değişirse:** Parti sandalyelerini en çok, baraj altındaki partilerin kiminle ittifak kurduğu belirler. Büyük partiler için değişen, hangi bloğa sayıldıklarıdır. Kendi simülasyonunda ittifakları değiştirebilirsin.
 
-### Zafer ve Anahtar Parti ittifakla girer; iki senaryo
+### CHP, DEM ile ittifakta
+
+<a id="chp-dem"></a>
+
+CHP (mutlak butlan kararı sonrası yönetim) seçime DEM Parti ile ittifak içinde girer.
+
+**Neden:** CHP anketlerde %5 ile tek başına barajın altında; meclise bir ittifakla girmeyi seçeceğini düşünüyoruz. DEM ile ittifak Aralık 2026'da kulislerde konuşuluyor, ama iki parti de böyle bir karar açıklamadı, CHP yönetiminden bunu gerçekçi bulmayanlar var.
+
+**Değişirse:** CHP Cumhur İttifakı'na girse Cumhur yaklaşık 16 sandalye kazanır. İttifaksız girse barajı geçemez ve sandalyesiz kalır; Cumhur yaklaşık 7, YENİ–TİP 5 sandalye kazanır.
+
+### Saadet, DEVA ve YRP birlikte, ama barajın altında
+
+<a id="sdy"></a>
+
+Saadet, DEVA ve YRP ayrı bir ittifak kurar. Bugünkü oylarla toplamları %5'in biraz altında kalır ve %7 barajını geçemezler.
+
+**Neden:** Üç parti ittifak için görüşüyor; DEVA Genel Başkanı aynı ittifakta buluşma ihtimalini yüksek gördüğünü söyledi. Anketler Saadet ile DEVA'yı seyrek ölçtüğü için oyları "Diğer"in içinden tahmin edilir.
+
+**Değişirse:** İttifakın barajı geçmesi için yaklaşık 2,5 puan daha gerekiyor; o zaman meclise 10'dan fazla milletvekiliyle girer. YRP Cumhur İttifakı'nda kalsa yaklaşık 5 sandalye alır, Cumhur'un toplamı 3 artar.
+
+### Zafer ve Anahtar Parti, İYİ ile ittifakta
 
 <a id="zafer-anahtar"></a>
 
-Zafer ve Anahtar Parti seçime ittifakla girer: YENİ ile İYİ ayrı kalırsa İYİ ile (senaryo A), birlikte olurlarsa DEVA ve Saadet ile (senaryo B).
+Zafer ve Anahtar Parti seçime İYİ Parti ile ittifak içinde girer.
 
-**Neden:** İkisi de anketlerde %3–4 ile tek başına barajın altında; meclise ittifakla gireceklerini düşünüyoruz. YENİ–İYİ ilişkisi henüz belli olmadığı için iki senaryo ayrı hesaplanır.
+**Neden:** İkisi de anketlerde %4'ün altında, tek başlarına barajı geçemezler; meclise ittifakla gireceklerini düşünüyoruz.
 
-**Değişirse:** İttifaksız girseler ikisi de sandalyesiz kalır. A ile B'de parti sandalyeleri 1–2 içinde aynı; değişen blok yapısı (B'de YENİ + İYİ tek blok).
+**Değişirse:** İttifaksız girseler ikisi de sandalyesiz kalır. İttifakın toplamı 48'den yaklaşık 32 sandalyeye iner, Cumhur 9 sandalye kazanır.
+
+### TİP, YENİ ile ittifakta
+
+<a id="yeni-tip"></a>
+
+TİP seçime YENİ Parti ile ittifak içinde girer.
+
+**Neden:** TİP %2'nin altında oyla barajı ancak bir ittifakla geçebilir. DEM'in CHP ile yan yana geleceğini düşündüğümüz için TİP'i YENİ'nin yanında bekliyoruz; bu konuda açıklanmış bir karar yok.
+
+**Değişirse:** TİP ittifaksız girse yaklaşık 3 sandalyesini kaybeder; öbür blokların sandalyesi 1–2 değişir.
 
 ### İttifak oyları değiştirmez
 
@@ -80,7 +101,7 @@ YENİ ile CHP, CHP'nin 2023 coğrafyasını paylaşır. CHP'de kalan oy ülkeye 
 
 **Neden:** YENİ Parti, CHP'den ayrılan kadrolarla kuruldu; iki partinin seçmeni büyük ölçüde 2023 CHP seçmeni. Geçmiş bölünmelerde ayrılan partiler ana partiden daha düz dağıldı. Yaş ve eğitim eğilimi tek anket şirketinin, partinin kurulduğu hafta alınmış kırılımından, çeyrek güçle alınır. Anketlerde ikisinin toplamı kararlı, ama CHP'nin bu toplamdaki payı %6 ile %34 arasında oynuyor; model bu oynaklığı ayrı bir belirsizlik olarak hesaba katar.
 
-**Değişirse:** Çoğunluğu en çok bu oran belirliyor: CHP'nin oyu YENİ'den 1 puan artarsa Cumhur yaklaşık 10 sandalye kazanır; 1 puan azalırsa 6, 2 puan azalırsa 12 sandalye kaybeder. Oran belirsizliği yüzünden CHP'nin olası aralığı geniş (bugün 2–48 sandalye). Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.
+**Değişirse:** CHP ile YENİ arasındaki oran YENİ–TİP ve DEM–CHP bloklarını en çok oynatan varsayım: CHP'nin oyu YENİ'den 1 puan artarsa DEM–CHP yaklaşık 6 sandalye kazanır, YENİ–TİP 7 kaybeder. 2 puan azalırsa YENİ–TİP 18 kazanır; Cumhur 7, DEM–CHP 9 kaybeder. Oran belirsizliği yüzünden CHP'nin olası aralığı geniş (bugün 2–42 sandalye). Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.
 
 ### Anahtar Parti'nin coğrafyası
 
@@ -132,7 +153,7 @@ Son dört seçimin üçünde anketler hükümet bloğunu 3–7 puan düşük öl
 
 **Neden:** Dört seçim kalıcı bir eğilim demek için az; şirketler de yöntemlerini düzeltiyor.
 
-**Değişirse:** Kaydırma uygulansa Cumhur'un ortancası yaklaşık 18 sandalye artardı. Kendi simülasyonunda 'tarihsel anket sapması' ile deneyebilirsin.
+**Değişirse:** Kaydırma uygulansa Cumhur'un ortancası yaklaşık 17 sandalye artardı. Kendi simülasyonunda 'tarihsel anket sapması' ile deneyebilirsin.
 
 ## Kurallar ve veri
 
@@ -144,4 +165,4 @@ Kayıtlı seçmen 7 Mayıs 2028 için tahmin edilir, katılım 2023 düzeyindedi
 
 **Neden:** 7 Mayıs 2028 olağan takvimdeki son seçim tarihi; YSK sandalye dağılımını her yıl nüfusa göre yeniler, bugün geçerli olan 2026 kararı. Bütün partilerin seçime katılma yeterliliği alıp 87 bölgede liste verdiği varsayılır.
 
-**Değişirse:** Sandalye dağılımı 2028'e kadar birkaç ilde ±1 değişebilir (son sandalyeyi Tunceli, Hatay'ın önünde yaklaşık 480 kişilik farkla alıyor). Ulusal katılım %80'e düşse Cumhur yaklaşık 1 sandalye kaybeder.
+**Değişirse:** Sandalye dağılımı 2028'e kadar birkaç ilde ±1 değişebilir (son sandalyeyi Tunceli, Hatay'ın önünde yaklaşık 480 kişilik farkla alıyor). Ulusal katılım %80'e düşse Cumhur yaklaşık 1 sandalye kazanır.

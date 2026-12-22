@@ -66,8 +66,7 @@ fs.writeFileSync(
   `{"$aciklama":${JSON.stringify(ACIKLAMA)},"kayitlar":[\n${kayitlar.map((k) => JSON.stringify(k)).join(',\n')}\n]}\n`,
 )
 
-const adlar = Object.fromEntries(senaryo.SENARYOLAR.map((s) => [s.id, `${s.id.toUpperCase()} (${s.ad})`]))
-fs.writeFileSync(BELGE, gecmis.surumlerMd(gecmis.SURUMLER, kayitlar, adlar))
+fs.writeFileSync(BELGE, gecmis.surumlerMd(gecmis.SURUMLER, kayitlar, gecmis.ESKI_SENARYO_ADLARI))
 
 const ozet = Object.entries(senaryolar)
   .map(([id, s]) => `${id}: ${s.bloklar.map((b) => `${b.ad} ${b.s}`).join(', ')}`)

@@ -35,17 +35,18 @@ export function uret(v) {
     '',
   )
   s.push(
-    `Son güncelleme: ${v.surum}. Etki rakamları o tarihteki anket ortalamasıyla, merkez hesaptan (Monte Carlo olmadan) hesaplandı; aralıklar "seçim bugün yapılsa" anlamındadır.`,
+    `Son güncelleme: ${v.surum}. Etki rakamları o tarihteki anket ortalamasıyla hesaplandı: ittifaklarda sayfadaki tahminden (uzlaşı meclisi), öbürlerinde merkez hesaptan (Monte Carlo olmadan); aralıklar "seçim bugün yapılsa" anlamındadır.`,
     '',
   )
 
-  s.push('## İttifak senaryoları', '')
-  s.push('İttifaklar yalnızca %7 barajında sayılır; sandalyeler her bölgede partinin kendi oyuyla dağıtılır. Senaryolar partilerin oyunu değiştirmez.', '')
+  const tek = v.senaryolar.length === 1
+  s.push(tek ? '## Beklediğimiz ittifaklar' : '## İttifak senaryoları', '')
+  s.push('İttifaklar yalnızca %7 barajında sayılır; sandalyeler her bölgede partinin kendi oyuyla dağıtılır. İttifak partilerin oyunu değiştirmez.', '')
   for (const sn of v.senaryolar) {
-    s.push(`### ${sn.id.toUpperCase()}: ${sn.ad}${sn.id === v.senaryolar[0].id ? ' (varsayılan)' : ''}`, '')
+    if (!tek) s.push(`### ${sn.id.toUpperCase()}: ${sn.ad}${sn.id === v.senaryolar[0].id ? ' (varsayılan)' : ''}`, '')
     s.push(sn.aciklama, '')
     for (const i of sn.ittifaklar) s.push(`- **${i.ad}:** ${i.partiler.map((p) => ad.get(p) ?? p).join(', ')}`)
-    if (sn.ekli?.length) s.push(`- **Bu senaryoda "Diğer"den ayrı gösterilen partiler:** ${sn.ekli.map((p) => ad.get(p) ?? p).join(', ')}`)
+    if (sn.ekli?.length) s.push(`- **"Diğer"den ayrı gösterilen partiler:** ${sn.ekli.map((p) => ad.get(p) ?? p).join(', ')}`)
     s.push('')
   }
 

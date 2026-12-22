@@ -296,7 +296,7 @@
                     : t('gecmis.etkiFarkli', { once: ceviri.tarih(e.onceki.anketTarihi), sonra: ceviri.tarih(e.sonraki.anketTarihi) })}
                 </b>
                 {f.length
-                  ? f.map((q) => `${ittifakGoster(q.ad, true)} ${q.once} → ${q.sonra}`).join(', ')
+                  ? f.map((q) => `${ittifakGoster(q.ad, true)} ${q.once === null ? `${q.sonra} (${t('gecmis.etkiYeni')})` : `${q.once} → ${q.sonra}`}`).join(', ')
                   : t('gecmis.etkiYok')}
               </p>
             {/if}

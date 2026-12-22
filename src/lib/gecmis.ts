@@ -195,16 +195,35 @@ export function surumEtkisi(kayitlar: GecmisKaydi[], surumId: string, surumler: 
   return { surum: surumId, onceki, sonraki, ayniAnket: onceki.anketTarihi === sonraki.anketTarihi }
 }
 
-/** Etkinin blok farkları: senaryo başına, değişen bloklar (önce → sonra) */
-export function blokFarklari(e: SurumEtkisi, senaryoId: string): { id: string; ad: string; once: number; sonra: number }[] {
+/** v3'ten önce iki ittifak senaryosu vardı; o sürümlerin etkisi SURUMLER.md'de bu adlarla yazılır */
+export const ESKI_SENARYO_ADLARI: Record<string, string> = { a: 'A (YENİ ve İYİ ayrı)', b: 'B (YENİ ve İYİ birlikte)' }
+
+export interface BlokFarki {
+  id: string
+  ad: string
+  /** null: blok önceki sürümde yoktu (ittifak varsayımı değişti) */
+  once: number | null
+  sonra: number
+}
+
+/**
+ * Etkinin blok farkları: senaryo başına, değişen bloklar (önce → sonra). İttifaklar değiştiyse yeni kurulan
+ * blokta `once` null'dur; üyeleri başka bloklara dağılan eski bloklar listelenmez.
+ */
+export function blokFarklari(e: SurumEtkisi, senaryoId: string): BlokFarki[] {
   const a = e.onceki.senaryolar[senaryoId]?.bloklar ?? []
   const b = e.sonraki.senaryolar[senaryoId]?.bloklar ?? []
-  const ids = [...new Set([...b.map((x) => x.id), ...a.map((x) => x.id)])]
+  // Sandalyesi ve aralığı 0 olan blok kayda girmez; ittifaklar aynı kaldıysa eksik blok 0 sayılır
+  const yeniUyeler = new Set(b.flatMap((x) => x.partiler))
+  const eskiUyeler = new Set(a.flatMap((x) => x.partiler))
+  const kuruldu = (x: (typeof a)[number]) => x.partiler.some((p) => eskiUyeler.has(p))
+  const dagildi = (x: (typeof a)[number]) => x.partiler.some((p) => yeniUyeler.has(p))
+  const ids = [...new Set([...b.map((x) => x.id), ...a.filter((x) => b.some((y) => y.id === x.id) || !dagildi(x)).map((x) => x.id)])]
   return ids
     .map((id) => {
       const x = a.find((q) => q.id === id)
       const y = b.find((q) => q.id === id)
-      return { id, ad: (y ?? x)!.ad, once: x?.s ?? 0, sonra: y?.s ?? 0 }
+      return { id, ad: (y ?? x)!.ad, once: x ? x.s : kuruldu(y!) ? null : 0, sonra: y?.s ?? 0 }
     })
     .filter((f) => f.once !== f.sonra)
 }
@@ -227,10 +246,11 @@ export function surumlerMd(surumler: Surum[], kayitlar: GecmisKaydi[], senaryoAd
       continue
     }
     s.push(`**Etki** (${e.ayniAnket ? `${e.sonraki.anketTarihi} anket ortalamasıyla` : `${e.onceki.anketTarihi} ve ${e.sonraki.anketTarihi} anket ortalamaları arasında; anket değişimi de içinde`}):`, '')
-    for (const id of Object.keys(e.sonraki.senaryolar)) {
+    const idler = Object.keys(e.sonraki.senaryolar)
+    for (const id of idler) {
       const f = blokFarklari(e, id)
-      const metin = f.length ? f.map((x) => `${x.ad} ${x.once} → ${x.sonra}`).join(', ') : 'blok sandalyeleri değişmedi'
-      s.push(`- ${senaryoAdlari[id] ?? id}: ${metin}`)
+      const metin = f.length ? f.map((x) => (x.once === null ? `${x.ad} ${x.sonra} (yeni)` : `${x.ad} ${x.once} → ${x.sonra}`)).join(', ') : 'blok sandalyeleri değişmedi'
+      s.push(idler.length === 1 ? `- ${metin}` : `- ${senaryoAdlari[id] ?? id}: ${metin}`)
     }
     s.push('')
   }

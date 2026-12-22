@@ -261,7 +261,7 @@ Harita önde düzen (`AnaGorunum`):
 - **Yatay telefon:** Harita, arama kutusuyla birlikte tek ekrana sığacak kadar daralır.
 - **Tablet (768 px):** Tek sütun; meclis grafiği en fazla 520 px.
 - **Geniş ekran (≥ 1024 px), sabit kabuk:** Sayfa kaymaz. İki pano `minmax(0, 1fr) 440px`, yükseklik `100dvh − --ust-y`.
-  - Sol pano (harita sahnesi) yerinde durur. Senaryo seçici ve sonuç şeridi üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
+  - Sol pano (harita sahnesi) yerinde durur. İttifak varsayımı ve sonuç şeridi üstte; harita kalan yüksekliğe 2:1 oranında sığar (`HaritaBolumu doldur`).
   - Sağ panel kendi içinde kayar (`overflow-y: auto`, `overscroll-behavior: contain`, `position: relative`; görünmez başlıklar taşmasın diye).
   - Bölge seçilince ayrıntı tablosu sağ panelin başında açılır ve panel başa kayar. Harita 400 px'ten kısaysa nokta kartı haritanın üstüne değil bu panele konur.
 - **Üst çubuk:** Telefonda 52 px satır + altında tam genişlik mod seçici, yapışkan değil. ≥ 720 px'te 64 px yapışkan, üç sütun (marka · 380 px mod seçici · araçlar), `--ust-y: 65px`.
@@ -334,8 +334,8 @@ Bölge ayrıntısının en altında, D'Hondt hesabı gibi kapalı `details`; öz
 ### Kıl payı bölgeler (`KilPayi`)
 Parti tablosunun altında. Son sandalyesi bütün simülasyonlarda en çok el değiştiren bölgeler (bölge × parti ortalama sandalyelerinin tam sayıdan uzaklığı), belirsizliğe göre azalan. Satır: bölge adı, altında sandalyesi belirsiz en çok dört parti ortalama sandalyeleriyle; olasılık yüzdesi yok. Satıra basınca bölge seçilir. İlk 8, "Tümünü göster" ile hepsi.
 
-### Senaryo Seçici (`SenaryoSecici`)
-Yalnız projeksiyon modunda, harita sahnesinin en üstünde, sonuç şeridinin üstünde. `--t-12` ikincil "İttifak senaryosu" etiketi; yanında (≥ 560 px kapta) ya da altında mod seçiciyle aynı dilde ama daha küçük segmented control: taş yüzey rayı, 3 px iç boşluk, 11 px köşe, parçalar en az 40 px yüksek, `--t-13` 650. Altında seçili senaryonun tek cümlelik açıklaması `--t-13` ikincil (`aria-live="polite"`). Senaryo adları ve açıklamaları `varsayimlar.json` `senaryolar`dan (İngilizcesi `en`). Açıklamanın sonunda mürekkep renkli, altı çizili "Bu bir varsayım. Neden böyle düşünüyoruz?" bağlantısı: Varsayımlarımız bölümüne kaydırır (hareketi azaltma tercihinde anında) ve ittifak varsayımlarını açar.
+### İttifak Varsayımı (`SenaryoSecici`)
+Yalnız projeksiyon modunda, harita sahnesinin en üstünde, sonuç şeridinin üstünde. Beklenen ittifakları söyleyen tek cümle, `--t-13` ikincil (`aria-live="polite"`); barajı geçemeyen ittifak varsa hemen ardından bunu söyleyen ikinci cümle (hesaptan gelir). Metin `varsayimlar.json` `senaryolar`dan (İngilizcesi `en`). Sonunda mürekkep renkli, altı çizili "Bu bir varsayım. Neden böyle düşünüyoruz?" bağlantısı: Varsayımlarımız bölümüne kaydırır (hareketi azaltma tercihinde anında) ve ittifak varsayımlarını açar. Birden çok senaryo tanımlanırsa cümlenin üstünde segmented control çıkar: taş yüzey rayı, 3 px iç boşluk, 11 px köşe, parçalar en az 40 px yüksek, `--t-13` 650.
 
 ### Sonuç Şeridi (`SonucSeridi`)
 12 px yüksek, 4 px köşeli, partiler arasında 1 px boşluklu 600 sandalyelik yatay çubuk; 301'de 2 px mürekkep eşik çizgisi. Altında blok toplamları ve yanında `--t-12` ikincil %90 aralık ("258–356"). Alt çizgi (2 px, renkle değil) yalnızca aralığın tamamı 301'in üstündeyse. Simülasyonda altında `--t-12` ikincil satır: "Senin senaryon · projeksiyonla farkları küçük rakamlarla". Projeksiyonda bu satır ve blok yanında etiket yok (2026-12-06): tarih, senaryo ve model sürümü sayfanın başka yerlerinde.

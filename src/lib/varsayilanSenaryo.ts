@@ -31,19 +31,24 @@ export function senaryoBul(id: string): IttifakSenaryosu {
 
 /**
  * Senaryonun oyları: anket ortalaması, ek partiler `baslangic` oyuyla. Ek partilerin oyu "Diğer"den
- * alınır; yetmezse bütün oylar toplam 100'e ölçeklenir.
+ * alınır; Diğer yetmezse ek partiler Diğer'e sığacak kadar orantılı küçülür (v3). Anketlerde ölçülen partilerin
+ * oyu değişmez, sayfadaki oranlar anket ortalamasıyla aynı kalır.
  */
 export function senaryoHedefi(sn: IttifakSenaryosu): Record<string, number> {
   const h = { ...ANKET_ORTALAMASI }
   const kalan = varsayimlar.partiler.find((p) => p.taban.tur === 'kalan')?.id
-  for (const id of sn.ekli) {
-    const p = varsayimlar.ekPartiler.find((e) => e.id === id)
-    if (!p) continue
-    const diger = kalan ? (h[kalan] ?? 0) : 0
-    if (kalan) h[kalan] = Math.round((diger - Math.min(diger, p.baslangic)) * 10) / 10
-    h[id] = p.baslangic
+  const ekler = varsayimlar.ekPartiler.filter((e) => sn.ekli.includes(e.id))
+  if (!kalan || !ekler.length) return h
+  // Onda bir puan biriminde tamsayıyla: toplam tam tutsun
+  let diger = Math.round((h[kalan] ?? 0) * 10)
+  let istenen = ekler.reduce((a, p) => a + Math.round(p.baslangic * 10), 0)
+  for (const p of ekler) {
+    const b = Math.round(p.baslangic * 10)
+    const pay = istenen > diger ? Math.round((b * diger) / istenen) : b
+    h[p.id] = pay / 10
+    diger -= pay
+    istenen -= b
   }
-  const t = Object.values(h).reduce((a, b) => a + b, 0)
-  if (t > 100.05) for (const k of Object.keys(h)) h[k] = Math.round((h[k] * 1000) / t) / 10
+  h[kalan] = diger / 10
   return h
 }

@@ -100,6 +100,26 @@
         ],
         "neden": "Pollster ratings rest almost entirely on the 2023 election. Polls overstated the opposition that year, so pollsters showing AK Parti higher scored well; one election cannot tell skill from luck. In recent months narrower weights also predicted the next polls slightly better; the difference is small."
       }
+    },
+    {
+      "id": "v3",
+      "tarih": "2026-12-22",
+      "baslik": "Tek ittifak senaryosu, beş ittifak",
+      "ne": [
+        "İki senaryo yerine tek tahmin var. Beklediğimiz ittifaklar: AK Parti–MHP–BBP, YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar ve Saadet–DEVA–YRP.",
+        "CHP ve YRP artık Cumhur İttifakı'nda sayılmıyor. Saadet–DEVA–YRP ittifakı bugünkü oylarla barajın altında kaldığı için sandalye almıyor.",
+        "Saadet ve DEVA'nın oyu \"Diğer\"e sığmazsa artık yalnız bu iki parti küçülüyor; anketlerde ölçülen partilerin oranı anket ortalamasıyla aynı kalıyor."
+      ],
+      "neden": "Son siyasi gelişmeler ittifakların böyle kurulacağını düşündürüyor. Hiçbiri resmen açıklanmadı; bu bir varsayım ve gelişmelere göre değişecek.",
+      "en": {
+        "baslik": "A single alliance scenario with five alliances",
+        "ne": [
+          "There is one forecast instead of two scenarios. The alliances we expect: AK Parti–MHP–BBP, YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar and Saadet–DEVA–YRP.",
+          "CHP and YRP no longer count towards the Cumhur Alliance. At today's shares the Saadet–DEVA–YRP alliance stays below the threshold and wins no seats.",
+          "If Saadet and DEVA do not fit within \"Other\", only these two parties are scaled down; parties measured in polls keep their poll average."
+        ],
+        "neden": "Recent political developments suggest alliances will form this way. None has been officially announced; this is an assumption and will change as things develop."
+      }
     }
   ]
 }

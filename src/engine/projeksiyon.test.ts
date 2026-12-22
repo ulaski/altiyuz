@@ -5,7 +5,7 @@ import { demografiCarpani, tabanHazirla, yapisal, yerelEgimliTaban, type Taban23
 import { anket20261205, ittifaklar2023, partiler2023, veri } from './yardimci.test-util'
 import type { Senaryo } from './tipler'
 import { dogrula, varsayimlar } from './varsayimlar'
-import { senaryoBul, senaryoHedefi } from '../lib/varsayilanSenaryo'
+import { ANKET_ORTALAMASI, senaryoBul, senaryoHedefi } from '../lib/varsayilanSenaryo'
 
 const toplam = (a: ArrayLike<number>) => Array.from(a).reduce((s, v) => s + v, 0)
 
@@ -197,26 +197,32 @@ describe('ittifak senaryoları (varsayimlar.json senaryolar)', () => {
     return { sn, hedef, r, k }
   }
 
-  it('A: CHP Cumhur İttifakı sayesinde, Zafer ve Anahtar İYİ ile ittifak sayesinde sandalye alır', () => {
+  it('tek senaryo: CHP, TİP, Zafer ve Anahtar ittifakla barajı geçer; YRP Cumhur dışında', () => {
+    expect(varsayimlar.senaryolar.map((s) => s.id)).toEqual(['a'])
     const { r, k, sn } = kur('a')
-    expect(sn.ittifaklar.find((i) => i.id === 'cumhur')!.partiler).toContain('chp')
-    for (const p of ['chp', 'zafer', 'anahtar', 'iyi']) {
-      expect(r.gecti[k(p)], p).toBe(1)
-      expect(r.sandalye[k(p)], p).toBeGreaterThan(0)
-    }
-    expect(r.gecti[k('yep')]).toBe(1)
-    expect(k('deva')).toBe(-1)
+    const uye = (id: string) => sn.ittifaklar.find((i) => i.id === id)!.partiler
+    expect(uye('cumhur')).toEqual(['akp', 'mhp', 'bbp'])
+    expect(uye('demchp')).toContain('chp')
+    for (const p of ['yep', 'tip', 'dem', 'chp', 'iyi', 'zafer', 'anahtar', 'bbp']) expect(r.gecti[k(p)], p).toBe(1)
+    for (const p of ['chp', 'zafer', 'anahtar', 'iyi', 'tip']) expect(r.sandalye[k(p)], p).toBeGreaterThan(0)
     expect(toplam(r.sandalye)).toBe(600)
   })
 
-  it('B: DEVA ve Saadet projeksiyona katılır, oyları Diğer\'den alınır; dörtlü ittifak barajı geçer', () => {
-    const { r, k, hedef } = kur('b')
-    const t = Object.values(hedef).reduce((a, v) => a + v, 0)
-    expect(t).toBeCloseTo(100, 0)
-    expect(hedef.diger).toBeLessThan(senaryoHedefi(senaryoBul('a')).diger)
-    for (const p of ['zafer', 'anahtar', 'deva', 'sp', 'chp', 'iyi']) expect(r.gecti[k(p)], p).toBe(1)
-    expect(r.sandalye[k('zafer')] + r.sandalye[k('anahtar')]).toBeGreaterThan(0)
-    expect(toplam(r.sandalye)).toBe(600)
+  it('Saadet–DEVA–YRP: barajı ancak toplamı %7\'yi geçerse aşar', () => {
+    const { r, k, hedef } = kur('a')
+    const t = hedef.sp + hedef.deva + hedef.yrp
+    // Eşik toplam oyda (yurt dışı dahil) olduğu için sınırın hemen çevresi sınanmaz
+    if (t < 6.5) for (const p of ['sp', 'deva', 'yrp']) expect(r.sandalye[k(p)], p).toBe(0)
+    if (t > 7.5) for (const p of ['sp', 'deva', 'yrp']) expect(r.gecti[k(p)], p).toBe(1)
+  })
+
+  it('ek partilerin oyu yalnız Diğer\'den alınır; ölçülen partiler anket ortalamasında kalır', () => {
+    const { hedef } = kur('a')
+    for (const [p, v] of Object.entries(ANKET_ORTALAMASI)) if (p !== 'diger') expect(hedef[p], p).toBe(v)
+    expect(hedef.sp).toBeGreaterThan(0)
+    expect(hedef.deva).toBeGreaterThan(0)
+    expect(hedef.diger).toBeGreaterThanOrEqual(0)
+    expect(hedef.sp + hedef.deva + hedef.diger).toBeCloseTo(ANKET_ORTALAMASI.diger, 6)
   })
 })
 

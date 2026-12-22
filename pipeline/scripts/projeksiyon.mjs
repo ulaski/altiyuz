@@ -136,7 +136,7 @@ function statikYaz(sn, ozet) {
       <h1>Seçim anketleri ve milletvekili dağılımı tahmini</h1>
       <p>Altıyüz, son seçim anketlerinin ortalamasıyla bugün seçim yapılsa 600 sandalyelik Türkiye Büyük Millet Meclisi'nin nasıl dağılacağını tahmin eder. Ulusal oy oranları anket ortalamasından gelir; her anket şirketi 2023 seçimindeki isabetine ve örneklem büyüklüğüne göre ağırlıklandırılır. Bu oranlar 2023 seçim bölgesi sonuçlarıyla 87 seçim bölgesine indirilir, sandalyeler D'Hondt yöntemi ve %7 barajla dağıtılır. Anket hatası, bölgesel sapmalar ve katılım 5.000 Monte Carlo turuyla hesaba katılır; bu yüzden her partinin sandalyesi olası bir aralıkla birlikte verilir.</p>
       <h2>Güncel projeksiyon</h2>
-      <p>${kac(tarih)} anket ortalaması, varsayılan ittifak senaryosu: ${kac(sn.aciklama)}</p>
+      <p>${kac(tarih)} anket ortalaması. İttifak varsayımı: ${kac(sn.aciklama)}</p>
       <table>
         <thead><tr><th>Parti</th><th>Sandalye</th><th>Olası aralık</th></tr></thead>
         <tbody>${satirlar.join('')}</tbody>

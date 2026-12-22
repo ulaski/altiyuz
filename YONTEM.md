@@ -304,7 +304,7 @@ T yurt içi ulusal paydır, çünkü anketler yurt içi örneklemle yapılır. `
 
 | | Projeksiyon | Simülasyon |
 |---|---|---|
-| Hedef | `ozet.json` ortalaması (derlemeye gömülü, `varsayilanSenaryo.ts`); senaryonun ek partileri başlangıç oyuyla, Diğer'den | Kullanıcının sürgüleri (0–50, adım 0,1); başlangıç seçili senaryo |
+| Hedef | `ozet.json` ortalaması (derlemeye gömülü, `varsayilanSenaryo.ts`); senaryonun ek partileri başlangıç oyuyla, Diğer'den | Kullanıcının sürgüleri (0–50, adım 0,1); başlangıç projeksiyon |
 | Partiler | `varsayimlar.partiler` + senaryonun `ekli` partileri | Aynı + eklenen ek partiler (Diğer en sonda) |
 | İttifaklar | Seçili senaryonun ittifakları (§4.4) | Kullanıcı değiştirebilir; boş ittifaklar düşer |
 | Baraj | %7 | Sürgü 0–10, adım 0,5 (URL 0–15 kabul eder) |
@@ -313,7 +313,7 @@ T yurt içi ulusal paydır, çünkü anketler yurt içi örneklemle yapılır. `
 | Monte Carlo turu | Her senaryo için 5.000; üretimde derlemede önceden hesaplanır (aşağıda), geliştirmede her senaryo ayrı worker'da | 3.000; senaryo seçili projeksiyon senaryosuyla aynıysa onun 5.000 turu kullanılır |
 | Tohum | 20261205 (sabit) | 20261205 (sabit) |
 
-Projeksiyonun girdisi sabit olduğu için (varsayılan senaryolar, sabit tohum) sonucu her ziyaretçide aynıdır. Üretim derlemesi (`npm run build`) bu yüzden iki senaryoyu Node'da bir kez hesaplar (`pipeline/scripts/projeksiyon.mjs` → `dist/data/projeksiyon-<senaryo>.json`, senaryo başına yaklaşık 25 KB sıkıştırılmış); sayfa sonucu bu dosyadan okur ve uzlaşı meclisini ilk anda gösterir. Dosyada turların ham dizileri yok, yalnız özetler ve arayüzün okuduğu bölge dizileri var (`src/lib/ozetle.ts`). Hesabın girdisi dosyaya yazılır; sayfadaki girdiyle tutmazsa ya da dosya yüklenemezse projeksiyon tarayıcıda worker'la hesaplanır, sonuç aynıdır. Her deploy derlemeyi yeniden çalıştırdığı için dosya kodla hep uyumludur. Aynı betik varsayılan senaryonun uzlaşı meclisini (parti sandalyeleri, %5–95 aralık, ittifak toplamları) `dist/index.html`'deki `#statik` bloğuna düz HTML olarak da yazar; bu blok yalnız JavaScript çalıştırmayan tarayıcı ve botlar içindir, JavaScript açıkken görünmez ve uygulama açılınca silinir.
+Projeksiyonun girdisi sabit olduğu için (varsayılan senaryo, sabit tohum) sonucu her ziyaretçide aynıdır. Üretim derlemesi (`npm run build`) bu yüzden senaryoyu Node'da bir kez hesaplar (`pipeline/scripts/projeksiyon.mjs` → `dist/data/projeksiyon-<senaryo>.json`, senaryo başına yaklaşık 25 KB sıkıştırılmış); sayfa sonucu bu dosyadan okur ve uzlaşı meclisini ilk anda gösterir. Dosyada turların ham dizileri yok, yalnız özetler ve arayüzün okuduğu bölge dizileri var (`src/lib/ozetle.ts`). Hesabın girdisi dosyaya yazılır; sayfadaki girdiyle tutmazsa ya da dosya yüklenemezse projeksiyon tarayıcıda worker'la hesaplanır, sonuç aynıdır. Her deploy derlemeyi yeniden çalıştırdığı için dosya kodla hep uyumludur. Aynı betik varsayılan senaryonun uzlaşı meclisini (parti sandalyeleri, %5–95 aralık, ittifak toplamları) `dist/index.html`'deki `#statik` bloğuna düz HTML olarak da yazar; bu blok yalnız JavaScript çalıştırmayan tarayıcı ve botlar içindir, JavaScript açıkken görünmez ve uygulama açılınca silinir.
 
 Simülasyon her değişiklikten 180 ms sonra yeniden çalışır (`durum.svelte.ts:339`); yeni çağrı eskisini iptal eder (`montecarloIstemci.ts:39–43`). Sürgü oynarken meclis anlık merkez hesapla güncellenir, Monte Carlo bitince uzlaşı meclisine geçer.
 
@@ -321,22 +321,23 @@ Paylaşılan simülasyon linki yalnız girdileri taşır; sonuç linki açanın 
 
 URL parametreleri (`simKodla`, `simCoz`): `o` = `parti_oy-…`, `i` = `ittifak_parti.parti-…`, `b` = baraj, `s=1` = sapma, `k` = katılım, `mod=sim`, `senaryo=b` (varsayılan dışındaki projeksiyon senaryosu), `dil=en`. Linkten gelen girdi süzülür: bilinmeyen parti adları atlanır, yinelenen ittifak kimliği ve bir partinin ikinci ittifakı yok sayılır, Diğer ittifaka giremez, `b` yoksa baraj varsayılanda kalır. Oylar toplamı 0 ya da tanımlar tutarsızsa link açılmaz; projeksiyonun senaryosu bir uyarıyla gösterilir (`src/lib/durum.test.ts`).
 
-### 4.4 İttifak senaryoları
+### 4.4 İttifak varsayımı
 
-İttifaklar kesin olmadığı için projeksiyon `varsayimlar.json` `senaryolar` listesindeki her senaryoyu ayrı hesaplar; arayüzde haritanın üstündeki seçiciyle değişir, ilki varsayılandır. Sayfadaki bütün sayılar (Tek Meclis kuralı) seçili senaryonun uzlaşı meclisindendir (§7.4). Senaryoya geçmek kullanıcı simülasyonunu da, simülasyona dokunulmamışsa, o senaryodan yeniden başlatır.
+İttifaklar resmen belli olmadığı için projeksiyon beklenen ittifakları varsayar (`varsayimlar.json` `senaryolar`; v3'ten beri tek senaryo, kimliği `a`). Listeye ikinci bir senaryo yazılırsa her biri ayrı hesaplanır ve arayüzde seçici çıkar.
 
-| | A: YENİ ve İYİ ayrı (varsayılan) | B: YENİ ve İYİ birlikte |
-|---|---|---|
-| Cumhur | AKP, MHP, YRP, BBP, CHP | Aynı |
-| Muhalefet | YENİ tek başına; İYİ–Zafer–Anahtar | Millet (YENİ, İYİ); Zafer–Anahtar–DEVA–Saadet |
-| Emek ve Özgürlük | DEM, TİP | Aynı |
-| Ek parti | Yok | DEVA %1,1, Saadet %1,2 (Diğer'den) |
+| İttifak | Partiler |
+|---|---|
+| Cumhur | AKP, MHP, BBP |
+| YENİ–TİP | YENİ, TİP |
+| DEM–CHP | DEM, CHP |
+| İYİ–Zafer–Anahtar | İYİ, Zafer, Anahtar |
+| Saadet–DEVA–YRP | Saadet, DEVA, YRP |
 
-Gerekçe (2026-12-06, `DEGISIKLIKLER.md`): CHP (mutlak butlan sonrası yönetim), Zafer ve Anahtar'ın tek başına baraj riskine girmeyip ittifakla meclise gireceği varsayılır. İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (stratejik oy ya da ortaktan kaçan seçmen etkisi varsayılmaz).
+Saadet ve DEVA anketlerde ayrı ölçülmez; `ekli` partiler olarak başlangıç oyları (%1,2 ve %1,1) Diğer'den alınır. Diğer yetmezse ikisi Diğer'e sığacak kadar orantılı küçülür (`senaryoHedefi`), ölçülen partilerin oyu anket ortalamasında kalır. 22 Aralık ortalamasında Diğer %1,8 olduğu için ikisi de %0,9 alır.
 
-5 Aralık verisiyle (5.000 tur) iki senaryoda parti sandalyeleri neredeyse aynıdır, çünkü ilgili bütün partiler iki senaryoda da barajı geçer ve sandalyeler partinin kendi oyuyla dağıtılır: Cumhur ortancası A'da 307, B'de 306 (olası aralık 256–357). Fark blok yapısındadır (B'de YENİ + İYİ ≈ 205 tek blok). Zafer (%3,9) ve Anahtar (%3,6) bölge D'Hondt'unda ortanca 6–8 sandalye alır; DEVA ve Saadet (%1,1–1,2) çoğu turda hiç sandalye kazanamaz (olası aralık 0–5). Küçük partilerin daha çok sandalye almasının yolu ortak listedir (adaylarının büyük ortağın listesinden girmesi); model bunu henüz içermez.
+İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (stratejik oy ya da ortaktan kaçan seçmen etkisi varsayılmaz). Gerekçeler: `DEGISIKLIKLER.md` 2026-12-22.
 
----
+22 Aralık verisiyle (5.000 tur) Saadet–DEVA–YRP %4,7 ile barajın altında kalır; geçmesi için yaklaşık 2,5 puan gerekir. YRP Cumhur'da olsaydı yaklaşık 5 sandalye alırdı. CHP (%5,0) barajı DEM ile geçer. v3'ten önceki iki senaryo (A: YENİ ve İYİ ayrı, B: YENİ ve İYİ birlikte; CHP ve YRP ikisinde de Cumhur'da) geçmiş kayıtlarda durur; `senaryo=b` içeren eski linkler bugünkü senaryoyu açar.
 
 ## 5. Bölgelere indirme
 
@@ -490,7 +491,7 @@ Bölge oyları `bolgeOy` (I × K, bütün partiler, yurt dışı payı eklenmiş
 
 Gürültüsüz tek hesap: T → `oyAgirliklari(δ)` → `yapisal` → `akis` → `sandalyeDagit`. Ekranda yalnızca Monte Carlo sonucu gelmeden önce (ya da simülasyon yeniden hesaplanırken) sandalye kaynağıdır; Monte Carlo geldikten sonra parti tablosundaki oy yüzdesi ve oy sayısıyla bölge ayrıntısındaki beklenen katılım buradan okunur (§8).
 
-5 Aralık verisiyle A senaryosunun merkez sonucu (motorla hesaplandı): AK Parti 250, YENİ 177, DEM 66, MHP 42, İYİ 33, CHP 17 (Cumhur'da), YRP 5, Zafer 5, Anahtar 3, TİP 2, BBP 0 (ittifakla barajı geçiyor ama hiçbir bölgede sandalye kazanamıyor).
+5 Aralık verisiyle, v3 öncesi A senaryosunun merkez sonucu (motorla hesaplandı): AK Parti 250, YENİ 177, DEM 66, MHP 42, İYİ 33, CHP 17 (Cumhur'da), YRP 5, Zafer 5, Anahtar 3, TİP 2, BBP 0 (ittifakla barajı geçiyor ama hiçbir bölgede sandalye kazanamıyor).
 
 ---
 
@@ -584,7 +585,7 @@ Bakılan ama seçilmeyen yol: gösterilen ortanca oylara her bölgede D'Hondt uy
 
 ### 7.5 6 Aralık 2026 projeksiyonu, model v2.2 (motorla hesaplandı; tohum 20261205, 5.000 tur)
 
-A senaryosu:
+v3 öncesi iki senaryoyla (§4.4). Güncel sayılar: `public/data/gecmis.json`, son kayıt. A senaryosu:
 
 | Parti | Uzlaşı meclisi | Ortanca | %5–95 | P(baraj) |
 |---|---:|---:|---|---:|
@@ -616,7 +617,7 @@ Yalnızca simülasyonda, açılırsa: hükümet işareti olmayan, "kalan" olmaya
 
 | Ekran öğesi | Bileşen | Kaynak |
 |---|---|---|
-| Senaryo seçici | `SenaryoSecici.svelte` | `varsayimlar.json` `senaryolar`; seçim projeksiyonun bütün sayılarını o senaryonun Monte Carlo'suna çevirir (§4.4). Açıklamanın sonundaki bağlantı Varsayımlarımız bölümüne gider ve ittifak varsayımlarını açar |
+| İttifak varsayımı | `SenaryoSecici.svelte` | `varsayimlar.json` `senaryolar` açıklaması; ardından uzlaşı meclisinde sandalyesi olmayan ittifaklar için "barajın altında kalıyor" cümlesi (§4.4). Açıklamanın sonundaki bağlantı Varsayımlarımız bölümüne gider ve ittifak varsayımlarını açar |
 | Sonuç şeridi (blok toplamları, 301 çizgisi) | `SonucSeridi.svelte` | Uzlaşı meclisinin parti sandalyeleri, ittifaklara toplanmış (`gorunum.ts:23–34`). Yanındaki küçük rakamlar: bütün turların blok toplamı, %5–95 (`blokOzeti`). Alt çizgi yalnızca gösterilen sayı ≥ 301 ve aralığın alt ucu ≥ 301 ise. Simülasyonda fark: projeksiyonun uzlaşı meclisine göre |
 | Simülasyon satırı | `SonucSeridi.svelte` (`damgali`) | Yalnız simülasyonda: "Senin senaryon · projeksiyonla farkları küçük rakamlarla". Projeksiyonda satır yok; anket tarihi altbilgide, senaryo seçicide, model sürümü altbilgideki sürüm linkinde. Aralıkların "seçim bugün yapılsa" anlamı (seçime kalan süre hesaba katılmaz, varsayım `bugun`) Varsayımlarımız bölümünde yazılı |
 | Meclis grafiği | `MeclisBolumu.svelte:11–14`, `Meclis.svelte` | Uzlaşı meclisinin parti sandalyeleri; sıra: bloklar sandalyeye göre, blok içinde partiler sandalyeye göre (`gorunum.ts:44–54`). Koltuklar açıya göre dolar; 24 ve daha az sandalyeli parti kendi ışınının ortasında (uçtaki parti dış köşede) kümelenir. Her koltuğun bölgesi uzlaşı meclisinin bölge sandalyelerinden (`gorunum.ts:146–166`) |
@@ -625,7 +626,7 @@ Yalnızca simülasyonda, açılırsa: hükümet işareti olmayan, "kalan" olmaya
 | Çoğunluk: durum cümlesi | aynı | Uzlaşı meclisindeki blok toplamının 301/360/400'e uzaklığı ve olası aralık |
 | Çoğunluk: özet (tek hüküm) | aynı | En büyük blok için üç durumdan biri: gösterilen sayı ≥ 301 ve aralığın tamamı 301'in üstünde → "salt çoğunluğu alıyor"; aralık 301'in iki yanında → "başa baş"; aralığın tamamı altında → "hiçbir ittifak ulaşmıyor" |
 | Çoğunluk: hangi bloklar | aynı | Uzlaşı mecliste sandalyesi > 0 olan dolu ittifaklar ve ittifaksız partiler, sandalyeye göre |
-| Çoğunluk: "CHP hariç N" | aynı | Uzlaşı mecliste CHP'nin bulunduğu çok üyeli blok için blok toplamı − CHP sandalyesi (v2). CHP'nin Cumhur'da olması bir varsayım (`chp-cumhur`), okur ağırlığını görsün |
+| Çoğunluk: "CHP hariç N" | aynı | Uzlaşı mecliste CHP'nin bulunduğu ikiden çok üyeli blok için blok toplamı − CHP sandalyesi (v2). CHP'nin ittifakı en tartışmalı varsayım (`chp-dem`); bugünkü projeksiyonda DEM–CHP iki üyeli olduğu için not çıkmaz, simülasyonda çıkabilir |
 | Parti tablosu: Oy yüzdesi | `PartiTablosu.svelte:27` | Merkez `yurticiPay` = normalize edilmiş hedef T (yurt içi). Tarihsel sapma burada uygulanmaz |
 | Parti tablosu: oy sayısı | `PartiTablosu.svelte:29` | Merkez `toplamOy` = Σ_i v_ik (yurt içi + yurt dışı) |
 | Parti tablosu: Sandalye (kalın) | `PartiTablosu.svelte:31` | Uzlaşı meclisi |
@@ -752,7 +753,7 @@ Kod esas alındı; belgeler değiştirilmedi.
 
 Model zamanla değişir: yeni anketler ortalamayı, siyasi gelişmeler varsayımları, düzeltmeler yöntemi değiştirir. Geçmişte ne tahmin edildiği kaybolmasın diye iki kayıt tutulur.
 
-**Sürümler** (`data/surumler/surumler.json`, `src/lib/gecmis.ts`). Her sürümde kimlik (`v1`, `v2`; sonucu değiştiren küçük düzeltmeler için `v1.1`), yayım tarihi, ne değiştiği ve neden yazılır (TR ve EN). Listenin sonuncusu güncel sürümdür (`GUNCEL_SURUM`). Sürümün etkisi elle yazılmaz: aynı anket ortalamasıyla önceki sürümün ve yeni sürümün kayıtları karşılaştırılır (`surumEtkisi`, `blokFarklari`). İki kaydın anket tarihi farklıysa etki notu bunu söyler. `data/surumler/SURUMLER.md` aynı kaynaktan üretilir.
+**Sürümler** (`data/surumler/surumler.json`, `src/lib/gecmis.ts`). Her sürümde kimlik (`v1`, `v2`; sonucu değiştiren küçük düzeltmeler için `v1.1`), yayım tarihi, ne değiştiği ve neden yazılır (TR ve EN). Listenin sonuncusu güncel sürümdür (`GUNCEL_SURUM`). İttifaklar değişen sürümde yeni kurulan blok "yeni" diye yazılır, dağılan bloklar listelenmez. Sürümün etkisi elle yazılmaz: aynı anket ortalamasıyla önceki sürümün ve yeni sürümün kayıtları karşılaştırılır (`surumEtkisi`, `blokFarklari`). İki kaydın anket tarihi farklıysa etki notu bunu söyler. `data/surumler/SURUMLER.md` aynı kaynaktan üretilir.
 
 **Günlük kayıtlar** (`public/data/gecmis.json`). Anahtar: (anket ortalaması tarihi, sürüm). Her kayıtta girdi (ulusal ortalama) ve her senaryo için bloklar ile partiler saklanır: o gün ekranda gösterilen sayı (`s`; v1'de temsilî tur, v2'den beri uzlaşı meclisi), bütün turların ortancası ve %90 aralığı. Olasılık saklanmaz. Kayıt yalnızca girdi değişince (yeni anket ortalaması) ya da yeni sürüm çıkınca eklenir; aynı anahtar yeniden hesaplanırsa yerine yazılır, öbür kayıtlar değişmez. Geçmiş geriye dönük doldurulmaz: ilk kayıt v1'in 5 Aralık 2026 anket ortalamasıyla hesaplanan tahminidir.
 
@@ -760,6 +761,6 @@ Model zamanla değişir: yeni anketler ortalamayı, siyasi gelişmeler varsayım
 
 **Katı sürüm koruması** (`src/lib/gecmis.test.ts`). Test, güncel anket tarihi ve güncel sürüm için kayıt olmasını ve projeksiyonun yeniden hesabının bu kayda birebir eşit olmasını ister. Model kodu, varsayımlar ya da veri sonucu değiştirip yeni sürüm açılmazsa test düşer. Yeni sürüm: `surumler.json`'a kaydı ekle, `npm run gecmis:kaydet` çalıştır. Sonucu değiştirmeyen değişiklik (yuvarlamadan sonra aynı sayılar) sürüm istemez.
 
-**Ekranda.** "Tahminin geçmişi" (`TahminGecmisi.svelte`): seçili senaryonun blok sandalyeleri anket tarihine göre (her tarih için en yeni sürümün kaydı), seçili bloğun %90 bandı, 301 çizgisi, sürüm değişiminde kesikli dikey çizgi. Bir güne gelince, dokununca ya da ok tuşlarıyla o günün özeti; tablo görünümü; sürüm listesi (ne, neden, etki). Kayıt ikiden azken çizelge yerine not ve tek günün özeti. Damga satırı ve yöntem notu güncel sürümü yazar.
+**Ekranda.** "Tahminin geçmişi" (`TahminGecmisi.svelte`): blok sandalyeleri anket tarihine göre (her tarih için en yeni sürümün kaydı), seçili bloğun %90 bandı, 301 çizgisi, sürüm değişiminde kesikli dikey çizgi. Bir güne gelince, dokununca ya da ok tuşlarıyla o günün özeti; tablo görünümü; sürüm listesi (ne, neden, etki). Kayıt ikiden azken çizelge yerine not ve tek günün özeti. Damga satırı ve yöntem notu güncel sürümü yazar.
 
-**Paylaşım önizleme görseli** (`public/og.png`, `npm run og`, `pipeline/scripts/og.mjs`). En yeni günlük kaydın varsayılan senaryosu: sandalyesi olan partiler (sandalyeye göre, %90 aralığıyla), sayfadakiyle aynı meclis grafiği ve sitenin adresi; tarih ve senaryo satırı yok (`src/og/OgKart.svelte`, Svelte'in sunucu tarafı çizimiyle; tasarım belirteçleri `src/app.css`'ten), başsız Chrome ile 1200 × 630 PNG. Anket iş akışı yeni kayıtla birlikte yeniden çizer. `index.html`'deki og ve Twitter etiketleri tam adresi `site.json`'dan (ya da `SITE_URL`) alır; görsel adresine en yeni kaydın anket tarihi ve sürümü eklenir (`?v=`), böylece paylaşım siteleri eski görseli önbellekten göstermez. Bütün bağlantılar (senaryo ve simülasyon dahil) aynı görseli kullanır.
+**Paylaşım önizleme görseli** (`public/og.png`, `npm run og`, `pipeline/scripts/og.mjs`). En yeni günlük kayıt: sandalyesi olan partiler (sandalyeye göre, %90 aralığıyla), sayfadakiyle aynı meclis grafiği ve sitenin adresi; tarih ve senaryo satırı yok (`src/og/OgKart.svelte`, Svelte'in sunucu tarafı çizimiyle; tasarım belirteçleri `src/app.css`'ten), başsız Chrome ile 1200 × 630 PNG. Anket iş akışı yeni kayıtla birlikte yeniden çizer. `index.html`'deki og ve Twitter etiketleri tam adresi `site.json`'dan (ya da `SITE_URL`) alır; görsel adresine en yeni kaydın anket tarihi ve sürümü eklenir (`?v=`), böylece paylaşım siteleri eski görseli önbellekten göstermez. Bütün bağlantılar (senaryo ve simülasyon dahil) aynı görseli kullanır.

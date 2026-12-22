@@ -1,12 +1,20 @@
 <script lang="ts">
   /**
-   * Projeksiyonun ittifak senaryosu seçicisi (varsayimlar.json `senaryolar`). Her senaryonun Monte Carlo'su
-   * ayrı çalışır; seçim sayfadaki bütün sonuçları o senaryonun uzlaşı meclisine çevirir.
+   * Projeksiyonun ittifak varsayımı (varsayimlar.json `senaryolar`): tek cümlelik açıklama ve gerekçesine link.
+   * Birden çok senaryo tanımlıysa seçici de çıkar; seçim sayfadaki bütün sonuçları o senaryoya çevirir.
    */
   import { durum, SENARYOLAR } from '../../lib/durum.svelte'
+  import { ittifakGoster } from '../../lib/gorunum'
   import { ceviri, t } from '../../lib/i18n.svelte'
 
   const metin = (sn: (typeof SENARYOLAR)[number]) => (ceviri.dil === 'en' && sn.en ? sn.en : sn)
+
+  /** Projeksiyonda barajı geçemediği için sandalyesi olmayan ittifaklar; sayfanın geri kalanında görünmezler */
+  const barajAlti = $derived.by(() => {
+    const s = durum.projeksiyonSandalye
+    if (!s) return []
+    return durum.senaryo.ittifaklar.filter((i) => i.partiler.every((p) => !s[p])).map((i) => ittifakGoster(i.ad))
+  })
 
   /** Varsayımlarımız bölümüne kaydırır ve ittifak varsayımlarını açar (geniş ekranda bölüm kayan yan panelde). */
   function varsayimaGit(e: MouseEvent) {
@@ -21,16 +29,19 @@
 </script>
 
 <div class="senaryo">
-  <div class="satir">
-    <span class="etiket" id="senaryo-etiket">{t('senaryo.baslik')}</span>
-    <div class="dugmeler" role="group" aria-labelledby="senaryo-etiket">
-      {#each SENARYOLAR as sn (sn.id)}
-        <button aria-pressed={durum.senaryoId === sn.id} onclick={() => durum.senaryoSec(sn.id)} data-umami-event="senaryo" data-umami-event-senaryo={sn.id}>{metin(sn).ad}</button>
-      {/each}
+  {#if SENARYOLAR.length > 1}
+    <div class="satir">
+      <span class="etiket" id="senaryo-etiket">{t('senaryo.baslik')}</span>
+      <div class="dugmeler" role="group" aria-labelledby="senaryo-etiket">
+        {#each SENARYOLAR as sn (sn.id)}
+          <button aria-pressed={durum.senaryoId === sn.id} onclick={() => durum.senaryoSec(sn.id)} data-umami-event="senaryo" data-umami-event-senaryo={sn.id}>{metin(sn).ad}</button>
+        {/each}
+      </div>
     </div>
-  </div>
+  {/if}
   <p class="aciklama" aria-live="polite">
     {metin(durum.senaryo).aciklama}
+    {#each barajAlti as ad (ad)}{t('senaryo.barajAlti', { ad })}{' '}{/each}
     <a href="#varsayimlar" onclick={varsayimaGit} data-umami-event="varsayim" data-umami-event-id="senaryo-linki">{t('senaryo.varsayim')}</a>
   </p>
 </div>

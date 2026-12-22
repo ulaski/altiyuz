@@ -24,7 +24,8 @@ describe('önceden hesaplanmış projeksiyon dosyası', () => {
   })
 
   it('girdisi ya da sürümü tutmayan dosya kullanılmaz', () => {
-    expect(onHesapAc(dosya, JSON.stringify(projeksiyonGirdisi('b')))).toBeNull()
+    const baska = { ...g, senaryo: { ...g.senaryo, baraj: 5 } }
+    expect(onHesapAc(dosya, JSON.stringify(baska))).toBeNull()
     expect(onHesapAc({ ...dosya, surum: 0 }, girdi)).toBeNull()
   })
 })

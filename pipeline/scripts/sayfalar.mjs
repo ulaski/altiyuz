@@ -306,7 +306,7 @@ ${dugme('bolge', 'Haritada ve meclis tahmininde gör')}
         )
         .join('')}</tbody>
 </table></div>
-<p class="not">Milletvekili sayıları: YSK 2026/109 (ADNKS 31.12.2025). Tahmini dağılım, sitedeki meclis tahminiyle aynı hesaptan (varsayılan ittifak senaryosu).</p>
+<p class="not">Milletvekili sayıları: YSK 2026/109 (ADNKS 31.12.2025). Tahmini dağılım, sitedeki meclis tahminiyle aynı hesaptan ve aynı ittifak varsayımıyla.</p>
 ${dugme('bolgeler', 'Haritada ve meclis tahmininde gör')}`,
       tur: 'bolgeler',
     }),

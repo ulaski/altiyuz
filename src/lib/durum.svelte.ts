@@ -65,10 +65,16 @@ export function simKodla(s: SimDurumu, adlarla = true): URLSearchParams {
   return p
 }
 
-/** Bütün senaryolardaki ittifakların adları (URL'deki ittifak kimliğinden ad bulmak için) */
-const BILINEN_ITTIFAKLAR: Record<string, string> = Object.fromEntries(
-  SENARYOLAR.flatMap((sn) => sn.ittifaklar.map((i) => [i.id, i.ad])),
-)
+/**
+ * İttifak adları (URL'deki ittifak kimliğinden ad bulmak için): senaryodakiler ve v3'ten önceki senaryolarda
+ * kullanılıp kaldırılanlar. Eskiden paylaşılmış linkler ittifakları doğru adla açsın.
+ */
+const BILINEN_ITTIFAKLAR: Record<string, string> = {
+  emek: 'Emek ve Özgürlük İttifakı',
+  millet: 'Millet İttifakı',
+  zads: 'Zafer–Anahtar–DEVA–Saadet İttifakı',
+  ...Object.fromEntries(SENARYOLAR.flatMap((sn) => sn.ittifaklar.map((i) => [i.id, i.ad]))),
+}
 
 export function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null {
   if (!p.has('o')) return null
@@ -81,7 +87,12 @@ export function simCoz(p: URLSearchParams, senaryoId: string): SimDurumu | null 
     s.hedef[id] = Math.max(0, Math.min(100, +v))
     if (ekPartiler.some((e) => e.id === id) && !s.ekli.includes(id)) s.ekli.push(id)
   }
-  for (const id of tabanEkli) if (!s.ekli.includes(id)) delete s.hedef[id]
+  // Linkte oyu olmayan ek parti senaryodan da ittifakından da çıkar
+  for (const id of tabanEkli) {
+    if (s.ekli.includes(id)) continue
+    delete s.hedef[id]
+    s.ittifaklar = s.ittifaklar.map((i) => ({ ...i, partiler: i.partiler.filter((x) => x !== id) }))
+  }
   if (p.has('i') && /^[a-z0-9]+_[a-z.]+(-[a-z0-9]+_[a-z.]+)*$/.test(p.get('i')!)) {
     const bilinen = BILINEN_ITTIFAKLAR
     const kalan = partiler.find((x) => x.taban.tur === 'kalan')?.id

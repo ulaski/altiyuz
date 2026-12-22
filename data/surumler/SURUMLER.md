@@ -4,6 +4,18 @@
 
 Modelin her sürümü: ne değişti, neden ve sonuca etkisi. Etki, aynı anket ortalamasıyla önceki sürümün ve yeni sürümün gösterilen sandalyeleri karşılaştırılarak hesaplanır (v2 ve sonrasında uzlaşı meclisi, v1 içinde temsilî simülasyon). Varsayım değişikliklerinin ayrıntısı: [DEGISIKLIKLER.md](../varsayimlar/DEGISIKLIKLER.md).
 
+## v3: Tek ittifak senaryosu, beş ittifak (2026-12-22)
+
+- İki senaryo yerine tek tahmin var. Beklediğimiz ittifaklar: AK Parti–MHP–BBP, YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar ve Saadet–DEVA–YRP.
+- CHP ve YRP artık Cumhur İttifakı'nda sayılmıyor. Saadet–DEVA–YRP ittifakı bugünkü oylarla barajın altında kaldığı için sandalye almıyor.
+- Saadet ve DEVA'nın oyu "Diğer"e sığmazsa artık yalnız bu iki parti küçülüyor; anketlerde ölçülen partilerin oranı anket ortalamasıyla aynı kalıyor.
+
+**Neden:** Son siyasi gelişmeler ittifakların böyle kurulacağını düşündürüyor. Hiçbiri resmen açıklanmadı; bu bir varsayım ve gelişmelere göre değişecek.
+
+**Etki** (2026-12-22 anket ortalamasıyla):
+
+- Cumhur İttifakı 304 → 286, YENİ–TİP İttifakı 184 (yeni), DEM–CHP İttifakı 82 (yeni), İYİ–Zafer–Anahtar İttifakı 47 → 48, Saadet–DEVA–YRP İttifakı 0 (yeni)
+
 ## v2.3: Şirket ağırlıkları birbirine yaklaştı (2026-12-22)
 
 - Anket şirketlerinin 2023 isabetine göre aldığı ağırlıklar arasındaki fark yarı yarıya azaldı: GENAR 1,32 yerine 1,15, MetroPOLL 0,70 yerine 0,84, 2023 puanı olmayan şirketler 0,79 yerine 0,89 ağırlık alıyor.

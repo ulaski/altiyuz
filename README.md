@@ -8,16 +8,14 @@ https://altiyuz.app adresinde yayında. Statik bir web uygulamasıdır, sunucu k
 
 İki mod var:
 
-- **Projeksiyon:** Güncel anket ortalamasıyla hesaplanan, kullanıcının değiştiremediği tahmin. İttifaklar henüz belli olmadığı için iki ittifak senaryosu ayrı ayrı hesaplanır, sayfanın başındaki seçiciyle değişir:
-  - **A, YENİ ve İYİ ayrı (varsayılan):** Cumhur (AK Parti, MHP, YRP, BBP, CHP); İYİ–Zafer–Anahtar; YENİ tek başına; Emek ve Özgürlük (DEM, TİP).
-  - **B, YENİ ve İYİ birlikte:** Cumhur aynı; Millet (YENİ, İYİ); Zafer–Anahtar–DEVA–Saadet; Emek ve Özgürlük.
-- **Kendi simülasyonun:** Seçili senaryodan başlayıp oy oranlarını, ittifakları, barajı ve katılımı değiştirerek kendi senaryonu kurarsın. Anketlerde ayrı ölçülmeyen partileri (Saadet, DEVA, Gelecek, HÜDA PAR, DP, TKP, SOL, EMEP) ekleyebilir, "tarihsel sapma" seçeneğini açabilirsin: son dört seçimde anketler hükümet bloğunu düşük ölçtüğü için en büyük muhalefet partisinden 2 puan hükümet partilerine aktarılır. Sonuç projeksiyonla karşılaştırılır, bütün senaryo linke yazılır.
+- **Projeksiyon:** Güncel anket ortalamasıyla hesaplanan, kullanıcının değiştiremediği tahmin. İttifaklar henüz resmen belli olmadığı için beklediğimiz ittifakları varsayar: Cumhur (AK Parti, MHP, BBP); YENİ–TİP; DEM–CHP; İYİ–Zafer–Anahtar; Saadet–DEVA–YRP. Gelişmelere göre güncellenir.
+- **Kendi simülasyonun:** Projeksiyondan başlayıp oy oranlarını, ittifakları, barajı ve katılımı değiştirerek kendi senaryonu kurarsın. Anketlerde ayrı ölçülmeyen partileri (Saadet, DEVA, Gelecek, HÜDA PAR, DP, TKP, SOL, EMEP) ekleyebilir, "tarihsel sapma" seçeneğini açabilirsin: son dört seçimde anketler hükümet bloğunu düşük ölçtüğü için en büyük muhalefet partisinden 2 puan hükümet partilerine aktarılır. Sonuç projeksiyonla karşılaştırılır, bütün senaryo linke yazılır.
 
 Ekranda:
 
 | Bölüm | İçerik |
 |---|---|
-| Senaryo seçici | Projeksiyonun ittifak senaryosu (A/B) ve açıklaması |
+| İttifak varsayımı | Projeksiyonun beklediği ittifaklar, baraj altında kalan ittifak ve gerekçeye link |
 | Sonuç şeridi | 600 sandalyelik çubuk, blok toplamları ve olası aralıkları, 301 çizgisi |
 | Simülasyon (yalnız kendi simülasyonunda) | Oy sürgüleri ve kutuları, ittifak seçiciler, parti ekleme, baraj, katılım, tarihsel sapma |
 | Harita | 87 bölge; tahminde önde olan partinin rengi, ikinciyle fark azaldıkça soluk. Bölgeye dokununca kart ve ayrıntı: tahmini oylar ve olası aralık, sandalyeler, D'Hondt tablosu, bölge profili, benzer bölgeler |
@@ -144,11 +142,10 @@ Simülasyonun bütün durumu URL'de tutulur (eklenen partiler `o` içinde yer al
 |---|---|---|
 | `mod=sim` | Kendi simülasyonun | |
 | `o` | Oy oranları, `parti_oy` | `akp_29.2-yep_23.5-…` |
-| `i` | İttifaklar, `ittifak_parti.parti` | `cumhur_akp.mhp.yrp.bbp.chp-…` |
+| `i` | İttifaklar, `ittifak_parti.parti` | `cumhur_akp.mhp.bbp-…` |
 | `b` | Baraj (%) | `7` |
 | `k` | Ulusal katılım (%) | `85` |
 | `s=1` | Tarihsel sapma açık | |
-| `senaryo` | Projeksiyon senaryosu (varsayılan dışında) | `b` |
 | `dil=en` | İngilizce arayüz | |
 | `ref=paylas` | Projeksiyonun paylaşım linki; açılışta paylaşımla geliş olarak sayılır, sonra adres çubuğundan silinir | |
 

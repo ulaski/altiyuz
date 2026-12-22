@@ -22,8 +22,8 @@ Delegated: Vite + Svelte 5 + TypeScript. Harita d3-geo + TopoJSON ile SVG; Monte
 Türkiye Büyük Millet Meclisi (600 sandalye) milletvekili genel seçimi için sandalye projeksiyonu ve simülatörü. Ulusal oy oranlarını 87 seçim bölgesine indirip yasal kurallarla (D'Hondt, %7 ülke barajı, ittifak kuralı, yurt dışı oylarının dağıtımı) sandalyeye çevirir. Sonucun belirsizliğini Monte Carlo ile hesaplar ve olası aralık olarak gösterir.
 
 İki mod:
-- **Altıyüz Projeksiyonu**: anket ortalaması (şirketler 2023 isabetine göre ağırlıklı, sistematik sapmaları düzeltilmiş) ve Monte Carlo ile üretilen, kullanıcının değiştiremediği resmî tahmin. İttifaklar belli olmadığı için iki ittifak senaryosu ayrı hesaplanır, kullanıcı aralarında geçiş yapar. Zamanla yeni anketler ve siyasi gelişmelerle güncellenir.
-- **Kendi Simülasyonun**: seçili senaryodan başlayıp oy oranlarını, ittifakları, barajı ve katılımı değiştirerek, anketlerde ölçülmeyen partileri ekleyerek kullanıcının kendi senaryosunu kurması, projeksiyonla karşılaştırması ve linkle paylaşması.
+- **Altıyüz Projeksiyonu**: anket ortalaması (şirketler 2023 isabetine göre ağırlıklı, sistematik sapmaları düzeltilmiş) ve Monte Carlo ile üretilen, kullanıcının değiştiremediği resmî tahmin. İttifaklar resmen belli olmadığı için beklenen ittifaklar varsayılır (tek senaryo, v3) ve bunun bir varsayım olduğu sayfanın başında yazar. Zamanla yeni anketler ve siyasi gelişmelerle güncellenir.
+- **Kendi Simülasyonun**: projeksiyondan başlayıp oy oranlarını, ittifakları, barajı ve katılımı değiştirerek, anketlerde ölçülmeyen partileri ekleyerek kullanıcının kendi senaryosunu kurması, projeksiyonla karşılaştırması ve linkle paylaşması.
 
 Başarı: Kullanıcı "kim kaç sandalye alır, hangi ittifak çoğunluğa ne kadar yakın, sonuç ne kadar belirsiz" sorularına birkaç saniyede güvenilir bir cevap bulur ve kendi senaryosunu kurup paylaşabilir.
 
@@ -48,11 +48,11 @@ Mevcut Türk seçim simülatörleri oyları ya her ile düz dağıtıyor ya da y
 - Girdi yurt içi oy payıdır, çünkü anketler yurt içi örneklemle yapılır.
 - Çıktılar: uzlaşı meclisinin parti ve ittifak sandalyeleri ve %90 olası aralıkları; ittifakların 301 (salt çoğunluk), 360 (referandum) ve 400 (anayasa değişikliği) eşiklerine uzaklığı; bölge bazında tahmini oy (ortanca ve aralık), sandalye, D'Hondt tablosu, kıl payı bölgeler; anket eğilimi ve şirket ev etkileri.
 - Olasılık yüzdesi (çoğunluk, baraj, birincilik olasılığı) arayüzde gösterilmez; motor hesaplar, testlerde kullanılır. Sebep: kullanıcıya gösterilen sayılar zaten tahmindir; "%54 ihtimal" gibi ifadeler kafa karıştırıyor (kullanıcı kararı).
-- İttifak senaryoları (`varsayimlar.json` → `senaryolar`): A, YENİ ve İYİ ayrı (varsayılan); B, YENİ ve İYİ birlikte. CHP iki senaryoda da Cumhur İttifakı'nda. İttifak yalnızca barajı etkiler, partilerin oyunu değiştirmez. Ortak liste modellenmez.
+- İttifak varsayımı (`varsayimlar.json` → `senaryolar`, tek senaryo): AK Parti–MHP–BBP (Cumhur), YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar, Saadet–DEVA–YRP. İttifak yalnızca barajı etkiler, partilerin oyunu değiştirmez. Ortak liste modellenmez.
 - Model sürümlüdür: her yeni anket ortalamasıyla tahminin özeti kaydedilir ve sonradan değiştirilmez; varsayım ya da yöntem değişince ne değiştiği, neden ve etkisiyle yeni sürüm (v1, v2…) yayımlanır. Arayüzde tahminin zaman çizelgesi ve sürüm notları gösterilir. Geçmiş geriye dönük doldurulmaz.
 - Simülasyonda isteğe bağlı "tarihsel anket sapması" düğmesi. Varsayılan kapalı; resmî projeksiyonda kullanılmaz.
 - Terimler: seçim bölgesi (87), il (81), NUTS-1 bölgesi (12), ittifak, baraj, sandalye, milletvekili.
-- Partiler (2026 varsayımı): AK Parti, YENİ Parti, CHP, DEM Parti, MHP, İYİ Parti, Zafer, Anahtar Parti, YRP, TİP, BBP, Diğer. B senaryosunda ayrıca DEVA ve Saadet. Simülasyonda eklenebilenler: Saadet, DEVA, Gelecek, HÜDA PAR, DP, TKP, SOL, EMEP.
+- Partiler (2026 varsayımı): AK Parti, YENİ Parti, CHP, DEM Parti, MHP, İYİ Parti, Zafer, Anahtar Parti, YRP, TİP, BBP, Saadet, DEVA, Diğer. Simülasyonda eklenebilenler: Gelecek, HÜDA PAR, DP, TKP, SOL, EMEP.
 - Henüz karar verilmedi: parti renklerinin kesin değerleri (varsayımlar dosyasındakiler geçici).
 
 ## Brand Commitments

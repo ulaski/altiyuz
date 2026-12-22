@@ -2,6 +2,14 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-22 — Model v3 (tek senaryo, beş ittifak)
+- **İki senaryo yerine tek senaryo** (proje sahibinin kararı, son siyasi gelişmelere göre): AK Parti–MHP–BBP (Cumhur), YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar, Saadet–DEVA–YRP. Arayüzden A/B seçici kalktı; sayfanın başında beklenen ittifaklar ve bunun bir varsayım olduğu yazıyor. Kullanıcı simülasyonda ittifakları değiştirebilir.
+- **Dayanak (22 Aralık 2026):** Saadet, DEVA ve YRP görüşüyor, Ali Babacan aynı ittifakta buluşma ihtimalini yüksek gördüğünü söyledi ([Millî Nizam](https://www.millinizam.com/politika/babacan-deva-saadet-yeniden-refah-ittifak/50095/)). DEM–CHP yalnız kulis iddiası ([12punto](https://12punto.com.tr/siyaset/chp-dem-parti-ittifaki-iddiasi-kilicdaroglundan-baskasi-yapamaz-172351)), CHP yönetiminden gerçekçi bulmayan var ([Elips Haber](https://www.elipshaber.com/kilicdaroglunun-kurmayindan-cumhur-ve-dem-parti-ittifaki-aciklamasi)). YENİ–TİP için haber bulunamadı. Hiçbiri resmen açıklanmadı; metinler bunu söylüyor.
+- **Saadet–DEVA–YRP barajın altında.** Toplamı %4,7; model 0 sandalye veriyor (olası aralık 0–14). Barajı geçmesi için yaklaşık 2,5 puan gerekiyor. YRP Cumhur'da kalsaydı yaklaşık 5 sandalye alırdı.
+- **Ek partilerin oyu.** Saadet (%1,2) ve DEVA'nın (%1,1) toplamı Diğer'i (%1,8) aşıyordu; önceden bütün partiler biraz küçülüyor, sayfadaki oranlar anket ortalamasından 0,1–0,2 puan sapıyordu. Artık yalnız ek partiler Diğer'e sığacak kadar küçülüyor (ikisi de %0,9).
+- **Etki** (22 Aralık ortalaması): Cumhur 304 → 286 (CHP ve YRP çıktı), YENİ–TİP 184, DEM–CHP 82, İYİ–Zafer–Anahtar 47 → 48. Parti sandalyeleri az değişti; YRP sandalyesiz kaldı.
+- **Linkler:** `senaryo=b` içeren eski linkler bugünkü senaryoyu açar; eski simülasyon linklerindeki ittifaklar aynı kalır ve kendi adlarıyla görünür.
+
 ## 2026-12-22 — Model v2.3 (şirket ağırlıkları daraldı, anket kayıtları düzeltildi)
 - **Çarpan artık puanın karekökü.** GENAR 1,32 → 1,15, ASAL 1,27 → 1,13, MetroPOLL 0,70 → 0,84, puansız şirket 0,79 → 0,89; siyasetmarkt'ın kendi anketi 0,5'te kalıyor. Puanlar neredeyse yalnız 2023'e dayanıyor: sektör o seçimde muhalefeti yüksek ölçtüğü için AK Parti'yi yüksek gösteren şirketler iyi puan aldı, bunun beceri mi şans mı olduğu ayırt edilemiyor.
 - **Kanıt:** kırılma sonrası 55 anketi 1–4 gün önceden öngörme sınamasında altı partinin ortalama RMSE'si puanla 1,852, karekökle 1,834, eşit ağırlıkla 1,819. Fark küçük ve sınama seçim isabetini değil, anketlerin birbirini öngörmesini ölçüyor; bu yüzden puan tümden kaldırılmadı.

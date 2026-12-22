@@ -5,6 +5,7 @@ import { tabanHazirla } from '../engine/taban'
 import { veri } from '../engine/yardimci.test-util'
 import {
   blokFarklari,
+  ESKI_SENARYO_ADLARI,
   gecmisiDogrula,
   GUNCEL_SURUM,
   kayitEkle,
@@ -31,8 +32,7 @@ describe('sürümler ve geçmiş dosyası', () => {
   })
 
   it('SURUMLER.md güncel (değiştiyse: npm run gecmis:kaydet)', () => {
-    const adlar = Object.fromEntries(SENARYOLAR.map((s) => [s.id, `${s.id.toUpperCase()} (${s.ad})`]))
-    expect(readFileSync(new URL('data/surumler/SURUMLER.md', kok), 'utf8')).toBe(surumlerMd(SURUMLER, dosya.kayitlar, adlar))
+    expect(readFileSync(new URL('data/surumler/SURUMLER.md', kok), 'utf8')).toBe(surumlerMd(SURUMLER, dosya.kayitlar, ESKI_SENARYO_ADLARI))
   })
 })
 
@@ -106,9 +106,21 @@ describe('kayıt ve etki mantığı', () => {
       { id: 'cumhur', ad: 'cumhur', once: 305, sonra: 290 },
       { id: 'yep', ad: 'yep', once: 295, sonra: 310 },
     ])
+    // Tek senaryolu kayıtta senaryo adı yazılmaz
     const md = surumlerMd(surumler, k, { a: 'A' })
-    expect(md).toContain('- A: cumhur 305 → 290, yep 295 → 310')
+    expect(md).toContain('- cumhur 305 → 290, yep 295 → 310')
     expect(md.indexOf('## v2')).toBeLessThan(md.indexOf('## v1'))
+  })
+
+  it('ittifaklar değiştiyse yeni blok işaretlenir, üyeleri dağılan blok listelenmez', () => {
+    const once = kayit('2026-12-10', 'v1', 300)
+    const sonra = kayit('2026-12-10', 'v2', 280)
+    sonra.senaryolar.a.bloklar = [blok('cumhur', 280), { ...blok('yenitip', 320), partiler: ['yep', 'tip'] }]
+    const e = surumEtkisi([once, sonra], 'v2', surumler)!
+    expect(blokFarklari(e, 'a')).toEqual([
+      { id: 'cumhur', ad: 'cumhur', once: 300, sonra: 280 },
+      { id: 'yenitip', ad: 'yenitip', once: null, sonra: 320 },
+    ])
   })
 
   it('gösterilen toplam 600 değilse ve sürüm bilinmiyorsa hata', () => {

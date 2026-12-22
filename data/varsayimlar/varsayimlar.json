@@ -1,6 +1,6 @@
 {
   "$aciklama": "Altıyüz projeksiyonunun değiştirilebilir varsayımları. Kod bu dosyayı okur; siyasi gelişmelerde yalnızca bu dosya ve DEGISIKLIKLER.md güncellenir.",
-  "surum": "2026-12-06",
+  "surum": "2026-12-22",
   "baraj": 7,
   "partiler": [
     {
@@ -362,13 +362,16 @@
   "senaryolar": [
     {
       "id": "a",
-      "ad": "YENİ ve İYİ ayrı",
-      "aciklama": "YENİ Parti tek başına girer; İYİ, Zafer ve Anahtar Parti ittifak kurar; CHP Cumhur İttifakı'nda.",
+      "ad": "Beklenen ittifaklar",
+      "aciklama": "Beş ittifak bekliyoruz: AK Parti–MHP–BBP, YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar ve Saadet–DEVA–YRP.",
       "en": {
-        "ad": "YENİ and İYİ apart",
-        "aciklama": "YENİ Parti runs alone; İYİ, Zafer and Anahtar Parti form an alliance; CHP joins the Cumhur Alliance."
+        "ad": "Expected alliances",
+        "aciklama": "We expect five alliances: AK Parti–MHP–BBP, YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar and Saadet–DEVA–YRP."
       },
-      "ekli": [],
+      "ekli": [
+        "sp",
+        "deva"
+      ],
       "ittifaklar": [
         {
           "id": "cumhur",
@@ -376,8 +379,22 @@
           "partiler": [
             "akp",
             "mhp",
-            "yrp",
-            "bbp",
+            "bbp"
+          ]
+        },
+        {
+          "id": "yenitip",
+          "ad": "YENİ–TİP İttifakı",
+          "partiler": [
+            "yep",
+            "tip"
+          ]
+        },
+        {
+          "id": "demchp",
+          "ad": "DEM–CHP İttifakı",
+          "partiler": [
+            "dem",
             "chp"
           ]
         },
@@ -391,63 +408,12 @@
           ]
         },
         {
-          "id": "emek",
-          "ad": "Emek ve Özgürlük İttifakı",
+          "id": "sdy",
+          "ad": "Saadet–DEVA–YRP İttifakı",
           "partiler": [
-            "dem",
-            "tip"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "b",
-      "ad": "YENİ ve İYİ birlikte",
-      "aciklama": "YENİ Parti ile İYİ Parti ittifak kurar; Zafer, Anahtar Parti, DEVA ve Saadet ayrı bir ittifakta; CHP Cumhur İttifakı'nda.",
-      "en": {
-        "ad": "YENİ and İYİ together",
-        "aciklama": "YENİ Parti and İYİ Parti form an alliance; Zafer, Anahtar Parti, DEVA and Saadet form another; CHP joins the Cumhur Alliance."
-      },
-      "ekli": [
-        "deva",
-        "sp"
-      ],
-      "ittifaklar": [
-        {
-          "id": "cumhur",
-          "ad": "Cumhur İttifakı",
-          "partiler": [
-            "akp",
-            "mhp",
-            "yrp",
-            "bbp",
-            "chp"
-          ]
-        },
-        {
-          "id": "millet",
-          "ad": "Millet İttifakı",
-          "partiler": [
-            "yep",
-            "iyi"
-          ]
-        },
-        {
-          "id": "zads",
-          "ad": "Zafer–Anahtar–DEVA–Saadet İttifakı",
-          "partiler": [
-            "zafer",
-            "anahtar",
+            "sp",
             "deva",
-            "sp"
-          ]
-        },
-        {
-          "id": "emek",
-          "ad": "Emek ve Özgürlük İttifakı",
-          "partiler": [
-            "dem",
-            "tip"
+            "yrp"
           ]
         }
       ]
@@ -455,31 +421,73 @@
   ],
   "varsayimlarimiz": [
     {
-      "id": "chp-cumhur",
+      "id": "bes-ittifak",
       "grup": "ittifak",
-      "baslik": "CHP, Cumhur İttifakı'nda",
-      "ne": "İki senaryoda da CHP (mutlak butlan kararı sonrası yönetim) seçime Cumhur İttifakı içinde girer.",
-      "neden": "CHP anketlerde %5,9 ile tek başına barajın altında. Barajın altında kalacak bir partinin meclise ittifakla girmeyi seçeceğini ve bunun Cumhur İttifakı olacağını düşünüyoruz.",
-      "etki": "CHP ittifaksız girse barajı geçemez ve sandalyesiz kalır; Cumhur yaklaşık 9 sandalye kaybeder.",
+      "baslik": "Beş ittifak bekliyoruz",
+      "ne": "AK Parti, MHP ve BBP Cumhur İttifakı'nda; YENİ ile TİP, DEM ile CHP, İYİ ile Zafer ve Anahtar, Saadet ile DEVA ve YRP ayrı ittifaklarda seçime girer.",
+      "neden": "Son siyasi gelişmelerden çıkardığımız tablo bu. Hiçbiri resmen açıklanmış değil; gelişmelere göre değiştiririz.",
+      "etki": "Parti sandalyelerini en çok, baraj altındaki partilerin kiminle ittifak kurduğu belirler. Büyük partiler için değişen, hangi bloğa sayıldıklarıdır. Kendi simülasyonunda ittifakları değiştirebilirsin.",
       "en": {
-        "baslik": "CHP in the Cumhur Alliance",
-        "ne": "In both scenarios CHP (under its post-annulment leadership) runs inside the Cumhur Alliance.",
-        "neden": "CHP polls 5.9%, below the threshold on its own. We think a party facing the threshold will choose to enter parliament through an alliance, and that this alliance will be Cumhur.",
-        "etki": "Running alone, CHP would miss the threshold and win no seats; Cumhur would lose about 9 seats."
+        "baslik": "We expect five alliances",
+        "ne": "AK Parti, MHP and BBP run in the Cumhur Alliance; YENİ with TİP, DEM with CHP, İYİ with Zafer and Anahtar, and Saadet with DEVA and YRP form separate alliances.",
+        "neden": "This is our reading of recent political developments. None of these alliances has been officially announced; we will change them as things develop.",
+        "etki": "What matters most for party seats is which alliance the parties below the threshold join. For large parties, only the bloc they count towards changes. You can change the alliances in your own simulation."
+      }
+    },
+    {
+      "id": "chp-dem",
+      "grup": "ittifak",
+      "baslik": "CHP, DEM ile ittifakta",
+      "ne": "CHP (mutlak butlan kararı sonrası yönetim) seçime DEM Parti ile ittifak içinde girer.",
+      "neden": "CHP anketlerde %5 ile tek başına barajın altında; meclise bir ittifakla girmeyi seçeceğini düşünüyoruz. DEM ile ittifak Aralık 2026'da kulislerde konuşuluyor, ama iki parti de böyle bir karar açıklamadı, CHP yönetiminden bunu gerçekçi bulmayanlar var.",
+      "etki": "CHP Cumhur İttifakı'na girse Cumhur yaklaşık 16 sandalye kazanır. İttifaksız girse barajı geçemez ve sandalyesiz kalır; Cumhur yaklaşık 7, YENİ–TİP 5 sandalye kazanır.",
+      "en": {
+        "baslik": "CHP allied with DEM",
+        "ne": "CHP (under its post-annulment leadership) runs in an alliance with DEM Parti.",
+        "neden": "CHP polls 5%, below the threshold on its own; we think it will choose to enter parliament through an alliance. An alliance with DEM is being discussed in the press in December 2026, but neither party has announced one, and some in CHP's leadership call it unrealistic.",
+        "etki": "In the Cumhur Alliance, CHP would add about 16 seats to that bloc. Running alone it would miss the threshold and win no seats; Cumhur would gain about 7 seats and YENİ–TİP 5."
+      }
+    },
+    {
+      "id": "sdy",
+      "grup": "ittifak",
+      "baslik": "Saadet, DEVA ve YRP birlikte, ama barajın altında",
+      "ne": "Saadet, DEVA ve YRP ayrı bir ittifak kurar. Bugünkü oylarla toplamları %5'in biraz altında kalır ve %7 barajını geçemezler.",
+      "neden": "Üç parti ittifak için görüşüyor; DEVA Genel Başkanı aynı ittifakta buluşma ihtimalini yüksek gördüğünü söyledi. Anketler Saadet ile DEVA'yı seyrek ölçtüğü için oyları \"Diğer\"in içinden tahmin edilir.",
+      "etki": "İttifakın barajı geçmesi için yaklaşık 2,5 puan daha gerekiyor; o zaman meclise 10'dan fazla milletvekiliyle girer. YRP Cumhur İttifakı'nda kalsa yaklaşık 5 sandalye alır, Cumhur'un toplamı 3 artar.",
+      "en": {
+        "baslik": "Saadet, DEVA and YRP together, but below the threshold",
+        "ne": "Saadet, DEVA and YRP form a separate alliance. At today's shares they add up to slightly under 5% and miss the 7% threshold.",
+        "neden": "The three parties are in alliance talks; DEVA's leader said he sees a high chance of them joining the same alliance. Polls rarely measure Saadet and DEVA, so their shares are estimated from within \"Other\".",
+        "etki": "The alliance needs about 2.5 more points to pass the threshold; it would then enter parliament with more than 10 seats. If YRP stayed in the Cumhur Alliance it would win about 5 seats and Cumhur's total would rise by 3."
       }
     },
     {
       "id": "zafer-anahtar",
       "grup": "ittifak",
-      "baslik": "Zafer ve Anahtar Parti ittifakla girer; iki senaryo",
-      "ne": "Zafer ve Anahtar Parti seçime ittifakla girer: YENİ ile İYİ ayrı kalırsa İYİ ile (senaryo A), birlikte olurlarsa DEVA ve Saadet ile (senaryo B).",
-      "neden": "İkisi de anketlerde %3–4 ile tek başına barajın altında; meclise ittifakla gireceklerini düşünüyoruz. YENİ–İYİ ilişkisi henüz belli olmadığı için iki senaryo ayrı hesaplanır.",
-      "etki": "İttifaksız girseler ikisi de sandalyesiz kalır. A ile B'de parti sandalyeleri 1–2 içinde aynı; değişen blok yapısı (B'de YENİ + İYİ tek blok).",
+      "baslik": "Zafer ve Anahtar Parti, İYİ ile ittifakta",
+      "ne": "Zafer ve Anahtar Parti seçime İYİ Parti ile ittifak içinde girer.",
+      "neden": "İkisi de anketlerde %4'ün altında, tek başlarına barajı geçemezler; meclise ittifakla gireceklerini düşünüyoruz.",
+      "etki": "İttifaksız girseler ikisi de sandalyesiz kalır. İttifakın toplamı 48'den yaklaşık 32 sandalyeye iner, Cumhur 9 sandalye kazanır.",
       "en": {
-        "baslik": "Zafer and Anahtar enter through alliances; two scenarios",
-        "ne": "Zafer and Anahtar Parti run in alliances: with İYİ if YENİ and İYİ stay apart (scenario A), with DEVA and Saadet if they join (scenario B).",
-        "neden": "Both poll 3–4%, below the threshold on their own; we think they will enter parliament through an alliance. The YENİ–İYİ relationship is still open, so both scenarios are computed.",
-        "etki": "Running alone, both would win no seats. Party seats in A and B are within 1–2 of each other; what changes is the bloc structure (YENİ + İYİ as one bloc in B)."
+        "baslik": "Zafer and Anahtar allied with İYİ",
+        "ne": "Zafer and Anahtar Parti run in an alliance with İYİ Parti.",
+        "neden": "Both poll below 4% and would miss the threshold on their own; we think they will enter parliament through an alliance.",
+        "etki": "Running alone, both would win no seats. The alliance's total would fall from 48 to about 32 seats and Cumhur would gain 9."
+      }
+    },
+    {
+      "id": "yeni-tip",
+      "grup": "ittifak",
+      "baslik": "TİP, YENİ ile ittifakta",
+      "ne": "TİP seçime YENİ Parti ile ittifak içinde girer.",
+      "neden": "TİP %2'nin altında oyla barajı ancak bir ittifakla geçebilir. DEM'in CHP ile yan yana geleceğini düşündüğümüz için TİP'i YENİ'nin yanında bekliyoruz; bu konuda açıklanmış bir karar yok.",
+      "etki": "TİP ittifaksız girse yaklaşık 3 sandalyesini kaybeder; öbür blokların sandalyesi 1–2 değişir.",
+      "en": {
+        "baslik": "TİP allied with YENİ",
+        "ne": "TİP runs in an alliance with YENİ Parti.",
+        "neden": "Polling below 2%, TİP can only pass the threshold through an alliance. Since we expect DEM to side with CHP, we expect TİP next to YENİ; no decision has been announced.",
+        "etki": "Running alone, TİP would lose its roughly 3 seats; the other blocs would shift by 1–2 seats."
       }
     },
     {
@@ -516,12 +524,12 @@
       "baslik": "YENİ ve CHP, 2023 CHP oylarını bölüşür",
       "ne": "YENİ ile CHP, CHP'nin 2023 coğrafyasını paylaşır. CHP'de kalan oy ülkeye düz dağılır (batıda %6 civarı); yaşlı ve eğitim düzeyi düşük bölgelerde biraz daha güçlüdür. İki partinin toplamı ile aralarındaki oran ayrı ayrı belirsizdir.",
       "neden": "YENİ Parti, CHP'den ayrılan kadrolarla kuruldu; iki partinin seçmeni büyük ölçüde 2023 CHP seçmeni. Geçmiş bölünmelerde ayrılan partiler ana partiden daha düz dağıldı. Yaş ve eğitim eğilimi tek anket şirketinin, partinin kurulduğu hafta alınmış kırılımından, çeyrek güçle alınır. Anketlerde ikisinin toplamı kararlı, ama CHP'nin bu toplamdaki payı %6 ile %34 arasında oynuyor; model bu oynaklığı ayrı bir belirsizlik olarak hesaba katar.",
-      "etki": "Çoğunluğu en çok bu oran belirliyor: CHP'nin oyu YENİ'den 1 puan artarsa Cumhur yaklaşık 10 sandalye kazanır; 1 puan azalırsa 6, 2 puan azalırsa 12 sandalye kaybeder. Oran belirsizliği yüzünden CHP'nin olası aralığı geniş (bugün 2–48 sandalye). Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.",
+      "etki": "CHP ile YENİ arasındaki oran YENİ–TİP ve DEM–CHP bloklarını en çok oynatan varsayım: CHP'nin oyu YENİ'den 1 puan artarsa DEM–CHP yaklaşık 6 sandalye kazanır, YENİ–TİP 7 kaybeder. 2 puan azalırsa YENİ–TİP 18 kazanır; Cumhur 7, DEM–CHP 9 kaybeder. Oran belirsizliği yüzünden CHP'nin olası aralığı geniş (bugün 2–42 sandalye). Demografik eğilim kapatılırsa toplamlar değişmez, CHP sandalyelerinin yeri değişir.",
       "en": {
         "baslik": "YENİ and CHP split the 2023 CHP vote",
         "ne": "YENİ and CHP share CHP's 2023 geography. The vote remaining with CHP is spread evenly (around 6% in the west) and is slightly stronger in older and less educated districts. The two parties' combined vote and the split between them are uncertain separately.",
         "neden": "YENİ Parti was founded by cadres who left CHP; both parties' voters are largely 2023 CHP voters. In past splits, breakaway parties were spread more evenly than the parent party. The age and education tilt comes from one pollster's breakdown taken in the party's founding week, at quarter strength. Polls agree on the combined vote, but CHP's share of it swings between 6% and 34%; the model treats this swing as a separate uncertainty.",
-        "etki": "This split matters most for the majority: if CHP gains 1 point from YENİ, Cumhur gains about 10 seats; 1 point less costs it 6, 2 points less 12. Because of the split uncertainty, CHP's likely range is wide (2–48 seats today). Turning the demographic tilt off leaves totals unchanged and moves where CHP's seats are."
+        "etki": "The split between CHP and YENİ moves the YENİ–TİP and DEM–CHP blocs more than any other assumption: if CHP gains 1 point from YENİ, DEM–CHP gains about 6 seats and YENİ–TİP loses 7. If CHP loses 2 points to YENİ, YENİ–TİP gains 18, while Cumhur loses 7 and DEM–CHP 9. Because of the split uncertainty, CHP's likely range is wide (2–42 seats today). Turning the demographic tilt off leaves totals unchanged and moves where CHP's seats are."
       }
     },
     {
@@ -586,12 +594,12 @@
       "baslik": "Anketlerin geçmişteki yanılgısı kaydırılmaz",
       "ne": "Son dört seçimin üçünde anketler hükümet bloğunu 3–7 puan düşük ölçtü. Projeksiyonda bu bir kayma olarak değil, rastgele hata olarak ele alınır.",
       "neden": "Dört seçim kalıcı bir eğilim demek için az; şirketler de yöntemlerini düzeltiyor.",
-      "etki": "Kaydırma uygulansa Cumhur'un ortancası yaklaşık 18 sandalye artardı. Kendi simülasyonunda 'tarihsel anket sapması' ile deneyebilirsin.",
+      "etki": "Kaydırma uygulansa Cumhur'un ortancası yaklaşık 17 sandalye artardı. Kendi simülasyonunda 'tarihsel anket sapması' ile deneyebilirsin.",
       "en": {
         "baslik": "Past polling error is not applied as a shift",
         "ne": "In three of the last four elections polls underestimated the governing bloc by 3–7 points. The projection treats this as random error, not a shift.",
         "neden": "Four elections are too few to call it a lasting pattern, and pollsters adjust their methods.",
-        "etki": "Applying the shift would raise Cumhur's median by about 18 seats. You can try it with 'historical polling error' in your own simulation."
+        "etki": "Applying the shift would raise Cumhur's median by about 17 seats. You can try it with 'historical polling error' in your own simulation."
       }
     },
     {
@@ -600,12 +608,12 @@
       "baslik": "Seçmen 2028, sandalyeler YSK'nın 2026 dağılımı",
       "ne": "Kayıtlı seçmen 7 Mayıs 2028 için tahmin edilir, katılım 2023 düzeyindedir; sandalyeler YSK'nın 2026/109 sayılı kararındaki dağılımdır.",
       "neden": "7 Mayıs 2028 olağan takvimdeki son seçim tarihi; YSK sandalye dağılımını her yıl nüfusa göre yeniler, bugün geçerli olan 2026 kararı. Bütün partilerin seçime katılma yeterliliği alıp 87 bölgede liste verdiği varsayılır.",
-      "etki": "Sandalye dağılımı 2028'e kadar birkaç ilde ±1 değişebilir (son sandalyeyi Tunceli, Hatay'ın önünde yaklaşık 480 kişilik farkla alıyor). Ulusal katılım %80'e düşse Cumhur yaklaşık 1 sandalye kaybeder.",
+      "etki": "Sandalye dağılımı 2028'e kadar birkaç ilde ±1 değişebilir (son sandalyeyi Tunceli, Hatay'ın önünde yaklaşık 480 kişilik farkla alıyor). Ulusal katılım %80'e düşse Cumhur yaklaşık 1 sandalye kazanır.",
       "en": {
         "baslik": "Electorate 2028, seats per YSK's 2026 allocation",
         "ne": "Registered voters are projected to 7 May 2028 with 2023 turnout; seats follow YSK decision 2026/109.",
         "neden": "7 May 2028 is the latest date under the regular calendar; YSK reallocates seats by population every year and the 2026 decision is the one in force. All parties are assumed eligible and running lists in all 87 districts.",
-        "etki": "The allocation may shift by ±1 in a few provinces by 2028 (Tunceli takes the last seat ahead of Hatay by about 480 people). Turnout falling to 80% would cost Cumhur about 1 seat."
+        "etki": "The allocation may shift by ±1 in a few provinces by 2028 (Tunceli takes the last seat ahead of Hatay by about 480 people). Turnout falling to 80% would add about 1 seat to Cumhur."
       }
     }
   ],
@@ -625,7 +633,7 @@
     "theta: oy kazancının partinin zaten güçlü olduğu yerlere yönelme derecesi (0 = saf geçiş modeli; yalnız kazanan partilerde etkili). DEM ve TİP 0,5 (bölgesel yoğun partiler, ilk araştırma); v2.2'den beri YENİ, CHP, YRP ve BBP de 0,5, Zafer 1 (v2.1). Gerekçe: 1995–2024 arasındaki yükselen parti örneklerinde saf geçiş modeli kazancı partinin zayıf olduğu yerlere fazla dağıtıyor; θ = 0,5 büyük kazananlarda beş örneğin dördünde, 2018 → 2023 87 bölge testinde de (ortalama bölge hatası 1,504 → 1,478 puan, yanlış sandalye 37 → 35) daha iyi (docs/arastirma/kazanc-dagilimi-raporu.md).",
     "hukumet: Monte Carlo'daki ortak 'hükümet bloğu' anket hatası faktörü için işaret. İttifaktan bağımsızdır.",
     "Renkler geçicidir; Faz 5'te tasarım sistemiyle birlikte kesinleşecek.",
-    "senaryolar: projeksiyonun ittifak senaryoları; ilki varsayılan, arayüzde seçiciyle değişir. Her senaryo kendi Monte Carlo'sunu çalıştırır, sayfadaki sandalyeler seçili senaryonun uzlaşı meclisindendir (YONTEM §7.4). 'ekli': senaryoda projeksiyona katılan ek partiler; 'baslangic' kadar oy Diğer'den alınır, 'sd' (puan) anket ortalamasının belirsizliği yerine kullanılır. İttifak yalnızca barajı etkiler; ittifaka girmek partilerin oyunu değiştirmez (2026-12-06 kararı). Gelişmelere göre güncellenecek.",
+    "senaryolar: projeksiyonun ittifak varsayımı; v3'ten beri tek senaryo (kimlik 'a', tahminin geçmişi kesilmesin diye korundu). Birden çok senaryo yazılırsa arayüzde seçici çıkar, ilki varsayılandır ve her biri kendi Monte Carlo'sunu çalıştırır. 'ekli': projeksiyona katılan ek partiler; 'baslangic' kadar oy Diğer'den alınır, Diğer yetmezse ek partiler orantılı küçülür (anketlerde ölçülen partilerin oyu değişmez); 'sd' (puan) anket ortalamasının SD'si yerine Monte Carlo'da kullanılır.",
     "ekPartiler: anketlerde ayrı ölçülmediği için projeksiyonda 'Diğer' içinde kalan partiler. Bir senaryonun 'ekli' listesinde ya da simülasyonda 'Parti ekle' ile etkinleşir; eklenince 'baslangic' kadar oy Diğer'den alınır. Coğrafi profilleri (taban) tahminidir: 2023'te başka partinin listesinden girdikleri için kendi bölge sonuçları yok.",
     "girmedigiBolgeler: 2023'te bir partinin bazı bölgelerde aday göstermemesi (ittifak ortağına bırakması) o bölgede tabanını sıfır gösterir. Bu kurallar o bölgelerdeki gizli oyu iki tahminle bulur: partinin aynı NUTS-1 bölgesinde girdiği yerlerdeki 'benzer' partilere oranı (bölgede 2'den az yer varsa ülke oranı) ve bölge profili modeli (bolgeler.json gizliOy); 'profilAgirligi' ikincinin ağırlığıdır. Gizli oy 'kaynak' partilerin oyundan alınır, en fazla 'tavan' kadarı.",
     "bolunme.egim (η): bölünen partinin kaynaktaki payı φ_i ∝ ((q_i + 0,02)/(B + 0,02))^η; negatif η kaynağın zayıf olduğu yerlerde daha büyük pay. Ulusal pay hedef oyları oranında kalır. Monte Carlo'da η ~ N(egim; 0,25).",
