@@ -20,6 +20,7 @@ TAKMA_ADLAR = {
     'verimetre': 'VERIMETRE', 'veri saptama merkezi': 'VSM', 'mak danışmanlık': 'MAK',
     'siyasetmarkt': 'SIYASETMARKT', 'atlas': 'ATLAS', 'rota': 'ROTA', 'eksen': 'EKSEN',
     'ilsa': 'ILSA', 'yön': 'YON', 'net-ar': 'NETAR', 'netar': 'NETAR',
+    'angora': 'ANGORA',
 }
 BILINEN = set(TAKMA_ADLAR.values())
 # Parti iç anketleri ve toplayıcının kendi anketleri: düşük ağırlık

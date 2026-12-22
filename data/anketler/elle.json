@@ -1,6 +1,11 @@
 {
   "$aciklama": "Elle anket düzeltmeleri. kimlik = ŞİRKET_ANAHTARI|bitiş tarihi (public/data/anketler.json içindeki kimlikler listesine bakın). eklemeler: kaynaklarda olmayan anketler (yayın bağlantısıyla). SP gibi ayrı izlenmeyen partiler 'diger'e katılır; kararsız dahil yayımlanan değerler olduğu gibi yazılır, hat 100'e ölçekler. Aynı anket sonradan Vikipedi ya da siyasetmarkt'a girerse kaynaktaki kullanılır.",
-  "dislamalar": [],
+  "dislamalar": [
+    {
+      "kimlik": "OPTIMAR|2026-09-30",
+      "neden": "siyasetmarkt'taki kayıt, Vikipedi'deki 2026-09-09 bitişli Optimar anketinin aynısı (aynı paylaşım, aynı oranlar); yayın tarihi 10 günden uzak olduğu için otomatik eşleşmiyor"
+    }
+  ],
   "duzeltmeler": [
     {
       "kimlik": "ILSA|2026-12-06",
