@@ -10,7 +10,7 @@ import wikitable as W
 YAKINLIK = {'FFF1C4': 'akp', 'FFC2C2': 'chp', 'D0EBFF': 'iyi', 'E2D3EE': 'dem'}
 SUTUNLAR = {
     'AKP': 'akp', 'CHP': 'chp', 'MHP': 'mhp', 'İYİ': 'iyi', 'DEM': 'dem', 'YRP': 'yrp',
-    'ZP': 'zafer', 'TİP': 'tip', 'A': 'anahtar', 'YEP': 'yep', 'Diğer': 'diger', 'Fark': None,
+    'ZP': 'zafer', 'TİP': 'tip', 'A': 'anahtar', 'YEP': 'yep', 'YP': 'yep', 'Diğer': 'diger', 'Fark': None,
 }
 ILK_UC = ['Tarih', 'Anket şirketi', 'Örneklem']
 

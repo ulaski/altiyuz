@@ -61,6 +61,10 @@ def birlestir(
             if ak is not None and bk is not None and abs(ak - bk) > 0.25 and orta_tarih(es) >= baslangic:
                 uyarilar.append(f"{x['sirketAd']} ({x['bitis']}): Wikipedia ile siyasetmarkt AKP değeri farklı ({ak} / {bk})")
             es['url'] = es.get('url') or x['url']
+            # Vikipedi'de yalnız ay yazıyorsa (ör. "Aralık") siyasetmarkt'ın yayın günü daha kesin; ay sonu
+            # varsaymak içinde bulunulan ayın anketini geleceğe tarihliyordu. Ertesi ay yayımlanan anket kendi ayında kalır
+            if es['hassasiyet'] == 'month' and es['bitis'][:7] == x['bitis'][:7]:
+                es.update(baslangic=None, bitis=x['bitis'], hassasiyet=x['hassasiyet'])
             continue
         anketler.append(dict(x))
 

@@ -102,6 +102,10 @@ class Ayristirma(unittest.TestCase):
         with self.assertRaises(A.BicimHatasi):
             A.ayristir(BASLIK.replace('|YEP]]', '|DEVA]]') + SATIRLAR)
 
+    def test_yeni_parti_iki_kisaltmayla_taninir(self):
+        a = A.ayristir(BASLIK.replace('|YEP]]', '|YP]]') + SATIRLAR)
+        self.assertEqual(a[0]['oylar']['yep'], 24.0)
+
     def test_bos_sayfa_hata_verir(self):
         with self.assertRaises(A.BicimHatasi):
             A.ayristir('== Başka bir şey ==')
@@ -125,6 +129,24 @@ class Birlestirme(unittest.TestCase):
         asal = next(a for a in sonuc if a['sirket'] == 'ASAL')
         self.assertEqual(asal['kaynak'], 'wikipedia')
         self.assertEqual(asal['url'], 'https://ornek.org/asal')
+
+    def test_yalniz_ay_bilinirse_siyasetmarkt_gunu_kullanilir(self):
+        bugun = dt.date.today()
+        ay_sonu = (bugun.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)
+        w = [anket('GENAR', ay_sonu.isoformat(), {'akp': 32.8}, baslangic=bugun.replace(day=1).isoformat(),
+                   hassasiyet='month')]
+        s = [anket('GENAR Araştırma', bugun.isoformat(), {'akp': 32.8}, kaynak='siyasetmarkt', hassasiyet='yayin')]
+        sonuc, hatalar, _ = birlestir(w, s, {}, dt.date(2026, 7, 25))
+        self.assertEqual(hatalar, [])
+        self.assertEqual([(a['kaynak'], a['bitis'], a['hassasiyet']) for a in sonuc],
+                         [('wikipedia', bugun.isoformat(), 'yayin')])
+
+    def test_ertesi_ay_yayimlanan_anket_kendi_ayinda_kalir(self):
+        # BETİMAR'ın Temmuz anketi 1 Ağustos'ta yayımlandı; kırılma sonrasına kaymamalı
+        w = [anket('BETİMAR', '2026-07-31', {'akp': 35.8}, baslangic='2026-07-01', hassasiyet='month')]
+        s = [anket('BETİMAR Araştırma', '2026-08-01', {'akp': 35.8}, kaynak='siyasetmarkt', hassasiyet='yayin')]
+        sonuc, _, _ = birlestir(w, s, {}, dt.date(2026, 7, 25))
+        self.assertEqual(sonuc, [])
 
     def test_siyasetmarkt_icinde_cift_kayit_tek_sayilir(self):
         # Aynı anket iki haber bağlantısıyla iki kez listelenmiş (HBS, 7 Aralık 2026)

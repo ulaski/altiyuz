@@ -8,6 +8,14 @@
     {
       "kimlik": "ANKAR|2026-09-30",
       "neden": "siyasetmarkt'taki kayıt, Vikipedi'deki 2026-10-08 bitişli ANK-AR anketinin aynısı (aynı oranlar, aynı örneklem 2003); tarih farkı otomatik eşleşme aralığının dışında"
+    },
+    {
+      "kimlik": "METROPOLL|2026-12-06",
+      "neden": "siyasetmarkt'taki kayıt, Vikipedi'deki 14-19 Kasım 2026 sahalı MetroPOLL anketinin aynısı (aynı haber, aynı oranlar, aynı örneklem 1206); tarih farkı otomatik eşleşme aralığının dışında"
+    },
+    {
+      "kimlik": "OZDEMIR|2026-10-27",
+      "neden": "Vikipedi'de saha tarihi yanlış: 22-27 Ekim, şirketin karşılaştırma dönemi. Künyede saha 23-28 Kasım 2026 yazıyor (https://x.com/ozdemirarastirm/status/2129176590747574460); siyasetmarkt'taki 2026-11-28 kaydı kullanılıyor"
     }
   ],
   "duzeltmeler": [
@@ -24,26 +32,5 @@
       }
     }
   ],
-  "eklemeler": [
-    {
-      "sirketAd": "Gündemar",
-      "baslangic": "2026-11-28",
-      "bitis": "2026-11-30",
-      "orneklem": 2345,
-      "url": "https://x.com/gundemar_/status/2135275910261514502",
-      "oylar": {
-        "yep": 33.0,
-        "akp": 26.97,
-        "dem": 8.63,
-        "iyi": 7.1,
-        "zafer": 5.23,
-        "anahtar": 4.8,
-        "mhp": 4.75,
-        "chp": 3.17,
-        "yrp": 2.52,
-        "tip": 2.07,
-        "diger": 1.76
-      }
-    }
-  ]
+  "eklemeler": []
 }

@@ -2,6 +2,12 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-25 — Anket kayıtları (model aynı, v3)
+- **Vikipedi tablosu değişti:** 23 Aralık'ta Yeni Parti sütununun başlığı "YEP" yerine "YP" oldu ve anket güncellemesi durdu; artık ikisi de tanınıyor.
+- **Yalnız ay bilgisi olan anketler** (GENAR): siyasetmarkt'ta aynı ay içinde yayın günü varsa o kullanılıyor. Önceden ay sonu varsayıldığı için "Aralık" anketi geleceğe tarihleniyordu.
+- **Çift kayıtlar:** MetroPOLL'ün 14–19 Kasım anketi siyasetmarkt'ta 6 Aralık tarihiyle de duruyordu, dışlandı. Özdemir'in Kasım anketi Vikipedi'ye karşılaştırma döneminin tarihiyle (22–27 Ekim) yazılmış; şirketin künyesindeki saha 23–28 Kasım, o kayıt dışlandı.
+- Gündemar'ın elle eklenen 28–30 Kasım anketi kaynaklara girdiği için `elle.json`'dan silindi.
+
 ## 2026-12-22 — Model v3 (tek senaryo, beş ittifak)
 - **İki senaryo yerine tek senaryo** (proje sahibinin kararı, son siyasi gelişmelere göre): AK Parti–MHP–BBP (Cumhur), YENİ–TİP, DEM–CHP, İYİ–Zafer–Anahtar, Saadet–DEVA–YRP. Arayüzden A/B seçici kalktı; sayfanın başında beklenen ittifaklar ve bunun bir varsayım olduğu yazıyor. Kullanıcı simülasyonda ittifakları değiştirebilir.
 - **Dayanak (22 Aralık 2026):** Saadet, DEVA ve YRP görüşüyor, Ali Babacan aynı ittifakta buluşma ihtimalini yüksek gördüğünü söyledi ([Millî Nizam](https://www.millinizam.com/politika/babacan-deva-saadet-yeniden-refah-ittifak/50095/)). DEM–CHP yalnız kulis iddiası ([12punto](https://12punto.com.tr/siyaset/chp-dem-parti-ittifaki-iddiasi-kilicdaroglundan-baskasi-yapamaz-172351)), CHP yönetiminden gerçekçi bulmayan var ([Elips Haber](https://www.elipshaber.com/kilicdaroglunun-kurmayindan-cumhur-ve-dem-parti-ittifaki-aciklamasi)). YENİ–TİP için haber bulunamadı. Hiçbiri resmen açıklanmadı; metinler bunu söylüyor.
