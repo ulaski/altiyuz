@@ -6,6 +6,7 @@ Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan 
 - **Vikipedi tablosu değişti:** 23 Aralık'ta Yeni Parti sütununun başlığı "YEP" yerine "YP" oldu ve anket güncellemesi durdu; artık ikisi de tanınıyor.
 - **Yalnız ay bilgisi olan anketler** (GENAR): siyasetmarkt'ta aynı ay içinde yayın günü varsa o kullanılıyor. Önceden ay sonu varsayıldığı için "Aralık" anketi geleceğe tarihleniyordu.
 - **Çift kayıtlar:** MetroPOLL'ün 14–19 Kasım anketi siyasetmarkt'ta 6 Aralık tarihiyle de duruyordu, dışlandı. Özdemir'in Kasım anketi Vikipedi'ye karşılaştırma döneminin tarihiyle (22–27 Ekim) yazılmış; şirketin künyesindeki saha 23–28 Kasım, o kayıt dışlandı.
+- **BBP oranı korunuyor:** Vikipedi'de BBP sütunu yok; bir anket oraya girince siyasetmarkt'taki BBP oranı kayboluyor ve ortalama, BBP'yi ölçen az sayıda ankete kalıyordu. Oran artık siyasetmarkt'tan alınıp "Diğer"den düşülüyor.
 - Gündemar'ın elle eklenen 28–30 Kasım anketi kaynaklara girdiği için `elle.json`'dan silindi.
 
 ## 2026-12-22 — Model v3 (tek senaryo, beş ittifak)

@@ -130,6 +130,18 @@ class Birlestirme(unittest.TestCase):
         self.assertEqual(asal['kaynak'], 'wikipedia')
         self.assertEqual(asal['url'], 'https://ornek.org/asal')
 
+    def test_vikipedide_sutunu_olmayan_parti_siyasetmarkttan_alinir(self):
+        def bir(wiki_oy, sm_oy):
+            w = [anket('Optimar', '2026-11-24', wiki_oy)]
+            s = [anket('Optimar Araştırma', '2026-11-24', sm_oy, kaynak='siyasetmarkt', hassasiyet='yayin')]
+            return birlestir(w, s, {}, dt.date(2026, 7, 25))[0][0]['oylar']
+        # BBP 'diğer'den ayrılır, toplam değişmez, Vikipedi'deki değerler kalır
+        self.assertEqual(bir({'akp': 30.9, 'yep': 19.1, 'diger': 3.9}, {'akp': 30.94, 'yep': 19.2, 'bbp': 1.3, 'diger': 2.6}),
+                         {'akp': 30.9, 'yep': 19.1, 'bbp': 1.3, 'diger': 2.6})
+        # Farklı tabandaki kayıtlar (ör. biri kararsız dağıtılmamış) karıştırılmaz; 'diğer' eksiye düşmez
+        self.assertNotIn('bbp', bir({'akp': 25.0, 'diger': 3.9}, {'akp': 30.9, 'bbp': 1.3}))
+        self.assertNotIn('bbp', bir({'akp': 30.9, 'diger': 1.0}, {'akp': 30.9, 'bbp': 1.3}))
+
     def test_yalniz_ay_bilinirse_siyasetmarkt_gunu_kullanilir(self):
         bugun = dt.date.today()
         ay_sonu = (bugun.replace(day=28) + dt.timedelta(days=4)).replace(day=1) - dt.timedelta(days=1)

@@ -192,7 +192,7 @@ Kod: `pipeline/scripts/anket/`. Varsayılan parametreler `ortala.py:11–23`.
 ### 3.2 Birleştirme ve süzme (`birlestir.py`)
 
 - Şirket adları tek anahtara indirilir (`sirketler.py`).
-- Aynı şirketin siyasetmarkt anketi, Vikipedi saha bitişinin −3…+10 günü içindeyse (ya da Vikipedi kaydı yalnız ay bilgili ve ay aynıysa) aynı anket sayılır. Vikipedi değerleri kullanılır, siyasetmarkt'tan yalnız bağlantı, Vikipedi'de yalnız ay yazıyorsa aynı aydaki yayın günü de alınır (`birlestir.py:43–59`).
+- Aynı şirketin siyasetmarkt anketi, Vikipedi saha bitişinin −3…+10 günü içindeyse (ya da Vikipedi kaydı yalnız ay bilgili ve ay aynıysa) aynı anket sayılır. Vikipedi değerleri kullanılır, siyasetmarkt'tan yalnız bağlantı, Vikipedi'de yalnız ay yazıyorsa aynı aydaki yayın günü, bir de Vikipedi'de sütunu olmayan partinin (BBP) oranı alınır; bu oran "diğer"den düşülür (`birlestir.py:43–59`).
 - `elle.json` dışlama, düzeltme ve eklemeleri uygulanır (`:61–78`).
 - Anketin temsil ettiği gün (`orta_tarih`, `:19–27`): saha başı ve sonu biliniyorsa ortası; yalnız ay biliniyorsa ayın 15'i; yalnız yayın tarihi biliniyorsa yayın − 3 gün.
 - Kırılma: `varsayimlar.json` `olaylar` içindeki en son `kirilma` tarihinin ertesi günü; şu an 2026-07-25 (`anket.py:50–54`). Orta tarihi bundan önce olan anketler atılır (`birlestir.py:81`).
