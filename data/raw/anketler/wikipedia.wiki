@@ -56,7 +56,7 @@ Renkler ve anlamları şu şekildedir:
 ! style="width:4em;" |[[Zafer Partisi|ZP]]
 ! style="width:4em;" |[[Türkiye İşçi Partisi (2017)|TİP]]
 ! style="width:4em;" |[[Anahtar Parti|A]]
-! style="width:4em;" |[[Yeni Parti (2026)|YEP]]
+! style="width:4em;" |[[Yeni Parti (2026)|YP]]
 ! rowspan="2" style="width:4em;" |Diğer
 ! rowspan="2" style="width:4em;" |Fark
 |-
@@ -71,7 +71,55 @@ Renkler ve anlamları şu şekildedir:
 ! style="background: {{Siyasi parti renk|Anahtar Parti}}; width:40px;" |
 ! style="background: {{Siyasi parti renk|Yeni Parti (2026)}}; width:40px;" |
 |-
-| 28-30 Kasım
+|10-18 Ara
+|[https://x.com/AsalArastirma/status/2134881549384298541?s=46 Asal]
+|2.025
+| style="background:#FFF1C4" |'''30,5'''
+|5,6
+|8,2
+|7,3
+|9,8
+|2,6
+|3,2
+|1,5
+|3,7
+|24,3
+|2,4
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''6,2'''
+|-
+|30 Kas-4 Ara
+|[https://x.com/Alfarastirma/status/2132476551430078627?s=46 ALF]
+|2.002
+|style="background:#FFF1C4" |'''31,9'''
+|7,3
+|9,7
+|3,9
+|9,5
+|3,5
+|2,2
+|–
+|2,1
+|25,1
+|4,8
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''6,8'''
+|-
+|Aralık
+|[https://www.yenisafak.com/yazarlar/ihsan-aktas/ak-partinin-oylari-neden-dusmuyor-4884276 GENAR]
+|—
+|style="background:#FFF1C4" |'''32,8'''
+|5,3
+|9
+|6,7
+|10,6
+|1,7
+|3
+|1,7
+|3,5
+|23,2
+|2,5
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''9,6'''
+|-
+| 28-30 Kas
 | [https://x.com/gundemar_/status/2135275910261514502 Gündemar]
 | 2.345
 | 26,97
@@ -86,17 +134,121 @@ Renkler ve anlamları şu şekildedir:
 | style="background:#F48A8A; color:black;" | '''33,00'''
 | 1,76
 | style="background:#E31A1C; color:white;" | '''6,03'''
-|-|-
-|28-31 Ekim
-|Gündemar <ref>{{Web kaynağı
- |url=https://www.gundemar.com/arastirmalarimiz/milletvekili-secim-anketi-ekim-2026
- |başlık=Milletvekili Seçim Anketi - Ekim 2026
- |yayıncı=Gündemar
- |erişimtarihi=9 Aralık 2026
- |arşivtarihi=9 Aralık 2026
- |arşivurl=https://web.archive.org/web/20261209213208/https://www.gundemar.com/arastirmalarimiz/milletvekili-secim-anketi-ekim-2026
- |ölüurl=hayır
-}}</ref>
+|-
+|25-30 Kas
+|[https://x.com/imGlobal_arasti/status/2129985717061472721?s=46 İm Global]
+|2.104
+|style="background:#FFF1C4" |'''28,6'''
+|7,3
+|6,6
+|7,0
+|9,2
+|3,7
+|6,7
+|1,1
+|–
+|23,8
+|6,2
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''4,8'''
+|-
+|12-24 Kas
+|[https://x.com/Optimar_AS/status/2134956811337814027?s=46 Optimar]
+|2.000
+|style="background:#FFF1C4" |'''30,9'''
+|8,5
+|8,1
+|8,0
+|10,4
+|3,1
+|2,9
+|1,4
+|3,7
+|19,1
+|3,9
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''11,8'''
+|-
+|16-21 Kas
+|[https://abcgazetesi.com.tr/gundem/son-secim-sonuclarini-bilen-sirketin-yeni-anketi-aciklandi-anahtar-parti-surprizi-878496 BETİMAR]
+|—
+|style="background:#FFF1C4" |'''32,1'''
+|4,1
+|8,3
+|8,0
+|9,8
+|2,8
+|4,0
+|1,8
+|4,9
+|20,9
+|3,3
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''11,2'''
+|-
+|14-19 Kas
+|[https://www.cumhuriyet.com.tr/turkiye/son-secim-anketi-aciklandi-secmenin-yuzde-29-4-u-parti-tercihi-belirtmedi-2562430 MetroPOLL]
+|1.206
+|style="background:#FFF1C4" |'''34,3'''
+|2,5
+|3,5
+|8,1
+|8,8
+|2,7
+|2,1
+|2,3
+|4,0
+|28,2
+|3,5
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''6,1'''
+|-
+|8-15 Kas
+|[https://x.com/AsalArastirma/status/2122604137636352215 Asal]
+|2.005
+|style="background:#FFF1C4" |'''29,7'''
+|5,5
+|7,7
+|7,0
+|9,5
+|3,2
+|3,0
+|1,4
+|3,2
+|25,4
+|4,4
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''4,3'''
+|-
+|2-6 Kasım
+|[https://x.com/Alfarastirma/status/2120162060420124756?s=46 ALF]
+|1.900
+|style="background:#FFF1C4" |'''32,7'''
+|9,5
+|10,2
+|4,2
+|9,3
+|3,4
+|2,0
+|–
+|2,6
+|22,3
+|3,8
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''10,4'''
+|-
+|1-5 Kasım
+|[https://x.com/Hbs_arastirma/status/2118734042199691577?s=46 HBS]
+|3.000
+|style="background:#FFF1C4" |'''27,4'''
+|6,7
+|8,9
+|9,4
+|9,0
+|3,2
+|3,6
+|–
+|3,0
+|25,6
+|3,2
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''1,8'''
+|- |-
+|28-31 Eki
+|[https://x.com/gundemar_/status/2123688105450545155?a=JvLFSvBp8Idrai_LV1k&s=20 Gündemar]
 |2.370
 |28,21
 |1,86
@@ -107,30 +259,46 @@ Renkler ve anlamları şu şekildedir:
 |4,44
 |1,22
 |3,33
-|style="background:#F4A8A8; color:black;"|'''30,29'''
+| style="background:#F4A8A8; color:black;" |'''30,29'''
 |3,45
-|style="background:#E31A1C; color:white;"|'''2,08 '''
+| style="background:#E31A1C; color:white;" |'''2,08 '''
 |-
-|EKİM
-|GENAR
-|
-|style="background:#FFF1C4"|'''33,5'''
-|6,9
-|8,0
-|6,9
-|9,2
-|2,5
-|3,7
-|0,9
-|3,1
-|23,7
-|1,6
-|style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"|'''9,8'''
+|23-29 Eki
+|[https://x.com/sarosarastirma/status/2107056420642492733 SAROS]
+|4.147
+|style="background:#FFF1C4" |'''30,4'''
+|7,5
+|10,4
+|10,3
+|10,7
+|3,2
+|4,2
+|1,5
+|3,4
+|15,7
+|2,7
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''14,7'''
 |-
-|30 Eyl-8 Ekim
-|ANK-AR
+|22-27 Eki
+|[https://x.com/ozdemirarastirm/status/2129176590747574460?s=46 Özdemir]
+|2.012
+|style="background:#FFF1C4" |'''29,0'''
+|5,3
+|7,7
+|8,4
+|8,7
+|3,5
+|5,9
+|1,0
+|4,9
+|22,7
+|2,9
+|! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''6,3'''
+|-
+|30 Eyl-8 Eki
+|[https://x.com/AnkArstirma/status/2112416505069699502?a=LG1Tlf6KCbYWLlTFGyg&s=20 ANK-AR]
 |2.003
-|style="background:#FFF1C4"|'''29,3'''
+| style="background:#FFF1C4" |'''29,3'''
 |2,8
 |7,2
 |11,3
@@ -141,7 +309,7 @@ Renkler ve anlamları şu şekildedir:
 |3,3
 |26,4
 |1,5
-|style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;"|'''2,9'''
+| style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''2,9'''
 |-
 |4-10 Eki
 |style="background:#FFF1C4" |[https://www.cumhuriyet.com.tr/turkiye/sonar-anketinde-carpici-sonuc-38-yildir-ilk-defa-boyle-bir-tablo-ile-karsilasiyorum-2553723 SONAR]
@@ -206,6 +374,22 @@ Renkler ve anlamları şu şekildedir:
 |23,8
 |4,0
 ! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |4,7
+|-
+|Ekim
+|[https://x.com/ihsanaktas/status/2111736500870078810?s=46&t=wBoFAaFHtPtmfjaR2OmqFw GENAR]
+|—
+|style="background:#FFF1C4" |'''33,7'''
+|7,5
+|7,2
+|6,5
+|9,5
+|2,9
+|2,8
+|1,4
+|2,6
+|23,3
+|2,6
+| style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |'''10,4'''
 |-
 |25-30 Eyl
 |[http://x.com/imGlobal_arasti/status/2108225986286498052 İm Global]

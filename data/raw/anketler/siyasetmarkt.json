@@ -3,66 +3,9 @@
  "license": "CC BY 4.0 — kaynak: SiyasetMarkt",
  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Kaynak: SiyasetMarkt",
- "generatedAt": "2026-12-23T20:27:26.181Z",
+ "generatedAt": "2026-12-24T23:40:18.600Z",
  "count": 99,
  "data": [
-  {
-   "id": "2eff22ea-7074-49f4-a742-1263003247e7",
-   "pollDate": "2026-12-21",
-   "source": "SiyasetMarkt Araştırma",
-   "sampleSize": 2500,
-   "sourceUrl": "https://siyasetmarkt.com/",
-   "parties": [
-    {
-     "partyId": "akp",
-     "percentage": 33.72
-    },
-    {
-     "partyId": "yeni-parti",
-     "percentage": 27.01
-    },
-    {
-     "partyId": "dem-parti",
-     "percentage": 9.78
-    },
-    {
-     "partyId": "mhp",
-     "percentage": 7.15
-    },
-    {
-     "partyId": "a-parti",
-     "percentage": 4.53
-    },
-    {
-     "partyId": "zp",
-     "percentage": 4.38
-    },
-    {
-     "partyId": "yye",
-     "percentage": 4.23
-    },
-    {
-     "partyId": "chp",
-     "percentage": 2.77
-    },
-    {
-     "partyId": "iyip",
-     "percentage": 1.9
-    },
-    {
-     "partyId": "tip",
-     "percentage": 1.31
-    },
-    {
-     "partyId": "sp",
-     "percentage": 0.73
-    },
-    {
-     "partyId": "bbp",
-     "percentage": 0.44
-    }
-   ]
-  },
   {
    "id": "ec8d41b8-5800-467b-b537-b9a5006b60a7",
    "pollDate": "2026-12-20",
@@ -411,6 +354,63 @@
     {
      "partyId": "zp",
      "percentage": 3.1
+    }
+   ]
+  },
+  {
+   "id": "2eff22ea-7074-49f4-a742-1263003247e7",
+   "pollDate": "2026-12-10",
+   "source": "SiyasetMarkt Araştırma",
+   "sampleSize": 2500,
+   "sourceUrl": "https://siyasetmarkt.com/",
+   "parties": [
+    {
+     "partyId": "akp",
+     "percentage": 31.73
+    },
+    {
+     "partyId": "yeni-parti",
+     "percentage": 27.82
+    },
+    {
+     "partyId": "dem-parti",
+     "percentage": 10.08
+    },
+    {
+     "partyId": "mhp",
+     "percentage": 7.37
+    },
+    {
+     "partyId": "a-parti",
+     "percentage": 4.66
+    },
+    {
+     "partyId": "zp",
+     "percentage": 4.51
+    },
+    {
+     "partyId": "yye",
+     "percentage": 4.36
+    },
+    {
+     "partyId": "chp",
+     "percentage": 2.86
+    },
+    {
+     "partyId": "iyip",
+     "percentage": 1.95
+    },
+    {
+     "partyId": "tip",
+     "percentage": 1.35
+    },
+    {
+     "partyId": "sp",
+     "percentage": 0.75
+    },
+    {
+     "partyId": "bbp",
+     "percentage": 0.45
     }
    ]
   },
