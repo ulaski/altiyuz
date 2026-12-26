@@ -3,7 +3,7 @@
  "license": "CC BY 4.0 — kaynak: SiyasetMarkt",
  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Kaynak: SiyasetMarkt",
- "generatedAt": "2026-12-24T23:40:18.600Z",
+ "generatedAt": "2026-12-26T09:26:54.561Z",
  "count": 99,
  "data": [
   {
@@ -366,51 +366,51 @@
    "parties": [
     {
      "partyId": "akp",
-     "percentage": 31.73
+     "percentage": 30.84
     },
     {
      "partyId": "yeni-parti",
-     "percentage": 27.82
+     "percentage": 27.73
     },
     {
      "partyId": "dem-parti",
-     "percentage": 10.08
+     "percentage": 10.12
     },
     {
      "partyId": "mhp",
-     "percentage": 7.37
+     "percentage": 7.63
     },
     {
      "partyId": "a-parti",
-     "percentage": 4.66
+     "percentage": 4.83
     },
     {
      "partyId": "zp",
-     "percentage": 4.51
+     "percentage": 4.67
     },
     {
      "partyId": "yye",
-     "percentage": 4.36
+     "percentage": 4.52
     },
     {
      "partyId": "chp",
-     "percentage": 2.86
+     "percentage": 2.96
     },
     {
      "partyId": "iyip",
-     "percentage": 1.95
+     "percentage": 1.87
     },
     {
      "partyId": "tip",
-     "percentage": 1.35
+     "percentage": 1.4
     },
     {
      "partyId": "sp",
-     "percentage": 0.75
+     "percentage": 0.78
     },
     {
      "partyId": "bbp",
-     "percentage": 0.45
+     "percentage": 0.47
     }
    ]
   },
