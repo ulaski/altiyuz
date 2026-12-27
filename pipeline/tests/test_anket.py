@@ -138,6 +138,9 @@ class Birlestirme(unittest.TestCase):
         # BBP 'diğer'den ayrılır, toplam değişmez, Vikipedi'deki değerler kalır
         self.assertEqual(bir({'akp': 30.9, 'yep': 19.1, 'diger': 3.9}, {'akp': 30.94, 'yep': 19.2, 'bbp': 1.3, 'diger': 2.6}),
                          {'akp': 30.9, 'yep': 19.1, 'bbp': 1.3, 'diger': 2.6})
+        # Küçük taban farkı engel değil; Vikipedi'de boş bırakılan parti (Anahtar) de alınır
+        self.assertEqual(bir({'akp': 28.6, 'diger': 6.2}, {'akp': 28.09, 'anahtar': 3.76, 'bbp': 1.21}),
+                         {'akp': 28.6, 'anahtar': 3.76, 'bbp': 1.21, 'diger': 1.23})
         # Farklı tabandaki kayıtlar (ör. biri kararsız dağıtılmamış) karıştırılmaz; 'diğer' eksiye düşmez
         self.assertNotIn('bbp', bir({'akp': 25.0, 'diger': 3.9}, {'akp': 30.9, 'bbp': 1.3}))
         self.assertNotIn('bbp', bir({'akp': 30.9, 'diger': 1.0}, {'akp': 30.9, 'bbp': 1.3}))

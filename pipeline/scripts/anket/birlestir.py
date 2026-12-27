@@ -10,6 +10,9 @@ import datetime as dt
 from sirketler import BILINEN, anahtar
 
 CIFT_GUN = 10
+# AKP değerleri bu kadar puandan çok ayrışıyorsa kayıtlardan biri kararsız dağıtılmadan yazılmış olabilir; küçük fark
+# yuvarlamadan ya da 'diğer'in hesaba katılıp katılmamasından gelir (İm Global, Kasım 2026: 28,6 / 28,09)
+TABAN_FARKI = 1
 # 'Diğer' bundan büyükse kaynakta eksik parti ya da dağıtılmamış kararsız olabilir
 DIGER_ESIK = 8
 
@@ -62,8 +65,8 @@ def birlestir(
                 uyarilar.append(f"{x['sirketAd']} ({x['bitis']}): Wikipedia ile siyasetmarkt AKP değeri farklı ({ak} / {bk})")
             es['url'] = es.get('url') or x['url']
             # Vikipedi'de sütunu olmayan parti (BBP) orada 'diğer'in içinde; siyasetmarkt'ta ayrı ölçülmüşse oradan
-            # alınıp 'diğer'den düşülür. AKP değeri tutmuyorsa iki kayıt aynı tabanda değildir, dokunulmaz
-            if ak is not None and bk is not None and abs(ak - bk) <= 0.25:
+            # alınıp 'diğer'den düşülür. AKP değerleri uzaksa iki kayıt aynı tabanda değildir, dokunulmaz
+            if ak is not None and bk is not None and abs(ak - bk) <= TABAN_FARKI:
                 for p, v in x['oylar'].items():
                     if es['oylar'].get(p) is None and v is not None and v <= (es['oylar'].get('diger') or 0):
                         es['oylar'][p] = v

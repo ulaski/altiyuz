@@ -2,6 +2,9 @@
 
 Projeksiyonun varsayımlarında (partiler, ittifaklar, olaylar, baraj) yapılan her değişiklik buraya tarih ve gerekçesiyle yazılır. En yeni kayıt en üstte.
 
+## 2026-12-28 — Anket kayıtları (model aynı, v3)
+- Vikipedi'de olmayan parti oranının siyasetmarkt'tan alınması için iki kaynağın AK Parti değeri en çok 1 puan ayrışabilir (önce 0,25). İm Global'in Kasım anketinde fark 0,5 puandı; BBP (%1,2) ve Anahtar (%3,8) "Diğer"de kalıyordu. Ortalamalar değişmedi.
+
 ## 2026-12-25 — Anket kayıtları (model aynı, v3)
 - **Vikipedi tablosu değişti:** 23 Aralık'ta Yeni Parti sütununun başlığı "YEP" yerine "YP" oldu ve anket güncellemesi durdu; artık ikisi de tanınıyor.
 - **Yalnız ay bilgisi olan anketler** (GENAR): siyasetmarkt'ta aynı ay içinde yayın günü varsa o kullanılıyor. Önceden ay sonu varsayıldığı için "Aralık" anketi geleceğe tarihleniyordu.
