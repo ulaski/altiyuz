@@ -439,9 +439,6 @@ Renkler ve anlamları şu şekildedir:
 |2,8
 ! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |18,7
 |-
-! colspan="3" |17 Eylül
-! colspan="12" |İktidar sahiplerinin ekseriyetinin fon yolsuzluğuna karıştığının ortaya çıkması<ref>{{Kaynak|url=https://tr.wikipedia.org/w/index.php?title=2026_T%C3%BCrkiye_fon_krizi&oldid=38628967|başlık=2026 Türkiye fon krizi|erişimtarihi=25 Kasım 2026|tarih=19 Kasım 2026|dil=Türkçe}}</ref>
-|-
 |12-18 Eyl
 |style="background:#FFF1C4" |[https://x.com/AsalArastirma/status/2102619957930451303 Asal]
 |2.015
@@ -457,6 +454,9 @@ Renkler ve anlamları şu şekildedir:
 |23,6
 |2,1
 ! style="background:{{Siyasi parti renk|Adalet ve Kalkınma Partisi}}; color:white;" |10,2
+|-
+! colspan="3" |15 Eylül
+! colspan="12" |[[2026 Türkiye fon krizi]]<ref>{{Kaynak|url=https://tr.wikipedia.org/w/index.php?title=2026_T%C3%BCrkiye_fon_krizi&oldid=38628967|başlık=2026 Türkiye fon krizi|erişimtarihi=25 Kasım 2026|tarih=19 Kasım 2026|dil=Türkçe}}</ref>
 |-
 |8-14 Eyl
 |[https://x.com/ozdemirarastirm/status/2108909430104330739 Özdemir]
